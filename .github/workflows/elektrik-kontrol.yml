@@ -1,0 +1,31 @@
+name: Elektriksiz Dünya - Ses kontrolü
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["elektrik/kontrol.py"]
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q faster-whisper
+      - run: python elektrik/kontrol.py
+      - name: Kaydet
+        run: |
+          git config user.name "Dükkan TV Bot"; git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add elektrik/ses/dokum.json.enc; git diff --cached --quiet || (git commit -qm "Elektriksiz Dünya ses kontrolü" && (git push || (git pull --rebase origin main && git push)))

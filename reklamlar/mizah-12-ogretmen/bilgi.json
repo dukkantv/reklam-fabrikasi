@@ -1,0 +1,113 @@
+{
+  "dosya_adi": "mizah-12-ogretmen",
+  "renk": "#D63031",
+  "oto": {
+    "tur": "mizah",
+    "firma": "",
+    "sektor": "bir okul sınıfı, veli toplantısı",
+    "esnaf_adi": "Öğretmen Nermin Hanım",
+    "esnaf_cinsiyet": "kadin",
+    "esnaf_tarif": "warm Turkish primary-school teacher in her 50s, short grey-brown hair, glasses, cardigan over a blouse, holding a student report card",
+    "yan_ad": "the teacher",
+    "yan_ses": "kadin",
+    "fikir": "Levent veli toplantısına yeğeni yerine gider. Öğretmen öğrenciyi anlattıkça Levent kendi çocukluğunu tanır. Punchline: öğretmen 'Ödevlerini kameraman abisi yapıyormuş' der; Cemo arkada ıslık çalar.",
+    "notlar": "Bu skeçte sponsor/reklam yok; sadece temiz mizah.",
+    "urunler": "",
+    "toplam_sure": "16-22",
+    "plan_sayisi": "5-6",
+    "kelime_siniri": 10,
+    "toplam_kelime": 38,
+    "dukkanda_en_az": 0,
+    "logo_sahnede": false,
+    "kasa_goster": false,
+    "etiket": "öğretmen,okul,veli toplantısı",
+    "senaryo": {
+      "baslik": "Veli Toplantısı",
+      "aciklama": "Ödevleri kim yapıyormuş, ortaya çıktı 😂 Sizin karneniz nasıldı?",
+      "planlar": [
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "Öğrenciniz derste uyuyor, ödev yapmıyor, hep bir şey yiyor.",
+          "duygu": "strict but kind",
+          "karakterler": [
+            "esnaf",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "A primary school classroom during a parent-teacher meeting, the teacher at her desk holding a folder, Levent seen from behind sitting on a small student chair.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "levent",
+          "metin": "[surprised] Hocam, siz yeğenimi değil, Cemo'yu anlatıyorsunuz!",
+          "duygu": "realizing",
+          "karakterler": [
+            "levent",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same classroom, Levent sitting on a tiny student chair, the teacher seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "aksiyon",
+          "karakterler": [
+            "cemo"
+          ],
+          "dukkan": false,
+          "gorsel": "Same classroom, Cemo squeezed into a tiny student desk at the back of the empty classroom, asleep with his head on a book, holding an open bag of chips. The chalkboard behind is completely EMPTY and clean (no writing at all). No text anywhere.",
+          "hareket": "Cemo sleeps at the tiny desk with his head on a book, snoring, while his hand slowly slides into the bag of chips",
+          "sure": 3,
+          "kasa": null,
+          "efekt": "chips bag crinkling and a soft snore"
+        },
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "Bir de ödevlerini başkası yapıyormuş.",
+          "duygu": "suspicious, lowering her glasses",
+          "karakterler": [
+            "esnaf",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "Same classroom, the teacher lowering her glasses, Levent seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "levent",
+          "metin": "[sighs] Hocam... o ödevleri ben yapıyordum.",
+          "duygu": "ashamed",
+          "karakterler": [
+            "levent",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same classroom, Levent scratching his curly hair sheepishly, the teacher seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "[laughs] Belli oldu evlat, hepsi sıfır!",
+          "duygu": "laughing",
+          "karakterler": [
+            "esnaf",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "Same classroom, the teacher laughing behind her desk, Levent seen from behind.",
+          "kasa": null,
+          "efekt": null
+        }
+      ]
+    }
+  }
+}

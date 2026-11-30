@@ -1,0 +1,41 @@
+name: YouTube İzin
+
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: "Hangi kanal?"
+        required: true
+        type: choice
+        options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva]
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  izin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: İzin al (Telegram'a kod gelir)
+        env:
+          KANAL: ${{ inputs.kanal }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 yt_izin.py
+      - name: Şifreli izni kaydet
+        run: |
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add tokens/
+          git commit -m "YouTube izni: ${{ inputs.kanal }}"
+          git pull --rebase origin main && git push

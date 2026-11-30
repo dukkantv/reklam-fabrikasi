@@ -1,0 +1,139 @@
+name: Kasa Kurulumu (tek seferlik)
+
+# 30 Kas 2026: depodaki bilgileri şifreli hâle geçirir.
+# 1) Diğer bütün iş akışlarını durdurur, çalışanların bitmesini bekler
+# 2) Düz dosyaları şifreler (*.enc), düz hâllerini git takibinden çıkarır
+# 3) Sürümlerdeki (release) bekleyen videoları şifreli yükler, şifresiz eski kopyaları siler
+# 4) Geçmiş sıfırlanana kadar (Claude yapar) bekler, sonra iş akışlarını tekrar açar
+on:
+  push:
+    branches: [main]
+    paths: [kasa_kur.tetik]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+concurrency:
+  group: kasa-kur
+
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: İş akışlarını durdur
+        run: |
+          gh api "repos/$R/actions/workflows?per_page=100" --jq '.workflows[] | select(.state=="active") | select(.path | endswith("kasa-kur.yml") | not) | .id' > /tmp/acik.txt
+          echo "Durdurulacak: $(wc -l < /tmp/acik.txt)"
+          while read id; do gh api -X PUT "repos/$R/actions/workflows/$id/disable" && echo "kapandı $id"; done < /tmp/acik.txt
+      - name: Çalışan işlerin bitmesini bekle
+        run: |
+          for tur in $(seq 1 60); do
+            # Yayın zincirinin "nöbet" işi saatlerce uyur: yayın kısmı bittiyse iptal edilir (cron sonra yeniden başlatır)
+            gh api "repos/$R/actions/runs?status=in_progress&per_page=100" --jq '.workflow_runs[] | select(.name!="Kasa Kurulumu (tek seferlik)") | .id' > /tmp/calisan.txt || true
+            gh api "repos/$R/actions/runs?status=queued&per_page=100" --jq '.workflow_runs[] | select(.name!="Kasa Kurulumu (tek seferlik)") | .id' >> /tmp/calisan.txt || true
+            kalan=0
+            while read id; do
+              [ -z "$id" ] && continue
+              aktif=$(gh api "repos/$R/actions/runs/$id/jobs" --jq '[.jobs[] | select(.status!="completed") | .name] | join(",")')
+              if [ "$aktif" = "nobet" ]; then gh api -X POST "repos/$R/actions/runs/$id/cancel" >/dev/null && echo "nöbet iptal: $id"; continue; fi
+              kalan=$((kalan+1)); echo "bekleniyor: $id ($aktif)"
+            done < /tmp/calisan.txt
+            [ "$kalan" = "0" ] && echo "Hepsi bitti." && exit 0
+            sleep 60
+          done
+          echo "40+ dakikadır biten olmadı, kalanlar iptal ediliyor"
+          while read id; do gh api -X POST "repos/$R/actions/runs/$id/cancel" || true; done < /tmp/calisan.txt
+          sleep 30
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Bilgileri şifrele
+        run: |
+          python3 kasa.py ac
+          python3 kasa.py kapat --gocur
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          git add -A .
+          git rm -q --cached --ignore-unmatch kasa_kur.tetik
+          git commit -qm "Kasa: bilgiler şifrelendi"
+          git push
+          git ls-files | python3 -c "import sys,kasa; d=[l for l in sys.stdin.read().split() if kasa.kapsamda_mi(l)]; print('Takipte kalan düz dosya:', len(d)); sys.exit(1 if d else 0)"
+          echo "Şifreli dosya sayısı: $(git ls-files '*.enc' | wc -l)"
+
+      - name: Sürüm dosyalarını şifrele / temizle
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os, subprocess, kasa
+          R = os.environ["R"]
+          def assets(tag):
+              try:
+                  return json.loads(subprocess.run(["gh", "api", f"repos/{R}/releases/tags/{tag}"], capture_output=True, text=True, check=True).stdout)["assets"]
+              except subprocess.CalledProcessError:
+                  return []
+          gerekli = set()
+          for p in glob.glob("kuyruk/*.json"):
+              try:
+                  k = json.load(open(p, encoding="utf-8"))
+              except Exception:
+                  continue
+              if isinstance(k, dict):
+                  for a in ("dosya", "kapak"):
+                      if k.get(a):
+                          gerekli.add(k[a])
+          sinir = dt.datetime.now() - dt.timedelta(days=9)   # haftalık derleme son 7 günü kullanır
+          def tarih(ad):
+              try:
+                  return dt.datetime.strptime(ad[:15], "%Y%m%d-%H%M%S")
+              except ValueError:
+                  return None
+          os.makedirs("/tmp/rel", exist_ok=True)
+          sayac = {"sifrelendi": 0, "silindi": 0, "zaten": 0}
+          for tag, tut in (("kuyruk", lambda a: a["name"] in gerekli),
+                           ("arsiv", lambda a: (tarih(a["name"]) or dt.datetime.min) >= sinir),
+                           ("deneme", lambda a: False)):
+              for a in assets(tag):
+                  ad = a["name"]
+                  if not tut(a):
+                      subprocess.run(["gh", "release", "delete-asset", tag, ad, "-y", "-R", R], check=True)
+                      sayac["silindi"] += 1
+                      continue
+                  yol = f"/tmp/rel/{ad}"
+                  subprocess.run(["gh", "release", "download", tag, "-p", ad, "-D", "/tmp/rel", "--clobber", "-R", R], check=True)
+                  if open(yol, "rb").read(8) == b"Salted__":
+                      sayac["zaten"] += 1
+                  else:
+                      etiket = (a.get("label") or "").strip()
+                      kasa.gh("release", "upload", tag, yol + (f"#{etiket}" if etiket else ""), "--clobber", "-R", R)
+                      sayac["sifrelendi"] += 1
+                  os.remove(yol)
+          print(sayac)
+          PY
+
+      - name: Geçmişin sıfırlanmasını bekle (Claude yapıyor)
+        run: |
+          for tur in $(seq 1 45); do
+            ebeveyn=$(gh api "repos/$R/commits/main" --jq '.parents | length')
+            if [ "$ebeveyn" = "0" ]; then echo "Geçmiş sıfırlandı."; exit 0; fi
+            sleep 60
+          done
+          echo "Sıfırlama 45 dakikada gelmedi; iş akışları yine de açılıyor."
+
+      - name: İş akışlarını tekrar aç
+        if: always()
+        run: |
+          [ -f /tmp/acik.txt ] || exit 0
+          while read id; do
+            for i in 1 2 3; do gh api -X PUT "repos/$R/actions/workflows/$id/enable" && break; sleep 5; done
+          done < /tmp/acik.txt
+          echo "Açılan: $(wc -l < /tmp/acik.txt)"
+          gh workflow run youtube-yayin.yml --ref main -R "$R" || true

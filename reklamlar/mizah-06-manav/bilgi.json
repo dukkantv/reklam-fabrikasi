@@ -1,0 +1,114 @@
+{
+  "dosya_adi": "mizah-06-manav",
+  "renk": "#D63031",
+  "oto": {
+    "tur": "mizah",
+    "firma": "",
+    "sektor": "Bursa'da renkli bir manav tezgâhı, sandık sandık meyve sebze",
+    "esnaf_adi": "Manav Hüsnü",
+    "esnaf_cinsiyet": "erkek",
+    "esnaf_tarif": "jolly Turkish greengrocer in his 50s, round belly, flat cap, green apron, bushy grey mustache, holding a big watermelon",
+    "yan_ad": "the greengrocer",
+    "yan_ses": "esnaf",
+    "fikir": "Cemo karpuzun iyisini seçmeyi bildiğini iddia eder, tıklatıp dinler. Manav her karpuz için şiir gibi övgü yapar. Punchline: Cemo'nun 'bu kesin kırmızı' dediği karpuz kabak çıkar, manav 'kabak da çok taze' der.",
+    "notlar": "Bu skeçte sponsor/reklam yok; sadece temiz mizah.",
+    "urunler": "",
+    "toplam_sure": "16-22",
+    "plan_sayisi": "5-6",
+    "kelime_siniri": 10,
+    "toplam_kelime": 38,
+    "dukkanda_en_az": 0,
+    "logo_sahnede": false,
+    "kasa_goster": false,
+    "etiket": "manav,karpuz,pazar",
+    "senaryo": {
+      "baslik": "Karpuz Uzmanı Cemo",
+      "aciklama": "Cemo karpuzu tıklatarak seçiyor 😂 Siz karpuzu nasıl seçiyorsunuz?",
+      "planlar": [
+        {
+          "tip": "konusma",
+          "kim": "cemo",
+          "metin": "[whispers] Şşşt... bu karpuz bana beni al diyor.",
+          "duygu": "secretive and focused",
+          "karakterler": [
+            "cemo",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "A colorful Bursa greengrocer stall full of watermelons, Cemo pressing his ear against a big watermelon, Levent seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "levent",
+          "metin": "Cemo, karpuzla mı konuşuyorsun?",
+          "duygu": "confused",
+          "karakterler": [
+            "levent",
+            "cemo"
+          ],
+          "dukkan": false,
+          "gorsel": "Same greengrocer stall, Levent looking puzzled, Cemo seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "cemo",
+          "metin": "Usta işi abi. Tık tık... kesin kıpkırmızı!",
+          "duygu": "expert and confident",
+          "karakterler": [
+            "cemo",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same greengrocer stall, Cemo knocking on the watermelon with his knuckles, the greengrocer seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "aksiyon",
+          "karakterler": [
+            "esnaf",
+            "cemo"
+          ],
+          "dukkan": false,
+          "gorsel": "Same greengrocer stall, a watermelon already cut in half on the wooden counter: the inside of the watermelon is completely PALE WHITE like a cucumber, with NO red or pink flesh at all. Cemo stares at it in shock, the greengrocer holds the knife.",
+          "hareket": "Cemo's face slowly falls in disappointment while staring at the pale white watermelon halves, the greengrocer scratches his head",
+          "sure": 3,
+          "kasa": null,
+          "efekt": "a knife slicing through a watermelon"
+        },
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "[laughs] Kırmızı değil ama bak... çok sulu!",
+          "duygu": "trying to cheer him up",
+          "karakterler": [
+            "esnaf",
+            "cemo"
+          ],
+          "dukkan": false,
+          "gorsel": "Same greengrocer stall, the greengrocer holding up the pale watermelon half, Cemo seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "cemo",
+          "metin": "[sighs] Abi, bu karpuz bana yalan söyledi.",
+          "duygu": "heartbroken",
+          "karakterler": [
+            "cemo",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same greengrocer stall, Cemo holding the pale watermelon half sadly, the greengrocer seen from behind.",
+          "kasa": null,
+          "efekt": null
+        }
+      ]
+    }
+  }
+}

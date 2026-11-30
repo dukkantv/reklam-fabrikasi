@@ -1,0 +1,34 @@
+{
+  "levent": {
+    "voice_id": "7VqWGAWwo2HMrylfKrcm",
+    "ad": "Fatih Yıldırım - Deep, Clear and Rich",
+    "denenen": [
+      "DUnzBkwtjRWXPr6wRbmL"
+    ],
+    "aciklama": "A young Turkish energetic male voice with a clear and dynamic tone , perfect for tutorials, tech reviews and engaging ,c"
+  },
+  "cemo": {
+    "voice_id": "IuRRIAcbQK5AQk1XevPj",
+    "ad": "Doga - Upbeat and Rich",
+    "sira": 0,
+    "aciklama": "Middle aged British - Turkish voice with an Istanbul accent. This broadcast quality audio data was processed from sample"
+  },
+  "esnaf": {
+    "voice_id": "J17lijyP1BHYcM7ld0Rg",
+    "ad": "Adam - Deep, Professional and Serious",
+    "sira": 0,
+    "aciklama": "Türk male with a thick and strong voice."
+  },
+  "erkek": {
+    "voice_id": "mF7tIc9VLrznhGooGjaT",
+    "ad": "Seyfullah Kartal - Deep and Muffled",
+    "sira": 0,
+    "aciklama": "A professional voice with a full and effective Turkish, Istanbul accent. With its natural intonations and wide range of "
+  },
+  "kadin": {
+    "voice_id": "NNn9dv8zq2kUo7d3JSGG",
+    "ad": "Derya - Dynamic and Friendly Narrator",
+    "sira": 0,
+    "aciklama": "Dynamic and friendly female voice - suitable for storytelling. Perfect for audiobooks and social media trends."
+  }
+}

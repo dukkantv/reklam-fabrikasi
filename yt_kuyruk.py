@@ -1,0 +1,1076 @@
+"""YouTube yayın kuyruğu: ekle → Telegram'da onay → otomatik yükleme (19:00'da yayında).
+
+Kullanım:
+  python3 yt_kuyruk.py ekle <kanal> <video.mp4> "<başlık>" "<açıklama>" "<etiket1,etiket2>"
+  python3 yt_kuyruk.py kontrol      # onayları okur, onaylananları YouTube'a yükler
+
+Kurallar:
+- Dükkan TV: Levent onay vermeden HİÇBİR video yayınlanmaz. İptal ya da 3 gün cevapsız kalırsa silinir.
+- Dükkan TV, Drama Bite, Kasa Kurgu, Gizli Tarih (YAYIN_KANALLARI): onay beklemeden sıraya girer; "Durdur" ile yüklenmeden önce iptal edilebilir.
+- Onaylanan video YouTube'a "planlı" yüklenir: saat 18:30'dan önce onaylanırsa aynı gün 19:00,
+  sonra onaylanırsa ertesi gün 19:00 (Türkiye saati) yayına girer.
+- Günlük stok ("gunluk": kısa mizah serisi): onaylanan videolar hemen değil, HER GÜN BİR TANE sırayla
+  yüklenir (en eskisi önce). Onay için 14 gün beklenir.
+- Telegram güncellemeleri ONAYLANMAZ (offset kullanılmaz), böylece aynı botu kullanan
+  'Bölüm Üret' işinin klip kuyruğu bozulmaz.
+"""
+import datetime as dt
+import glob
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+from yt_ortak import KOK, erisim_anahtari, istek, kanal_bilgi, telegram
+import kasa
+import ig_ortak
+from ig_ortak import fb_bekliyor_mu, fb_reels_yukle, ig_hesap, reels_yukle, reels_yukle_fb_kaynak, reels_yukle_url
+from tt_ortak import taslak_yukle, tt_hesap
+
+
+def deneme_reels_mi(kayit):
+    """Deneme Reels (yalnızca takip etmeyenlere önce gösterim) uygulanacak videolar.
+    16 Kasım 2026 denemesi: Kasa Kurgu'nun Katil Kim serisi."""
+    # 18 Kasım 2026: Meta uygulamaya bu izni vermiyor (kod 10, alt kod 2207081: "Application does not have
+    # permission"). İzin açılana kadar kapalı; videolar normal Reels olarak paylaşılır.
+    return False and (kayit.get("kanal") == "kasakurgu" and "Katil Kim" in kayit.get("baslik", "")
+            and not kayit.get("ig_deneme"))
+
+
+def ig_paylasildi_mesaji(ad, kayit, link):
+    ek = " (Deneme Reels: önce takip etmeyenlere gösteriliyor, tutarsa Instagram herkese açar)" if kayit.get("ig_deneme_reels") else ""
+    return f"📸 {ad}: \"{kayit['baslik']}\" Instagram'da Reels olarak paylaşıldı{ek}.\n{link}"
+
+
+def tt_bekliyor(kayit):
+    """Bu kanal için TikTok bağlıysa ve video henüz gönderilmediyse True."""
+    if kayit.get("tt") in ("taslak", "hata") or kayit.get("uzun"):
+        return False
+    try:
+        return tt_hesap(kayit["kanal"]) is not None
+    except Exception:
+        return False
+
+
+def tt_gonder(kayit, ad):
+    """Videoyu TikTok'a taslak gönderir; Telegram'a önerilen paylaşma saatiyle haber verir."""
+    try:
+        gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+        pid = taslak_yukle(kayit["kanal"], os.path.join("/tmp", kayit["dosya"]))
+        kayit.update(tt="taslak", tt_id=pid)
+        kaydet(kayit)
+        try:
+            saat = f"{dt.datetime.fromisoformat(kayit['yayin']).astimezone(TR):%d.%m %H:%M}"
+        except Exception:
+            saat = "-"
+        telegram(f"🎵 {ad}: \"{kayit['baslik']}\" TikTok'a taslak olarak gönderildi.\n"
+                 f"🕖 Önerilen paylaşma saati: {saat} (YouTube ile aynı saat)\n"
+                 f"TikTok'ta taslağı aç → alttaki mesajdaki açıklamaya bir kez dokun (kopyalanır) → yapıştır → Paylaş.")
+        import html
+        telegram(f"<code>{html.escape(tt_aciklama(kayit))}</code>", parse_mode="HTML")
+    except Exception as e:
+        print(f"TikTok hatası ({kayit['id']}):", str(e)[:400])
+        if "pending" in str(e).lower():
+            # TikTok aynı hesapta paylaşılmamış taslak sayısını sınırlıyor; hata sayılmaz, sonraki turda tekrar denenir
+            print("TikTok: bekleyen taslak sınırı, sonraki turda denenecek")
+            return
+        kayit["tt_deneme"] = kayit.get("tt_deneme", 0) + 1
+        if kayit["tt_deneme"] >= 3:
+            kayit["tt"] = "hata"
+            telegram(f"⚠️ {ad}: TikTok gönderimi 3 kez başarısız: {str(e)[:200]}")
+        kaydet(kayit)
+
+
+def urun_bilgisi():
+    try:
+        return json.load(open(os.path.join(KOK, "urunler.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def urunlu_aciklama(aciklama):
+    """YouTube açıklamasının sonuna dijital ürün linklerini ekler (zaten varsa tekrar eklemez)."""
+    u = urun_bilgisi()
+    if not u.get("urunler") or u["urunler"][0]["link"] in aciklama:
+        return aciklama
+    blok = u.get("youtube_baslik", "🛒 Ürünlerimiz:") + "\n" + "\n".join(
+        f"▶ {x['ad']}: {x['link']}" for x in u["urunler"])
+    return (aciklama.rstrip() + "\n\n" + blok)[:4900]
+
+
+def kisa_urun_satiri():
+    return urun_bilgisi().get("kisa_satir", "")
+
+
+def tt_aciklama(kayit):
+    return kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |") + "\n\n" + \
+        (GONDER.get(kayit.get("kanal"), "") + "\n\n" if GONDER.get(kayit.get("kanal")) else "") + \
+        (kisa_urun_satiri() + "\n\n" if kisa_urun_satiri() else "") + \
+        " ".join("#" + e.replace(" ", "") for e in kayit.get("etiketler", [])[:6]) + " #fyp #keşfet"
+
+
+# Instagram aynı çalışmada art arda yüklemeyi "Request processing failed" ile kısıtlıyor (23 Kas 2026: ilk video
+# geçti, peşindeki 4 video reddedildi). Her çalışmada en fazla 1 Instagram yüklemesi; nöbetçi 10 dk sonra tekrar gelir.
+IG_BU_TUR = 0
+IG_SIRADAKI = None
+
+
+class _ZatenVar(Exception):
+    """Paylaşım zaten yapılmış: tekrar yüklenmez."""
+
+
+def ig_kodla(yol):
+    """Videoyu Instagram Reels'in önerdiği biçime çevirir: H.264 High, 30 fps, ~3,5 Mbps, AAC 48 kHz stereo, faststart."""
+    yeni = yol[:-4] + "_ig.mp4"
+    if subprocess.run(["which", "ffmpeg"], capture_output=True).returncode != 0:
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", yol, "-c:v", "libx264", "-preset", "veryfast",
+                    "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
+                    "-b:v", "3500k", "-maxrate", "5000k", "-bufsize", "7000k",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "128k",
+                    "-movflags", "+faststart", yeni], check=True)
+    return yeni
+
+
+# Kayıt olmayan durum dosyası kuyruk/*.json dışında durmalı: kontrol() her kuyruk/*.json'u video kaydı sanıyor (24 Kas 2026 KeyError: 'kanal')
+IG_MOLA = os.path.join(KOK, "kuyruk", "durum", "ig_mola.json")
+
+
+def ig_molada():
+    """Instagram 'Request processing failed' (yükleme kısıtlaması) verdiyse hiçbir hesaba yükleme yapılmaz;
+    sık deneme kısıtlamayı uzatıyor (23 Kas 2026). Mola bitiş zamanı kuyruk/durum/ig_mola.json'da."""
+    try:
+        return dt.datetime.now(dt.timezone.utc) < dt.datetime.fromisoformat(json.load(open(IG_MOLA))["bitis"])
+    except Exception:
+        return False
+
+
+def ig_mola_baslat(saat=3):
+    bitis = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=saat)
+    os.makedirs(os.path.dirname(IG_MOLA), exist_ok=True)
+    json.dump({"bitis": bitis.isoformat(timespec="seconds"), "sebep": "Request processing failed"}, open(IG_MOLA, "w"))
+    print(f"Instagram yükleme kısıtlaması: {saat} saat mola (bitiş {bitis:%H:%M} UTC)")
+
+
+IG_SON = os.path.join(KOK, "kuyruk", "durum", "ig_son.json")
+IG_ARA = dt.timedelta(minutes=30)   # Levent: paylaşımlar aynı anda değil, 30 dk–1 saat arayla (25 Kas 2026)
+
+
+def ig_son_paylasim():
+    try:
+        return dt.datetime.fromisoformat(json.load(open(IG_SON))["zaman"])
+    except Exception:
+        return None
+
+
+def ig_son_kaydet(kanal=None):
+    os.makedirs(os.path.dirname(IG_SON), exist_ok=True)
+    try:
+        d = json.load(open(IG_SON))
+    except Exception:
+        d = {}
+    simdi = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    d["zaman"] = simdi
+    if kanal:
+        d.setdefault("kanal", {})[kanal] = simdi
+    json.dump(d, open(IG_SON, "w"), indent=1)
+
+
+def ig_sessiz_saat():
+    """Birikmiş Instagram paylaşımları gece 00:00–08:00 arası yapılmaz (izleyen yok, video boşa gider)."""
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).hour < 8
+
+
+def ig_sira_sec(kayitlar):
+    """Bu turda Instagram'a gidecek TEK videoyu seçer: yayın saati gelmiş, paylaşılmamış videolar arasından
+    en uzun süredir Instagram paylaşımı yapılmamış kanalınki (kanallar sırayla), o kanalda en eski olanı."""
+    simdi = dt.datetime.now(dt.timezone.utc)
+    try:
+        son_kanal = json.load(open(IG_SON)).get("kanal", {})
+    except Exception:
+        son_kanal = {}
+    adaylar = [k for k in kayitlar.values() if k.get("durum") == "yuklendi" and k.get("yayin")
+               and dt.datetime.fromisoformat(k["yayin"]) <= simdi and ig_bekliyor(k)]
+    if not adaylar:
+        return None
+    adaylar.sort(key=lambda k: (son_kanal.get(k.get("kanal"), ""), k["yayin"]))
+    return adaylar[0]["id"]
+
+
+def ig_bekliyor(kayit):
+    """Bu kanal için Instagram bağlıysa ve henüz paylaşılmadıysa True."""
+    if kayit.get("ig") in ("paylasildi", "hata") or kayit.get("uzun") or ig_molada():
+        return False
+    # Reddedilen video için araları açarak dene: 30 dk, 1 saat, 1,5 saat... (25 Kas 2026: eskiden 2/4/8 saatti
+    # ve "Request processing failed" bütün hesapları 3 saat durduruyordu; tek bir sorunlu video kuyruğu kilitliyordu)
+    son = kayit.get("ig_son_deneme")
+    if son:
+        ara = dt.timedelta(minutes=30 * max(1, kayit.get("ig_deneme", 1)))
+        if dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(son) < ara:
+            return False
+    try:
+        return ig_hesap(kayit["kanal"]) is not None
+    except Exception:
+        return False
+
+
+# 30 Kas 2026: "kuyruk" sürümündeki dosyalar şifreli. Instagram'ın indireceği video/kapak paylaşım anında
+# tahmin edilemez adla "gecici" sürümüne şifresiz konur ve paylaşım biter bitmez silinir (kasa.gecici_yukle).
+
+
+def ig_hesap_var(kanal):
+    try:
+        return ig_hesap(kanal) is not None
+    except Exception:
+        return False
+
+
+def fb_bekliyor(kayit):
+    """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
+    if kayit.get("fb") in ("paylasildi", "hata") or kayit.get("uzun"):
+        return False
+    try:
+        return fb_bekliyor_mu(kayit["kanal"])
+    except Exception:
+        return False
+
+
+# Instagram'da yeni kişilere ulaşmada en güçlü sinyal "gönderme" (DM ile paylaşım); doğal bir davet satırı (23 Kas 2026)
+GONDER = {"ilturnuva": "📩 Şehrini savunacak arkadaşına gönder!",
+          "kasakurgu": "📩 Çözemeyeceğini düşündüğün arkadaşına gönder 🕵️",
+          "dramabite": "📩 Bu hikâyeyi okuması gereken birine gönder.",
+          "dukkantv": "📩 Bunu yaşayan arkadaşına gönder 😂",
+          "gizlitarih": "📩 Merak eden bir arkadaşına gönder."}
+
+
+def ig_aciklama(kayit):
+    baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
+    etiket = " ".join("#" + e.replace(" ", "") for e in kayit.get("etiketler", [])[:8])
+    urun = kisa_urun_satiri()
+    gonder = GONDER.get(kayit.get("kanal"), "")
+    return f"{baslik}\n\n" + (f"{gonder}\n\n" if gonder else "") + (f"{urun}\n\n" if urun else "") + etiket
+
+# Yayın yetkisi: tüm kanallar onaysız otomatik yayın (Levent, 14 Kasım 2026: reklam/satış olmadığı için Dükkan TV dahil).
+# Her video Telegram'a "Durdur" düğmesiyle gelir; Levent istemezse yüklenmeden önce durdurur.
+YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva"}
+
+KUYRUK = os.path.join(KOK, "kuyruk")
+TR = dt.timezone(dt.timedelta(hours=3))
+TG = f"https://api.telegram.org/bot{os.environ.get('TELEGRAM_BOT_TOKEN', '')}"
+# Cloudflare onay dinleyicisi (cloudflare/onay-worker.js). Boşsa sadece Telegram getUpdates kullanılır.
+ONAY_URL = os.environ.get("ONAY_URL", "").rstrip("/")
+# Dinleyiciyle paylaşılan gizli değer, bot anahtarından türetilir (kodda şifre tutulmaz)
+ONAY_GIZLI = hashlib.sha256(os.environ.get("TELEGRAM_BOT_TOKEN", "").encode()).hexdigest()[:48]
+
+
+def gh(*arg):
+    # kasa.py: sürüm (release) dosyaları şifreli yüklenir, indirilirken açılır (depo herkese açık)
+    return kasa.gh(*arg)
+
+
+def _meta_onceki(kanal, aciklama, platform, gun=3):
+    """Instagram (platform='ig') ya da Facebook sayfasında ('fb') son günlerde aynı açıklamayla paylaşım varsa
+    (id, link) döndürür. Aynı videonun iş çökmesi yüzünden ikinci kez paylaşılmasını önler."""
+    h = ig_hesap(kanal)
+    if not h:
+        return None
+    bas = " ".join((aciklama or "").split())[:60]
+    if not bas:
+        return None
+    sinir = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=gun)
+    if platform == "ig":
+        url = f"{ig_ortak.API}/{h['ig_id']}/media?fields=id,caption,timestamp,permalink&limit=25&access_token={h['token']}"
+        alan, zaman, link = "caption", "timestamp", "permalink"
+    else:
+        url = (f"{ig_ortak.API}/{h['sayfa_id']}/videos?fields=id,description,created_time,permalink_url"
+               f"&limit=25&access_token={h['token']}")
+        alan, zaman, link = "description", "created_time", "permalink_url"
+    kod, _, r = istek(url)
+    if kod != 200:
+        return None
+    for x in (r or {}).get("data", []):
+        t = dt.datetime.strptime(x[zaman][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
+        if t >= sinir and " ".join((x.get(alan) or "").split())[:60] == bas:
+            return x["id"], x.get(link)
+    return None
+
+
+def kaydet(kayit):
+    json.dump(kayit, open(os.path.join(KUYRUK, f"{kayit['id']}.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+
+
+# Haftalık uzun derleme (haftalik_uzun.py) için kısa videoların kalıcı kopyası: "kuyruk" sürümündeki dosya
+# yayından sonra silinir, "arsiv" sürümündeki kopya kalır (Onur Naci tavsiyesi: Shorts + uzun video birlikte, 23.11.2026)
+ARSIV_KANALLAR = {"ilturnuva", "dramabite", "kasakurgu"}   # kasakurgu: haftalık Katil Kim derlemesi (24.11.2026)
+
+
+def arsive_koy(yol, baslik):
+    try:
+        try:
+            gh("release", "view", "arsiv")
+        except subprocess.CalledProcessError:
+            gh("release", "create", "arsiv", "--title", "Kısa video arşivi",
+               "--notes", "Haftalık uzun derleme için yayınlanan kısa videoların kopyaları")
+        # Başlık, dosyanın etiketi (label) olarak saklanır; derlemede bölüm adı olur
+        gh("release", "upload", "arsiv", f"{yol}#{baslik[:120]}", "--clobber")
+    except Exception as e:
+        print("Arşive konamadı:", str(e)[:200])
+
+
+def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", kategori=""):
+    os.makedirs(KUYRUK, exist_ok=True)
+    simdi = dt.datetime.now(TR)
+    kid = f"{simdi:%Y%m%d-%H%M%S}-{kanal}"
+    dosya = f"{kid}.mp4"
+    # Video, depoyu şişirmesin diye "kuyruk" sürümüne (release) ek dosya olarak konur
+    try:
+        gh("release", "view", "kuyruk")
+    except subprocess.CalledProcessError:
+        gh("release", "create", "kuyruk", "--title", "Yayın kuyruğu", "--notes", "Onay bekleyen videolar")
+    kopya = os.path.join("/tmp", dosya)
+    subprocess.run(["cp", video, kopya], check=True)
+    gh("release", "upload", "kuyruk", kopya, "--clobber")
+    etiket_listesi = [e.strip() for e in etiketler.split(",") if e.strip()][:15]
+    kisa_kapak = None
+    # 27 Kas 2026 (Levent): her videoya rakiplerden iyi başlık + aranan etiketler + 2-3 kelimelik kapak (kapak_seo.py).
+    # Hata olursa video eski başlık/etiketlerle yine kuyruğa girer. Kapatmak için: KAPAK_SEO=0
+    if os.environ.get("KAPAK_SEO", "1") != "0":
+        try:
+            import kapak_seo
+            uzun_mu = bool(kapak and os.path.exists(kapak))
+            yeni_baslik, yeni_etiket, kisa_kapak, _ = kapak_seo.hazirla(kanal, video, baslik, aciklama, etiket_listesi,
+                                                                       kisa=not uzun_mu)
+            baslik, etiket_listesi = yeni_baslik or baslik, yeni_etiket or etiket_listesi
+        except Exception as e:
+            print("kapak_seo çalışmadı (eski başlık/etiket kullanılıyor):", str(e)[:200])
+    kayit = {"id": kid, "kanal": kanal, "baslik": baslik[:100], "aciklama": aciklama[:4900],
+             "etiketler": etiket_listesi,
+             "dosya": dosya, "durum": "bekliyor", "eklendi": simdi.isoformat()}
+    if kisa_kapak and os.path.exists(kisa_kapak):   # Shorts kapağı: YouTube (işlendikten sonra) + Instagram kapak resmi
+        kad = f"{kid}-kapak.jpg"
+        subprocess.run(["cp", kisa_kapak, os.path.join("/tmp", kad)], check=True)
+        gh("release", "upload", "kuyruk", os.path.join("/tmp", kad), "--clobber")
+        kayit.update(kapak=kad, kisa_kapak=True)
+    if gunluk:
+        kayit["gunluk"] = True
+    if kapak and os.path.exists(kapak):  # uzun video: kapak resmi + Reels/TikTok'a gitmez
+        kad = f"{kid}-kapak.jpg"
+        subprocess.run(["cp", kapak, os.path.join("/tmp", kad)], check=True)
+        gh("release", "upload", "kuyruk", os.path.join("/tmp", kad), "--clobber")
+        kayit.update(kapak=kad, uzun=True)
+    if kategori:
+        kayit["kategori"] = kategori
+    if kanal in ARSIV_KANALLAR and not kayit.get("uzun") and not os.environ.get("DERLEME"):
+        arsive_koy(kopya, baslik)
+    if os.environ.get("DERLEME"):
+        kayit.update(derleme=True, sira="0" + kid)
+    if os.environ.get("SABIT_YAYIN"):   # ör. lansman videoları: "2026-11-21T13:00:00+03:00"
+        kayit["sabit_yayin"] = os.environ["SABIT_YAYIN"]
+    ad = kanal_bilgi(kanal)["ad"]
+    if kanal in YAYIN_KANALLARI:
+        # Yayın yetkisi Claude'da: onay beklemeden sıraya girer; Levent isterse yüklenmeden önce durdurabilir
+        kayit["durum"] = "onaylandi"
+        kayit["otomatik"] = True
+        klavye = {"inline_keyboard": [[{"text": "⛔ Durdur (yayınlama)", "callback_data": f"yt:iptal:{kid}"}]]}
+        cevap = telegram(f"🚀 Otomatik yayın sırasına girdi → {ad}\n\n🎬 {kayit['baslik']}\n\n"
+                         f"Onay gerekmez (Yayın hesabı). İlk boş akşam saatinde YouTube'da, aynı saatte "
+                         f"Instagram'da yayına girer. İstemezsen yüklenmeden önce \"Durdur\"a bas.",
+                         reply_markup=json.dumps(klavye))
+    elif gunluk:
+        klavye = {"inline_keyboard": [[{"text": "✅ Onayla (stoğa al)", "callback_data": f"yt:onay:{kid}"},
+                                       {"text": "❌ Yayınlama", "callback_data": f"yt:iptal:{kid}"}]]}
+        metin = (f"📦 Günlük mizah stoğu → {ad}\n\n🎬 {kayit['baslik']}\n\n"
+                 f"Onaylarsan stoğa girer; stoktaki videolar her gün BİR tane, 19:00 civarında sırayla "
+                 f"(YouTube + Instagram) yayına girer. 14 gün içinde onaylamazsan silinir.")
+        cevap = {}
+        try:  # video ve butonlar tek mesajda gelsin
+            import requests
+            with open(video, "rb") as f:
+                cevap = requests.post(f"{TG}/sendVideo", data={
+                    "chat_id": os.environ.get("TELEGRAM_CHAT_ID"), "caption": metin, "supports_streaming": "true",
+                    "reply_markup": json.dumps(klavye)}, files={"video": f}, timeout=300).json()
+        except Exception as e:
+            print("Video Telegram'a gönderilemedi:", str(e)[:200])
+        if not cevap.get("ok"):
+            cevap = telegram(metin + "\n(Video GitHub'daki çalışmanın Artifacts kısmında.)", reply_markup=json.dumps(klavye))
+    else:
+        klavye = {"inline_keyboard": [[{"text": "✅ Onayla", "callback_data": f"yt:onay:{kid}"},
+                                       {"text": "❌ Yayınlama", "callback_data": f"yt:iptal:{kid}"}]]}
+        cevap = telegram(f"📺 YouTube'a yüklensin mi? → {ad}\n\n🎬 {kayit['baslik']}\n\n"
+                         f"Onaylarsan ilk boş akşam saatinde (18:00–21:30 arası, diğer videolarla çakışmadan) yayına girer.\n"
+                         f"Video yukarıda Telegram'a gelen son video.",
+                         reply_markup=json.dumps(klavye))
+    kayit["mesaj_id"] = (cevap.get("result") or {}).get("message_id")
+    if (cevap.get("result") or {}).get("video"):
+        kayit["videolu"] = True
+    kaydet(kayit)
+    print("Kuyruğa eklendi:", kid)
+
+
+# Yayın saatleri: videolar aynı anda çıkmasın, izleyici birinde takılı kalmasın diye aralıklı.
+# Her kanalın tercih ettiği saatler; boş olan ilk saat seçilir. Kanallar arası en az 30 dk,
+# aynı kanalın iki videosu arası en az 60 dk.
+# 23 Kas 2026 (Levent): yayınlar daha erken saatlere alındı; öğle (12–14) ve okul/iş çıkışı (16–20) kuşağı.
+# 21:00/21:30 sadece son çare (gün içinde üretim geç kalırsa aynı gün yine çıksın diye).
+SAATLER = ["12:30", "13:30", "14:00", "15:00", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30",
+           "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"]
+# 26 Kas 2026 (Levent: "saate takılma, insanların en yoğun olduğu saatlere göre ayarla"): Dükkan TV kısaları
+# öğle arası ve iş çıkışına, yuvarlak saatlerden kaçarak (herkes :00'da paylaşıyor).
+TERCIH = {"dukkantv": ["12:47", "18:13", "17:07", "16:33"],
+          # Kasa Kurgu: günde 2 Katil Kim? (23.11.2026'dan itibaren), aralarında en az 2,5 saat
+          "kasakurgu": ["14:00", "17:30", "19:30", "13:30", "20:30"],
+          "dramabite": ["19:00", "15:00", "20:00", "16:30"],   # günde 2 hikâye (odak kanal)
+          # 81 İl Turnuvası: genç kitle, okul çıkışı
+          "ilturnuva": ["16:00", "16:30", "17:00", "15:00"],
+          "gizlitarih": ["12:30", "20:00", "15:00", "13:30"]}
+AYNI_KANAL_ARALIK = {"kasakurgu": 2.5 * 3600}
+# Uzun videolar akşam en yoğun saatte (Türkiye'de YouTube izlenmesi 20–22 arası zirve yapar); kanal başına günde 1 uzun.
+TERCIH_UZUN = {"dukkantv": ["20:17", "20:47", "21:13", "19:43"]}
+GUNDE_BIR = {"ilturnuva", "gizlitarih"}   # turnuva fikstürü günde 1 maç; belgesel günde en fazla 1   # sn; diğer kanallarda aynı kanalın iki videosu arası 1 saat
+
+
+def dolu_zamanlar():
+    zamanlar = []
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+            if k.get("yayin"):
+                zamanlar.append((k["kanal"], dt.datetime.fromisoformat(k["yayin"])))
+        except Exception:
+            pass
+    return zamanlar
+
+
+def gunluk_gunler():
+    """Günlük stoktan yayına planlanmış videoların tarihleri."""
+    gunler = set()
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+            if k.get("gunluk") and k.get("yayin"):
+                gunler.add(dt.datetime.fromisoformat(k["yayin"]).astimezone(TR).date())
+        except Exception:
+            pass
+    return gunler
+
+
+def ayni_tur_gunler(kanal, uzun):
+    """Kanalın aynı türden (uzun belgesel / kısa video) yayın planlanmış günleri."""
+    gunler = set()
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+            if k.get("kanal") == kanal and k.get("yayin") and bool(k.get("uzun")) == bool(uzun):
+                gunler.add(dt.datetime.fromisoformat(k["yayin"]).astimezone(TR).date())
+        except Exception:
+            pass
+    return gunler
+
+
+def yayin_zamani(kanal="dukkantv", gunluk=False, uzun=False):
+    simdi = dt.datetime.now(TR)
+    dolu = dolu_zamanlar()
+    yasak_gunler = gunluk_gunler() if gunluk else set()
+    tercih = TERCIH_UZUN[kanal] if uzun and kanal in TERCIH_UZUN else TERCIH.get(kanal, [])
+    sira = tercih + [x for x in SAATLER if x not in tercih]
+    for gun in range(0, 14):
+        tarih = (simdi + dt.timedelta(days=gun)).date()
+        if tarih in yasak_gunler:
+            continue
+        if (kanal in GUNDE_BIR or (uzun and kanal in TERCIH_UZUN)) and tarih in ayni_tur_gunler(kanal, uzun):
+            continue  # bu kanala günde en fazla 1 video (turnuva/belgesel takvimi kaymasın; Shorts ayrı sayılır)
+        for saat in sira:
+            hh, mm = map(int, saat.split(":"))
+            aday = dt.datetime(tarih.year, tarih.month, tarih.day, hh, mm, tzinfo=TR)
+            if aday < simdi + dt.timedelta(minutes=30):
+                continue
+            cakisma = any(abs((aday - z).total_seconds()) < (AYNI_KANAL_ARALIK.get(kanal, 3600) if k == kanal else 1800)
+                          for k, z in dolu)
+            if not cakisma:
+                return aday
+    return simdi.replace(hour=18, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)
+
+
+def zaman_sec(kayit):
+    """Kayıtta sabit yayın saati varsa (ve en az 30 dk sonraysa) onu, yoksa ilk boş akşam saatini kullan."""
+    if kayit.get("sabit_yayin"):
+        z = dt.datetime.fromisoformat(kayit["sabit_yayin"])
+        if z > dt.datetime.now(TR) + dt.timedelta(minutes=30):
+            return z
+    return yayin_zamani(kayit["kanal"], kayit.get("gunluk", False), kayit.get("uzun", False))
+
+
+def _yt_onceki(token, baslik, gun=7):
+    """Kanalın son yüklemelerinde aynı başlıklı video varsa (video_id, yayın zamanı) döndürür.
+    24 Kas 2026: iş yükleyip kaydetmeden çöktüğünde aynı video 5-10 kez yüklenmişti; bu kontrol tekrarı engeller."""
+    from yt_ortak import yt
+    up = yt(token, "channels", part="contentDetails", mine="true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = [x["contentDetails"]["videoId"] for x in yt(token, "playlistItems", part="contentDetails",
+                                                        playlistId=up, maxResults=50).get("items", [])]
+    if not ids:
+        return None
+    sinir = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=gun)
+    for v in yt(token, "videos", part="snippet,status", id=",".join(ids))["items"]:
+        yuklendi = dt.datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        if v["snippet"]["title"].strip() == baslik.strip()[:100].strip() and yuklendi >= sinir:
+            plan = v["status"].get("publishAt") or v["snippet"]["publishedAt"]
+            return v["id"], dt.datetime.fromisoformat(plan.replace("Z", "+00:00")).astimezone(TR)
+    return None
+
+
+def youtube_yukle(kayit):
+    token = erisim_anahtari(kayit["kanal"])
+    try:
+        onceki = _yt_onceki(token, kayit["baslik"])
+    except Exception as e:
+        onceki = None
+        print("Tekrar kontrolü yapılamadı (yüklemeye devam):", str(e)[:200])
+    if onceki:
+        print(f"{kayit['id']}: bu başlık zaten yüklü ({onceki[0]}), tekrar yüklenmiyor")
+        return onceki
+    yerel = os.path.join("/tmp", kayit["dosya"])
+    gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+    boyut = os.path.getsize(yerel)
+    zaman = zaman_sec(kayit)
+    ust = {"snippet": {"title": kayit["baslik"], "description": urunlu_aciklama(kayit["aciklama"]), "tags": kayit["etiketler"],
+                       "categoryId": kayit.get("kategori") or "24", "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},
+           "status": {"privacyStatus": "private", "publishAt": zaman.astimezone(dt.timezone.utc).isoformat()
+                      .replace("+00:00", "Z"), "selfDeclaredMadeForKids": False}}
+    kod, bas, veri = istek(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        method="POST", json_govde=ust,
+        headers={"Authorization": f"Bearer {token}", "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(boyut)})
+    yer = bas.get("Location") or bas.get("location")
+    if kod != 200 or not yer:
+        raise RuntimeError(f"Yükleme başlatılamadı ({kod}): {veri}")
+    with open(yerel, "rb") as f:
+        kod, _, veri = istek(yer, method="PUT", ham=f.read(), zaman=900,
+                             headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"})
+    if kod not in (200, 201) or "id" not in veri:
+        raise RuntimeError(f"Yükleme bitmedi ({kod}): {str(veri)[:300]}")
+    if kayit.get("kapak") and not kayit.get("kisa_kapak"):   # Shorts kapağı işleme bitince konur (kapaklari_tamamla)
+        try:
+            gh("release", "download", "kuyruk", "-p", kayit["kapak"], "-D", "/tmp", "--clobber")
+            k, _, v = istek(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={veri['id']}",
+                            method="POST", ham=open(os.path.join("/tmp", kayit["kapak"]), "rb").read(),
+                            headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+            print("Kapak:", k, str(v)[:150])
+            if k == 200:
+                kayit["kapak_tamam"] = True
+            if k != 200:
+                telegram(f"⚠️ Kapak resmi yüklenemedi ({k}). Kanalda telefon doğrulaması gerekebilir: "
+                         "youtube.com/verify")
+        except Exception as e:
+            print("Kapak hatası:", str(e)[:150])
+    return veri["id"], zaman
+
+
+def mesaj_guncelle(kayit, metin):
+    if kayit.get("mesaj_id"):
+        veri = {"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), "message_id": kayit["mesaj_id"]}
+        if kayit.get("videolu"):  # video mesajında metin "caption" olarak durur
+            istek(f"{TG}/editMessageCaption", veri={**veri, "caption": metin})
+        else:
+            istek(f"{TG}/editMessageText", veri={**veri, "text": metin})
+
+
+def kontrol():
+    try:
+        kasa.gecicileri_temizle()   # yarıda kalmış Instagram paylaşımlarından kalan şifresiz kopyalar
+    except Exception as e:
+        print("Geçici dosyalar temizlenemedi:", str(e)[:150])
+    kayitlar = {os.path.basename(p)[:-5]: json.load(open(p, encoding="utf-8"))
+                for p in glob.glob(os.path.join(KUYRUK, "*.json"))}
+    kayitlar = {i: k for i, k in kayitlar.items() if isinstance(k, dict) and "kanal" in k}  # durum dosyalarını atla
+    if not kayitlar:
+        print("Kuyruk boş.")
+        return
+    kod, _, guncel = istek(f"{TG}/getUpdates?timeout=0&allowed_updates=%5B%22message%22%2C%22callback_query%22%5D")
+    sonuc = (guncel or {}).get("result", []) if isinstance(guncel, dict) else []
+    print(f"Telegram getUpdates: kod={kod}, {len(sonuc)} güncelleme,",
+          "butonlar:", [(u.get("callback_query") or {}).get("data") for u in sonuc if u.get("callback_query")],
+          "" if sonuc or kod == 200 else str(guncel)[:200])
+    if kod == 409:
+        _, _, wh = istek(f"{TG}/getWebhookInfo")
+        print("Webhook:", str(wh)[:200])
+    for u in sonuc:
+        cq = u.get("callback_query") or {}
+        parca = (cq.get("data") or "").split(":")
+        if len(parca) != 3 or parca[0] != "yt" or parca[2] not in kayitlar:
+            continue
+        kayit = kayitlar[parca[2]]
+        istek(f"{TG}/answerCallbackQuery", veri={"callback_query_id": cq["id"], "text": "Alındı 👍"})
+        if kayit["durum"] == "bekliyor":
+            kayit["durum"] = "onaylandi" if parca[1] == "onay" else "iptal"
+            kaydet(kayit)
+        elif kayit["durum"] == "onaylandi" and kayit.get("otomatik") and parca[1] == "iptal":
+            kayit["durum"] = "iptal"   # otomatik yayın, yüklenmeden önce durduruldu
+            kaydet(kayit)
+
+    # Cloudflare onay dinleyicisinden (anında onay) gelen kararlar
+    if ONAY_URL:
+        kod, _, kararlar = istek(f"{ONAY_URL}/onaylar?k={ONAY_GIZLI}", headers={"User-Agent": "dukkantv-bot"})
+        if kod == 200 and isinstance(kararlar, dict):
+            print("Dinleyiciden gelen kararlar:", {k: v.get("karar") for k, v in kararlar.items()})
+            for kid, k in kararlar.items():
+                kayit = kayitlar.get(kid)
+                if kayit and kayit["durum"] == "bekliyor":
+                    kayit["durum"] = "onaylandi" if k.get("karar") == "onay" else "iptal"
+                    kaydet(kayit)
+                elif kayit and kayit["durum"] == "onaylandi" and kayit.get("otomatik") and k.get("karar") != "onay":
+                    kayit["durum"] = "iptal"
+                    kaydet(kayit)
+                # Karar ancak iş kesinleşince (yüklendi / silindi) dinleyiciden silinir; arada iş
+                # yarıda kalırsa bir sonraki kontrolde karar yeniden okunur.
+                if kayit is None or kayit["durum"] not in ("bekliyor", "onaylandi"):
+                    istek(f"{ONAY_URL}/onaylar?k={ONAY_GIZLI}&id={kid}", method="DELETE",
+                          headers={"User-Agent": "dukkantv-bot"})
+        else:
+            print(f"Onay dinleyicisine ulaşılamadı ({kod}): {str(kararlar)[:200]}")
+
+    simdi = dt.datetime.now(TR)
+    # Günlük stok: bugün ya da ileri bir güne planlanmış stok videosu yoksa, en eski onaylı olan yüklenir; diğerleri bekler.
+    # "sira" varsa onu kullan (derlemeler sıranın başına girer: Pazar günü yayınlansın diye)
+    stok = sorted((k for k in kayitlar.values() if k.get("gunluk") and k["durum"] == "onaylandi"),
+                  key=lambda k: k.get("sira", k["id"]))
+    sradaki = None
+    if stok and not any(g >= simdi.date() for g in gunluk_gunler()):
+        sradaki = stok[0]["id"]
+    for sira_no, k in enumerate(stok, 1):
+        if not k.get("stok_bildirildi"):
+            k["stok_bildirildi"] = True
+            mesaj_guncelle(k, f"📦 Stoğa alındı: \"{k['baslik']}\" — stokta {len(stok)} video var, "
+                              f"her gün bir tanesi sırayla yayına girer.")
+            kaydet(k)
+    global IG_SIRADAKI
+    IG_SIRADAKI = ig_sira_sec(kayitlar)
+    print("Instagram sıradaki:", IG_SIRADAKI)
+    for kayit in kayitlar.values():
+        try:
+            ad = kanal_bilgi(kayit["kanal"])["ad"]
+        except Exception as e:
+            print(f"Kayıt atlandı ({kayit.get('id')}):", str(e)[:200])
+            continue
+        if kayit["durum"] == "onaylandi" and kayit.get("gunluk") and kayit["id"] != sradaki:
+            continue  # sırası gelmedi
+        if kayit["durum"] == "onaylandi":
+            try:
+                vid, zaman = youtube_yukle(kayit)
+                kayit.update(durum="yuklendi", video_id=vid, yayin=zaman.isoformat())
+                kaydet(kayit)
+                try:  # kanal oynatma listesine ekle (kanal_ayarlari.json kuralları)
+                    from kanal_ayar import listeye_ekle
+                    listeye_ekle(kayit["kanal"], vid, kayit["baslik"])
+                except Exception as e:
+                    print("Oynatma listesine eklenemedi:", str(e)[:200])
+                metin = (f"✅ {ad}: \"{kayit['baslik']}\" yüklendi.\n"
+                         f"🕖 {zaman:%d.%m %H:%M}'da yayına girecek.\nhttps://youtube.com/{'watch?v=' if kayit.get('uzun') else 'shorts/'}{vid}")
+                mesaj_guncelle(kayit, metin)
+                telegram(metin)
+                if tt_bekliyor(kayit):  # TikTok taslağı aynı turda, beklemeden
+                    tt_gonder(kayit, ad)
+            except Exception as e:
+                kayit["hata"] = str(e)[:300]
+                kaydet(kayit)
+                telegram(f"⚠️ {ad}: \"{kayit['baslik']}\" yüklenemedi: {str(e)[:200]}\nBir sonraki kontrolde tekrar denenecek.")
+        elif kayit["durum"] == "iptal" or (kayit["durum"] == "bekliyor" and
+                                            simdi - dt.datetime.fromisoformat(kayit["eklendi"])
+                                            > dt.timedelta(days=14 if kayit.get("gunluk") else 3)):
+            mesaj_guncelle(kayit, f"🗑️ {ad}: \"{kayit['baslik']}\" yayınlanmadı.")
+            try:
+                gh("release", "delete-asset", "kuyruk", kayit["dosya"], "-y")
+            except subprocess.CalledProcessError:
+                pass
+            os.remove(os.path.join(KUYRUK, f"{kayit['id']}.json"))
+        elif kayit["durum"] == "yuklendi" and (ig_bekliyor(kayit) or tt_bekliyor(kayit) or fb_bekliyor(kayit)):
+            # YouTube'a planlı yüklendi. 27 Kas 2026 (Levent: "hemen gönder"): TikTok taslağı yayın saatini
+            # beklemeden hemen gider; Instagram/Facebook yine yayın saatinde paylaşılır.
+            if tt_bekliyor(kayit):
+                tt_gonder(kayit, ad)
+            if simdi < dt.datetime.fromisoformat(kayit["yayin"]):
+                continue
+            global IG_BU_TUR
+            _son = ig_son_paylasim()
+            if ig_bekliyor(kayit) and (IG_BU_TUR >= 1 or kayit["id"] != IG_SIRADAKI or ig_sessiz_saat()
+                                       or (_son and dt.datetime.now(dt.timezone.utc) - _son < IG_ARA)):
+                print(f"Instagram: sırası değil / 30 dk aralık / gece saati, {kayit['id']} sonraki tura kaldı")
+            elif ig_bekliyor(kayit):
+                IG_BU_TUR += 1
+                # 23 Kas 2026: önce Instagram'ın önerdiği biçime yeniden kodlanmış dosya doğrudan yüklenir
+                # (2207076 / ProcessingFailedError çoğunlukla düşük bit hızı, 24 fps veya mono sesten geliyordu);
+                # o da olmazsa Facebook'taki kopyanın adresiyle denenir. Eskiden Facebook yolu 2207076 verince
+                # doğrudan yükleme hiç denenmiyordu ve video günlerce takılı kalıyordu.
+                try:
+                    gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+                    yol = os.path.join("/tmp", kayit["dosya"])
+                    onceki = _meta_onceki(kayit["kanal"], ig_aciklama(kayit), "ig")
+                    if onceki:
+                        print(f"Instagram: {kayit['id']} zaten paylaşılmış ({onceki[0]}), tekrar paylaşılmıyor")
+                        kayit.update(ig="paylasildi", ig_id=onceki[0], ig_link=onceki[1])
+                        kaydet(kayit)
+                        raise _ZatenVar()
+                    # 25 Kas 2026: önce video_url yolu (Instagram dosyayı herkese açık GitHub sürüm adresinden kendisi
+                    # indirir). Doğrudan yükleme (rupload) gerçek videolarda sürekli ProcessingFailedError veriyordu.
+                    hatalar = []
+                    mid = link = None
+                    geciciler = []
+                    try:
+                        try:
+                            igk = ig_kodla(yol)
+                            v_url, v_ad = kasa.gecici_yukle(igk)
+                            geciciler.append(v_ad)
+                            k_url = None
+                            if kayit.get("kisa_kapak") and kayit.get("kapak"):
+                                gh("release", "download", "kuyruk", "-p", kayit["kapak"], "-D", "/tmp", "--clobber")
+                                k_url, k_ad = kasa.gecici_yukle(os.path.join("/tmp", kayit["kapak"]))
+                                geciciler.append(k_ad)
+                            mid, link = reels_yukle_url(kayit["kanal"], v_url, ig_aciklama(kayit),
+                                                        deneme_reels_mi(kayit), kapak_url=k_url)
+                            kayit.update(ig_yol="github_url")
+                        except Exception as e1:
+                            hatalar.append(f"github_url: {str(e1)[:200]}")
+                            print(f"Instagram video_url ({kayit['id']}):", str(e1)[:300], "→ orijinal dosya adresi deneniyor")
+                        if not mid:
+                            try:
+                                o_url, o_ad = kasa.gecici_yukle(yol)
+                                geciciler.append(o_ad)
+                                mid, link = reels_yukle_url(kayit["kanal"], o_url, ig_aciklama(kayit),
+                                                            deneme_reels_mi(kayit))
+                                kayit.update(ig_yol="github_url_orijinal")
+                            except Exception as e2:
+                                hatalar.append(f"orijinal_url: {str(e2)[:200]}")
+                                print(f"Instagram orijinal adres ({kayit['id']}):", str(e2)[:300], "→ doğrudan yükleme deneniyor")
+                    finally:
+                        for _g in geciciler:
+                            kasa.gecici_sil(_g)
+                    if not mid:
+                        try:
+                            mid, link = reels_yukle(kayit["kanal"], ig_kodla(yol), ig_aciklama(kayit), deneme_reels_mi(kayit))
+                            kayit.update(ig_yol="dogrudan")
+                        except Exception as e3:
+                            hatalar.append(f"dogrudan: {str(e3)[:200]}")
+                            raise RuntimeError(" | ".join(hatalar))
+                    kayit.update(ig="paylasildi", ig_id=mid, ig_link=link, ig_deneme_reels=ig_ortak.SON_DENEME)
+                    kaydet(kayit)
+                    ig_son_kaydet(kayit["kanal"])
+                    telegram(ig_paylasildi_mesaji(ad, kayit, link))
+                except _ZatenVar:
+                    pass
+                except Exception as e:
+                    print(f"Instagram hatası ({kayit['id']}):", str(e)[:400])
+                    # 25 Kas 2026: genel mola kaldırıldı (hesaplar kısıtlı değildi, tanı yüklemeleri geçiyordu);
+                    # sadece bu videonun deneme sayısı artar, sıradaki video bir sonraki turda denenir.
+                    kayit["ig_deneme"] = kayit.get("ig_deneme", 0) + 1
+                    kayit["ig_son_deneme"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+                    if kayit["ig_deneme"] >= 5:
+                        kayit["ig"] = "hata"
+                        telegram(f"⚠️ {ad}: \"{kayit['baslik']}\" Instagram'a 5 denemede paylaşılamadı: {str(e)[:200]}")
+                    kaydet(kayit)
+            if fb_bekliyor(kayit):
+                try:
+                    onceki = _meta_onceki(kayit["kanal"], ig_aciklama(kayit), "fb")
+                    if onceki:
+                        print(f"Facebook: {kayit['id']} zaten paylaşılmış ({onceki[0]}), tekrar paylaşılmıyor")
+                        kayit.update(fb="paylasildi", fb_id=onceki[0])
+                        kaydet(kayit)
+                        raise _ZatenVar()
+                    gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+                    fid = fb_reels_yukle(kayit["kanal"], os.path.join("/tmp", kayit["dosya"]), ig_aciklama(kayit))
+                    kayit.update(fb="paylasildi", fb_id=fid)
+                    kaydet(kayit)
+                    telegram(f"📘 {ad}: \"{kayit['baslik']}\" Facebook sayfasında Reels olarak paylaşıldı.")
+                except _ZatenVar:
+                    pass
+                except Exception as e:
+                    print(f"Facebook hatası ({kayit['id']}):", str(e)[:400])
+                    kayit["fb_deneme"] = kayit.get("fb_deneme", 0) + 1
+                    if kayit["fb_deneme"] >= 4:
+                        kayit["fb"] = "hata"
+                        telegram(f"⚠️ {ad}: Facebook Reels paylaşımı 4 kez başarısız: {str(e)[:200]}")
+                    kaydet(kayit)
+        elif kayit["durum"] == "yuklendi":
+            # Yayın saatinden önce arşivleme: o arada kanala Instagram/TikTok/Facebook bağlanabilir
+            if simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=1):
+                continue
+            # Instagram denemesi bekleme süresindeyse (saatte bir dener) arşivleme: yoksa paylaşılmadan kalır.
+            # 16 Kasım 2026: Drama Bite "Gece Gelen Mesaj" bu yüzden Instagram'a gitmeden arşivlendi.
+            # 25 Kas 2026: Instagram'a gitmemiş video 72 saat boyunca beklenir (30 saatte arşivlenip kayboluyordu)
+            if (kayit.get("ig") not in ("paylasildi", "hata") and not kayit.get("uzun") and ig_hesap_var(kayit["kanal"])
+                    and simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=72)):
+                continue
+            for _d in (kayit["dosya"], kayit["dosya"][:-4] + "_ig.mp4"):
+                try:
+                    gh("release", "delete-asset", "kuyruk", _d, "-y")
+                except subprocess.CalledProcessError:
+                    pass
+            os.makedirs(os.path.join(KUYRUK, "arsiv"), exist_ok=True)
+            os.replace(os.path.join(KUYRUK, f"{kayit['id']}.json"),
+                       os.path.join(KUYRUK, "arsiv", f"{kayit['id']}.json"))
+
+
+YORUM_SABLON = {
+    "ilturnuva": "🏆 Bütün maçlar sırayla burada 👉 {link}\nŞehrin hangi grupta? Yorumlara yaz, takip et, maçını kaçırma!",
+    "kasakurgu": "🕵️ Serinin bütün videoları burada 👉 {link}\nSen ne düşünüyorsun? Cevabını yorumlara yaz 👇",
+    "dramabite": "💔 Bütün hikâyeler burada 👉 {link}\nSen olsan ne yapardın? Yorumlara yaz 👇",
+    "dukkantv": "😂 Levent & Cemo'nun bütün skeçleri burada 👉 {link}\nEn çok hangisine güldün? Yaz bakalım 👇",
+    "gizlitarih": "📜 Bütün bölümler burada 👉 {link}\nSıradaki bölümde hangi sırrı anlatalım? Yorumlara yaz 👇",
+}
+
+
+def seri_satiri(baslik, liste_adi):
+    """Yorumun ilk satırı: serideki yer + listenin adı (Shorts yorumlarında bağlantı tıklanmadığı için
+    izleyici listeyi kanal sayfasındaki 'Oynatma listeleri' sekmesinde adından bulabilsin)."""
+    import re
+    yer = f"📺 Kanal sayfasında 'Oynatma listeleri' → \"{liste_adi}\""
+    m = re.search(r"Gün\s*(\d+)\s*/", baslik)
+    if m and int(m.group(1)) > 1:
+        return f"⏪ Önceki bölüm: Gün {int(m.group(1)) - 1} · Tüm günler sırayla: {yer}"
+    m = re.search(r"Dosya\s*#\s*(\d+)", baslik)
+    if m and int(m.group(1)) > 1:
+        return f"🔎 Önceki vaka: Dosya #{int(m.group(1)) - 1:02d} · Bütün vakalar: {yer}"
+    m = re.search(r"(\d+)\.\s*Tur\s*·\s*(\w+)\s*Grubu", baslik)
+    if m:
+        return f"🏆 {m.group(1)}. Tur, {m.group(2)} Grubu · Bütün maçlar sırayla: {yer}"
+    return f"▶️ Hepsi tek listede: {yer}"
+
+
+def yorumlar(gun=14):
+    """Yayına girmiş videoların altına kanal adına 'serinin bütün videoları' yorumu bırakır (bir kez)."""
+    from kanal_ayar import kanal_listeleri, kural_uyar
+    simdi = dt.datetime.now(TR)
+    listeler = {}
+    for p in sorted(glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json"))):
+        k = json.load(open(p, encoding="utf-8"))
+        if not k.get("video_id") or not k.get("yayin") or k.get("yorum") or k["kanal"] not in YORUM_SABLON:
+            continue
+        zaman = dt.datetime.fromisoformat(k["yayin"])
+        if zaman > simdi or simdi - zaman > dt.timedelta(days=gun) or k.get("yorum_deneme", 0) >= 3:
+            continue
+        try:
+            if k["kanal"] not in listeler:
+                listeler[k["kanal"]] = kanal_listeleri(k["kanal"])
+            eslesen = next(((pid, l) for pid, l in listeler[k["kanal"]] if kural_uyar(l["kural"], k["baslik"])), None)
+            if not eslesen:
+                continue
+            pid, liste = eslesen
+            metin = YORUM_SABLON[k["kanal"]].format(link=f"https://www.youtube.com/playlist?list={pid}")
+            metin = seri_satiri(k["baslik"], liste["ad"]) + "\n" + metin
+            tok = erisim_anahtari(k["kanal"])
+            kod, _, v = istek("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", method="POST",
+                              headers={"Authorization": f"Bearer {tok}"},
+                              json_govde={"snippet": {"videoId": k["video_id"],
+                                                      "topLevelComment": {"snippet": {"textOriginal": metin}}}})
+            if kod not in (200, 201):
+                raise RuntimeError(f"{kod} {str(v)[:200]}")
+            k["yorum"] = v["id"]
+            print("yorum bırakıldı:", k["kanal"], k["baslik"][:40])
+        except Exception as e:
+            k["yorum_deneme"] = k.get("yorum_deneme", 0) + 1
+            print("yorum hatası:", k["id"], str(e)[:250])
+        json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def geri_al(kid):
+    """Arşive erken kaldırılmış bir videoyu Telegram'daki onay mesajından geri indirip kuyruğa döndürür."""
+    import requests
+    ap = os.path.join(KUYRUK, "arsiv", f"{kid}.json")
+    kayit = json.load(open(ap, encoding="utf-8"))
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    anahtar = os.environ.get("GERI_AL_ANAHTAR", "")
+    fid = None
+    for mid in range(kayit["mesaj_id"] + 2, kayit["mesaj_id"] - 12, -1):
+        r = requests.post(f"{TG}/forwardMessage", data={"chat_id": chat, "from_chat_id": chat,
+                                                         "message_id": mid, "disable_notification": "true"}, timeout=60).json()
+        if not r.get("ok"):
+            continue
+        msg = r["result"]
+        requests.post(f"{TG}/deleteMessage", data={"chat_id": chat, "message_id": msg["message_id"]}, timeout=60)
+        v = msg.get("video") or msg.get("document")
+        yazi = msg.get("caption", "")
+        print(mid, "video" if v else "metin", v and v.get("duration"), yazi[:80].replace("\n", " "))
+        if v and (not anahtar or anahtar in yazi):
+            fid = v["file_id"]
+            break
+    if not fid:
+        raise SystemExit("video bulunamadı")
+    yol = requests.get(f"{TG}/getFile", params={"file_id": fid}, timeout=60).json()["result"]["file_path"]
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    veri = requests.get(f"https://api.telegram.org/file/bot{tok}/{yol}", timeout=300).content
+    hedef = os.path.join("/tmp", kayit["dosya"])
+    open(hedef, "wb").write(veri)
+    print("indirildi", len(veri), "bayt")
+    gh("release", "upload", "kuyruk", hedef, "--clobber")
+    os.replace(ap, os.path.join(KUYRUK, f"{kid}.json"))
+
+
+def yeniden_planla():
+    """Planlanmış (henüz yayınlanmamış) videoları aralıklı saatlere yeniden dağıtır."""
+    simdi = dt.datetime.now(TR)
+    yollar = sorted(glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")))
+    bekleyen = []
+    for p in yollar:
+        k = json.load(open(p, encoding="utf-8"))
+        if k.get("video_id") and k.get("yayin") and dt.datetime.fromisoformat(k["yayin"]) > simdi + dt.timedelta(minutes=20):
+            bekleyen.append((p, k))
+    # önce hepsinin saatini boşalt, sonra sırayla (Dükkan TV önce) yeni saat ver
+    for p, k in bekleyen:
+        k["yayin"] = None
+        json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    oncelik = {"dukkantv": 0, "kasakurgu": 1, "dramabite": 2}
+    satirlar = []
+    for p, k in sorted(bekleyen, key=lambda x: (oncelik.get(x[1]["kanal"], 9), x[1]["id"])):
+        zaman = zaman_sec(k)
+        token = erisim_anahtari(k["kanal"])
+        kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT",
+                             headers={"Authorization": f"Bearer {token}"},
+                             json_govde={"id": k["video_id"], "status": {
+                                 "privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                 "publishAt": zaman.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")}})
+        if kod != 200:
+            satirlar.append(f"⚠️ {k['baslik'][:40]}: saat değiştirilemedi ({kod})")
+            k["yayin"] = dt.datetime.fromisoformat(k.get("eski_yayin") or zaman.isoformat()).isoformat()
+            continue
+        k["yayin"] = zaman.isoformat()
+        json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        satirlar.append(f"🕖 {zaman:%d.%m %H:%M} — {kanal_bilgi(k['kanal'])['ad']}: {k['baslik'][:45]}")
+    if satirlar:
+        telegram("📅 Yayın saatleri aralıklı olacak şekilde güncellendi:\n" + "\n".join(satirlar))
+    print("\n".join(satirlar) or "Planlı video yok.")
+
+
+def urunleri_ekle():
+    """Yüklenmiş ama henüz yayına girmemiş (planlı) videoların açıklamasına ürün linklerini ekler."""
+    simdi = dt.datetime.now(TR)
+    for p in sorted(glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json"))):
+        k = json.load(open(p, encoding="utf-8"))
+        if not k.get("video_id") or k.get("urun_eklendi"):
+            continue
+        token = erisim_anahtari(k["kanal"])
+        kod, _, veri = istek(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={k['video_id']}",
+                             headers={"Authorization": f"Bearer {token}"})
+        if kod != 200 or not veri.get("items"):
+            print("Bulunamadı:", k["id"], kod)
+            continue
+        sn = veri["items"][0]["snippet"]
+        yeni = urunlu_aciklama(sn.get("description", ""))
+        if yeni != sn.get("description", ""):
+            govde = {"id": k["video_id"], "snippet": {"title": sn["title"], "description": yeni,
+                                                       "categoryId": sn.get("categoryId", "24"),
+                                                       "tags": sn.get("tags", []),
+                                                       "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+            kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
+                                 headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
+            print("Güncellendi" if kod == 200 else f"Hata {kod} {str(veri)[:150]}", k["id"], sn["title"][:40])
+        if kod == 200:
+            k["urun_eklendi"] = True
+            json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+URUN_ISARETLERI = ("shopier.com", "gumroad.com", "dukkantv.github.io/urunler", "Dijital ürünlerimiz")
+
+
+def urunsuz_aciklama(aciklama):
+    """Açıklamadan satış/ürün satırlarını (🛒 başlık + ▶ ürün linkleri) çıkarır."""
+    satirlar = [s for s in aciklama.split("\n") if not any(i in s for i in URUN_ISARETLERI)]
+    metin = "\n".join(satirlar)
+    while "\n\n\n" in metin:
+        metin = metin.replace("\n\n\n", "\n\n")
+    return metin.strip()
+
+
+def urunleri_kaldir():
+    """Bütün kanallardaki BÜTÜN videoların (yayındaki + planlı) açıklamasından ürün linklerini siler."""
+    from yt_ortak import kanallar, yt
+    toplam = 0
+    for kanal in kanallar():
+        try:
+            token = erisim_anahtari(kanal)
+            yukleme = yt(token, "channels", part="contentDetails", mine="true")["items"][0][
+                "contentDetails"]["relatedPlaylists"]["uploads"]
+        except Exception as e:
+            print(kanal, "atlandı:", str(e)[:150])
+            continue
+        idler, sayfa = [], None
+        while True:
+            ek = {"pageToken": sayfa} if sayfa else {}
+            v = yt(token, "playlistItems", part="contentDetails", playlistId=yukleme, maxResults=50, **ek)
+            idler += [i["contentDetails"]["videoId"] for i in v.get("items", [])]
+            sayfa = v.get("nextPageToken")
+            if not sayfa:
+                break
+        degisen = 0
+        for i in range(0, len(idler), 50):
+            for it in yt(token, "videos", part="snippet", id=",".join(idler[i:i + 50])).get("items", []):
+                sn = it["snippet"]
+                eski = sn.get("description", "")
+                yeni = urunsuz_aciklama(eski)
+                if yeni == eski.strip():
+                    continue
+                govde = {"id": it["id"], "snippet": {"title": sn["title"], "description": yeni,
+                                                     "categoryId": sn.get("categoryId", "24"),
+                                                     "tags": sn.get("tags", []),
+                                                     "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+                kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
+                                     headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
+                print(kanal, "temizlendi" if kod == 200 else f"HATA {kod} {str(veri)[:150]}", sn["title"][:50])
+                degisen += kod == 200
+        print(f"{kanal}: {len(idler)} video tarandı, {degisen} açıklama temizlendi")
+        toplam += degisen
+    telegram(f"🧹 Satış linkleri kaldırıldı: {toplam} video açıklaması temizlendi.")
+
+
+def kapaklari_tamamla():
+    """Yüklenmiş ama kapak resmi henüz konamamış uzun videolara kapağı yeniden dener (kanal doğrulandıktan sonra)."""
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        k = json.load(open(p, encoding="utf-8"))
+        if not k.get("kapak") or not k.get("video_id") or k.get("kapak_tamam") or k.get("kapak_vazgec"):
+            continue
+        try:
+            token = erisim_anahtari(k["kanal"])
+            if k.get("kisa_kapak"):
+                # YouTube, Shorts kapağını ancak video işlendikten sonra kabul ediyor (Kasım 2026 API notu)
+                _, _, d = istek(f"https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id={k['video_id']}",
+                                headers={"Authorization": f"Bearer {token}"})
+                durum = (((d or {}).get("items") or [{}])[0].get("processingDetails") or {}).get("processingStatus")
+                if durum not in ("succeeded", None):
+                    print("Kapak: video henüz işleniyor", k["id"], durum)
+                    continue
+                k["kapak_deneme"] = k.get("kapak_deneme", 0) + 1
+            gh("release", "download", "kuyruk", "-p", k["kapak"], "-D", "/tmp", "--clobber")
+            kod, _, v = istek(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={k['video_id']}",
+                              method="POST", ham=open(os.path.join("/tmp", k["kapak"]), "rb").read(),
+                              headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+            print("Kapak", k["id"], kod, str(v)[:120])
+            if kod == 200:
+                k["kapak_tamam"] = True
+                json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                if not k.get("kisa_kapak"):
+                    telegram(f"🖼 Kapak resmi yüklendi: {k['baslik']}")
+            elif k.get("kisa_kapak"):
+                if k.get("kapak_deneme", 0) >= 4:   # kanal Shorts kapağına izin vermiyorsa kotayı boşa harcama
+                    k["kapak_vazgec"] = True
+                json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as e:
+            print("Kapak hatası:", str(e)[:150])
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "ekle":
+        ekle(*sys.argv[2:10])
+    elif sys.argv[1] == "kontrol":
+        kontrol()
+    elif sys.argv[1] == "yorumlar":
+        yorumlar()
+    elif sys.argv[1] == "geri_al":
+        geri_al(sys.argv[2])
+    elif sys.argv[1] == "planla":
+        yeniden_planla()
+    elif sys.argv[1] == "urunler":
+        urunleri_ekle()
+    elif sys.argv[1] == "urun_kaldir":
+        urunleri_kaldir()
+    elif sys.argv[1] == "kapaklar":
+        kapaklari_tamamla()

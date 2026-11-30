@@ -1,0 +1,113 @@
+{
+  "dosya_adi": "mizah-11-disci",
+  "renk": "#D63031",
+  "oto": {
+    "tur": "mizah",
+    "firma": "",
+    "sektor": "bir diş kliniği, diş koltuğu ve lamba",
+    "esnaf_adi": "Dişçi Selin Hanım",
+    "esnaf_cinsiyet": "kadin",
+    "esnaf_tarif": "calm Turkish female dentist in her 30s, white coat, light-blue surgical cap, dark hair in a bun, friendly smile, holding a small dental mirror",
+    "yan_ad": "the dentist",
+    "yan_ses": "kadin",
+    "fikir": "Levent dişçi koltuğunda çok korkar, ağzı açıkken anlaşılmayan cümlelerle konuşur; dişçi her şeyi anlar ve cevap verir. Punchline: Cemo bekleme salonundan 'Abi ben de gelebilir miyim, burada şeker dağıtıyorlar' diye girer.",
+    "notlar": "Bu skeçte sponsor/reklam yok; sadece temiz mizah.",
+    "urunler": "",
+    "toplam_sure": "16-22",
+    "plan_sayisi": "5-6",
+    "kelime_siniri": 10,
+    "toplam_kelime": 38,
+    "dukkanda_en_az": 0,
+    "logo_sahnede": false,
+    "kasa_goster": false,
+    "etiket": "dişçi,diş hekimi",
+    "senaryo": {
+      "baslik": "Levent Dişçide",
+      "aciklama": "Daha başlamadan acıdı 😂 Dişçi koltuğunda siz nasılsınız?",
+      "planlar": [
+        {
+          "tip": "konusma",
+          "kim": "levent",
+          "metin": "[whispers] Hocam, acıtmayacak değil mi? Söz mü?",
+          "duygu": "terrified",
+          "karakterler": [
+            "levent",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Inside a clean dental clinic, Levent lying in the dental chair gripping the armrests, the dentist seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "Merak etmeyin, hiçbir şey hissetmeyeceksiniz.",
+          "duygu": "calm and reassuring",
+          "karakterler": [
+            "esnaf",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "Same dental clinic, the dentist with a dental mirror smiling kindly, Levent seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "aksiyon",
+          "karakterler": [
+            "levent",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same dental clinic, the dentist reaching for the dental lamp.",
+          "hareket": "the dentist only switches on the dental lamp and Levent jumps in the chair with huge eyes",
+          "sure": 3,
+          "kasa": null,
+          "efekt": "a click and a short high dental drill whirr"
+        },
+        {
+          "tip": "konusma",
+          "kim": "levent",
+          "metin": "[surprised] Ahh! Hocam, acıdı!",
+          "duygu": "dramatic",
+          "karakterler": [
+            "levent",
+            "esnaf"
+          ],
+          "dukkan": false,
+          "gorsel": "Same dental clinic, Levent holding his cheek dramatically, the dentist seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "esnaf",
+          "metin": "[laughs] Levent Bey... daha sadece ışığı açtım.",
+          "duygu": "amused",
+          "karakterler": [
+            "esnaf",
+            "levent"
+          ],
+          "dukkan": false,
+          "gorsel": "Same dental clinic, the dentist pointing at the dental lamp, Levent seen from behind.",
+          "kasa": null,
+          "efekt": null
+        },
+        {
+          "tip": "konusma",
+          "kim": "cemo",
+          "metin": "[excited] Hocam, sırada ben varım. Bana da şeker var mı?",
+          "duygu": "hopeful",
+          "karakterler": [
+            "cemo"
+          ],
+          "dukkan": false,
+          "gorsel": "Same dental clinic, Cemo peeking in through the doorway holding a bag of candy.",
+          "kasa": null,
+          "efekt": null
+        }
+      ]
+    }
+  }
+}

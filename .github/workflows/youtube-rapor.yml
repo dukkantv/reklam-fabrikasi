@@ -1,0 +1,52 @@
+name: YouTube Rapor
+
+on:
+  schedule:
+    - cron: "47 5 * * *"   # her gün 08:47 (Türkiye) — YouTube + Instagram + TikTok sabah raporu
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: İstatistikleri topla
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        # Bağlantı bazen kopuyor (23 Kas 2026: "Connection reset by peer"): 3 deneme
+        run: |
+          for i in 1 2 3; do python3 yt_rapor.py && exit 0; echo "Deneme $i başarısız, 60 sn sonra tekrar"; sleep 60; done
+          exit 1
+      - name: Konu analizi (en çok izlenen konulara ağırlık ver)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 konu_analiz.py || true
+          python3 - <<'PY' || true
+          import json
+          from yt_ortak import telegram
+          k = json.load(open("rapor/konu_analizi.json", encoding="utf-8"))
+          if k.get("degisiklik", "yok") != "yok":
+              telegram("🎯 Konu analizi (Gizli Tarih): " + k["degisiklik"])
+          PY
+      - name: Raporu kaydet
+        run: |
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add rapor/ neolur/bolumler.json.enc
+          git commit -m "YouTube rapor $(date +%F)" || exit 0
+          git pull --rebase -q && git push

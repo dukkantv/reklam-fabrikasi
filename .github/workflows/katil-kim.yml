@@ -1,0 +1,104 @@
+name: Katil Kim Vakası
+
+# Kasa kurgu kanalı için sıradaki "Katil Kim?" vaka videosunu üretir, Telegram'a gönderir ve
+# YouTube onay kuyruğuna ekler (Levent onaylarsa 19:00'da yayında).
+on:
+  # 23 Kas 2026: zamanlama uretim_nobet.py'de (günde 2 vaka, 07:20 ve 10:30). Cron 7-8 saat gecikiyordu.
+  workflow_dispatch:
+    inputs:
+      vaka_no:
+        description: "Vaka numarası (boş = sıradaki)"
+        required: false
+        default: ""
+      sadece_stok:
+        description: "Sadece yeni vaka yaz (video üretme)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: dedektif
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Araçlar
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu
+          pip install requests pillow numpy edge-tts
+      - name: Klon ses kurulumu (Levent'in ücretsiz sesi)
+        if: ${{ !inputs.sadece_stok }}
+        continue-on-error: true
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - name: Model önbelleği
+        if: ${{ !inputs.sadece_stok }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Vaka stoku (azalınca Gemini yeni vakalar yazar)
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python vaka_uret.py ${{ inputs.sadece_stok && '--zorla' || '' }}
+      - name: "Vaka videosu - yeni dedektif dosyası şablonu (26 Kas 2026)"
+        id: yeni
+        if: ${{ !inputs.sadece_stok }}
+        continue-on-error: true
+        timeout-minutes: 45
+        working-directory: .
+        env:
+          PYTHONUNBUFFERED: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VAKA_NO: ${{ inputs.vaka_no }}
+        run: python yeni_format/dedektif_dosya.py
+      - name: "Vaka videosunu üret (eski şablon, yeni şablon hata verirse yedek)"
+        if: ${{ !inputs.sadece_stok && steps.yeni.outcome != 'success' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VAKA_NO: ${{ inputs.vaka_no }}
+        run: python generator.py
+      - name: Yayın kuyruğuna ekle
+        if: success() && !inputs.sadece_stok && hashFiles('dedektif/yayin.json') != ''
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          y = json.load(open("dedektif/yayin.json", encoding="utf-8"))
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "kasakurgu", y["video"], y["baslik"], y["aciklama"], y["etiketler"]], check=True)
+          PY
+      - name: Sırayı ve kuyruğu kaydet
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name "dukkan-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add dedektif/state.json.enc dedektif/vakalar_v2.json.enc kuyruk
+          git diff --cached --quiet || (git commit -m "Katil Kim: vaka sırası / yayın kuyruğu" && (git push || (git pull --rebase origin main && git push)))

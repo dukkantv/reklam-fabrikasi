@@ -1,0 +1,35 @@
+name: Tek seferlik analiz
+
+on:
+  workflow_dispatch:
+    inputs:
+      betik:
+        description: "Çalıştırılacak analiz betiği"
+        default: "gta_analiz.py"
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: Analiz
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 "${{ inputs.betik }}"
+      - name: Sonucu kaydet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gzip -kf /tmp/gta_analiz.json
+          python3 kasa.py gh release upload kuyruk /tmp/gta_analiz.json.gz --clobber -R "$GITHUB_REPOSITORY"

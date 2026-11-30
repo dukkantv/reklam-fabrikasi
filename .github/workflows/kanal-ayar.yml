@@ -1,0 +1,29 @@
+name: Kanal Ayar
+
+# YouTube kanallarının ve Instagram hesaplarının profil ayarlarını denetler / YouTube ayarlarını günceller.
+on:
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: "denetle ya da guncelle"
+        type: choice
+        default: denetle
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla]
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  ayar:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - if: inputs.komut == 'fikstur_paylas'
+        run: pip install -q pillow numpy
+      - run: python3 kanal_ayar.py ${{ inputs.komut }}

@@ -1,0 +1,43 @@
+name: Tekrar video kontrolü
+
+# Kanallarda (YouTube, Instagram, Facebook) aynı videonun birden fazla yüklenip yüklenmediğini bulur.
+on:
+  workflow_dispatch:
+    inputs:
+      sil:
+        description: "Tekrarlar: bos = sadece kontrol, deneme = neyin silinecegini goster, evet = fazla kopyalari sil"
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Kontrol
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python tekrar_kontrol.py
+          if [ "${{ inputs.sil }}" = "deneme" ]; then python tekrar_sil.py deneme; fi
+          if [ "${{ inputs.sil }}" = "evet" ]; then python tekrar_sil.py && echo "--- silme sonrası ---" && python tekrar_kontrol.py; fi
+      - name: Sonucu kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          python3 kasa.py kapat && git add rapor/tekrar_kontrol.json.enc rapor/tekrar_sil.json.enc 2>/dev/null || python3 kasa.py kapat && git add rapor/tekrar_kontrol.json.enc
+          git commit -qm "Tekrar video kontrolü" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
