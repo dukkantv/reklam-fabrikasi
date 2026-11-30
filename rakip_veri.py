@@ -18,7 +18,9 @@ import urllib.parse
 import urllib.request
 
 KOK = os.path.dirname(os.path.abspath(__file__))
-CIKTI = os.path.join(KOK, "rapor", "rakip_veri.json")
+CIKTI = os.path.join(KOK, os.environ.get("RAKIP_CIKTI", "rapor/rakip_veri.json"))
+BOLGE = os.environ.get("RAKIP_BOLGE", "TR")      # global araştırma için ör. US
+DIL = os.environ.get("RAKIP_DIL", "tr")          # global araştırma için ör. en
 API = "https://www.googleapis.com/youtube/v3"
 ANAHTAR = os.environ.get("YT_API_KEY", "").strip()
 
@@ -77,7 +79,7 @@ def main():
     if not ANAHTAR:
         raise SystemExit("YT_API_KEY yok")
     aramalar = ARAMALAR
-    ozel = os.path.join(KOK, "rapor", "rakip_aramalar.json")
+    ozel = os.path.join(KOK, os.environ.get("RAKIP_ARAMALAR", "rapor/rakip_aramalar.json"))
     if os.path.exists(ozel):
         aramalar = json.load(open(ozel, encoding="utf-8"))
     once = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30 * AY)).strftime("%Y-%m-%dT00:00:00Z")
@@ -86,8 +88,8 @@ def main():
         bulunan, kanal_say = [], {}
         for q in sorgular:
             try:
-                r = get("search", part="snippet", q=q, type="video", order="viewCount", regionCode="TR",
-                        relevanceLanguage="tr", publishedAfter=once, maxResults=25)
+                r = get("search", part="snippet", q=q, type="video", order="viewCount", regionCode=BOLGE,
+                        relevanceLanguage=DIL, publishedAfter=once, maxResults=25)
             except Exception as e:
                 print(f"arama hatası ({q}):", str(e)[:150])
                 continue
@@ -126,6 +128,17 @@ def main():
             "rakipler": rakipler,
         }
         print(f"{kanal}: {len(bulunan)} video, {len(rakipler)} rakip kanal")
+    for ad in [a.strip() for a in os.environ.get("RAKIP_KANAL_ARA", "").split("|") if a.strip()]:
+        try:   # isimle kanal bulma (ör. Levent'in diğer kanalları)
+            r = get("search", part="snippet", q=ad, type="channel", maxResults=10)
+            ids = ",".join(x["id"]["channelId"] for x in r.get("items", []))
+            c = get("channels", part="snippet,statistics", id=ids) if ids else {"items": []}
+            veri.setdefault("kanal_arama", {})[ad] = [
+                {"id": x["id"], "ad": x["snippet"]["title"], "ozel_ad": x["snippet"].get("customUrl"),
+                 "abone": x["statistics"].get("subscriberCount"), "video": x["statistics"].get("videoCount"),
+                 "acilis": x["snippet"]["publishedAt"][:10]} for x in c.get("items", [])]
+        except Exception as e:
+            print("kanal arama hatası:", str(e)[:150])
     os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
     json.dump(veri, open(CIKTI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

@@ -1,0 +1,40 @@
+name: Sessiz Video Araştırması (global)
+
+# 30 Kas 2026: dünyada çok izlenen anlatımsız (sessiz) video türlerini ve Levent'in diğer kanallarını araştırır.
+on:
+  push:
+    branches: [main]
+    paths: [sessiz.tetik]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      RAKIP_ARAMALAR: rapor/sessiz_aramalar.json
+      RAKIP_CIKTI: rapor/sessiz_veri.json
+      RAKIP_BOLGE: US
+      RAKIP_DIL: en
+      RAKIP_KANAL_ARA: "Gizli Tarih|Gizli Tarih Dosyası"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: Topla
+        run: python3 rakip_veri.py
+      - name: Kaydet
+        run: |
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add rapor
+          git diff --cached --quiet && exit 0
+          git commit -qm "Sessiz video araştırması"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i * 4)); done
