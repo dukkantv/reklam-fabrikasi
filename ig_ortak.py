@@ -12,7 +12,9 @@ import time
 from yt_ortak import CSEC, KOK, istek, telegram
 
 API = "https://graph.facebook.com/v25.0"
-KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakurgu.tr": "kasakurgu", "81ilturnuvasi": "ilturnuva"}
+KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakurgu.tr": "kasakurgu", "81ilturnuvasi": "ilturnuva",
+                   # 29 Kas 2026 ad değişiklikleri: Dükkan TV → Kanal Deneyi, 81 İl → İller Savaşı
+                   "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva"}
 
 
 def _sifrele(metin, yol):
