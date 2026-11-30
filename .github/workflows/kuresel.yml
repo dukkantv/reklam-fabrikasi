@@ -1,0 +1,73 @@
+name: Küresel Kanallar (History Maps + Ring Out Race)
+
+permissions:
+  contents: write
+
+# 30 Kas 2026 (Levent): yalnız YouTube'da yayınlanan iki İngilizce kanal.
+#   historymaps → "Gizli Tarih | History Maps" (yıl yıl harita animasyonu)
+#   ringout     → "Ring Out Race" (bayraklı top yarışı / turnuva)
+# Haftalık düzen: Pazar 30 dk · Salı ve Perşembe 8–10 dk · diğer günler Shorts (harita/plan.py gunun_turu).
+# Sabah üretilir, yt_kuyruk ile akşam (TR 21:00–00:00 = ABD öğleden sonra) yayına girer.
+# Kanalın YouTube izni yoksa iş üretim yapmadan biter. Başlatan: uretim_nobet.py (her sabah) veya elle.
+on:
+  workflow_dispatch:
+    inputs:
+      tur:
+        description: "Boş = günün türü; ya da kisa / orta / uzun"
+        required: false
+        default: ""
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+concurrency:
+  group: kuresel
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        kanal: [historymaps, ringout]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: İzin var mı?
+        id: izin
+        run: echo "var=$([ -f tokens/${{ matrix.kanal }}.enc ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.izin.outputs.var == '1'
+        with:
+          python-version: "3.12"
+      - name: Harita verisi önbelleği
+        if: steps.izin.outputs.var == '1' && matrix.kanal == 'historymaps'
+        uses: actions/cache@v4
+        with:
+          path: harita/veri
+          key: harita-veri-v1
+      - name: Araçlar
+        if: steps.izin.outputs.var == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q numpy pillow requests cairosvg
+      - name: Videoyu üret ve yayın sırasına ekle
+        if: steps.izin.outputs.var == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "${{ inputs.tur }}" ]; then python3 kuresel.py ${{ matrix.kanal }} --tur "${{ inputs.tur }}"
+          else python3 kuresel.py ${{ matrix.kanal }}; fi
+      - name: Durumu kaydet
+        if: steps.izin.outputs.var == '1'
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && for f in harita/durum.json marble/durum.json kuyruk; do [ -e "$f" ] && git add "$f"; done; git diff --cached --quiet || (git commit -qm "Küresel kanal: ${{ matrix.kanal }} videosu sıraya girdi" && (git push || (git pull --rebase origin main && git push)))

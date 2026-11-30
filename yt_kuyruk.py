@@ -253,7 +253,10 @@ def ig_aciklama(kayit):
 
 # Yayın yetkisi: tüm kanallar onaysız otomatik yayın (Levent, 14 Kasım 2026: reklam/satış olmadığı için Dükkan TV dahil).
 # Her video Telegram'a "Durdur" düğmesiyle gelir; Levent istemezse yüklenmeden önce durdurur.
-YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva"}
+YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"}
+# 30 Kas 2026 (Levent): küresel, yalnız YouTube'da yayınlanan İngilizce kanallar (sessiz/müzikli videolar).
+# Türkçe kapak/SEO ve ürün satırı eklenmez; Instagram/TikTok/Facebook hesabı yok, oralara gitmez.
+INGILIZCE_KANALLAR = {"historymaps", "ringout"}
 
 KUYRUK = os.path.join(KOK, "kuyruk")
 TR = dt.timezone(dt.timedelta(hours=3))
@@ -336,7 +339,7 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
     kisa_kapak = None
     # 27 Kas 2026 (Levent): her videoya rakiplerden iyi başlık + aranan etiketler + 2-3 kelimelik kapak (kapak_seo.py).
     # Hata olursa video eski başlık/etiketlerle yine kuyruğa girer. Kapatmak için: KAPAK_SEO=0
-    if os.environ.get("KAPAK_SEO", "1") != "0":
+    if os.environ.get("KAPAK_SEO", "1") != "0" and kanal not in INGILIZCE_KANALLAR:
         try:
             import kapak_seo
             uzun_mu = bool(kapak and os.path.exists(kapak))
@@ -424,11 +427,15 @@ TERCIH = {"dukkantv": ["12:47", "18:13", "17:07", "16:33"],
           "dramabite": ["19:00", "15:00", "20:00", "16:30"],   # günde 2 hikâye (odak kanal)
           # 81 İl Turnuvası: genç kitle, okul çıkışı
           "ilturnuva": ["16:00", "16:30", "17:00", "15:00"],
-          "gizlitarih": ["12:30", "20:00", "15:00", "13:30"]}
+          "gizlitarih": ["12:30", "20:00", "15:00", "13:30"],
+          # Küresel kanallar: ABD öğleden sonra/akşamı + Avrupa akşamı (TR 21:00–00:00), yuvarlak saatlerden kaçarak
+          "historymaps": ["21:43", "22:37", "23:19", "20:51"],
+          "ringout": ["22:13", "23:07", "21:17", "23:49"]}
 AYNI_KANAL_ARALIK = {"kasakurgu": 2.5 * 3600}
 # Uzun videolar akşam en yoğun saatte (Türkiye'de YouTube izlenmesi 20–22 arası zirve yapar); kanal başına günde 1 uzun.
-TERCIH_UZUN = {"dukkantv": ["20:17", "20:47", "21:13", "19:43"]}
-GUNDE_BIR = {"ilturnuva", "gizlitarih"}   # turnuva fikstürü günde 1 maç; belgesel günde en fazla 1   # sn; diğer kanallarda aynı kanalın iki videosu arası 1 saat
+TERCIH_UZUN = {"dukkantv": ["20:17", "20:47", "21:13", "19:43"],
+               "historymaps": ["21:13", "22:07", "22:41"], "ringout": ["22:47", "23:23", "21:37"]}
+GUNDE_BIR = {"ilturnuva", "gizlitarih", "historymaps", "ringout"}   # turnuva fikstürü günde 1 maç; belgesel günde en fazla 1   # sn; diğer kanallarda aynı kanalın iki videosu arası 1 saat
 
 
 def dolu_zamanlar():
@@ -534,8 +541,10 @@ def youtube_yukle(kayit):
     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
     boyut = os.path.getsize(yerel)
     zaman = zaman_sec(kayit)
-    ust = {"snippet": {"title": kayit["baslik"], "description": urunlu_aciklama(kayit["aciklama"]), "tags": kayit["etiketler"],
-                       "categoryId": kayit.get("kategori") or "24", "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},
+    dil = "en" if kayit["kanal"] in INGILIZCE_KANALLAR else "tr"
+    aciklama = kayit["aciklama"] if dil == "en" else urunlu_aciklama(kayit["aciklama"])
+    ust = {"snippet": {"title": kayit["baslik"], "description": aciklama, "tags": kayit["etiketler"],
+                       "categoryId": kayit.get("kategori") or "24", "defaultLanguage": dil, "defaultAudioLanguage": dil},
            "status": {"privacyStatus": "private", "publishAt": zaman.astimezone(dt.timezone.utc).isoformat()
                       .replace("+00:00", "Z"), "selfDeclaredMadeForKids": False}}
     kod, bas, veri = istek(

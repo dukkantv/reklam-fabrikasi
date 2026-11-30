@@ -21,7 +21,7 @@ VERI = os.path.join(KOK, "veri")
 W, H, FPS, SR = 1080, 1920, 30, 44100
 URL = "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_{}.geojson"
 
-FONT_SAYI = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
+FONT_SAYI = os.path.join(KOK, "fonts", "Anton-Regular.ttf")   # OFL lisansı: fonts/OFL-Anton.txt
 FONT_BASLIK = os.path.join(os.path.dirname(KOK), "arena", "fonts", "InterDisplay-Black.otf")
 FONT_YAZI = os.path.join(os.path.dirname(KOK), "arena", "fonts", "InterDisplay-Bold.otf")
 
@@ -38,11 +38,27 @@ def font(yol, boy):
         return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", boy)
 
 
+def dosya_adi(yil):
+    return f"bc{-yil}" if yil < 0 else str(yil)
+
+
+def basliklar(seri):
+    """Küresel kanal: büyük satır İngilizce, küçük satır 'Every Year · <Türkçe ad>' (30 Kas 2026)."""
+    en = seri["baslik_en"].split(" · ")[0]
+    tr = seri["baslik_tr"].split(" · ")[0].split(" Yıl Yıl")[0].split(" (")[0]
+    return en.upper(), f"Every Year · {tr}"
+
+
+def yil_yazi(yil):
+    """Ekranda yıl: MÖ yıllar 'MÖ 500' (İngilizce alt satırda '500 BC')."""
+    return (f"MÖ {-yil}", f"{-yil} BC") if yil < 0 else (str(yil), "")
+
+
 def geojson(yil):
     os.makedirs(VERI, exist_ok=True)
-    yol = os.path.join(VERI, f"world_{yil}.geojson")
+    yol = os.path.join(VERI, f"world_{dosya_adi(yil)}.geojson")
     if not os.path.exists(yol):
-        urllib.request.urlretrieve(URL.format(yil), yol)
+        urllib.request.urlretrieve(URL.format(dosya_adi(yil)), yol)
     return json.load(open(yol, encoding="utf-8"))
 
 
@@ -78,6 +94,44 @@ def eslesir(props, adlar):
 
 def vasal_mi(props, adlar):
     return props.get("NAME") not in adlar and props.get("SUBJECTO") in adlar
+
+
+def ulke_rengi(ad):
+    import hashlib
+    h = int(hashlib.md5((ad or "?").encode()).hexdigest()[:6], 16)
+    import colorsys
+    r, g, b = colorsys.hsv_to_rgb((h % 360) / 360, 0.42 + (h >> 9) % 20 / 100, 0.62 + (h >> 4) % 18 / 100)
+    return int(r * 255), int(g * 255), int(b * 255)
+
+
+def dunya_katmani(yil, seri, izd):
+    """Dünya modu: her devlet kendi renginde; en büyük devletlerin adları etiket olarak döner."""
+    d = geojson(yil)
+    taban = Image.new("RGB", (W, H), DENIZ)
+    ciz = ImageDraw.Draw(taban)
+    alanlar = {}
+    for f in d["features"]:
+        if not f.get("geometry"):
+            continue
+        p = f["properties"]
+        ad = p.get("NAME")
+        devlet = bool(ad) and ad not in seri.get("etiket_disi", []) and not any(
+            k in ad.lower() for k in ("hunter", "gatherer", "nomad", "farmer", "pastoral", "peoples", "culture",
+                                      "tribes", "herders", "foragers", "fishers", "horticultur"))
+        for h in halkalar(f["geometry"]):
+            nok = [izd(x, y) for x, y in h]
+            if len(nok) < 3:
+                continue
+            ciz.polygon(nok, fill=ulke_rengi(ad) if devlet else KARA, outline=(20, 26, 36))
+            if devlet:
+                # sadece görünen alandaki parçalar etiket adayı (görünmeyen devletin adı kenara yapışmasın)
+                nok = [(min(max(x, 0), W), min(max(y, izd.y0), izd.y1)) for x, y in nok]
+                xs, ys = [q[0] for q in nok], [q[1] for q in nok]
+                a = 0.5 * abs(sum(xs[i] * ys[i - 1] - xs[i - 1] * ys[i] for i in range(len(nok))))
+                if a > 900 and a > alanlar.get(ad, (0,))[0]:
+                    alanlar[ad] = (a, sum(xs) / len(xs), sum(ys) / len(ys))
+    etiketler = sorted(((a, ad, x, y) for ad, (a, x, y) in alanlar.items()), reverse=True)[:seri.get("etiket_sayi", 14)]
+    return taban, etiketler
 
 
 def katman(yil, seri, izd):
@@ -134,31 +188,75 @@ def ortala(ciz, metin, f, y, renk, golge=True):
     ciz.text(((W - w) / 2, y), metin, font=f, fill=renk)
 
 
+def etiket_ciz(resim, etiketler, alfa):
+    if not etiketler or alfa <= 0:
+        return
+    ciz = ImageDraw.Draw(resim, "RGBA")
+    en_buyuk = etiketler[0][0] or 1
+    dolu = []   # çizilen etiketlerin kutuları: üst üste binen küçük etiket atlanır
+    for a, ad, x, y in etiketler:
+        boy = int(max(16, min(44, 44 * (a / en_buyuk) ** 0.35)) * (W / 1920 if W > H else 1))
+        f = font(FONT_YAZI, boy)
+        w = ciz.textlength(ad, font=f)
+        x = min(max(x, w / 2 + 12), W - w / 2 - 12)
+        kutu = (x - w / 2 - 6, y - boy / 2 - 4, x + w / 2 + 6, y + boy / 2 + 4)
+        if any(not (kutu[2] < k[0] or kutu[0] > k[2] or kutu[3] < k[1] or kutu[1] > k[3]) for k in dolu):
+            continue
+        dolu.append(kutu)
+        ciz.text((x - w / 2, y - boy / 2), ad, font=f, fill=(255, 255, 255, int(235 * alfa)),
+                 stroke_width=max(2, boy // 10), stroke_fill=(0, 0, 0, int(200 * alfa)))
+
+
 def susle(resim, seri, yil, olay, olay_alfa):
     ciz = ImageDraw.Draw(resim, "RGBA")
-    # üst ve alt koyu bantlar
-    ciz.rectangle([0, 0, W, 330], fill=(8, 12, 20, 235))
-    ciz.rectangle([0, H - 470, W, H], fill=(8, 12, 20, 235))
-    ciz.line([(90, 330), (W - 90, 330)], fill=ALTIN + (255,), width=3)
-    ciz.line([(90, H - 470), (W - 90, H - 470)], fill=ALTIN + (255,), width=3)
-    ortala(ciz, seri["baslik_tr"].upper(), font(FONT_BASLIK, 66), 92, (255, 255, 255))
-    ortala(ciz, seri["baslik_en"], font(FONT_YAZI, 44), 186, ALTIN)
-    # yıl sayacı
-    ortala(ciz, str(yil), font(FONT_SAYI, 230), H - 455, (255, 255, 255))
-    if olay and olay_alfa > 0:
-        a = int(255 * olay_alfa)
-        f1, f2 = font(FONT_BASLIK, 50), font(FONT_YAZI, 38)
-        for metin, f, y, renk in ((olay["tr"], f1, H - 168, (255, 214, 140)), (olay["en"], f2, H - 105, (200, 205, 215))):
-            w = ciz.textlength(metin, font=f)
-            ciz.text(((W - w) / 2 + 2, y + 2), metin, font=f, fill=(0, 0, 0, a))
-            ciz.text(((W - w) / 2, y), metin, font=f, fill=renk + (a,))
-        # olayın yeri: nabız gibi atan nokta
-        if "lon" in olay:
-            x, y = olay["_xy"]
-            for r, al in ((34, 60), (22, 120), (11, 255)):
-                ciz.ellipse([x - r, y - r, x + r, y + r], outline=(255, 214, 140, int(al * olay_alfa)), width=4)
-    # künye
-    ciz.text((40, H - 50), seri.get("kunye", ""), font=font(FONT_YAZI, 22), fill=(120, 128, 140, 255))
+    yatay = W > H
+    tr_yil, en_yil = yil_yazi(yil)
+    if yatay:
+        ciz.rectangle([0, 0, W, 96], fill=(8, 12, 20, 225))
+        b1, b2 = basliklar(seri)
+        ciz.text((40, 18), b1, font=font(FONT_BASLIK, 44), fill=(255, 255, 255))
+        bw = ciz.textlength(b2, font=font(FONT_YAZI, 32))
+        ciz.text((W - 40 - bw, 28), b2, font=font(FONT_YAZI, 32), fill=ALTIN)
+        # yıl: sol alt köşe
+        ciz.rounded_rectangle([30, H - 230, 470, H - 40], 24, fill=(8, 12, 20, 215), outline=ALTIN + (255,), width=3)
+        fy = font(FONT_SAYI, 120 if len(tr_yil) <= 4 else 96)
+        w = ciz.textlength(tr_yil, font=fy)
+        ciz.text((250 - w / 2, H - 222), tr_yil, font=fy, fill=(255, 255, 255))
+        if en_yil:
+            w = ciz.textlength(en_yil, font=font(FONT_YAZI, 30))
+            ciz.text((250 - w / 2, H - 80), en_yil, font=font(FONT_YAZI, 30), fill=ALTIN)
+        if olay and olay_alfa > 0:
+            a = int(255 * olay_alfa)
+            f1, f2 = font(FONT_BASLIK, 44), font(FONT_YAZI, 32)
+            gen = max(ciz.textlength(olay["en"], font=f1), ciz.textlength(olay["tr"], font=f2)) + 60
+            ciz.rounded_rectangle([W - 30 - gen, H - 190, W - 30, H - 40], 24, fill=(8, 12, 20, int(215 * olay_alfa)))
+            ciz.text((W - gen, H - 172), olay["en"], font=f1, fill=(255, 214, 140, a))
+            ciz.text((W - gen, H - 108), olay["tr"], font=f2, fill=(200, 205, 215, a))
+    else:
+        ciz.rectangle([0, 0, W, 330], fill=(8, 12, 20, 235))
+        ciz.rectangle([0, H - 470, W, H], fill=(8, 12, 20, 235))
+        ciz.line([(90, 330), (W - 90, 330)], fill=ALTIN + (255,), width=3)
+        ciz.line([(90, H - 470), (W - 90, H - 470)], fill=ALTIN + (255,), width=3)
+        boy = 66
+        b1, b2 = basliklar(seri)
+        while boy > 34 and ciz.textlength(b1, font=font(FONT_BASLIK, boy)) > W - 70:
+            boy -= 2
+        ortala(ciz, b1, font(FONT_BASLIK, boy), 92 + (66 - boy) // 2, (255, 255, 255))
+        ortala(ciz, b2, font(FONT_YAZI, 44), 186, ALTIN)
+        ortala(ciz, tr_yil, font(FONT_SAYI, 230 if len(tr_yil) <= 4 else 170), H - 455, (255, 255, 255))
+        if olay and olay_alfa > 0:
+            a = int(255 * olay_alfa)
+            f1, f2 = font(FONT_BASLIK, 50), font(FONT_YAZI, 38)
+            for metin, f, y, renk in ((olay["en"], f1, H - 168, (255, 214, 140)), (olay["tr"], f2, H - 105, (200, 205, 215))):
+                w = ciz.textlength(metin, font=f)
+                ciz.text(((W - w) / 2 + 2, y + 2), metin, font=f, fill=(0, 0, 0, a))
+                ciz.text(((W - w) / 2, y), metin, font=f, fill=renk + (a,))
+    if olay and olay_alfa > 0 and "_xy" in olay:   # olayın yeri: nabız gibi atan halka
+        x, y = olay["_xy"]
+        for r, al in ((34, 60), (22, 120), (11, 255)):
+            ciz.ellipse([x - r, y - r, x + r, y + r], outline=(255, 214, 140, int(al * olay_alfa)), width=4)
+    ciz.text((40 if not yatay else 500, H - 50 if not yatay else H - 34), seri.get("kunye", ""),
+             font=font(FONT_YAZI, 22), fill=(120, 128, 140, 255))
     return resim
 
 
@@ -231,15 +329,25 @@ def muzik(sure, olay_anlari, yol):
 
 
 def uret(seri_yolu, cikti, sadece_kareler=None):
+    global W, H
     seri = json.load(open(seri_yolu, encoding="utf-8"))
-    izd = Izdusum(seri["bolge"], (20, 360, W - 20, H - 500))
-    renk, vasal_renk = tuple(seri["renk"]), tuple(seri["vasal_renk"])
-    onbellek = {}
+    W, H = seri.get("boyut", [1080, 1920])
+    yatay = W > H
+    izd = Izdusum(seri["bolge"], (0, 96, W, H) if yatay else (20, 360, W - 20, H - 500))
+    renk, vasal_renk = tuple(seri.get("renk", (178, 34, 46))), tuple(seri.get("vasal_renk", (120, 52, 60)))
+    dunya = seri.get("mod") == "dunya"
+    onbellek, etiket = {}, {}
 
     def resim_yil(y):
         if y not in onbellek:
-            taban, maske, vasal = katman(y, seri, izd)
-            onbellek[y] = boyali(taban, maske, vasal, renk, vasal_renk)
+            if dunya:
+                onbellek[y], etiket[y] = dunya_katmani(y, seri, izd)
+            else:
+                taban, maske, vasal = katman(y, seri, izd)
+                onbellek[y] = boyali(taban, maske, vasal, renk, vasal_renk)
+            # bellek: en fazla 4 harita tut
+            for eski in [k for k in onbellek if k not in (y,)][:-3]:
+                onbellek.pop(eski, None)
         return onbellek[y]
 
     for o in seri["olaylar"]:
@@ -251,7 +359,7 @@ def uret(seri_yolu, cikti, sadece_kareler=None):
     for i, k in enumerate(kareler):
         if k[4] is not None and k[4] not in ilk_kare:
             ilk_kare[k[4]] = i
-    GOSTER = int(2.6 * FPS)
+    GOSTER = int(1.75 * FPS)   # olay yazısı yalnız duraklama boyunca (+0,35 sn) görünür; yıllar akarken eski olay kalmasın
 
     def olay_bul(i):
         ok = kareler[i][4]
@@ -278,6 +386,13 @@ def uret(seri_yolu, cikti, sadece_kareler=None):
         if nm.getbbox():
             r = r.copy()
             r.paste(Image.new("RGB", (W, H), renk), (0, 0), nm)
+        if dunya:   # yakın olan anlık haritanın ülke adları (geçişte yumuşakça değişir)
+            r = r.copy()
+            if a is None:
+                etiket_ciz(r, etiket.get(b), oran)
+            else:
+                etiket_ciz(r, etiket.get(a), max(0.0, 1 - oran * 2))
+                etiket_ciz(r, etiket.get(b), max(0.0, oran * 2 - 1))
         o, al = olay_bul(i)
         return susle(r.copy(), seri, yil, o, al)
 

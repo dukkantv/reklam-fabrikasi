@@ -30,6 +30,8 @@ ISLER = {
     "dukkan-bilgi.yml": (["08:10"], {}),
     # 26 Kas 2026: Dükkan TV her gün 1 uzun eğitim videosu (üretim ~1–2 saat sürer, akşam 20:17'de yayında)
     "dukkan-uzun.yml": (["05:20"], {}),
+    # 30 Kas 2026: küresel YouTube kanalları (History Maps + Ring Out Race); Pazar 30 dk render ~1 saat sürer
+    "kuresel.yml": (["09:10"], {}),
 }
 
 

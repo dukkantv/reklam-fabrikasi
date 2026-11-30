@@ -8,7 +8,7 @@ on:
         description: "Hangi kanal?"
         required: true
         type: choice
-        options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva]
+        options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva, historymaps, ringout]
       kod:
         description: "Tarayıcının yönlendirildiği 127.0.0.1 adresi ya da sadece kod"
         required: true

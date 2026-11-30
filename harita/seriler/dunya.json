@@ -1,0 +1,211 @@
+{
+ "mod": "dunya",
+ "boyut": [
+  1920,
+  1080
+ ],
+ "bolge": [
+  -170,
+  180,
+  -56,
+  78
+ ],
+ "baslik_tr": "Dünya Tarihi Yıl Yıl · MÖ 2000 - 2010",
+ "baslik_en": "World History · Every Year",
+ "yil_bas": -2000,
+ "yil_son": 2010,
+ "sure_sn": 1800,
+ "yillar": [
+  -2000,
+  -1500,
+  -1000,
+  -700,
+  -500,
+  -400,
+  -323,
+  -300,
+  -200,
+  -100,
+  -1,
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1279,
+  1300,
+  1400,
+  1492,
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900,
+  1914,
+  1920,
+  1930,
+  1938,
+  1945,
+  1960,
+  1994,
+  2000,
+  2010
+ ],
+ "etiket_sayi": 14,
+ "kunye": "Sınırlar yaklaşıktır · Borders approximate · Data: historical-basemaps (aourednik)",
+ "olaylar": [
+  {
+   "yil": -776,
+   "tr": "İlk Olimpiyat Oyunları",
+   "en": "First Olympic Games",
+   "lon": 21.63,
+   "lat": 37.64
+  },
+  {
+   "yil": -550,
+   "tr": "Pers İmparatorluğu kuruluyor",
+   "en": "Rise of the Persian Empire",
+   "lon": 52.9,
+   "lat": 30.2
+  },
+  {
+   "yil": -323,
+   "tr": "Büyük İskender'in ölümü",
+   "en": "Death of Alexander the Great",
+   "lon": 44.4,
+   "lat": 32.5
+  },
+  {
+   "yil": -221,
+   "tr": "Çin'in birleşmesi (Qin)",
+   "en": "Qin unifies China",
+   "lon": 108.9,
+   "lat": 34.3
+  },
+  {
+   "yil": -27,
+   "tr": "Roma İmparatorluğu",
+   "en": "Roman Empire begins",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 395,
+   "tr": "Roma ikiye ayrılıyor",
+   "en": "Roman Empire splits",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 476,
+   "tr": "Batı Roma'nın yıkılışı",
+   "en": "Fall of the Western Roman Empire",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 800,
+   "tr": "Şarlman imparator",
+   "en": "Charlemagne crowned",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 1071,
+   "tr": "Malazgirt Meydan Muharebesi",
+   "en": "Battle of Manzikert",
+   "lon": 42.5,
+   "lat": 39.14
+  },
+  {
+   "yil": 1206,
+   "tr": "Cengiz Han · Moğol İmparatorluğu",
+   "en": "Genghis Khan · Mongol Empire",
+   "lon": 106.9,
+   "lat": 47.9
+  },
+  {
+   "yil": 1453,
+   "tr": "İstanbul'un Fethi",
+   "en": "Fall of Constantinople",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1492,
+   "tr": "Kolomb Amerika'da",
+   "en": "Columbus reaches the Americas",
+   "lon": -74.5,
+   "lat": 24.0
+  },
+  {
+   "yil": 1776,
+   "tr": "ABD'nin bağımsızlığı",
+   "en": "US independence",
+   "lon": -75.16,
+   "lat": 39.95
+  },
+  {
+   "yil": 1789,
+   "tr": "Fransız Devrimi",
+   "en": "French Revolution",
+   "lon": 2.35,
+   "lat": 48.86
+  },
+  {
+   "yil": 1914,
+   "tr": "I. Dünya Savaşı",
+   "en": "World War I",
+   "lon": 10,
+   "lat": 50
+  },
+  {
+   "yil": 1923,
+   "tr": "Türkiye Cumhuriyeti",
+   "en": "Republic of Türkiye",
+   "lon": 32.85,
+   "lat": 39.93
+  },
+  {
+   "yil": 1939,
+   "tr": "II. Dünya Savaşı",
+   "en": "World War II",
+   "lon": 10,
+   "lat": 50
+  },
+  {
+   "yil": 1945,
+   "tr": "Birleşmiş Milletler",
+   "en": "United Nations founded",
+   "lon": -73.97,
+   "lat": 40.75
+  },
+  {
+   "yil": 1969,
+   "tr": "İnsan Ay'da",
+   "en": "First Moon landing",
+   "lon": -80.6,
+   "lat": 28.6
+  },
+  {
+   "yil": 1991,
+   "tr": "Sovyetler Birliği dağılıyor",
+   "en": "Dissolution of the USSR",
+   "lon": 37.6,
+   "lat": 55.75
+  }
+ ]
+}

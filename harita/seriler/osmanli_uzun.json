@@ -1,0 +1,272 @@
+{
+ "baslik_tr": "Osmanlı İmparatorluğu Yıl Yıl (1299-1922)",
+ "baslik_en": "Ottoman Empire · Every Year",
+ "adlar": [
+  "Ottoman Empire",
+  "Ottoman Sultanate"
+ ],
+ "vasallar": true,
+ "renk": [
+  178,
+  34,
+  46
+ ],
+ "vasal_renk": [
+  120,
+  52,
+  60
+ ],
+ "bolge": [
+  -14,
+  64,
+  10,
+  52
+ ],
+ "yil_bas": 1299,
+ "yil_son": 1922,
+ "sure_sn": 540,
+ "yillar": [
+  1400,
+  1492,
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900,
+  1914,
+  1920
+ ],
+ "baslangic": [
+  {
+   "yil_bas": 1299,
+   "yil_son": 1399,
+   "lon": 30.0,
+   "lat": 40.0,
+   "yaricap": 0.7,
+   "yaricap_son": 2.6
+  }
+ ],
+ "olaylar": [
+  {
+   "yil": 1299,
+   "tr": "Kuruluş · Söğüt",
+   "en": "Founded in Söğüt",
+   "lon": 30.18,
+   "lat": 40.02
+  },
+  {
+   "yil": 1326,
+   "tr": "Bursa'nın Fethi",
+   "en": "Conquest of Bursa",
+   "lon": 29.06,
+   "lat": 40.18
+  },
+  {
+   "yil": 1354,
+   "tr": "Rumeli'ye Geçiş · Gelibolu",
+   "en": "Crossing into Europe · Gallipoli",
+   "lon": 26.67,
+   "lat": 40.41
+  },
+  {
+   "yil": 1389,
+   "tr": "I. Kosova Savaşı",
+   "en": "Battle of Kosovo",
+   "lon": 21.1,
+   "lat": 42.7
+  },
+  {
+   "yil": 1396,
+   "tr": "Niğbolu Savaşı",
+   "en": "Battle of Nicopolis",
+   "lon": 24.9,
+   "lat": 43.7
+  },
+  {
+   "yil": 1402,
+   "tr": "Ankara Savaşı",
+   "en": "Battle of Ankara",
+   "lon": 32.85,
+   "lat": 39.93
+  },
+  {
+   "yil": 1453,
+   "tr": "İstanbul'un Fethi",
+   "en": "Conquest of Constantinople",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1461,
+   "tr": "Trabzon'un Fethi",
+   "en": "Conquest of Trebizond",
+   "lon": 39.72,
+   "lat": 41.0
+  },
+  {
+   "yil": 1514,
+   "tr": "Çaldıran Savaşı",
+   "en": "Battle of Chaldiran",
+   "lon": 44.0,
+   "lat": 39.1
+  },
+  {
+   "yil": 1517,
+   "tr": "Mısır Seferi",
+   "en": "Conquest of Egypt",
+   "lon": 31.24,
+   "lat": 30.04
+  },
+  {
+   "yil": 1521,
+   "tr": "Belgrad'ın Fethi",
+   "en": "Conquest of Belgrade",
+   "lon": 20.46,
+   "lat": 44.82
+  },
+  {
+   "yil": 1526,
+   "tr": "Mohaç Meydan Muharebesi",
+   "en": "Battle of Mohács",
+   "lon": 18.68,
+   "lat": 45.99
+  },
+  {
+   "yil": 1529,
+   "tr": "I. Viyana Kuşatması",
+   "en": "First Siege of Vienna",
+   "lon": 16.37,
+   "lat": 48.21
+  },
+  {
+   "yil": 1538,
+   "tr": "Preveze Deniz Savaşı",
+   "en": "Battle of Preveza",
+   "lon": 20.75,
+   "lat": 38.96
+  },
+  {
+   "yil": 1571,
+   "tr": "İnebahtı Deniz Savaşı",
+   "en": "Battle of Lepanto",
+   "lon": 21.5,
+   "lat": 38.3
+  },
+  {
+   "yil": 1638,
+   "tr": "Bağdat Seferi",
+   "en": "Capture of Baghdad",
+   "lon": 44.36,
+   "lat": 33.31
+  },
+  {
+   "yil": 1669,
+   "tr": "Girit'in Fethi",
+   "en": "Conquest of Crete",
+   "lon": 25.13,
+   "lat": 35.34
+  },
+  {
+   "yil": 1683,
+   "tr": "II. Viyana Kuşatması",
+   "en": "Second Siege of Vienna",
+   "lon": 16.37,
+   "lat": 48.21
+  },
+  {
+   "yil": 1699,
+   "tr": "Karlofça Antlaşması",
+   "en": "Treaty of Karlowitz",
+   "lon": 19.9,
+   "lat": 45.2
+  },
+  {
+   "yil": 1718,
+   "tr": "Pasarofça Antlaşması",
+   "en": "Treaty of Passarowitz",
+   "lon": 21.2,
+   "lat": 44.6
+  },
+  {
+   "yil": 1774,
+   "tr": "Küçük Kaynarca Antlaşması",
+   "en": "Treaty of Küçük Kaynarca",
+   "lon": 27.6,
+   "lat": 44.0
+  },
+  {
+   "yil": 1830,
+   "tr": "Cezayir'in Kaybı",
+   "en": "Loss of Algiers",
+   "lon": 3.06,
+   "lat": 36.75
+  },
+  {
+   "yil": 1839,
+   "tr": "Tanzimat Fermanı",
+   "en": "Tanzimat Edict",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1876,
+   "tr": "I. Meşrutiyet",
+   "en": "First Constitutional Era",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1878,
+   "tr": "Berlin Antlaşması",
+   "en": "Treaty of Berlin",
+   "lon": 13.4,
+   "lat": 52.0
+  },
+  {
+   "yil": 1912,
+   "tr": "Balkan Savaşları",
+   "en": "Balkan Wars",
+   "lon": 22.0,
+   "lat": 42.0
+  },
+  {
+   "yil": 1914,
+   "tr": "I. Dünya Savaşı",
+   "en": "World War I",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1918,
+   "tr": "Mondros Ateşkesi",
+   "en": "Armistice of Mudros",
+   "lon": 25.27,
+   "lat": 39.87
+  },
+  {
+   "yil": 1920,
+   "tr": "Sevr Antlaşması",
+   "en": "Treaty of Sèvres",
+   "lon": 2.2,
+   "lat": 48.82
+  },
+  {
+   "yil": 1922,
+   "tr": "Saltanatın Kaldırılması",
+   "en": "Sultanate abolished",
+   "lon": 28.98,
+   "lat": 41.01
+  }
+ ],
+ "kunye": "Sınırlar yaklaşıktır · Borders approximate · Data: historical-basemaps",
+ "boyut": [
+  1920,
+  1080
+ ]
+}

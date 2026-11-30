@@ -1,0 +1,129 @@
+{
+ "adlar": [
+  "Rome",
+  "Roman Republic",
+  "Roman Empire",
+  "Western Roman Empire",
+  "Eastern Roman Empire",
+  "Byzantine Empire",
+  "Rome (Constantinus)",
+  "Rome (Maximian)",
+  "Rome (Galerius)",
+  "Rome (Diocletianus)"
+ ],
+ "vasallar": false,
+ "renk": [
+  150,
+  40,
+  120
+ ],
+ "vasal_renk": [
+  100,
+  50,
+  90
+ ],
+ "yil_bas": -509,
+ "yil_son": 1453,
+ "yillar": [
+  -500,
+  -400,
+  -323,
+  -300,
+  -200,
+  -100,
+  -1,
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1279,
+  1300,
+  1400
+ ],
+ "baslangic": [
+  {
+   "yil_bas": -509,
+   "yil_son": -501,
+   "lon": 12.5,
+   "lat": 41.9,
+   "yaricap": 0.8,
+   "yaricap_son": 1.2
+  }
+ ],
+ "kunye": "Sınırlar yaklaşıktır · Borders approximate · Data: historical-basemaps (aourednik)",
+ "baslik_tr": "Roma İmparatorluğu",
+ "baslik_en": "Roman Empire · Every Year",
+ "bolge": [
+  -12,
+  48,
+  22,
+  56
+ ],
+ "sure_sn": 58,
+ "olaylar": [
+  {
+   "yil": -509,
+   "tr": "Roma Cumhuriyeti kuruluyor",
+   "en": "Roman Republic founded",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": -146,
+   "tr": "Kartaca'nın yıkılışı",
+   "en": "Destruction of Carthage",
+   "lon": 10.32,
+   "lat": 36.85
+  },
+  {
+   "yil": -27,
+   "tr": "Augustus · İmparatorluk dönemi",
+   "en": "Augustus · the Empire begins",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 117,
+   "tr": "En geniş sınırlar (Trajan)",
+   "en": "Greatest extent under Trajan",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 395,
+   "tr": "İmparatorluk ikiye ayrılıyor",
+   "en": "The Empire splits in two",
+   "lon": 20.0,
+   "lat": 42.0
+  },
+  {
+   "yil": 476,
+   "tr": "Batı Roma'nın yıkılışı",
+   "en": "Fall of the Western Roman Empire",
+   "lon": 12.5,
+   "lat": 41.9
+  },
+  {
+   "yil": 1071,
+   "tr": "Malazgirt Meydan Muharebesi",
+   "en": "Battle of Manzikert",
+   "lon": 42.5,
+   "lat": 39.14
+  },
+  {
+   "yil": 1453,
+   "tr": "İstanbul'un Fethi · Bizans'ın sonu",
+   "en": "Fall of Constantinople",
+   "lon": 28.98,
+   "lat": 41.01
+  }
+ ]
+}

@@ -18,9 +18,9 @@ TR = dt.timezone(dt.timedelta(hours=3))
 bugun = dt.datetime.now(TR).date()
 gun = lambda n: (bugun - dt.timedelta(days=n)).isoformat()
 YETKI = {"dukkantv": "Yayın", "dramabite": "Yayın", "kasakurgu": "Yayın", "ilturnuva": "Yayın", "gizlitarih": "Yayın"}
-SIRA = ["ilturnuva", "kasakurgu", "dramabite", "dukkantv", "gizlitarih"]
+SIRA = ["ilturnuva", "kasakurgu", "dramabite", "dukkantv", "gizlitarih", "historymaps", "ringout"]
 AD = {"dukkantv": "Dükkan TV", "dramabite": "Drama Bite", "kasakurgu": "Kasa Kurgu",
-      "ilturnuva": "81 İl", "gizlitarih": "Gizli Tarih"}
+      "ilturnuva": "81 İl", "gizlitarih": "Gizli Tarih", "historymaps": "History Maps", "ringout": "Ring Out Race"}
 
 
 def onceki_rapor():
@@ -367,9 +367,9 @@ def yayin_durumu(simdi=None):
 # ─────────────────────── KISA SABAH RAPORU ───────────────────────
 # 29 Kasım 2026, Levent: platform platform; her kanalın dünkü / bugünkü takipçisi ve yüzde değişim,
 # altında kısa analiz + öneri. Başka bölüm yok; yalnız önemli uyarılar ve onay bekleyenler eklenir.
-RAPOR_SIRA = ["dukkantv", "gizlitarih", "dramabite", "kasakurgu", "ilturnuva"]
+RAPOR_SIRA = ["dukkantv", "gizlitarih", "dramabite", "kasakurgu", "ilturnuva", "historymaps", "ringout"]
 KISA_AD = {"dukkantv": "Dükkan TV", "gizlitarih": "Gizli Tarih", "dramabite": "Drama Bite",
-           "kasakurgu": "Kasa Kurgu", "ilturnuva": "81 İl"}
+           "kasakurgu": "Kasa Kurgu", "ilturnuva": "81 İl", "historymaps": "History Maps", "ringout": "Ring Out Race"}
 
 
 def _degisim(bugun_, dun_):
