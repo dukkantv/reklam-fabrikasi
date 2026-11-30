@@ -5,7 +5,7 @@ name: Günün Haberi
 on:
   push:
     branches: [main]
-    paths: ["haber/bugun.json"]
+    paths: ["haber/bugun.json", "haber/bugun.json.enc"]
   workflow_dispatch:
 
 permissions:

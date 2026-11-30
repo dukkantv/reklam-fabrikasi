@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["elektrik/metin.json"]
+    paths: ["elektrik/metin.json", "elektrik/metin.json.enc"]
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)

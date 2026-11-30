@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - kasa/tekrar.json
+      - kasa/tekrar.json.enc
   workflow_dispatch:
     inputs:
       gun:
