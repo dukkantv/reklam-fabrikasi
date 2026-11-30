@@ -1,4 +1,4 @@
-"""Gizli Tarih | History Maps ve Marble Nations için logo (1080x1080) ve banner (2560x1440) üretir.
+"""Gizli Tarih | History Maps ve Ring Out Race için logo (1080x1080) ve banner (2560x1440) üretir.
 Banner'da her cihazda görünen güvenli alan ortadaki 1546x423 kutu; yazılar oraya sığar."""
 import os
 import sys
@@ -74,7 +74,7 @@ def gt_banner():
     im.save(os.path.join(CIKTI, "gizli_tarih_history_maps_banner.png"))
 
 
-# ---------------- Marble Nations ----------------
+# ---------------- Ring Out Race (global ülke yarışı) ----------------
 def mn_logo():
     S = 1080
     im = Image.new("RGB", (S, S), (14, 16, 40))
@@ -88,13 +88,13 @@ def mn_logo():
         top = yaris.bayrak(kod, r)
         im.paste(top, (x - r, y - r), top)
     d = ImageDraw.Draw(im)
-    ortala(d, 690, "MARBLE", f(INTER.format("Black"), 132), (255, 208, 70), genislik=S, kenar=8)
-    ortala(d, 840, "NATIONS", f(INTER.format("Black"), 72), (255, 255, 255), genislik=S, kenar=6)
+    ortala(d, 690, "RING OUT", f(INTER.format("Black"), 118), (255, 208, 70), genislik=S, kenar=8)
+    ortala(d, 835, "RACE", f(INTER.format("Black"), 80), (255, 255, 255), genislik=S, kenar=6)
     yuv = Image.new("L", (S, S), 0)
     ImageDraw.Draw(yuv).ellipse([0, 0, S, S], fill=255)
     son = Image.new("RGB", (S, S), (14, 16, 40))
     son.paste(im, (0, 0), yuv)
-    son.save(os.path.join(CIKTI, "marble_nations_logo.png"))
+    son.save(os.path.join(CIKTI, "ring_out_race_logo.png"))
 
 
 def mn_banner():
@@ -117,10 +117,10 @@ def mn_banner():
     d = ImageDraw.Draw(im, "RGBA")
     gx0, gy0, gx1, gy1 = (BW - 1546) // 2, (BH - 423) // 2, (BW + 1546) // 2, (BH + 423) // 2
     d.rounded_rectangle([gx0 - 30, gy0 - 10, gx1 + 30, gy1 + 10], 34, fill=(8, 10, 26, 230), outline=(255, 208, 70, 255), width=6)
-    ortala(d, gy0 + 15, "MARBLE NATIONS", f(INTER.format("Black"), 160), (255, 208, 70), genislik=BW, kenar=8)
-    ortala(d, gy0 + 225, "Countries race. Only 1 wins.", f(INTER.format("Bold"), 70), (255, 255, 255), genislik=BW)
+    ortala(d, gy0 + 15, "RING OUT RACE", f(INTER.format("Black"), 165), (255, 208, 70), genislik=BW, kenar=8)
+    ortala(d, gy0 + 225, "Escape the ring = OUT. Last country wins.", f(INTER.format("Bold"), 62), (255, 255, 255), genislik=BW)
     ortala(d, gy0 + 345, "New race every day", f(INTER.format("Bold"), 48), (190, 200, 240), genislik=BW)
-    im.save(os.path.join(CIKTI, "marble_nations_banner.png"))
+    im.save(os.path.join(CIKTI, "ring_out_race_banner.png"))
 
 
 def kontrol(yol):
@@ -134,6 +134,6 @@ def kontrol(yol):
 
 if __name__ == "__main__":
     gt_logo(); gt_banner(); mn_logo(); mn_banner()
-    for ad in ("gizli_tarih_history_maps_banner.png", "marble_nations_banner.png"):
+    for ad in ("gizli_tarih_history_maps_banner.png", "ring_out_race_banner.png"):
         kontrol(os.path.join(CIKTI, ad))
     print("hazır:", CIKTI)

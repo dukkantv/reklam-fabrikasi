@@ -1,4 +1,4 @@
-"""Marble Nations — sessiz, global ülke eleme yarışı (anlatım yok, dil gerektirmez).
+"""Ring Out Race — sessiz, global ülke eleme yarışı (anlatım yok, dil gerektirmez).
 İller Savaşı'nın fizik motoru (arena/motor.py) ile aynı mantık; toplarda ülke bayrakları var.
 Bayraklar: lipis/flag-icons (MIT; bayraklar kamu malı). Ses ve müzik kodla üretilir (telif yok).
 
