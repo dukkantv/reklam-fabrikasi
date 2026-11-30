@@ -1,0 +1,29 @@
+name: Eski Dalları Temizle (tek seferlik)
+
+# 30 Kas 2026 (Levent onayladı): eski şifresiz geçmişe bağlı deneme dallarını siler,
+# sürüm etiketlerini (kuyruk, arsiv, deneme) yeni geçmişe taşır. Sürümlerdeki dosyalar yerinde kalır.
+on:
+  push:
+    branches: [main]
+    paths: [eski_dal_temizle.tetik]
+
+permissions:
+  contents: write
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Dalları sil, etiketleri taşı
+        run: |
+          for b in akil-var-mi-ses gecici-kungfu gorsel-deneme; do
+            git push origin --delete "$b" && echo "silindi: $b" || echo "yok/silinemedi: $b"
+          done
+          for t in kuyruk arsiv deneme; do
+            git push -f origin "HEAD:refs/tags/$t" && echo "taşındı: $t"
+          done
+          git rm -q eski_dal_temizle.tetik .github/workflows/eski-dal-temizle.yml 2>/dev/null || true
+          git ls-remote origin | grep -v refs/pull
