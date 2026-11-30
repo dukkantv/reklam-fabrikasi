@@ -14,6 +14,7 @@ Anahtar: KASA_SIFRE ortam değişkeni (GitHub gizli değişkeni KASA_SIFRE; Clau
 import fnmatch
 import hashlib
 import hmac
+import json
 import os
 import re
 import secrets
@@ -108,7 +109,7 @@ def coz_bayt(veri, key_hex=None):
 def ac():
     """*.enc → düz dosya. Açılan yolları işaret dosyasına yazar (kapat silinenleri buradan bilir)."""
     key = _key_hex()
-    acilan = []
+    acilan = {}
     for enc in _enc_dosyalar():
         duz = enc[:-4]
         veri = coz_bayt(open(os.path.join(KOK, enc), "rb").read(), key)
@@ -116,11 +117,21 @@ def ac():
         os.makedirs(os.path.dirname(hedef) or KOK, exist_ok=True)
         with open(hedef, "wb") as f:
             f.write(veri)
-        acilan.append(duz)
+        acilan[duz] = hashlib.sha256(veri).hexdigest()
     os.makedirs(os.path.dirname(ISARET), exist_ok=True)
     with open(ISARET, "w", encoding="utf-8") as f:
-        f.write("\n".join(acilan))
+        json.dump(acilan, f)
     print(f"kasa: {len(acilan)} dosya açıldı")
+
+
+def _isaret():
+    """ac'ın kaydı: {yol: açıldığı andaki içeriğin sha256'sı}."""
+    if not os.path.exists(ISARET):
+        return {}
+    try:
+        return json.load(open(ISARET, encoding="utf-8"))
+    except ValueError:   # eski biçim (satır satır yol)
+        return {y: None for y in open(ISARET, encoding="utf-8").read().split("\n") if y}
 
 
 def kapat(gocur=False):
@@ -129,18 +140,23 @@ def kapat(gocur=False):
     key = _key_hex()
     yazilan = 0
     duzler = set(_duz_dosyalar())
+    isaret = _isaret()
     for duz in duzler:
         veri = open(os.path.join(KOK, duz), "rb").read()
         enc_yol = os.path.join(KOK, duz + ".enc")
+        # 30 Kas 2026: açıldığından beri değişmeyen dosyaya dokunma. Böylece eski bir düz kopya (ör. git pull
+        # sonrası yeniden açılmamış) depodaki daha yeni şifreli hâlin üstüne yazılamaz.
+        if isaret.get(duz) and isaret[duz] == hashlib.sha256(veri).hexdigest():
+            continue
         yeni = sifrele_bayt(duz, veri, key)
         if not os.path.exists(enc_yol) or open(enc_yol, "rb").read() != yeni:
             with open(enc_yol, "wb") as f:
                 f.write(yeni)
             yazilan += 1
     silinen = 0
-    if os.path.exists(ISARET):
-        for duz in open(ISARET, encoding="utf-8").read().split("\n"):
-            if duz and duz not in duzler and os.path.exists(os.path.join(KOK, duz + ".enc")):
+    if isaret:
+        for duz in isaret:
+            if duz not in duzler and os.path.exists(os.path.join(KOK, duz + ".enc")):
                 os.remove(os.path.join(KOK, duz + ".enc"))
                 silinen += 1
     if gocur:
