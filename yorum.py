@@ -1,7 +1,7 @@
 """Yorumlara bilgisayarsız cevap (30 Kas 2026, Levent: "bilgisayar kapalı olsa da olsun").
 
 İki adım (ikisi de GitHub'da çalışır, kanal izinleri burada):
-  topla  → YouTube (tüm kanallar) + Instagram'daki cevaplanmamış yorumları rapor/yorum_bekleyen.json'a yazar.
+  topla  → YouTube (tüm kanallar) + Instagram + Facebook sayfalarındaki cevaplanmamış yorumları rapor/yorum_bekleyen.json'a yazar.
   gonder → rapor/yorum_cevap.json'daki cevapları gönderir, sonucu rapor/yorum_gunluk.json'a işler.
 Cevapları buluttaki Claude görevi yazar (bekleyen dosyayı okur, cevap dosyasını yazar → push → gonder).
 
@@ -139,15 +139,54 @@ def ig_topla(islenen):
     return sonuc, hatalar
 
 
+def fb_topla(islenen):
+    """Facebook sayfalarındaki (Reels/video) cevaplanmamış yorumlar. Sayfa anahtarı ig_<kanal> dosyasında."""
+    from ig_ortak import API, ig_hesap
+    sonuc, hatalar = [], []
+    sinir = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=GUN)
+    for k in ig_kanallari():
+        try:
+            h = ig_hesap(k)
+        except Exception:
+            continue
+        if not h or not h.get("sayfa_id"):
+            continue
+        alan = "id,description,created_time,comments.limit(50){id,message,from,created_time,comments{from}}"
+        kod, _, veri = istek(f"{API}/{h['sayfa_id']}/videos?fields={urllib.parse.quote(alan, safe='(),{}.')}"
+                             f"&limit=12&access_token={h['token']}")
+        if kod != 200:
+            hatalar.append(f"Facebook {k}: yorumlar okunamadı ({str(veri)[:160]})")
+            continue
+        adet = 0
+        for v in veri.get("data", []):
+            for c in (v.get("comments") or {}).get("data", []):
+                zaman = dt.datetime.fromisoformat(c["created_time"].replace("+0000", "+00:00"))
+                kimden = (c.get("from") or {}).get("id")
+                if zaman < sinir or c["id"] in islenen or kimden == h["sayfa_id"]:
+                    continue
+                if any((r.get("from") or {}).get("id") == h["sayfa_id"] for r in (c.get("comments") or {}).get("data", [])):
+                    continue
+                sonuc.append({"platform": "facebook", "kanal": k, "kanal_ad": h.get("sayfa", k), "id": c["id"],
+                              "yazar": (c.get("from") or {}).get("name", ""), "metin": c.get("message", "")[:600],
+                              "tarih": c["created_time"], "video_baslik": (v.get("description") or "").split("\n")[0][:120],
+                              "dil": "tr"})
+                adet += 1
+            if adet >= KANAL_BASI:
+                break
+    return sonuc, hatalar
+
+
 def topla():
     g = gunluk()
     y1, h1 = yt_topla(g["islenen"])
     y2, h2 = ig_topla(g["islenen"])
+    y3, h3 = fb_topla(g["islenen"])
+    y2, h2 = y2 + y3, h2 + h3
     veri = {"zaman": dt.datetime.now(dt.timezone.utc).isoformat(), "yorumlar": y1 + y2, "hatalar": h1 + h2,
             "azami_youtube_cevap": AZAMI_YT}
     yaz(BEKLEYEN, veri)
     yaz(GUNLUK, g)
-    print(f"bekleyen: YouTube {len(y1)}, Instagram {len(y2)}; hata: {len(h1 + h2)}")
+    print(f"bekleyen: YouTube {len(y1)}, Instagram+Facebook {len(y2)} (Facebook {len(y3)}); hata: {len(h1 + h2)}")
     for h in h1 + h2:
         print(" -", h)
 
@@ -164,6 +203,14 @@ def ig_cevapla(kanal, yorum_id, metin):
     from ig_ortak import API, ig_hesap
     h = ig_hesap(kanal)
     kod, _, veri = istek(f"{API}/{yorum_id}/replies", veri={"message": metin, "access_token": h["token"]},
+                         method="POST")
+    return kod == 200, (None if kod == 200 else f"{kod} {str(veri)[:200]}")
+
+
+def fb_cevapla(kanal, yorum_id, metin):
+    from ig_ortak import API, ig_hesap
+    h = ig_hesap(kanal)
+    kod, _, veri = istek(f"{API}/{yorum_id}/comments", veri={"message": metin, "access_token": h["token"]},
                          method="POST")
     return kod == 200, (None if kod == 200 else f"{kod} {str(veri)[:200]}")
 
@@ -193,6 +240,8 @@ def gonder():
             ok, hata = yt_cevapla(c["kanal"], yid, metin[:500])
         elif c.get("platform") == "instagram":
             ok, hata = ig_cevapla(c["kanal"], yid, metin[:300])
+        elif c.get("platform") == "facebook":
+            ok, hata = fb_cevapla(c["kanal"], yid, metin[:500])
         else:
             continue
         if ok:
