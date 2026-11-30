@@ -1,0 +1,47 @@
+name: Yorum Cevapları
+
+permissions:
+  contents: write
+
+# 30 Kas 2026: yorumlara bilgisayarsız cevap. Buluttaki Claude görevi "topla"yı başlatır, cevapları yazar,
+# rapor/yorum_cevap.json'u gönderince (push) bu iş cevapları YouTube/Instagram'a gönderir.
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "topla / gonder"
+        required: true
+        default: topla
+        type: choice
+        options: [topla, gonder]
+  push:
+    branches: [main]
+    paths: ["rapor/yorum_cevap.json.enc"]
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
+
+concurrency:
+  group: yorum
+  cancel-in-progress: false
+
+jobs:
+  yorum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - name: Yorumlar
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: python3 yorum.py ${{ github.event_name == 'push' && 'gonder' || inputs.islem }}
+      - name: Kaydet
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add rapor/*.enc
+          git diff --cached --quiet || (git commit -qm "Yorumlar: ${{ github.event_name == 'push' && 'gonderildi' || inputs.islem }}" && (git push || (git pull --rebase origin main && git push)))
