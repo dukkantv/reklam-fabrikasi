@@ -114,3 +114,6 @@ yeni_format/out/
 /sesler/**/*.flac
 /sesler/**/*.wav
 /sesler/**/*.m4a
+
+# Harita/yarış ham verisi (iş sırasında indirilir)
+/harita/veri/
