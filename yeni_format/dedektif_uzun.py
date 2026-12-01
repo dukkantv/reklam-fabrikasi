@@ -174,7 +174,7 @@ class Bolum:
             d.ellipse((xs[i] - 16, y - P2.height / 2 - 12, xs[i] + 16, y - P2.height / 2 + 20), fill=(210, 30, 40, 255))
         if damga:
             for i, (txt, renk, t) in damga.items():
-                stamp(img, xs[i], y + 50, txt, font("black", 64), color=renk, t=t, angle=-10)
+                stamp(img, xs[i], y - 25 * olcek, txt, font("black", 64), color=renk, t=t, angle=-10)  # fotoğrafın üstünde: isim okunur kalsın
 
     def frame(self, t):
         img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -310,7 +310,7 @@ class Bolum:
                     golgeli(img, L, (W / 2 + (i - 1) * 600, 580), alpha=clamp(kk * 2))
             glow_text(img, (W / 2, 860), "Kaç tanesini bildin? Yorumlara yaz.", font("black", 60), YEL,
                       glow=10, strength=1, alpha=ease_out(prog(lt, 3, 0.5)))
-            glow_text(img, (W / 2, 950), "Her hafta yeni bir Dedektif Dosyası · KASA KURGU", font("bold", 42),
+            glow_text(img, (W / 2, 950), "Her Salı ve Perşembe yeni Dedektif Dosyası · KASA KURGU", font("bold", 42),
                       (255, 255, 255), glow=4, strength=0, alpha=ease_out(prog(lt, 4, 0.5)))
         # geçiş (kararma)
         fade = min(prog(lt, 0, 0.3), 1 - prog(lt, dur - 0.25, 0.25))
