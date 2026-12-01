@@ -17,7 +17,27 @@ CREAM = (245, 236, 214)
 YEL = (247, 214, 92)
 HARF = "ABC"
 TARZ = "dedektif"
-MIN = {"dosya": 4.2, "olay": 6.0, "supheli": 6.0, "ipucu": 4.5, "oy": 7.5}
+MIN = {"dosya": 4.2, "olay": 6.0, "supheli": 6.0, "ifade": 9.0, "ipucu": 4.5, "oy": 7.5}
+
+# 1 Ara 2026 (rakip analizi): vakalar zorlaştı. Yeni alanlar (eski vakalarla uyumlu):
+#   "tur": "katil" / "hirsiz" / "suclu"  → başlık ve oy ekranı dürüst olsun (çikolata çalınana "Katil Kim?" denmez)
+#   "ifadeler": ["A'nın ifadesi", "B'nin ifadesi", "C'nin ifadesi"] → "Biri yalan söylüyor" sahnesi
+#   "ipuclari": 2 ya da 3 ipucu (biri yanıltıcı olabilir); cevap hiçbir ipucunda doğrudan söylenmez
+#   "zorluk": "kolay" / "orta" / "zor"
+def _tur(v):
+    t = v.get("tur")
+    if not t:
+        o = (v.get("olay", "") + " " + v.get("baslik", "")).lower()
+        t = "katil" if any(k in o for k in ("öldü", "cinayet", "ölü bulundu", "hayatını kaybet")) else "hirsiz"
+    return t
+
+
+def soru_kelime(v):
+    return {"katil": "KATİL KİM?", "hirsiz": "HIRSIZ KİM?"}.get(_tur(v), "SUÇLU KİM?")
+
+
+def soru_baslik(v):
+    return {"katil": "Katil Kim?", "hirsiz": "Hırsız Kim?"}.get(_tur(v), "Suçlu Kim?")
 
 rng = np.random.default_rng(11)
 
@@ -98,7 +118,10 @@ def top_text(img, txt, lt, dur, y=200, size=64, col=(255, 255, 255)):
 class Dosya:
     def __init__(self, v, no, onceki, sesler, metinler):
         self.v, self.no, self.onceki = v, no, onceki
-        self.tipler = ["dosya", "olay", "supheli", "ipucu", "ipucu", "oy"]
+        self.ipucu_n = min(3, len(v["ipuclari"]))
+        self.tipler = (["dosya", "olay", "supheli"] + (["ifade"] if v.get("ifadeler") else [])
+                       + ["ipucu"] * self.ipucu_n + ["oy"])
+        self.ilk_ipucu = self.tipler.index("ipucu")
         self.bas, self.sure, t = [], [], 0.0
         for tip, s in zip(self.tipler, sesler):
             d = max(MIN[tip], len(s) / SR + 0.8)
@@ -106,7 +129,7 @@ class Dosya:
         self.DUR = t
         self.sup = v["supheliler"]
         self.pol = [self.polaroid(HARF[i], s["ad"], s["rol"]) for i, s in enumerate(self.sup)]
-        self.clue = [self.clue_card(c, i + 1) for i, c in enumerate(v["ipuclari"][:2])]
+        self.clue = [self.clue_card(c, i + 1) for i, c in enumerate(v["ipuclari"][:3])]
         self.folder_base = None
 
     # ----- parçalar -----
@@ -130,7 +153,7 @@ class Dosya:
             part = ln[:max(0, n)]; n -= len(ln)
             d.text((410, 460 + (i - (len(lines) - 1) / 2) * (f.size + 10)), part, font=f, fill=TYPE + (255,), anchor="mm")
         d.line((150, 820, 670, 820), fill=(150, 116, 66, 255), width=3)
-        d.text((410, 860), "Delil: 3 şüpheli · 2 ipucu", font=font("mono", 34), fill=(110, 80, 40, 255), anchor="mm")
+        d.text((410, 860), f"Delil: 3 şüpheli · {self.ipucu_n} ipucu", font=font("mono", 34), fill=(110, 80, 40, 255), anchor="mm")
         return L
 
     def polaroid(self, letter, name, role, w=300):
@@ -241,6 +264,31 @@ class Dosya:
         self.board(img, lt, adim)
         top_text(img, "ŞÜPHELİLER", lt, dur, y=230, size=80, col=YEL)
 
+    def s_ifade(self, img, lt, dur):
+        """Şüphelilerin ifadeleri: biri yalan söylüyor. Kartlar sırayla gelir, okunacak kadar ekranda kalır."""
+        self.board(img, 99)
+        img.alpha_composite(Image.new("RGBA", img.size, (0, 0, 0, 175)))
+        top_text(img, "İFADELER", lt, dur, y=230, size=80, col=YEL)
+        top_text(img, "Biri yalan söylüyor", lt, dur, y=320, size=52)
+        adim = max(1.0, (dur - 1.0) / 3)
+        y = 440
+        for i, txt in enumerate(self.v["ifadeler"][:3]):
+            k = back_out(prog(lt, 0.3 + i * adim, 0.35))
+            f = font("bold", 44)
+            lines = wrap(f"“{txt}”", f, 760)[:4]
+            h = 120 + len(lines) * (f.size + 12)
+            if k > 0:
+                L = Image.new("RGBA", (940, h), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+                d.rounded_rectangle((0, 0, 940, h), radius=24, fill=CREAM + (250,), outline=(150, 116, 66, 255), width=4)
+                d.ellipse((24, 24, 104, 104), fill=INK + (255,))
+                d.text((64, 64), HARF[i], font=font("black", 48), fill=(255, 255, 255, 255), anchor="mm")
+                sp = self.sup[i]
+                d.text((130, 46), f"{tr_upper(sp['ad'])} · {sp['rol']}", font=font("black", 40), fill=INK + (255,), anchor="lm")
+                for j, ln in enumerate(lines):
+                    d.text((130, 104 + j * (f.size + 12)), ln, font=f, fill=TYPE + (255,), anchor="lm")
+                shadowed(img, L, (540, y + h // 2), alpha=clamp(k))
+            y += h + 36
+
     def s_ipucu(self, img, lt, dur, i):
         self.board(img, 99)
         k = back_out(prog(lt, 0.25, 0.45))
@@ -256,7 +304,7 @@ class Dosya:
         self.board(img, 99)
         img.alpha_composite(Image.new("RGBA", img.size, (0, 0, 0, 180)))
         a = ease_out(prog(lt, 0.1, 0.5))
-        glow_text(img, (540, 430), "KATİL KİM?",
+        glow_text(img, (540, 430), soru_kelime(self.v),
                   font("black", 130), (255, 255, 255), glow=14, strength=1, alpha=a)
         for i, s in enumerate(self.sup):
             k = back_out(prog(lt, 0.5 + i * 0.25, 0.4))
@@ -303,12 +351,12 @@ class Dosya:
                 continue
             lt = t - a
             if tip == "ipucu":
-                self.s_ipucu(img, lt, dur, i - 3)
+                self.s_ipucu(img, lt, dur, i - self.ilk_ipucu)
             else:
                 getattr(self, "s_" + tip)(img, lt, dur)
             son = i == len(self.tipler) - 1
             fade = prog(lt, 0, 0.25) if son else min(prog(lt, 0, 0.25), 1 - prog(lt, dur - 0.2, 0.2))
-            if tip == "ipucu" and i == 4:   # iki ipucu arası pano sabit kalsın
+            if tip == "ipucu" and i > self.ilk_ipucu:   # ipuçları arası pano sabit kalsın
                 fade = 1.0 if lt > 0.01 else fade
             if fade < 1:
                 img.alpha_composite(Image.new("RGBA", img.size, (0, 0, 0, int(255 * (1 - fade)))))
@@ -338,6 +386,10 @@ class Dosya:
                     m.add(sfx_shutter(), a + 0.4 + k * adim, 0.8)
             elif tip == "ipucu":
                 m.add(sfx_pop(500, 0.2), a + 0.25, 0.9)
+            elif tip == "ifade":
+                adim = max(1.0, (dur - 1.0) / 3)
+                for k in range(3):
+                    m.add(sfx_shutter(), a + 0.3 + k * adim, 0.5)
             elif tip == "oy":
                 m.add(sfx_thud(), a + 0.1, 0.6)
                 for k in range(5):
@@ -350,12 +402,14 @@ def metinler_yap(v, no, onceki):
     sup = v["supheliler"]
     oy = "Sence kim yaptı? Harfini yorumlara yaz."
     oy += f" Dünkü vakada cevap {onceki} çıktı." if onceki else " Cevabı yarın açıklıyorum."
-    return [f"Dosya {no}. {v['baslik']}. Üç şüpheli var. Biri yalan söylüyor.",
-            v["olay"],
-            "Şüpheliler. " + " ".join(f"{HARF[i]}, {s['ad']}, {s['rol']}." for i, s in enumerate(sup)),
-            "Birinci ipucu. " + v["ipuclari"][0],
-            "İkinci ipucu. " + v["ipuclari"][1],
-            oy]
+    out = [f"Dosya {no}. {v['baslik']}. Üç şüpheli var. Biri yalan söylüyor.",
+           v["olay"],
+           "Şüpheliler. " + " ".join(f"{HARF[i]}, {s['ad']}, {s['rol']}." for i, s in enumerate(sup))]
+    if v.get("ifadeler"):
+        out.append("İfadeler. " + " ".join(f"{sup[i]['ad']}: {t}" for i, t in enumerate(v["ifadeler"][:3])))
+    sira = ["Birinci", "İkinci", "Üçüncü"]
+    out += [f"{sira[i]} ipucu. " + c for i, c in enumerate(v["ipuclari"][:3])]
+    return out + [oy]
 
 
 def hazirla(idx=None):
@@ -387,10 +441,10 @@ def main():
     print("Video hazır:", round(D.DUR, 1), "sn")
     tg_video(hedef, f"🕵️ Kasa Kurgu · Dosya #{no:02d}: {v['baslik']}\n\nYarınki videoda söyleyeceğin cevap:\n{v['cozum']}")
     json.dump({"video": hedef,
-               "baslik": f"{v['baslik']}: Katil Kim? Sadece %1 Çözer! 🕵️ #shorts"[:100],
+               "baslik": f"{v['baslik']}: {soru_baslik(v)} Sadece %1 Çözer! 🕵️ #shorts"[:100],
                "aciklama": (f"Dosya #{no:02d}: {v['baslik']}\n\nİpuçlarını izle, şüphelini seç ve yorumlara A, B ya da C yaz! "
                             "Cevap bir sonraki dosyada açıklanacak. 🕵️\n\n#katilkim #dedektif #gizem #vaka #shorts"),
-               "etiketler": "katil kim,dedektif,gizem,vaka,bilmece,kurgusal hikaye"},
+               "etiketler": "katil kim,hırsız kim,dedektif,gizem,vaka,bilmece,zeka sorusu,kurgusal hikaye"},
               open(os.path.join(DED, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if not secili.isdigit():
         durum["v2_index"] = idx + 1

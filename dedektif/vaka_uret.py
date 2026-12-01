@@ -18,7 +18,7 @@ KLASOR = os.path.dirname(os.path.abspath(__file__))
 VAKALAR = os.path.join(KLASOR, "vakalar_v2.json")
 DURUM = os.path.join(KLASOR, "state.json")
 ANAHTAR = "".join(os.environ.get("GEMINI_API_KEY", "").split())
-ESIK = int(os.environ.get("STOK_ESIGI", "14"))  # erken başla: günlük az ama sürekli ekler      # kalan vaka bundan azsa yenisi yazılır
+ESIK = int(os.environ.get("STOK_ESIGI", "0"))   # 1 Ara 2026: kapalı; zor vakaları sabah görevi (Claude) yazar  # erken başla: günlük az ama sürekli ekler      # kalan vaka bundan azsa yenisi yazılır
 ADET = int(os.environ.get("YENI_VAKA", "6"))      # bir seferde kaç vaka yazılsın
 MODELLER = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]
 
