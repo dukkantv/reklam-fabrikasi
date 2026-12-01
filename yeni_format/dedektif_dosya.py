@@ -443,7 +443,7 @@ def main():
     json.dump({"video": hedef,
                "baslik": f"{v['baslik']}: {soru_baslik(v)} Sadece %1 Çözer! 🕵️ #shorts"[:100],
                "aciklama": (f"Dosya #{no:02d}: {v['baslik']}\n\nİpuçlarını izle, şüphelini seç ve yorumlara A, B ya da C yaz! "
-                            "Cevap bir sonraki dosyada açıklanacak. 🕵️\n\n#katilkim #dedektif #gizem #vaka #shorts"),
+                            "Cevap bir sonraki dosyada açıklanacak. 🕵️\n\n📂 Zorluğu artan 3 vakalık uzun bölümler: her Salı ve Perşembe \"Dedektif Dosyası\" kanalda.\n\n#katilkim #dedektif #gizem #vaka #shorts"),
                "etiketler": "katil kim,hırsız kim,dedektif,gizem,vaka,bilmece,zeka sorusu,kurgusal hikaye"},
               open(os.path.join(DED, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if not secili.isdigit():

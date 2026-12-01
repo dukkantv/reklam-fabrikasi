@@ -1,0 +1,88 @@
+name: Kasa Kurgu - Dedektif Dosyası (uzun)
+
+# 1 Ara 2026 (Levent onayladı): haftada 2 uzun "Dedektif Dosyası" (Salı + Perşembe, 20:43 yayın).
+# Bir bölümde zorluğu artan 3 kurgusal vaka; yatay 16:9, ~9–11 dk. Bölümleri sabah görevi yazar (dedektif/uzun_dosyalar.json).
+on:
+  schedule:
+    - cron: "43 5 * * 2,4"   # Salı ve Perşembe 08:43 TR
+  workflow_dispatch:
+    inputs:
+      bolum_no:
+        description: "Bölüm numarası (boş = sıradaki)"
+        default: ""
+      yayin:
+        description: "Sabit yayın zamanı (boş = bugün 20:43), ör. 2026-12-02T20:43:00+03:00"
+        default: ""
+      deneme:
+        description: "Deneme: sadece Telegram'a gönder, yayın kuyruğuna ekleme"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dedektif-uzun
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      BOLUM_NO: ${{ inputs.bolum_no }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu >/dev/null
+          pip install -q requests pillow numpy edge-tts
+      - name: Klon ses (Levent'in ücretsiz sesi)
+        continue-on-error: true
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Bölümü üret
+        working-directory: yeni_format
+        run: python dedektif_uzun.py
+      - name: Yayın kuyruğuna ekle
+        if: ${{ !inputs.deneme }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          KAPAK_SEO: "0"
+        run: |
+          export SABIT_YAYIN="${{ inputs.yayin }}"
+          [ -z "$SABIT_YAYIN" ] && export SABIT_YAYIN="$(TZ=Europe/Istanbul date +%Y-%m-%d)T20:43:00+03:00"
+          python3 - <<'PY'
+          import json, subprocess
+          y = json.load(open("dedektif/uzun_yayin.json", encoding="utf-8"))
+          if y["sure_dk"] < 8:
+              raise SystemExit(f"Video {y['sure_dk']} dk — 8 dakikanın altında, yayınlanmadı")
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "kasakurgu", y["video"], y["baslik"], y["aciklama"],
+                          ",".join(y["etiketler"]), "", y["kapak"], "24"], check=True)
+          PY
+      - name: Kaydet
+        if: success() && !inputs.deneme && inputs.bolum_no == ''
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add -A kuyruk dedektif
+          git diff --cached --quiet || (git commit -qm "Dedektif Dosyası kuyruğa" && (git push || (git pull --rebase -X theirs -q origin main && git push)))
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" \
+            --data-urlencode text="⚠️ Dedektif Dosyası (uzun) üretilemedi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null
