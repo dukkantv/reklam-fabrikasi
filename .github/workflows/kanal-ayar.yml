@@ -8,7 +8,7 @@ on:
         description: "denetle ya da guncelle"
         type: choice
         default: denetle
-        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla]
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla]
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)

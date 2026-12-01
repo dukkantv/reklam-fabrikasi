@@ -308,6 +308,25 @@ def turnuva_profil():
         print("facebook", alan, "tamam" if kod == 200 else f"HATA {kod} {str(v)[:200]}")
 
 
+def kasa_profil():
+    """Kasa Kurgu dedektif teması (1 Ara 2026): YouTube banner, Facebook kapak + profil fotoğrafı."""
+    global KANALLAR, FB_WEB
+    import subprocess
+    from ig_ortak import API, ig_hesap
+    eski_k, eski_f = KANALLAR, FB_WEB
+    KANALLAR, FB_WEB = ["kasakurgu"], {"kasakurgu": eski_f["kasakurgu"]}
+    try:
+        banner(); facebook()
+    finally:
+        KANALLAR, FB_WEB = eski_k, eski_f
+    h = ig_hesap("kasakurgu")
+    pid, tok = h.get("sayfa_id") or h.get("page_id"), h["token"]
+    yol = os.path.join(KOK, "bannerlar", "kasakurgu-profil.png")
+    r = subprocess.run(["curl", "-sS", "-F", f"source=@{yol}", "-F", f"access_token={tok}", f"{API}/{pid}/picture"],
+                       capture_output=True, text=True)
+    print("facebook profil fotoğrafı:", r.stdout[:200] or r.stderr[:200])
+
+
 def fikstur_paylas():
     """81 İl fikstür görselini (spoilersiz) Facebook sayfasına ve Instagram'a fotoğraf olarak paylaşır."""
     import subprocess, time, datetime as dt
@@ -393,5 +412,5 @@ def eksikleri_tamamla():
 
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
-     "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
+     "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla}[sys.argv[1]]()
