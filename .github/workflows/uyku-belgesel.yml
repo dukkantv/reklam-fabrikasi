@@ -27,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       bolumler: ${{ steps.p.outputs.bolumler }}
+      zaten: ${{ steps.p.outputs.zaten }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
@@ -42,7 +43,7 @@ jobs:
           path: plan.enc
           retention-days: 2
       - name: Plan yoksa haber ver
-        if: steps.p.outputs.bolumler == '[]'
+        if: steps.p.outputs.bolumler == '[]' && steps.p.outputs.zaten != '1'
         run: |
           curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
             --data-urlencode text="🌙 Bu hafta uyku belgeseli için yeterli yeni Gizli Tarih senaryosu yok; atlandı. (Claude yeni belgeseller ekledikçe sonraki hafta yapılır.)" >/dev/null

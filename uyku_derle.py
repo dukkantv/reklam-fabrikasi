@@ -70,8 +70,28 @@ def adaylar():
     return out
 
 
+def _bu_hafta_var():
+    """Yayın kuyruğunda henüz yayınlanmamış bir uyku belgeseli varsa True (çift video olmasın)."""
+    import glob
+    simdi = dt.datetime.now(dt.timezone.utc)
+    for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")):
+        try:
+            k = json.load(open(f, encoding="utf-8"))
+            if "Uyku İçin" in k.get("baslik", "") and k.get("durum") != "iptal" and \
+                    dt.datetime.fromisoformat(k.get("yayin") or k.get("sabit_yayin") or "2000-01-01T00:00:00+00:00") > simdi:
+                return k["baslik"]
+        except Exception:
+            continue
+    return None
+
+
 def plan():
     os.makedirs(CIKTI, exist_ok=True)
+    var = _bu_hafta_var()
+    if var and os.environ.get("ZORLA") != "1":
+        print("Bu hafta için uyku belgeseli zaten kuyrukta:", var, "— atlandı")
+        open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\nzaten=1\n")
+        return
     hepsi = adaylar()
     gruplar = {}
     for a in hepsi:
