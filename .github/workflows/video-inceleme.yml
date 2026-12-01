@@ -1,0 +1,58 @@
+name: Video İnceleme (Claude)
+
+# Başka bir çalışmanın şifreli video artifact'ini açar; süre/ses ölçer, 20 sn'de bir kareden temas sayfası yapar
+# ve 'inceleme' dalına koyar (Claude buradan okur, sonra dalı siler).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Videonun üretildiği çalışma numarası"
+      artifact:
+        description: "Artifact adı"
+        default: "dedektif-deneme"
+      dosya:
+        description: "Artifact içindeki şifreli dosya"
+        default: "deneme.enc"
+      aralik:
+        description: "Kaç saniyede bir kare"
+        default: "20"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  incele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: indir
+      - name: Aç ve ölç
+        run: |
+          cp "indir/${{ inputs.dosya }}" video.mp4
+          python3 -c "import kasa; kasa.dosya_coz('video.mp4')"
+          mkdir -p cikis
+          { echo "SURE $(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4)";
+            ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate -of csv=p=0 video.mp4;
+            ffmpeg -i video.mp4 -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume";
+            echo "SESSIZ:"; ffmpeg -i video.mp4 -af silencedetect=n=-45dB:d=3 -vn -f null - 2>&1 | grep -E "silence_(start|end)" | head -30;
+          } > cikis/olcum.txt
+          cat cikis/olcum.txt
+          ffmpeg -loglevel error -i video.mp4 -vf "fps=1/${{ inputs.aralik }},scale=640:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=8:y=8:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6" kare_%03d.jpg
+          n=$(ls kare_*.jpg | wc -l); s=0; i=1
+          while [ $s -lt $n ]; do montage $(ls kare_*.jpg | sed -n "$((s+1)),$((s+12))p") -tile 3x4 -geometry +4+4 -background black cikis/sayfa_$i.jpg; s=$((s+12)); i=$((i+1)); done
+      - name: İnceleme dalına koy
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git checkout --orphan inceleme && git rm -rfq --cached . >/dev/null
+          git add -f cikis && git commit -qm "İnceleme ${{ inputs.run_id }}" && git push -f origin inceleme
