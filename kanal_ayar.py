@@ -327,6 +327,24 @@ def kasa_profil():
     print("facebook profil fotoğrafı:", r.stdout[:200] or r.stderr[:200])
 
 
+def kasa_foto_link():
+    """Kasa Kurgu görsellerini sayfaya YAYINLANMAMIŞ foto olarak yükler, fbcdn adreslerini yazar (tarayıcıdan kapak/profil seçmek için)."""
+    import subprocess
+    from ig_ortak import API, ig_hesap
+    h = ig_hesap("kasakurgu")
+    pid, tok = h.get("sayfa_id") or h.get("page_id"), h["token"]
+    for ad in ("fb_kasakurgu.jpg", "kasakurgu-profil.png"):
+        yol = os.path.join(KOK, "bannerlar", ad)
+        r = subprocess.run(["curl", "-sS", "-F", f"source=@{yol}", "-F", "published=false",
+                            "-F", f"access_token={tok}", f"{API}/{pid}/photos"], capture_output=True, text=True)
+        foto = json.loads(r.stdout or "{}").get("id")
+        if not foto:
+            print(ad, "yüklenemedi", r.stdout[:200]); continue
+        _, _, d = istek(f"{API}/{foto}?fields=images&access_token={tok}")
+        url = max(d["images"], key=lambda i: i["width"])["source"]
+        print("FOTO", ad, foto, url)
+
+
 def fikstur_paylas():
     """81 İl fikstür görselini (spoilersiz) Facebook sayfasına ve Instagram'a fotoğraf olarak paylaşır."""
     import subprocess, time, datetime as dt
@@ -412,5 +430,5 @@ def eksikleri_tamamla():
 
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
-     "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
+     "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla}[sys.argv[1]]()
