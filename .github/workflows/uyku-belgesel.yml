@@ -53,12 +53,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
-      fail-fast: true
+      fail-fast: false   # bir bölüm düşerse diğerleri bitsin, çizimleri önbelleğe kalsın
       max-parallel: 6
       matrix:
         no: ${{ fromJSON(needs.plan.outputs.bolumler) }}
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Cloudflare çizim anahtarı bundan türetilir (uyku bölümleri Telegram'a tek tek gitmez)
+      CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
       BELGESEL_UYKU: "1"
       BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
       KLON_TARZ: belgesel
@@ -82,8 +84,10 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: cikti/onbellek
-          key: belgesel-cizim-uyku-${{ github.run_id }}-${{ matrix.no }}
-          restore-keys: belgesel-cizim-
+          key: belgesel-cizim-uyku-${{ matrix.no }}-${{ github.run_id }}
+          restore-keys: |
+            belgesel-cizim-uyku-${{ matrix.no }}-
+            belgesel-cizim-
       - uses: actions/download-artifact@v4
         with:
           name: uyku-plan
