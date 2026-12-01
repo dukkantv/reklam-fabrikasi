@@ -63,7 +63,8 @@ jobs:
       TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Cloudflare çizim anahtarı bundan türetilir (uyku bölümleri Telegram'a tek tek gitmez)
       CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
       BELGESEL_UYKU: "1"
-      CIZIM_SIRA: "horde,cf,yerel"     # 1 Ara 2026: önce AI Horde (ücretsiz), Cloudflare kotası günlük işlere kalsın
+      CIZIM_SIRA: "cf,horde,yerel"     # 1 Ara 2026: AI Horde kayıtlı hesapla bile resim başı 12-18 dk sürdü → yedek
+      HORDE_BEKLE_DK: "6"
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
       KLON_TARZ: belgesel

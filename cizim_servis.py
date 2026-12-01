@@ -13,6 +13,7 @@ AJAN = "dukkantv-reklam-fabrikasi:1.0:dukkan.tvstudio@gmail.com"
 HORDE_MODELLER = ["AlbedoBase XL (SDXL)", "Juggernaut XL", "ICBINP XL", "Flux.1-Schnell fp8 (Compact)",
                   "DreamShaper XL", "SDXL 1.0"]
 KAPALI = {"horde": False, "yerel": False}
+HORDE_ASIM = [0]   # üst üste zaman aşımı sayısı: 2 olunca bu çalıştırmada Horde kapanır (beklemekle vakit kaybolmasın)
 _model_sec = None
 
 
@@ -72,10 +73,15 @@ def resim_horde(prompt, hedef, tohum, bekle_dk=int(os.environ.get("HORDE_BEKLE_D
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ham, "-vf",
                                 "scale=1920:-2:flags=lanczos,unsharp=5:5:0.6", "-q:v", "2", "-f", "image2", hedef],
                                check=True)
+                HORDE_ASIM[0] = 0
                 print(f"   AI Horde çizdi ({g.get('model')}, işçi: {g.get('worker_name', '?')[:30]})")
                 return True
         requests.delete(f"{HORDE}/generate/status/{iid}", timeout=30, headers={"Client-Agent": AJAN})
         print("AI Horde zaman aşımı (kuyruk uzun)")
+        HORDE_ASIM[0] += 1
+        if HORDE_ASIM[0] >= 2:
+            KAPALI["horde"] = True
+            print("AI Horde üst üste 2 kez yetişmedi — bu çalıştırmada kapatıldı")
     except Exception as e:
         print("AI Horde hata:", str(e)[:150])
     return False
