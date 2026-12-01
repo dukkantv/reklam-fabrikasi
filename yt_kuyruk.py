@@ -43,6 +43,17 @@ def ig_paylasildi_mesaji(ad, kayit, link):
     return f"📸 {ad}: \"{kayit['baslik']}\" Instagram'da Reels olarak paylaşıldı{ek}.\n{link}"
 
 
+def meta_bildir(kayit, ad, zaman):
+    """1 Ara 2026 (Levent): video sisteme yüklenince Instagram/Facebook yayın saatini sade bildir."""
+    yerler = [y for y, var in (("Instagram", ig_hesap_var(kayit["kanal"]) and not kayit.get("uzun")),
+                               ("Facebook", fb_bekliyor(kayit))) if var]
+    if not yerler:
+        return
+    ikon = {"Instagram": "📸", "Facebook": "📘"}
+    baslik = " + ".join(f"{ikon[y]} {y.upper()}" for y in yerler)
+    telegram(f"{baslik}\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}")
+
+
 def tt_bekliyor(kayit):
     """Bu kanal için TikTok bağlıysa ve video henüz gönderilmediyse True."""
     if kayit.get("tt") in ("taslak", "hata") or kayit.get("uzun"):
@@ -64,11 +75,13 @@ def tt_gonder(kayit, ad):
             saat = f"{dt.datetime.fromisoformat(kayit['yayin']).astimezone(TR):%d.%m %H:%M}"
         except Exception:
             saat = "-"
-        telegram(f"🎵 {ad}: \"{kayit['baslik']}\" TikTok'a taslak olarak gönderildi.\n"
-                 f"🕖 Önerilen paylaşma saati: {saat} (YouTube ile aynı saat)\n"
-                 f"TikTok'ta taslağı aç → alttaki mesajdaki açıklamaya bir kez dokun (kopyalanır) → yapıştır → Paylaş.")
         import html
-        telegram(f"<code>{html.escape(tt_aciklama(kayit))}</code>", parse_mode="HTML")
+        # 1 Ara 2026 (Levent): TikTok'u kendisi paylaşıyor; açıklama TikTok başlığı altında, aynı mesajda
+        telegram(f"🎵 <b>TİKTOK</b> (sen paylaşacaksın)\n"
+                 f"<b>{html.escape(ad)}</b> → önerilen saat: {saat}\n"
+                 f"🎬 {html.escape(kayit['baslik'])}\n\n"
+                 f"Açıklama (dokun, kopyalanır):\n<code>{html.escape(tt_aciklama(kayit))}</code>",
+                 parse_mode="HTML")
     except Exception as e:
         print(f"TikTok hatası ({kayit['id']}):", str(e)[:400])
         if "pending" in str(e).lower():
@@ -381,9 +394,8 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
         kayit["durum"] = "onaylandi"
         kayit["otomatik"] = True
         klavye = {"inline_keyboard": [[{"text": "⛔ Durdur (yayınlama)", "callback_data": f"yt:iptal:{kid}"}]]}
-        cevap = telegram(f"🚀 Otomatik yayın sırasına girdi → {ad}\n\n🎬 {kayit['baslik']}\n\n"
-                         f"Onay gerekmez (Yayın hesabı). İlk boş akşam saatinde YouTube'da, aynı saatte "
-                         f"Instagram'da yayına girer. İstemezsen yüklenmeden önce \"Durdur\"a bas.",
+        cevap = telegram(f"🆕 {ad}: yeni video hazır\n🎬 {kayit['baslik']}\n"
+                         f"Yükleyince saatini ayrıca bildiririm. İstemezsen \"Durdur\"a bas.",
                          reply_markup=json.dumps(klavye))
     elif gunluk:
         klavye = {"inline_keyboard": [[{"text": "✅ Onayla (stoğa al)", "callback_data": f"yt:onay:{kid}"},
@@ -699,9 +711,9 @@ def kontrol():
             zaman = zaman_sec(kayit)
             kayit.update(durum="yuklendi", yayin=zaman.isoformat())
             kaydet(kayit)
-            metin = (f"✅ {ad}: \"{kayit['baslik']}\" sıraya alındı (YouTube'a gitmez).\n"
-                     f"🕖 {zaman:%d.%m %H:%M}'da Instagram/Facebook'ta yayına girer, TikTok taslağı hemen gelir.")
+            metin = f"✅ {ad}: \"{kayit['baslik']}\" sıraya alındı (YouTube'a gitmez)."
             mesaj_guncelle(kayit, metin)
+            meta_bildir(kayit, ad, zaman)
             if tt_bekliyor(kayit):
                 tt_gonder(kayit, ad)
             continue
@@ -715,10 +727,10 @@ def kontrol():
                     listeye_ekle(kayit["kanal"], vid, kayit["baslik"])
                 except Exception as e:
                     print("Oynatma listesine eklenemedi:", str(e)[:200])
-                metin = (f"✅ {ad}: \"{kayit['baslik']}\" yüklendi.\n"
-                         f"🕖 {zaman:%d.%m %H:%M}'da yayına girecek.\nhttps://youtube.com/{'watch?v=' if kayit.get('uzun') else 'shorts/'}{vid}")
-                mesaj_guncelle(kayit, metin)
-                telegram(metin)
+                link = f"https://youtube.com/{'watch?v=' if kayit.get('uzun') else 'shorts/'}{vid}"
+                mesaj_guncelle(kayit, f"✅ {ad}: \"{kayit['baslik']}\" YouTube'a yüklendi.")
+                telegram(f"📺 YOUTUBE\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}\n{link}")
+                meta_bildir(kayit, ad, zaman)
                 if tt_bekliyor(kayit):  # TikTok taslağı aynı turda, beklemeden
                     tt_gonder(kayit, ad)
             except Exception as e:
@@ -805,7 +817,7 @@ def kontrol():
                     kayit.update(ig="paylasildi", ig_id=mid, ig_link=link, ig_deneme_reels=ig_ortak.SON_DENEME)
                     kaydet(kayit)
                     ig_son_kaydet(kayit["kanal"])
-                    telegram(ig_paylasildi_mesaji(ad, kayit, link))
+                    print(ig_paylasildi_mesaji(ad, kayit, link))   # sade bildirim: saat önceden gönderildi
                 except _ZatenVar:
                     pass
                 except Exception as e:
@@ -830,7 +842,7 @@ def kontrol():
                     fid = fb_reels_yukle(kayit["kanal"], os.path.join("/tmp", kayit["dosya"]), ig_aciklama(kayit))
                     kayit.update(fb="paylasildi", fb_id=fid)
                     kaydet(kayit)
-                    telegram(f"📘 {ad}: \"{kayit['baslik']}\" Facebook sayfasında Reels olarak paylaşıldı.")
+                    print(f"📘 {ad}: \"{kayit['baslik']}\" Facebook'ta paylaşıldı.")
                 except _ZatenVar:
                     pass
                 except Exception as e:
