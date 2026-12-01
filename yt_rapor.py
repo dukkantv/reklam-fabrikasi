@@ -201,7 +201,7 @@ def instagram():
     eski = ONCEKI.get("instagram", {})
     sinir = int(time.time()) - 7 * 86400
     for k in SIRA:
-        etiket = f"{AD[k]} ({YETKI[k]})"
+        etiket = f"{AD.get(k, k)} ({YETKI.get(k, 'Yayın')})"
         try:
             h = ig_hesap(k)
         except Exception as ex:
@@ -279,7 +279,7 @@ def tiktok():
         if r.get("tt") == "taslak" and r["id"][:8] >= (bugun - dt.timedelta(days=7)).strftime("%Y%m%d"):
             taslak7[r["kanal"]] = taslak7.get(r["kanal"], 0) + 1
     for k in SIRA:
-        etiket = f"{AD[k]} ({YETKI[k]})"
+        etiket = f"{AD.get(k, k)} ({YETKI.get(k, 'Yayın')})"
         yol = os.path.join(KOK, "tokens", f"tt_{k}.json")
         if os.path.exists(yol):
             b = json.load(open(yol, encoding="utf-8"))

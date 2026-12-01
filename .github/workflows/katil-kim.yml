@@ -31,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
+        working-directory: .
         run: python3 kasa.py ac
       - uses: actions/setup-python@v5
         with:
