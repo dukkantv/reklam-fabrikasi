@@ -17,3 +17,37 @@ ILLER = [
 ]
 assert len(ILLER) == 81
 AD = {p: a for p, a in ILLER}
+
+# Nüfusa göre büyükten küçüğe (yaklaşık, TÜİK). Başlıkta önce büyük/fanatik şehirler gösterilir (1 Ara 2026).
+NUFUS_SIRA = ["34", "06", "35", "16", "07", "42", "01", "63", "27", "41", "33", "21", "31", "45", "38", "55", "10",
+              "46", "65", "20", "54", "59", "48", "44", "25", "09", "72", "61", "47", "26", "58", "80", "73", "52", "43"]
+
+
+def buyukten(plakalar):
+    """Plakaları nüfusa göre sıralar (listede olmayanlar sona)."""
+    return sorted(plakalar, key=lambda p: NUFUS_SIRA.index(p) if p in NUFUS_SIRA else 99 + int(p))
+
+
+def etiket(ad):
+    """'İZMİR' → 'izmir', 'TEKİRDAĞ' → 'tekirdag': aramada çalışan düz hashtag (Türkçe İ birleşik nokta hatası yok)."""
+    tablo = str.maketrans("İIıÇçĞğÖöŞşÜü", "iiiccggoossuu")
+    return ad.translate(tablo).lower().replace(" ", "")
+
+
+def guzel(ad):
+    """'İZMİR' → 'İzmir'"""
+    return ad[0] + ad[1:].replace("I", "ı").replace("İ", "i").lower()
+
+
+def mi(ad):
+    """Soru eki ses uyumuyla: 'İzmir mi', 'Adana mı', 'Bolu mu', 'Ürgüp mü'."""
+    for h in reversed(ad.lower()):
+        if h in "aı":
+            return "mı"
+        if h in "ei":
+            return "mi"
+        if h in "ou":
+            return "mu"
+        if h in "öü":
+            return "mü"
+    return "mi"

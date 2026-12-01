@@ -619,7 +619,7 @@ def main(sadece_kare=None):
     aciklama = sen["aciklama"] + "\n\n⏱️ Bölümler\n00:00 Giriş\n" + "\n".join(bolum_satiri)
     if sen.get("kaynaklar"):
         aciklama += "\n\n📚 Kaynaklar\n" + "\n".join("• " + k for k in sen["kaynaklar"])
-    aciklama += "\n\nBu video genel bilgilendirme amaçlıdır; finansal, hukuki ya da tıbbi tavsiye değildir.\n\n#dükkantv #nasılyapılır #öğren"
+    aciklama += "\n\nBu video genel bilgilendirme amaçlıdır; finansal, hukuki ya da tıbbi tavsiye değildir.\n\n#kanaldeneyi #nasılyapılır #öğren"
     y = {"video": os.path.abspath("out/uzun.mp4"), "kapak": os.path.abspath("out/kapak.jpg"), "baslik": sen["baslik"][:100],
          "aciklama": aciklama, "etiketler": sen.get("etiketler", "")}
     try:

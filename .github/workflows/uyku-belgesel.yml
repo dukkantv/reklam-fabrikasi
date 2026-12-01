@@ -1,0 +1,174 @@
+name: Gizli Tarih - Uyku Modu Belgeseli (haftalık)
+
+# 1 Ara 2026 (Levent): her hafta 30–60 dk "uyku modu" tarih belgeseli → Gizli Tarih Dosyası, Cumartesi 22:13.
+# Kanalın yayınlanmış belgesel senaryolarından (senaryolar/) sakin tek parça derleme: uyku_derle.py.
+# Bölümler paralel işlerde üretilir (her biri ~8 dk, Levent'in ücretsiz klon sesiyle), sonra birleştirilir.
+# Ara dosyalar (bölüm videoları) şifreli taşınır (kasa); depo herkese açık.
+on:
+  schedule:
+    - cron: "17 2 * * 5"   # Cuma 05:17 TR: Cumartesi gecesi yayınına bol zaman
+  workflow_dispatch:
+    inputs:
+      yayin:
+        description: "Sabit yayın zamanı (boş = Cumartesi 22:13), ör. 2026-12-05T22:13:00+03:00"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uyku-belgesel
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      bolumler: ${{ steps.p.outputs.bolumler }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - id: p
+        run: python3 uyku_derle.py plan
+      - name: Planı şifrele (sonraki işler aynı planı kullansın)
+        if: steps.p.outputs.bolumler != '[]'
+        run: python3 -c "import kasa; kasa.dosya_sifrele('cikti/uyku/plan.json', 'plan.enc')"
+      - uses: actions/upload-artifact@v4
+        if: steps.p.outputs.bolumler != '[]'
+        with:
+          name: uyku-plan
+          path: plan.enc
+          retention-days: 2
+      - name: Plan yoksa haber ver
+        if: steps.p.outputs.bolumler == '[]'
+        run: |
+          curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            --data-urlencode text="🌙 Bu hafta uyku belgeseli için yeterli yeni Gizli Tarih senaryosu yok; atlandı. (Claude yeni belgeseller ekledikçe sonraki hafta yapılır.)" >/dev/null
+
+  bolum:
+    needs: plan
+    if: needs.plan.outputs.bolumler != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      max-parallel: 6
+      matrix:
+        no: ${{ fromJSON(needs.plan.outputs.bolumler) }}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BELGESEL_UYKU: "1"
+      BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
+      KLON_TARZ: belgesel
+      SENARYO_DOSYA: senaryolar/_uyku_bolum.json
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
+          pip install -q edge-tts requests numpy pillow
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - uses: actions/cache@v4
+        with:
+          path: cikti/onbellek
+          key: belgesel-cizim-uyku-${{ github.run_id }}-${{ matrix.no }}
+          restore-keys: belgesel-cizim-
+      - uses: actions/download-artifact@v4
+        with:
+          name: uyku-plan
+          path: plan_indir
+      - name: Planı aç
+        run: |
+          mkdir -p cikti/uyku && cp plan_indir/plan.enc cikti/uyku/plan.json
+          python3 -c "import kasa; kasa.dosya_coz('cikti/uyku/plan.json')"
+      - name: Bölüm senaryosu
+        run: python3 uyku_derle.py bolum ${{ matrix.no }}
+      - name: Bölümü üret
+        run: python belgesel.py "uyku" 8 tarih
+      - name: Şifrele
+        run: |
+          python3 - <<'PY'
+          import json, kasa
+          y = json.load(open("cikti/belgesel/yayin.json", encoding="utf-8"))
+          kasa.dosya_sifrele(y["video"], "bolum.enc")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uyku-bolum-${{ matrix.no }}
+          path: bolum.enc
+          retention-days: 2
+
+  birlestir:
+    needs: [plan, bolum]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
+          pip install -q requests numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: uyku-plan
+          path: plan_indir
+      - name: Planı aç
+        run: |
+          mkdir -p cikti/uyku && cp plan_indir/plan.enc cikti/uyku/plan.json
+          python3 -c "import kasa; kasa.dosya_coz('cikti/uyku/plan.json')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: uyku-bolum-*
+          path: indir
+      - name: Birleştir
+        run: |
+          python3 - <<'PY'
+          import glob, os, shutil, kasa
+          for d in sorted(glob.glob("indir/uyku-bolum-*")):
+              n = d.rsplit("-", 1)[1]
+              hedef = f"cikti/uyku/bolum_{n}.mp4"
+              shutil.copy(os.path.join(d, "bolum.enc"), hedef)
+              kasa.dosya_coz(hedef)
+          PY
+          python3 uyku_derle.py birlestir
+      - name: Yayın kuyruğuna ekle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KAPAK_SEO: "0"   # uyku başlığı/etiketleri bilinçli seçildi; SEO aracı değiştirmesin
+        run: |
+          export SABIT_YAYIN="${{ inputs.yayin }}"
+          [ -z "$SABIT_YAYIN" ] && export SABIT_YAYIN=$(python3 uyku_derle.py zaman)
+          python3 - <<'PY'
+          import json, subprocess
+          y = json.load(open("cikti/uyku/yayin.json", encoding="utf-8"))
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "gizlitarih", y["video"], y["baslik"], y["aciklama"],
+                          ",".join(y["etiketler"]), "", y["kapak"], "27"], check=True)
+          PY
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" \
+            --data-urlencode text="🌙 Uyku modu belgeseli hazır: $(python3 -c 'import json;y=json.load(open("cikti/uyku/yayin.json"));print(y["baslik"], "·", y["sure_dk"], "dk")') — Gizli Tarih Dosyası, $SABIT_YAYIN" >/dev/null
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add -A kuyruk senaryolar
+          git diff --cached --quiet || (git commit -qm "Uyku belgeseli kuyruğa" && (git push || (git pull --rebase -X theirs -q origin main && git push)))
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            --data-urlencode text="⚠️ Uyku modu belgeseli birleştirilemedi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null

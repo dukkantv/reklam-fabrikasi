@@ -371,6 +371,10 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
         kayit.update(derleme=True, sira="0" + kid)
     if os.environ.get("SABIT_YAYIN"):   # ör. lansman videoları: "2026-11-21T13:00:00+03:00"
         kayit["sabit_yayin"] = os.environ["SABIT_YAYIN"]
+    if os.environ.get("YT_ATLA") == "1":
+        # 1 Ara 2026 (Levent onayı): kanal konusu dışındaki videolar (ör. Gizli Tarih "Ne Olur?") YouTube'a
+        # yüklenmez; yalnız TikTok taslağı + Instagram + Facebook'ta yayınlanır.
+        kayit["yt_atla"] = True
     ad = kanal_bilgi(kanal)["ad"]
     if kanal in YAYIN_KANALLARI:
         # Yayın yetkisi Claude'da: onay beklemeden sıraya girer; Levent isterse yüklenmeden önce durdurabilir
@@ -577,6 +581,31 @@ def youtube_yukle(kayit):
     return veri["id"], zaman
 
 
+def yt_atlananlari_gizle(kayitlar, simdi):
+    """YouTube'a planlı yüklenmiş ama sonradan 'yt_atla' işaretlenen (kanal konusu dışı) videoları,
+    yayın saati gelmeden gizli bırakır (planlı yayını iptal eder). Silmez; istenirse Studio'dan geri açılır.
+    Instagram/Facebook/TikTok paylaşımı aynen sürer."""
+    for k in kayitlar.values():
+        if not (k.get("yt_atla") and k.get("video_id") and not k.get("yt_gizlendi") and k.get("yayin")):
+            continue
+        if dt.datetime.fromisoformat(k["yayin"]) <= simdi + dt.timedelta(minutes=5):
+            k["yt_gizlendi"] = "gecti"   # zaten yayına girmiş; dokunma
+            kaydet(k)
+            continue
+        try:
+            token = erisim_anahtari(k["kanal"])
+            kod, _, v = istek("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT",
+                              headers={"Authorization": f"Bearer {token}"},
+                              json_govde={"id": k["video_id"], "status": {"privacyStatus": "private",
+                                                                         "selfDeclaredMadeForKids": False}})
+            print("YouTube planı iptal (gizli kalır):", k["id"], kod, str(v)[:150])
+            if kod == 200:
+                k["yt_gizlendi"] = True
+                kaydet(k)
+        except Exception as e:
+            print("Gizleme hatası:", k["id"], str(e)[:200])
+
+
 def mesaj_guncelle(kayit, metin):
     if kayit.get("mesaj_id"):
         veri = {"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), "message_id": kayit["mesaj_id"]}
@@ -641,6 +670,7 @@ def kontrol():
             print(f"Onay dinleyicisine ulaşılamadı ({kod}): {str(kararlar)[:200]}")
 
     simdi = dt.datetime.now(TR)
+    yt_atlananlari_gizle(kayitlar, simdi)
     # Günlük stok: bugün ya da ileri bir güne planlanmış stok videosu yoksa, en eski onaylı olan yüklenir; diğerleri bekler.
     # "sira" varsa onu kullan (derlemeler sıranın başına girer: Pazar günü yayınlansın diye)
     stok = sorted((k for k in kayitlar.values() if k.get("gunluk") and k["durum"] == "onaylandi"),
@@ -665,6 +695,16 @@ def kontrol():
             continue
         if kayit["durum"] == "onaylandi" and kayit.get("gunluk") and kayit["id"] != sradaki:
             continue  # sırası gelmedi
+        if kayit["durum"] == "onaylandi" and kayit.get("yt_atla"):
+            zaman = zaman_sec(kayit)
+            kayit.update(durum="yuklendi", yayin=zaman.isoformat())
+            kaydet(kayit)
+            metin = (f"✅ {ad}: \"{kayit['baslik']}\" sıraya alındı (YouTube'a gitmez).\n"
+                     f"🕖 {zaman:%d.%m %H:%M}'da Instagram/Facebook'ta yayına girer, TikTok taslağı hemen gelir.")
+            mesaj_guncelle(kayit, metin)
+            if tt_bekliyor(kayit):
+                tt_gonder(kayit, ad)
+            continue
         if kayit["durum"] == "onaylandi":
             try:
                 vid, zaman = youtube_yukle(kayit)
@@ -922,6 +962,8 @@ def yeniden_planla():
     bekleyen = []
     for p in yollar:
         k = json.load(open(p, encoding="utf-8"))
+        if k.get("yt_atla"):
+            continue   # YouTube'a gitmeyen video: planı yok
         if k.get("video_id") and k.get("yayin") and dt.datetime.fromisoformat(k["yayin"]) > simdi + dt.timedelta(minutes=20):
             bekleyen.append((p, k))
     # önce hepsinin saatini boşalt, sonra sırayla (Dükkan TV önce) yeni saat ver

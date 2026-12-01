@@ -84,18 +84,22 @@ def oyna():
         s["sampiyon"] = atlayan[0]
     kaydet(s)
     adlar = ", ".join(AD[p] for p in atlayan)
-    kim = " ".join("#" + AD[p].lower().replace("İ", "i").replace("I", "ı") for p in m["plakalar"])
+    from iller import buyukten, etiket, guzel
+    kim = " ".join("#" + etiket(AD[p]) for p in m["plakalar"])
     if m["tur"] == 3:
-        baslik = f"81 İl Turnuvası BÜYÜK FİNAL 🏆 Şampiyon kim oldu? #shorts"
+        baslik = f"İller Savaşı BÜYÜK FİNAL 🏆 Şampiyon hangi şehir? #shorts"
     else:
         # 23 Kas 2026: aranan/ilgi çeken kısım (şehir adları) başlığın başında; YouTube ~60 karakterden sonrasını kesiyor
-        ilk = [AD[p][0] + AD[p][1:].replace("I", "ı").replace("İ", "i").lower() for p in m["plakalar"]][:3]
-        baslik = f"{', '.join(ilk)}… Hangisi Tur Atlar? 🏆 81 İl {m['baslik'].title().replace('1. Tur · ', '').replace('2. Tur · ', '2. Tur ')} #shorts"
+        # 1 Ara 2026: gruptaki en kalabalık 2 şehir başlığın başında, büyük harfle ("İZMİR vs ADANA!")
+        b2 = buyukten(m["plakalar"])[:2]
+        grup = m['baslik'].title().replace('1. Tur · ', '').replace('2. Tur · ', '2. Tur ')
+        baslik = f"{AD[b2[0]]} vs {AD[b2[1]]}! Hangisi Elenir? 🏆 İller Savaşı {grup} #shorts"
     aciklama = (f"Sezon {s['sezon']} · {m['baslik']}\n"
                 f"Katılan iller: {', '.join(p + ' ' + AD[p] for p in m['plakalar'])}\n\n"
-                f"Şehrin tur atladıysa 👍 beğen, şehrini yorumlara yaz! Her gün yeni maç 🏆\n\n#81ilturnuvası #türkiye {kim}")
+                f"Senin şehrin hangisi? Plakanı yorumlara yaz! 👇 Her gün yeni maç 🏆\n\n#illersavasi #81il #turkiye {kim}")
     meta = {"video": cikti, "baslik": baslik[:100], "aciklama": aciklama,
-            "etiketler": ["81 il turnuvası", "türkiye", "şehirler", "simülasyon", "top yarışı", "il il"],
+            "etiketler": ["iller savaşı", "81 il", "81 il turnuvası", "türkiye", "şehirler", "simülasyon", "top yarışı",
+                          "il il"] + [guzel(AD[p]) for p in buyukten(m["plakalar"])[:4]],
             "atlayan": atlayan, "sure": round(sure, 1), "mac": m["id"], "sezon": s["sezon"]}
     json.dump(meta, open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{m['baslik']}: tur atlayan {adlar} · {sure:.0f} sn")
@@ -107,13 +111,13 @@ def oyna():
     if TOKEN and (i == 0 or tur_bitti):
         with open(fk, "rb") as f:
             requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto", timeout=120,
-                          data={"chat_id": CHAT, "caption": "🗓 81 İl Turnuvası · güncel fikstür (sabitlenmiş gönderi için)"},
+                          data={"chat_id": CHAT, "caption": "🗓 İller Savaşı · güncel fikstür (sabitlenmiş gönderi için)"},
                           files={"photo": f})
     if TOKEN:
         with open(cikti, "rb") as f:
             requests.post(f"https://api.telegram.org/bot{TOKEN}/sendVideo", timeout=300,
                           data={"chat_id": CHAT, "supports_streaming": "true",
-                                "caption": f"🏆 81 İl Turnuvası · {m['baslik']}\nTur atlayan: {adlar}"},
+                                "caption": f"🏆 İller Savaşı · {m['baslik']}\nTur atlayan: {adlar}"},
                           files={"video": f})
 
 

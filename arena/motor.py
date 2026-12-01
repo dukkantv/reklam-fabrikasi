@@ -71,12 +71,34 @@ class Ses:
         d = sum(np.sin(2 * np.pi * n * t) + 0.4 * np.sin(4 * np.pi * n * t) for n in notalar)
         return (d / len(notalar) * np.minimum(1, t * 30) * np.exp(-t * 1.6)).astype(np.float32)
 
+    @staticmethod
+    def clack():
+        """Topların çarpışması: kısa, sert 'tak' (gürültü patlaması + yüksek ton)."""
+        t = np.arange(int(SR * 0.06)) / SR
+        g = np.random.default_rng(int(t.size)).uniform(-1, 1, t.size)
+        return ((0.6 * g + 0.5 * np.sin(2 * np.pi * 1900 * t)) * np.exp(-t * 90)).astype(np.float32)
+
     def kaydet(self, yol, sure):
         a = self.a[:int(sure * SR)]
         m = np.max(np.abs(a)) or 1
         with wave.open(yol, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((a / m * 0.85 * 32767).astype(np.int16).tobytes())
+
+
+def spiker(metin, gecici="/tmp", ad="spk"):
+    """Türkçe spiker sesi (edge-tts, ücretsiz). Hata olursa None (video sessiz spikerle yine çıkar)."""
+    mp3, wav_ = os.path.join(gecici, ad + ".mp3"), os.path.join(gecici, ad + ".wav")
+    try:
+        subprocess.run(["edge-tts", "--voice", "tr-TR-AhmetNeural", "--rate", "+18%", "--pitch", "+4Hz",
+                        "--text", metin, "--write-media", mp3], check=True, capture_output=True, timeout=60)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav_], check=True)
+        with wave.open(wav_) as w:
+            a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        return a / (np.max(np.abs(a)) or 1)
+    except Exception as e:
+        print("Spiker sesi üretilemedi:", str(e)[:150])
+        return None
 
 
 def _arka_plan(rnd):
@@ -114,6 +136,7 @@ def mac_oyna(plakalar, mod="kacis", baslik="1. TUR · A GRUBU", tur_atlar=3, son
     INTRO, OUTRO, MAXOYUN = int(2.8 * FPS), int(5.0 * FPS), 80 * FPS
     ses = Ses(INTRO / FPS + MAXOYUN / FPS + OUTRO / FPS)
     son_ses = [0.0] * n
+    son_clack = [0.0]
     bg = _arka_plan(rnd)
     vid_yol = os.path.join(gecici, "arena_v.mp4"); ses_yol = os.path.join(gecici, "arena_s.wav")
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -213,6 +236,8 @@ def mac_oyna(plakalar, mod="kacis", baslik="1. TUR · A GRUBU", tur_atlar=3, son
                         nr = dv / dist; rel = np.dot(vel[i] - vel[j], nr)
                         if rel > 0:
                             vel[i] -= rel * nr; vel[j] += rel * nr
+                            if rel > 250 and t_s - son_clack[0] > 0.09:
+                                ses.ekle(t_s, Ses.clack(), min(0.9, rel / 900)); son_clack[0] = t_s
                         u = (2 * TOP_R - dist) / 2; pos[i] -= nr * u; pos[j] += nr * u
             for i in idx:
                 dv = pos[i] - [CX, CY]; dist = np.linalg.norm(dv)
@@ -243,7 +268,35 @@ def mac_oyna(plakalar, mod="kacis", baslik="1. TUR · A GRUBU", tur_atlar=3, son
     while sum(canli) > tur_atlar:
         i = max((i for i in range(n) if canli[i]), key=lambda i: np.linalg.norm(pos[i] - [CX, CY]))
         canli[i] = False; elenen.append((i, kare))
-    ses.ekle(kare / FPS, Ses.akor([523, 659, 784, 1047], 2.5), 1.0)
+    ses.ekle(kare / FPS, Ses.akor([523, 659, 784, 1047], 2.5), 0.6)
+    # 1 Ara 2026: spiker (sessiz simülasyonlar 1.000 izlenmede tıkanıyordu). Giriş, her eleme, kapanış.
+    from iller import buyukten, guzel, mi
+    b2 = buyukten(plakalar)[:2]
+    if final:
+        giris = "Büyük final! Şampiyon kim olacak?"
+    else:
+        g1, g2 = guzel(AD[b2[0]]), guzel(AD[b2[1]])
+        giris = f"{g1} {mi(g1)}, {g2} {mi(g2)}? {tur_atlar} bilet var, başlıyoruz!"
+    v = spiker(giris, gecici, "spk0")
+    if v is not None:
+        ses.ekle(0.15, v, 1.6)
+    son_spk = INTRO / FPS + 0.3
+    for no, (e, k_) in enumerate(elenen):
+        t_e = max(k_ / FPS, son_spk)
+        if t_e > kare / FPS - 0.8:
+            break
+        v = spiker(f"{guzel(AD[plakalar[e]])} elendi!", gecici, f"spk{no + 1}")
+        if v is not None:
+            ses.ekle(t_e + 0.1, v, 1.5); son_spk = t_e + len(v) / SR + 0.25
+    kalan = [guzel(AD[plakalar[i]]) for i in range(n) if canli[i]]
+    if final:
+        kapanis = f"Ve şampiyon {kalan[0]}! Senin şehrin kaçıncı oldu? Yorumlara yaz!"
+    else:
+        kapanis = f"Tur atlayanlar: {', '.join(kalan)}! Senin şehrin hangisi? Plakanı yorumlara yaz!"
+    v = spiker(kapanis, gecici, "spk_son")
+    if v is not None:
+        ses.ekle(kare / FPS + 0.4, v, 1.6)
+        OUTRO = max(OUTRO, int((0.6 + len(v) / SR) * FPS))
     for k in range(OUTRO):
         ciz("outro", kare + k, olcek=1 + 0.5 * min(1, k / 15))
     toplam = (kare + OUTRO) / FPS

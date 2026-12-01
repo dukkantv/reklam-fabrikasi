@@ -1,5 +1,5 @@
 # Drama Bite: "Mesajlaşma hikâyesi" formatı (26 Kas 2026). Hikâyeler mesaj_hikayeleri.json, sırayla.
-# Klasik slayt hikâyesiyle gün aşırı dönüşümlü yayınlanır (drama-bite.yml).
+# 1 Ara 2026: Drama Bite'ın ana formatı (her gün); mesajlar iki farklı sesle okunur.
 # — WhatsApp benzeri sohbet akışıyla duygusal hikaye.
 import sys
 import numpy as np
@@ -27,6 +27,65 @@ CONTACT = HK["kisi"]
 # (kim, metin, ekstra bekleme)  kim: "ben" / "o"
 MSGS = [(m[0], m[1], m[2] if len(m) > 2 else 0) for m in HK["mesajlar"]]
 HOOK = 3.0
+
+# ---------- seslendirme (1 Ara 2026) ----------
+# Sessiz sohbet videoları YouTube'un "özgün olmayan içerik" riskine giriyordu ve rakiplerin hepsi iki sesli.
+# Her mesaj, yazanın sesiyle okunur (edge-tts, ücretsiz). Kadın/erkek kişiden tahmin edilir; hikâyede
+# "ben_ses"/"o_ses" ("kadin"/"erkek") ile elle de verilebilir. Mesaja 4. eleman olarak okunuş yazılabilir
+# (ör. ["o", "tmm", 0, "tamam"]). Ses üretilemezse video eskisi gibi sessiz anlatımla çıkar.
+import re, subprocess, wave as _wave
+KADIN = ("anne", "abla", "teyze", "hala", "nene", "nine", "babaanne", "anneanne", "kızım", "kızı", "eşim",
+         "karım", "hanım", "öğretmenim", "ayşe", "fatma", "zeynep", "elif", "emine")
+YASLI = ("baba", "dede", "bey", "amca", "dayı", "teyze", "nene", "nine", "anneanne", "babaanne", "hoca")
+
+
+def _cins(kim):
+    k = kim.lower()
+    return "kadin" if any(x in k for x in KADIN) else "erkek"
+
+
+O_CINS = HK.get("o_ses") or _cins(CONTACT)
+BEN_CINS = HK.get("ben_ses") or "erkek"
+O_YASLI = any(x in CONTACT.lower() for x in YASLI)
+
+
+def _ses_ayar(kim):
+    cins = O_CINS if kim == "o" else BEN_CINS
+    ses = "tr-TR-EmelNeural" if cins == "kadin" else "tr-TR-AhmetNeural"
+    if kim == "o":
+        hiz, ton = ("-8%", "-8Hz") if O_YASLI else ("+0%", "-2Hz")
+    else:
+        hiz, ton = "+6%", "+6Hz"
+    if O_CINS == BEN_CINS and kim == "ben":
+        ton = "+14Hz"   # aynı cinsiyette iki karakter: ben daha genç/ince
+    return ses, hiz, ton
+
+
+def _oku(metin, kim, no):
+    temiz = re.sub(r"[^\w\sçğıöşüÇĞİÖŞÜ.,!?'’-]", " ", metin).strip()
+    if not re.search(r"\w", temiz):
+        return None
+    ses, hiz, ton = _ses_ayar(kim)
+    os.makedirs("out", exist_ok=True)
+    mp3, wv = f"out/_ses{no}.mp3", f"out/_ses{no}.wav"
+    try:
+        subprocess.run(["edge-tts", "--voice", ses, "--rate", hiz, "--pitch", ton, "--text", temiz,
+                        "--write-media", mp3], check=True, capture_output=True, timeout=60)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100",
+                        "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                               "silenceremove=start_periods=1:start_threshold=-45dB,areverse", wv], check=True)
+        with _wave.open(wv) as w:
+            a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        return a / (np.abs(a).max() + 1e-6)
+    except Exception as e:
+        print("Ses üretilemedi:", metin[:40], str(e)[:120])
+        return None
+
+
+SESLI = os.environ.get("DRAMA_SES", "1") != "0" and not (len(sys.argv) > 1 and sys.argv[1] == "kare")
+SESLER = [(_oku(m[3] if len(m) > 3 else m[1], m[0], i) if SESLI else None) for i, m in enumerate(HK["mesajlar"])]
+SES_SURE = [len(x) / 44100 if x is not None else 0 for x in SESLER]
+print("Seslendirilen mesaj:", sum(1 for x in SESLER if x is not None), "/", len(SESLER))
 F_MSG = font("reg", 54)
 F_TIME = font("reg", 28)
 MAXW = 740
@@ -45,7 +104,7 @@ for i, (who, txt, extra) in enumerate(MSGS):
     else:
         timeline.append((t + 0.35, i, None))
         t += 0.35
-    t += 0.7 + len(txt) / 21  # okuma süresi
+    t += max(0.7 + len(txt) / 21, SES_SURE[i] + 0.45)  # okuma süresi; ses varsa ses bitmeden sıradaki gelmez
 END_CHAT = t + 1.5
 DUR = END_CHAT + 5.0
 
@@ -256,10 +315,11 @@ def audio(path):
     tt = 0.0; c = 0
     while tt < DUR - 0.5:
         ch = prog_[c % 4]
-        m.add(note(hz(ch[0] - 12), 4 * beat * 2, "piano", 0.10, r=1.0), tt)
+        pv = 0.55 if any(x is not None for x in SESLER) else 1.0   # konuşma varken piyano geride
+        m.add(note(hz(ch[0] - 12), 4 * beat * 2, "piano", 0.10 * pv, r=1.0), tt)
         for k in range(8):
             n = ch[[0, 1, 2, 3, 2, 1, 2, 3][k]] + 12
-            m.add(note(hz(n), 1.4, "piano", 0.045, r=0.9), tt + k * beat)
+            m.add(note(hz(n), 1.4, "piano", 0.045 * pv, r=0.9), tt + k * beat)
         tt += 8 * beat; c += 1
     for ta, i, ts in timeline:
         if MSGS[i][0] == "ben":
@@ -267,6 +327,8 @@ def audio(path):
             m.add(sfx_type(max(3, len(MSGS[i][1]) // 3), gap=0.05, seed=i) * 0.25, max(0, ta - 0.9))
         else:
             m.add(sfx_pop(760, 0.12), ta, 1.0)
+        if SESLER[i] is not None:
+            m.add(SESLER[i], ta + 0.15, 0.9)
     # isteğe bağlı efekt: hikâyede "zil": mesaj metni varsa o mesajdan sonra kapı zili
     if HK.get("zil"):
         hedef = [k for k, x in enumerate(MSGS) if x[1] == HK["zil"]]

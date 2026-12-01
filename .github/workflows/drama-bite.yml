@@ -41,8 +41,8 @@ jobs:
         run: |
           B="${{ github.event.inputs.bicim || 'otomatik' }}"
           if [ "$B" = "otomatik" ]; then
-            # Günün ilk Drama Bite'ı mesaj hikâyesi, ikincisi klasik hikâye
-            if ls kuyruk/$(TZ=Europe/Istanbul date +%Y%m%d)-*-dramabite.json kuyruk/arsiv/$(TZ=Europe/Istanbul date +%Y%m%d)-*-dramabite.json 2>/dev/null | grep -q .; then B=klasik; else B=mesaj; fi
+            # 1 Ara 2026 (kanal analizi): sesli mesaj hikâyesi ana format; klasik kart yalnız mesaj üretilemezse yedek
+            B=mesaj
           fi
           echo "Biçim: $B"; echo "bicim=$B" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5

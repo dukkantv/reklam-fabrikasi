@@ -1,0 +1,234 @@
+# Gizli Tarih Dosyası — haftalık "Uyku Modu" belgeseli (30–60 dk). 1 Ara 2026, Levent'in isteği.
+# Kanalın yayınlanmış belgesel senaryolarını (senaryolar/*.json) sakin bir "tek parça" gece belgeseline dönüştürür:
+# kanca/abone çağrıları çıkarılır, yumuşak açılış + bölüm geçişleri + kapanış eklenir, bölümler belgesel.py ile
+# BELGESEL_UYKU=1 modunda ayrı işlerde (paralel) üretilir, sonra birleştirilir.
+#   python uyku_derle.py plan          → cikti/uyku/plan.json + GitHub matris çıktısı (bolumler=[1,2,..])
+#   python uyku_derle.py bolum N       → senaryolar/_uyku_bolum.json (N. bölümün temizlenmiş senaryosu)
+#   python uyku_derle.py birlestir     → bölüm videolarını birleştirir, kapak/açıklama/yayin.json hazırlar
+import datetime as dt
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+KOK = os.path.dirname(os.path.abspath(__file__))
+SEN = os.path.join(KOK, "senaryolar")
+CIKTI = os.path.join(KOK, "cikti", "uyku")
+KULLANILAN = os.path.join(SEN, "uyku_kullanilan.json")
+HEDEF_KELIME, EN_AZ_KELIME, EN_COK_BOLUM = 3300, 2400, 6
+OSMANLI = ("osmanlı", "padişah", "sultan", "kanuni", "fatih", "patrona", "topkapı", "kaşıkçı", "piri reis", "sadrazam",
+           "saray", "yeniçeri", "lale devri")
+CAGRI = re.compile(r"(abone|yorumlara|yorumda|beğen|bu videoda|videonun sonunda|kanalımız)", re.I)
+
+
+def _cumleler(metin):
+    return [c for c in re.split(r"(?<=[.!?…])\s+", metin.strip()) if c]
+
+
+def temizle(sahneler):
+    """Kanca/çağrı cümlelerini atar; boş kalan sahneyi siler."""
+    out = []
+    for sc in sahneler:
+        if not isinstance(sc, dict) or not sc.get("metin"):
+            continue
+        kalan = [c for c in _cumleler(sc["metin"]) if not CAGRI.search(c) and not c.lower().startswith("sence")]
+        if kalan:
+            out.append(dict(sc, metin=" ".join(kalan)))
+    return out
+
+
+def ad(baslik):
+    b = re.sub(r"\s*[|#].*$", "", baslik).strip()
+    b = b.split(":")[0].strip()
+    return b
+
+
+def adaylar():
+    kullanilan = set(json.load(open(KULLANILAN, encoding="utf-8"))) if os.path.exists(KULLANILAN) else set()
+    out = []
+    for f in sorted(glob.glob(os.path.join(SEN, "*.json"))):
+        isim = os.path.basename(f)
+        if isim.startswith("_") or isim.startswith("uyku") or isim in kullanilan:
+            continue
+        try:
+            s = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(s, dict) or not s.get("sahneler") or "katil" in s.get("baslik", "").lower():
+            continue
+        if s.get("tur") not in (None, "tarih"):
+            continue
+        metin = " ".join(x.get("metin", "") for x in s["sahneler"] if isinstance(x, dict))
+        yil = re.search(r"\b(1[0-9]{3})\b", s["baslik"]) or re.search(r"\b(1[0-9]{3})\b", metin)
+        konu = (s.get("baslik", "") + " " + " ".join(s.get("etiketler", []))).lower()
+        out.append({"dosya": isim, "baslik": s["baslik"], "ad": ad(s["baslik"]),
+                    "kelime": sum(len(x["metin"].split()) for x in temizle(s["sahneler"])),
+                    "yil": int(yil.group(1)) if yil else 9999,
+                    "grup": "osmanli" if any(k in konu for k in OSMANLI) else "gizem"})
+    return out
+
+
+def plan():
+    os.makedirs(CIKTI, exist_ok=True)
+    hepsi = adaylar()
+    gruplar = {}
+    for a in hepsi:
+        gruplar.setdefault(a["grup"], []).append(a)
+    # en çok malzemesi olan grup; yetmezse karışık
+    secim = []
+    for g in sorted(gruplar.values(), key=lambda x: -sum(a["kelime"] for a in x)) + [hepsi]:
+        secim, toplam = [], 0
+        for a in sorted(g, key=lambda a: a["yil"]):
+            if toplam >= HEDEF_KELIME or len(secim) >= EN_COK_BOLUM:
+                break
+            secim.append(a); toplam += a["kelime"]
+        if toplam >= EN_AZ_KELIME:
+            break
+    toplam = sum(a["kelime"] for a in secim)
+    if toplam < EN_AZ_KELIME:
+        print(f"Uyku belgeseli için yeterli yeni senaryo yok ({toplam} kelime) — bu hafta atlandı")
+        open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\n")
+        return
+    secim.sort(key=lambda a: a["yil"])
+    sayi = len(json.load(open(KULLANILAN, encoding="utf-8"))) // 4 + 1 if os.path.exists(KULLANILAN) else 1
+    osmanli = all(a["grup"] == "osmanli" for a in secim)
+    basliklar = (["Osmanlı'nın Saklanan Sırları", "Osmanlı Sarayının Gizli Hikâyeleri", "Padişahların Bilinmeyen Anları"]
+                 if osmanli else ["Tarihin Çözülemeyen Gizemleri", "Tarihin Saklanan Sayfaları", "Kayıp Medeniyetler ve Sırlar"])
+    ana = basliklar[(sayi - 1) % len(basliklar)]
+    p = {"no": sayi, "ana": ana, "osmanli": osmanli, "bolumler": secim, "kelime": toplam,
+         "tarih": dt.date.today().isoformat()}
+    json.dump(p, open(os.path.join(CIKTI, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"Uyku belgeseli #{sayi}: {ana} · {len(secim)} bölüm · {toplam} kelime (~{toplam / 115 + len(secim) * 0.8:.0f} dk)")
+    for a in secim:
+        print("  -", a["dosya"], a["kelime"], "kelime")
+    open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(
+        f"bolumler={json.dumps(list(range(1, len(secim) + 1)))}\n")
+
+
+GECIS = [
+    "Şimdi yavaşça başka bir zamana geçelim.",
+    "Nefesini yavaşlat. Sıradaki hikâye, bambaşka bir yüzyılda bizi bekliyor.",
+    "Biraz daha derine inelim, hiç acele etmeden.",
+    "Işıklar sönerken, tarihin bir başka sessiz köşesine uğruyoruz.",
+    "Acele etmeden, bir sonraki sayfayı çevirelim.",
+]
+
+
+def bolum(n):
+    p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
+    b = p["bolumler"][n - 1]
+    s = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8"))
+    sahneler = temizle(s["sahneler"])
+    ilk = sahneler[0]
+    gorsel = {k: ilk[k] for k in ("nesne", "arama", "gorsel", "resim") if ilk.get(k)}
+    ad_ = b["ad"].rstrip(".")
+    if n == 1:
+        acilis = (f"Hoş geldin. Işıkları biraz kıs, kendine rahat bir yer bul. Bu gece seninle tarihin sessiz "
+                  f"koridorlarında, acele etmeden, sakin bir yolculuğa çıkacağız. Toplam {len(p['bolumler'])} hikâye var. "
+                  f"Uykun gelirse hiç direnme; hikâyeler burada, seni bekleyecek.")
+        sahneler.insert(0, dict(gorsel, metin=acilis))
+    giris = f"{'İlk' if n == 1 else GECIS[(n - 2) % len(GECIS)]} {'hikâyemiz' if n == 1 else 'Sıradaki hikâyemiz'}: {ad_}."
+    sahneler.insert(1 if n == 1 else 0, dict(gorsel, metin=giris))
+    if n == len(p["bolumler"]):
+        son = sahneler[-1]
+        sahneler.append({k: son[k] for k in ("nesne", "arama", "gorsel", "resim") if son.get(k)} | {"metin": (
+            "Ve bu gecenin hikâyeleri burada sona eriyor. Yüzyıllar önce yaşanan bu olayların sesi artık çok uzaklardan "
+            "geliyor. Şimdi gözlerini dinlendir, nefesini yavaşlat. Bir sonraki gece, tarihin başka bir sessiz sayfasında "
+            "yine buluşacağız. İyi uykular.")})
+    out = {"baslik": f"{p['ana']} · Bölüm {n}: {ad_}", "kapak_yazi": "UYKU İÇİN TARİH", "aciklama": "",
+           "etiketler": s.get("etiketler", []), "bolumler": [], "sahneler": sahneler}
+    json.dump(out, open(os.path.join(SEN, "_uyku_bolum.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"Bölüm {n}: {b['dosya']} → {len(sahneler)} sahne, {sum(len(x['metin'].split()) for x in sahneler)} kelime")
+
+
+def sure(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                capture_output=True, text=True).stdout.strip() or 0)
+
+
+def _kisa(ad_, sinir=30):
+    """Etiket: soru/alt başlık olmadan, kelime ortasından kesmeden en fazla 30 harf."""
+    k = re.split(r"[?:(]", ad_)[0].strip().lower()
+    while len(k) > sinir and " " in k:
+        k = k.rsplit(" ", 1)[0]
+    return k
+
+
+def birlestir():
+    p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
+    parcalar, zaman, bolum_satir = [], 0.0, []
+    for n, b in enumerate(p["bolumler"], 1):
+        v = os.path.join(CIKTI, f"bolum_{n}.mp4")
+        if not os.path.exists(v):
+            sys.exit(f"Bölüm {n} videosu yok — birleştirme durduruldu")
+        bolum_satir.append(f"{int(zaman // 3600)}:{int(zaman % 3600 // 60):02d}:{int(zaman % 60):02d} {b['ad']}"
+                           if zaman >= 3600 else f"{int(zaman // 60):02d}:{int(zaman % 60):02d} {b['ad']}")
+        zaman += sure(v)
+        parcalar.append(v)
+    liste = os.path.join(CIKTI, "liste.txt")
+    open(liste, "w").writelines(f"file '{x}'\n" for x in parcalar)
+    son = os.path.join(CIKTI, "uyku_belgeseli.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy",
+                    "-movflags", "+faststart", son], check=True)
+    dk = sure(son) / 60
+    print(f"Uyku belgeseli hazır: {dk:.1f} dk")
+    if dk < 25:
+        sys.exit(f"Video çok kısa ({dk:.1f} dk) — uyku formatı için en az 25 dk gerekir, yayınlanmadı")
+    baslik = f"{p['ana']} | Uyku İçin Sakin Tarih Belgeseli ({round(dk / 5) * 5} dk)"
+    konular = ", ".join(b["ad"] for b in p["bolumler"])
+    aciklama = (f"Bu gece {len(p['bolumler'])} hikâye var: {konular}.\n\n"
+                "Uyumadan önce, çalışırken ya da yolda dinlemek için hazırlanmış sakin anlatımlı uzun tarih belgeseli. "
+                "Ani ses, yüksek müzik ya da reklam arası hissi yok; yavaş anlatım, kısık fon müziği.\n\n"
+                "📌 Bölümler\n" + "\n".join(bolum_satir) +
+                "\n\nAnlatılan bilgiler genel kabul görmüş tarih kaynaklarına dayanır; rivayetler ayrıca belirtilir. "
+                "Görseller temsilidir. Anlatım yapay zekâ destekli seslendirmedir; senaryo ve kurgu kanalımıza aittir.\n\n"
+                "#uykuiçintarih #tarihbelgeseli #gizlitarihdosyasi")
+    etiket = ["uyku için tarih", "uyku belgeseli", "tarih belgeseli", "sakin anlatım", "uyurken dinle",
+              "sesli tarih", "osmanlı tarihi" if p["osmanli"] else "tarihin gizemleri", "gizli tarih dosyası",
+              "uzun belgesel", "tarih dinle"] + [_kisa(b["ad"]) for b in p["bolumler"]][:5]
+    # kapak: ilk bölümün kapağı varsa onun resmi üzerine "UYKU İÇİN TARİH"
+    kapak = os.path.join(CIKTI, "kapak.jpg")
+    kaynak = os.path.join(CIKTI, "bolum_1_kapak.jpg")
+    try:
+        sys.path.insert(0, KOK)
+        import kapak_seo
+        kare = os.path.join(CIKTI, "kare.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(40.0, sure(parcalar[0]) * 0.3):.1f}", "-i", parcalar[0], "-frames:v", "1", "-q:v", "2",
+                        kare], check=True)
+        kapak_seo.ciz(kare, "UYKU İÇİN TARİH", kapak, "gizlitarih", dikey=False, vurgu="UYKU",
+                      sembol="rozet", rozet_yazi=f"{round(dk / 5) * 5} DK")
+    except Exception as e:
+        print("Kapak çizilemedi, bölüm kapağı kullanılıyor:", str(e)[:150])
+        if os.path.exists(kaynak):
+            subprocess.run(["cp", kaynak, kapak])
+    json.dump({"video": son, "kapak": kapak if os.path.exists(kapak) else "", "baslik": baslik[:100],
+               "aciklama": aciklama, "etiketler": etiket, "sure_dk": round(dk, 1)},
+              open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    kul = json.load(open(KULLANILAN, encoding="utf-8")) if os.path.exists(KULLANILAN) else []
+    json.dump(kul + [b["dosya"] for b in p["bolumler"]], open(KULLANILAN, "w", encoding="utf-8"), ensure_ascii=False,
+              indent=1)
+
+
+def yayin_zamani():
+    """Bu haftanın Cumartesi 22:13'ü (geçtiyse gelecek Cumartesi). Uyku içeriği gece izlenir."""
+    tr = dt.timezone(dt.timedelta(hours=3))
+    simdi = dt.datetime.now(tr)
+    gun = simdi + dt.timedelta(days=(5 - simdi.weekday()) % 7)
+    z = gun.replace(hour=22, minute=13, second=0, microsecond=0)
+    if z < simdi + dt.timedelta(hours=1):
+        z += dt.timedelta(days=7)
+    print(z.isoformat())
+
+
+if __name__ == "__main__":
+    k = sys.argv[1] if len(sys.argv) > 1 else "plan"
+    if k == "plan":
+        plan()
+    elif k == "bolum":
+        bolum(int(sys.argv[2]))
+    elif k == "birlestir":
+        birlestir()
+    elif k == "zaman":
+        yayin_zamani()

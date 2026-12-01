@@ -420,7 +420,10 @@ def kapak(img, yazi, hedef, tur):
 # Ahmet (edge-tts) yalnızca Chatterbox da çalışmazsa son çare. Starter abonelik 5 Aralık 2026'da bitiyor.
 ELEVEN_KEY = "".join(os.environ.get("ELEVENLABS_API_KEY", "").split())
 SES_MOTOR = os.environ.get("BELGESEL_SES_MOTOR", "ahmet").strip() or "ahmet"   # klon / ahmet
-KLON_TEMPO = float(os.environ.get("KLON_TEMPO", "0.92"))   # klon hızlı okuyor: belgesel için hafif yavaşlat
+# 1 Ara 2026: "Uyku modu" (haftalık 30–60 dk sakin tarih belgeseli, uyku_derle.py): yavaş anlatım, uzun duraklar,
+# altyazısız, yavaş kamera, koyu-sıcak renk, kısık yavaş müzik, başta/sonda yumuşak geçiş.
+UYKU = os.environ.get("BELGESEL_UYKU", "") == "1"
+KLON_TEMPO = float(os.environ.get("KLON_TEMPO", "0.86" if UYKU else "0.92"))   # klon hızlı okuyor: belgesel için hafif yavaşlat
 KLON_TARZ = os.environ.get("KLON_TARZ", "belgesel").strip() or "belgesel"   # ücretsiz klon tarzı: belgesel / gizemli
 
 
@@ -465,7 +468,8 @@ def ucretsiz_seslendir(sahneler, yollar, tarz):
                 continue
             ham = y + ".ham.wav"
             ucretsiz_ses.oku(tarz, sc["metin"], ham)
-            calistir("-i", ham, "-af", "loudnorm=I=-18:TP=-2", "-ar", "44100", "-b:a", "160k", y)
+            calistir("-i", ham, "-af", ("atempo=0.92," if UYKU else "") + "loudnorm=I=-18:TP=-2", "-ar", "44100",
+                     "-b:a", "160k", y)
             os.remove(ham)
         return True
     except Exception as e:
@@ -507,7 +511,8 @@ def sesleri_hazirla(sahneler):
     if motor == "ahmet":
         for sc, y in zip(sahneler, yollar):
             if not os.path.exists(y):
-                asyncio.run(edge_tts.Communicate(sc["metin"], SES, rate="-4%").save(y))
+                asyncio.run(edge_tts.Communicate(sc["metin"], SES, rate="-14%" if UYKU else "-4%",
+                                                 pitch="-4Hz" if UYKU else "+0Hz").save(y))
     print("Anlatım sesi:", {"klon": "Levent klonu (ElevenLabs v3)", "ucretsiz": f"Levent klonu (Chatterbox, ücretsiz, {KLON_TARZ})",
                             "ahmet": "Ahmet (edge-tts)"}[motor])
     return motor
@@ -581,17 +586,20 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
         if not os.path.exists(img):
             kadraj(src, img)
         mp3 = os.path.join(CIKTI, f"s_{i:03d}.mp3")
-        d = sure(mp3) + 0.6
+        bosluk = 1.4 if UYKU else 0.6
+        d = sure(mp3) + bosluk
         out = os.path.join(CIKTI, f"p_{i:03d}.mp4")
         kare = int(d * FPS)
-        yon = ["zoom+0.0005", "zoom+0.0005", "1.10-0.0005*on"][i % 3]
-        x = ["iw/2-(iw/zoom/2)", "iw/2-(iw/zoom/2)+on*0.25", "iw/2-(iw/zoom/2)-on*0.25"][i % 3]
+        adim, tavan, kay = (0.00022, 1.07, 0.1) if UYKU else (0.0005, 1.12, 0.25)
+        yon = [f"zoom+{adim}", f"zoom+{adim}", f"{tavan - 0.02:.2f}-{adim}*on"][i % 3]
+        x = ["iw/2-(iw/zoom/2)", f"iw/2-(iw/zoom/2)+on*{kay}", f"iw/2-(iw/zoom/2)-on*{kay}"][i % 3]
+        renk = ",eq=brightness=-0.05:saturation=0.82:gamma_r=1.04,vignette=PI/5" if UYKU else ""
         calistir("-loop", "1", "-i", img, "-i", mp3, "-filter_complex",
-                 f"[0:v]zoompan=z='min(max({yon},1.0),1.12)':x='{x}':y='ih/2-(ih/zoom/2)':"
-                 f"d={kare}:s={W}x{H}:fps={FPS},format=yuv420p[v];[1:a]apad=pad_dur=0.6[a]",
+                 f"[0:v]zoompan=z='min(max({yon},1.0),{tavan})':x='{x}':y='ih/2-(ih/zoom/2)':"
+                 f"d={kare}:s={W}x{H}:fps={FPS}{renk},format=yuv420p[v];[1:a]apad=pad_dur={bosluk}[a]",
                  "-map", "[v]", "-map", "[a]", "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "21", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", out)
-        for a, b, p in altyazi_parcala(sc["metin"], zaman + 0.1, zaman + d - 0.5):
+        for a, b, p in ([] if UYKU else altyazi_parcala(sc["metin"], zaman + 0.1, zaman + d - 0.5)):
             ass.append(f"Dialogue: 0,{ass_zaman(a)},{ass_zaman(b)},Alt,,0,0,0,,{p}")
         baslangic[i] = zaman
         zaman += d
@@ -617,13 +625,16 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ass) + "\n")
     sys.path.insert(0, KOK)
     import muzik
-    bpm = {"tarih": 72, "dedektif": 64, "hikaye": 80}[tur]
+    bpm = 54 if UYKU else {"tarih": 72, "dedektif": 64, "hikaye": 80}[tur]
     m = muzik.uret(sure(govde), os.path.join(CIKTI, "muzik.wav"), bpm=bpm, tohum=len(konu))
     ad = re.sub(r"[^A-Za-z0-9]+", "_", s["baslik"].translate(str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")))[:50]
     son = os.path.join(CIKTI, f"Uzun_{ad}.mp4")
     calistir("-i", govde, "-i", m, "-filter_complex",
-             f"[0:v]ass={ass_yol}[v];[1:a]volume=0.09[m];[0:a][m]amix=inputs=2:normalize=0:duration=first,"
-             f"alimiter=limit=0.95[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+             (f"[0:v]fade=t=in:d=2,fade=t=out:st={max(0, sure(govde) - 2.5):.2f}:d=2.5[v];[1:a]volume=0.06[m];"
+              f"[0:a][m]amix=inputs=2:normalize=0:duration=first,afade=t=in:d=2,"
+              f"afade=t=out:st={max(0, sure(govde) - 2.5):.2f}:d=2.5,alimiter=limit=0.9[a]") if UYKU else
+             (f"[0:v]ass={ass_yol}[v];[1:a]volume=0.09[m];[0:a][m]amix=inputs=2:normalize=0:duration=first,"
+              f"alimiter=limit=0.95[a]"), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", son)
     toplam = sure(son)
     print(f"Hazır: {son} ({toplam / 60:.1f} dk)")
@@ -651,7 +662,7 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
                "etiketler": s.get("etiketler", []), "tur": tur, "sure_dk": round(toplam / 60, 1)},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    if TOKEN:
+    if TOKEN and not UYKU:   # uyku bölümleri tek tek gönderilmez; birleşik video uyku_derle.py'den gider
         requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto", timeout=120,
                       data={"chat_id": CHAT, "caption": f"🖼 Kapak: {s['baslik']}"},
                       files={"photo": open(kapak_yol, "rb")})

@@ -97,9 +97,10 @@ def ayarlar():
 def kural_uyar(kural, baslik):
     if kural == "*":
         return True
+    b = baslik.lower().replace("İ", "i").replace("i̇", "i")
     if kural.startswith("!"):
-        return kural[1:].lower() not in baslik.lower()
-    return kural.lower() in baslik.lower()
+        return not any(x.lower() in b for x in kural[1:].split("|"))
+    return any(x.lower() in b for x in kural.split("|"))   # "a|b|c": herhangi biri geçerse (1 Ara 2026)
 
 
 def yt_post(kanal, yol, govde, method="POST"):

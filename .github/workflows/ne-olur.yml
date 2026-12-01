@@ -1,7 +1,7 @@
 name: Gizli Tarih - Ne Olur? Shorts
 
 # İki günde bir "Ne Olur?" senaryo Shorts'u: Levent'in klon sesi (ElevenLabs bitene kadar, sonra ücretsiz) + kodla çizilen video.
-# Bir gün önceden üretilir, Gizli Tarih YouTube'da akşam saatine planlanır, TikTok için Telegram'a gelir.
+# 1 Ara 2026: YouTube'a GİTMEZ (Gizli Tarih Dosyası YouTube'u sadece tarih). TikTok taslağı + Instagram + Facebook.
 on:
   schedule:
     - cron: "47 7 * * *"     # her gün 10:47 (TR): üretim günü mü diye bakar
@@ -54,9 +54,6 @@ jobs:
           else echo "uret=$(python neolur/uret.py gerek)" >> $GITHUB_OUTPUT; fi
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
         if: steps.is.outputs.hazir == 'evet' || steps.is.outputs.uret == 'evet'
-      - name: Oynatma listesi (Ne Olur?)
-        if: steps.is.outputs.hazir == 'evet' || steps.is.outputs.uret == 'evet'
-        run: python -c "from kanal_ayar import kanal_listeleri; print(kanal_listeleri('gizlitarih', olustur=True))" || true
       - name: Hazır videoyu sıraya koy
         if: steps.is.outputs.hazir == 'evet'
         run: |

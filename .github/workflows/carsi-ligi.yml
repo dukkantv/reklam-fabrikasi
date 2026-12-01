@@ -5,8 +5,7 @@ name: Çarşı Ligi
 # (stok her akşam 19:00'da bir video yayınlar). Lansman videoları (geri sayım, kura, tanıtımlar, fragman)
 # elle tetiklenir ve 13:00'e sabitlenir. deneme=true: video Telegram'a ve incelemeye gider, yayına girmez.
 on:
-  schedule:
-    - cron: "23 7 * * *"
+  # 1 Ara 2026: otomatik zamanlama kapatıldı (Kanal Deneyi tek konuya kilitlendi; brainrot çizgi film çıkmaz).
   workflow_dispatch:
     inputs:
       komut:

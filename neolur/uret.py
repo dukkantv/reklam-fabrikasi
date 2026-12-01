@@ -275,13 +275,14 @@ def aciklama(b):
            "Bu video bir senaryodur; bilgiler genel bilimsel tahminlere dayanır, kesin tahmin değildir. ")
     return (f"{b['ozet']}\n\n{ilk}"
             f"Görseller temsilidir, seslendirme yapay zekâ ile üretilmiştir.\n\n"
-            f"🌍 Gizli Tarih: her gün yeni bir merak konusu. Sıradaki için abone ol!\n\n#shorts #neolur #gizlitarih")
+            f"🌍 Gizli Tarih Dosyası: her gün yeni bir merak konusu. Sıradaki için takip et!\n\n#neolur #gizlitarihdosyasi")
 
 
 def kuyruga_koy(b, mp4, zaman):
     import yt_kuyruk
     from yt_ortak import telegram
     os.environ["SABIT_YAYIN"] = zaman.isoformat()
+    os.environ["YT_ATLA"] = "1"   # 1 Ara 2026: Ne Olur? YouTube Gizli Tarih Dosyası'na gitmez (kanal sadece tarih)
     yt_kuyruk.ekle("gizlitarih", mp4, b["baslik"], aciklama(b), ",".join(b["etiketler"]))
     # TikTok: Gizli Tarih'in TikTok bağlantısı yok → Levent elle yükler, video + hazır açıklama Telegram'a
     tt_baslik = b["baslik"].replace(" #shorts", "")
