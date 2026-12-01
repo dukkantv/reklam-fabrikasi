@@ -57,6 +57,15 @@ jobs:
       - name: Bölümü üret
         working-directory: yeni_format
         run: python dedektif_uzun.py
+      - name: Deneme videosunu şifreli sakla (inceleme için)
+        if: ${{ inputs.deneme }}
+        run: python3 -c "import kasa; kasa.dosya_sifrele('dedektif/uzun_dosya.mp4', 'deneme.enc')"
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.deneme }}
+        with:
+          name: dedektif-deneme
+          path: deneme.enc
+          retention-days: 3
       - name: Yayın kuyruğuna ekle
         if: ${{ !inputs.deneme }}
         env:
