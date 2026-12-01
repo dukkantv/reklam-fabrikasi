@@ -1,5 +1,8 @@
 name: Çizim Servisi Dene
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +17,7 @@ jobs:
     env:
       TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
+      HORDE_BEKLE_DK: "20"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,8 +34,10 @@ jobs:
           path: ~/.cache/huggingface
           key: yerel-cizim-sd15-lcm-v1
       - run: python cizim_dene.py ${{ inputs.servisler }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cizim-dene
-          path: cikti/dene/*.jpg
-          retention-days: 3
+      - name: Örnekleri ayrı dala koy (inceleme için)
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git checkout --orphan cizim-dene && git rm -rfq --cached . >/dev/null
+          for f in cikti/dene/*.jpg; do ffmpeg -y -loglevel error -i "$f" -vf scale=960:-2 -q:v 4 "$(basename "$f")"; done
+          git add *.jpg && git commit -qm "Çizim denemesi örnekleri" && git push -f origin cizim-dene
