@@ -1,0 +1,37 @@
+name: Çizim Servisi Dene
+
+on:
+  workflow_dispatch:
+    inputs:
+      servisler:
+        description: "horde yerel cf"
+        default: "horde yerel"
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      HORDE_KEY: ${{ secrets.HORDE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Kütüphaneler
+        run: |
+          pip install -q requests pillow numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate peft
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: yerel-cizim-sd15-lcm-v1
+      - run: python cizim_dene.py ${{ inputs.servisler }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cizim-dene
+          path: cikti/dene/*.jpg
+          retention-days: 3

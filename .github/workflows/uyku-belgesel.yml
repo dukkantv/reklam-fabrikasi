@@ -62,6 +62,8 @@ jobs:
       TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Cloudflare çizim anahtarı bundan türetilir (uyku bölümleri Telegram'a tek tek gitmez)
       CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
       BELGESEL_UYKU: "1"
+      CIZIM_SIRA: "horde,cf,yerel"     # 1 Ara 2026: önce AI Horde (ücretsiz), Cloudflare kotası günlük işlere kalsın
+      HORDE_KEY: ${{ secrets.HORDE_KEY }}
       BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
       KLON_TARZ: belgesel
       SENARYO_DOSYA: senaryolar/_uyku_bolum.json
@@ -77,6 +79,7 @@ jobs:
           pip install -q edge-tts requests numpy pillow
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
+          pip install -q diffusers accelerate peft   # yerel çizim (son çare; transformers chatterbox ile gelir, sürümü bozulmasın)
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface

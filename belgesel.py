@@ -261,8 +261,16 @@ def ciz(sc, tur, hedef, tohum):
 
 
 def _ciz_servis(prompt, hedef, tohum):
-    if resim_cf(prompt, hedef, tohum):
-        return True
+    # 1 Ara 2026: servis sırası iş/kanal başına CIZIM_SIRA ile (cizim_servis.py). Pollinations ücretli oldu,
+    # Gemini resim kotası yok; ikisi en sonda kalır (ilk hatada kendiliğinden kapanır).
+    import cizim_servis as cs
+    for ad in cs.sira():
+        if ad == "cf" and resim_cf(prompt, hedef, tohum):
+            return True
+        if ad == "horde" and cs.resim_horde(prompt, hedef, tohum):
+            return True
+        if ad == "yerel" and cs.resim_yerel(prompt, hedef, tohum):
+            return True
     for d in range(2):
         if CIZIM_KAPALI["pollinations"]:
             break
