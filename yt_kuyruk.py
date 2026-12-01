@@ -1066,6 +1066,35 @@ def kapaklari_tamamla():
             print("Kapak hatası:", str(e)[:150])
 
 
+def basliklari_duzelt():
+    """Kayıtta "baslik_duzelt": true olan yüklenmiş videoların YouTube başlığını kayıttaki başlıkla değiştirir (1 Ara 2026)."""
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")):
+        k = json.load(open(p, encoding="utf-8"))
+        if not k.get("baslik_duzelt") or not k.get("video_id"):
+            continue
+        try:
+            token = erisim_anahtari(k["kanal"])
+            kod, _, veri = istek(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={k['video_id']}",
+                                 headers={"Authorization": f"Bearer {token}"})
+            if kod != 200 or not veri.get("items"):
+                print("Başlık: video bulunamadı", k["id"], kod)
+                continue
+            sn = veri["items"][0]["snippet"]
+            govde = {"id": k["video_id"], "snippet": {"title": k["baslik"][:100], "description": sn.get("description", ""),
+                                                       "categoryId": sn.get("categoryId", "24"),
+                                                       "tags": sn.get("tags", []),
+                                                       "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+            kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
+                                 headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
+            print("Başlık düzeltildi" if kod == 200 else f"Başlık hatası {kod} {str(veri)[:150]}", k["id"], k["baslik"][:50])
+            if kod == 200:
+                k.pop("baslik_duzelt", None)
+                k["baslik_duzeltildi"] = dt.datetime.now(TR).isoformat(timespec="minutes")
+                json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as e:
+            print("Başlık hatası:", str(e)[:150])
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "ekle":
         ekle(*sys.argv[2:10])
@@ -1083,3 +1112,5 @@ if __name__ == "__main__":
         urunleri_kaldir()
     elif sys.argv[1] == "kapaklar":
         kapaklari_tamamla()
+    elif sys.argv[1] == "basliklar":
+        basliklari_duzelt()

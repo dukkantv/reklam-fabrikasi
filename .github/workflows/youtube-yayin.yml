@@ -115,6 +115,8 @@ jobs:
         run: python3 yt_kuyruk.py yorumlar || true
       - name: Eksik kapak resimlerini tamamla
         run: python3 yt_kuyruk.py kapaklar || true
+      - name: İşaretli başlıkları düzelt
+        run: python3 yt_kuyruk.py basliklar || true
       - name: Kuyruğu kaydet
         if: always()   # 24 Kas 2026: önceki adım çökünce "yüklendi" bilgisi kaybolup aynı video tekrar tekrar yükleniyordu
         run: |

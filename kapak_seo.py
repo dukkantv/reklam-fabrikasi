@@ -193,6 +193,15 @@ def baslik_gecerli(yeni, eski, kisa):
             return False
     if sum(1 for c in yeni if c.isupper()) > 0.5 * sum(1 for c in yeni if c.isalpha()):
         return False
+    # 1 Ara 2026: "bırakSAKINCA" gibi kelime ortasında büyük harfe geçen bozuk başlıklar elenir
+    if re.search(r"[a-zçğıöşüâî][A-ZÇĞİÖŞÜ]", yeni):
+        return False
+    # Eski başlıkta olmayan yeni sayı/oran (ör. uydurma "%90") ve garanti vaadi yok
+    for sayi in re.findall(r"\d+", yeni):
+        if sayi not in eski:
+            return False
+    if "garanti" in alt(yeni) and "garanti" not in alt(eski):
+        return False
     return True
 
 
