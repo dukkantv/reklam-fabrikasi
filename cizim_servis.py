@@ -87,43 +87,44 @@ def resim_horde(prompt, hedef, tohum, bekle_dk=int(os.environ.get("HORDE_BEKLE_D
     return False
 
 
-_boru = None
+_sunucu = None
 
 
 def resim_yerel(prompt, hedef, tohum):
-    """GitHub makinesinde (CPU) SD 1.5 + LCM LoRA ile 4 adımda 768x432 çizer, 1920'ye büyütür.
-    Lisans: SD 1.5 CreativeML OpenRAIL-M, LCM LoRA OpenRAIL++ (ticari kullanım serbest). Kalite FLUX'tan düşük;
-    son çaredir. Gerekli: pip install diffusers transformers accelerate peft torch(cpu)."""
-    global _boru
+    """GitHub makinesinde (CPU) SD 1.5 + LCM ile 768x432 çizer, 1920'ye büyütür. Kütüphaneler ayrı sanal ortamda
+    (YEREL_PY), chatterbox'ın transformers sürümüyle çakışmasın diye; model bir kez yüklenir (yerel_ciz.py sunucusu)."""
+    global _sunucu
+    py = os.environ.get("YEREL_PY", "").strip()
     if KAPALI["yerel"]:
         return False
+    if not py or not os.path.exists(py):
+        KAPALI["yerel"] = True
+        print("Yerel çizim ortamı yok (YEREL_PY) — atlanıyor")
+        return False
+    import json
     try:
-        import torch
-        from diffusers import DiffusionPipeline, LCMScheduler
-        if _boru is None:
-            t0 = time.time()
-            _boru = DiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5",
-                                                      torch_dtype=torch.float32, safety_checker=None)
-            _boru.scheduler = LCMScheduler.from_config(_boru.scheduler.config)
-            _boru.load_lora_weights("latent-consistency/lcm-lora-sdv1-5")
-            _boru.fuse_lora()
-            torch.set_num_threads(os.cpu_count() or 4)
-            print(f"   Yerel çizici hazır ({time.time() - t0:.0f} sn)")
+        if _sunucu is None:
+            _sunucu = subprocess.Popen([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "yerel_ciz.py")],
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+            ilk = _sunucu.stdout.readline()
+            if not ilk:
+                raise RuntimeError("yerel çizim sunucusu açılamadı")
+            print("   Yerel çizici hazır:", ilk.strip())
         t0 = time.time()
-        g = torch.Generator().manual_seed(int(tohum))
-        im = _boru(prompt[:300], negative_prompt=None, num_inference_steps=5, guidance_scale=1.0,
-                   width=768, height=432, generator=g).images[0]
         ham = hedef + ".yerel.png"
-        im.save(ham)
+        _sunucu.stdin.write(json.dumps({"prompt": prompt, "hedef": ham, "tohum": int(tohum)}) + "\n")
+        _sunucu.stdin.flush()
+        c = json.loads(_sunucu.stdout.readline() or "{}")
+        if not c.get("ok"):
+            print("Yerel çizim hata:", c.get("hata"))
+            return False
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ham, "-vf",
                         "scale=1920:-2:flags=lanczos,unsharp=5:5:0.8", "-q:v", "2", "-f", "image2", hedef], check=True)
         print(f"   Yerel çizim ({time.time() - t0:.0f} sn)")
         return True
-    except ImportError:
-        KAPALI["yerel"] = True
-        print("Yerel çizim kütüphaneleri kurulu değil — atlanıyor")
     except Exception as e:
         print("Yerel çizim hata:", str(e)[:200])
+        KAPALI["yerel"] = True
     return False
 
 

@@ -18,6 +18,7 @@ jobs:
       TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       HORDE_BEKLE_DK: "20"
+      YEREL_PY: /tmp/cizim/bin/python
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,8 +28,9 @@ jobs:
       - name: Kütüphaneler
         run: |
           pip install -q requests pillow numpy
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q diffusers transformers accelerate peft
+          python -m venv /tmp/cizim
+          /tmp/cizim/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/cizim/bin/pip install -q diffusers transformers accelerate peft
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface

@@ -65,6 +65,7 @@ jobs:
       BELGESEL_UYKU: "1"
       CIZIM_SIRA: "cf,horde,yerel"     # 1 Ara 2026: AI Horde kayıtlı hesapla bile resim başı 12-18 dk sürdü → yedek
       HORDE_BEKLE_DK: "6"
+      YEREL_PY: /tmp/cizim/bin/python
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
       KLON_TARZ: belgesel
@@ -81,7 +82,10 @@ jobs:
           pip install -q edge-tts requests numpy pillow
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
-          pip install -q diffusers accelerate peft   # yerel çizim (son çare; transformers chatterbox ile gelir, sürümü bozulmasın)
+          # yerel çizim (son çare) ayrı sanal ortamda: chatterbox'ın transformers sürümüyle çakışmasın
+          python -m venv /tmp/cizim
+          /tmp/cizim/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/cizim/bin/pip install -q diffusers transformers accelerate peft
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
