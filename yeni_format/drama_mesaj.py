@@ -69,7 +69,7 @@ def _oku(metin, kim, no):
     os.makedirs("out", exist_ok=True)
     mp3, wv = f"out/_ses{no}.mp3", f"out/_ses{no}.wav"
     try:
-        subprocess.run(["edge-tts", "--voice", ses, "--rate", hiz, "--pitch", ton, "--text", temiz,
+        subprocess.run(["edge-tts", "--voice", ses, f"--rate={hiz}", f"--pitch={ton}", "--text", temiz,   # "=" şart: -8Hz gibi eksi değer bayrak sanılıyordu
                         "--write-media", mp3], check=True, capture_output=True, timeout=60)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100",
                         "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"

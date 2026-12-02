@@ -55,6 +55,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KAPAK_SEO_BASLIK: "0"   # 2 Ara 2026: SEO başlığı maçla ilgisiz çıktı ("İSTANBUL mu Kocaeli'yi yendi?"); başlık bizim biçim
         run: |
           python3 - <<'PY'
           import json, subprocess

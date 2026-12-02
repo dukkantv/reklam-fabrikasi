@@ -358,6 +358,8 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
             uzun_mu = bool(kapak and os.path.exists(kapak))
             yeni_baslik, yeni_etiket, kisa_kapak, _ = kapak_seo.hazirla(kanal, video, baslik, aciklama, etiket_listesi,
                                                                        kisa=not uzun_mu)
+            if os.environ.get("KAPAK_SEO_BASLIK", "1") == "0":
+                yeni_baslik = None   # 2 Ara 2026: kanalın kendi başlık biçimi korunsun (ör. İller Savaşı "A vs B!")
             baslik, etiket_listesi = yeni_baslik or baslik, yeni_etiket or etiket_listesi
         except Exception as e:
             print("kapak_seo çalışmadı (eski başlık/etiket kullanılıyor):", str(e)[:200])
