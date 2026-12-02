@@ -53,6 +53,12 @@ SERI_ETIKET = {
 KONULAR = [
     # 23 Kas 2026 analizi: kanalın en çok izlenenleri (1.200–3.700 izlenme) gece gelen arama/mesaj, kilitli kutu,
     # anahtar, eski borç ve yıllarca saklanan sır üzerine. Bu temalar listede iki kat yer alır (daha sık seçilir).
+    # 2 Ara 2026: 28 günün en çok izlenenleri aile içi mesaj/sır ters köşeleri (annenin her gün yazdığı mesaj,
+    # babaya "gelemiyorum" mesajı, "param yok" diyen abla, abinin sakladığı top).
+    "ablası “param yok” dedi ama aylardır kardeşi için gizlice bir zarfa para biriktiriyormuş",
+    "babası yıllardır her pazar sabahı “işim var” deyip çıkıyor; bir gün oğlu onu takip ediyor",
+    "abisinin dolabında üstünde kardeşinin adı yazan, hiç açılmamış eski bir kutu duruyor",
+    "annesi her gece aynı saatte kısa bir mesaj atıyor; kızı mesajların neden hep aynı saatte geldiğini yıllar sonra anlıyor",
     "gece saat üçte çalan telefonda, yıllar önce ölen babasının numarası görünüyor",
     "babasının kilitli kutusunun anahtarı, annesinin hiç çıkarmadığı kolyede çıkıyor",
     "eski bir numaradan gelen tek kelimelik mesaj: “geliyorum”",
