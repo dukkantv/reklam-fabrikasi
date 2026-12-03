@@ -1,304 +1,408 @@
 {
- "baslik": "Kaşıkçı Elması: Çöplükte Bulunan Taş Saraya Nasıl Girdi?",
- "kapak_yazi": "ÜÇ KAŞIĞA ELMAS",
- "aciklama": "Rivayete göre bir balıkçı İstanbul kıyısında çöplerin arasında parlak bir taş buldu ve onu üç kaşığa değişti. Bugün Topkapı Sarayı'nda sergilenen 86 karatlık Kaşıkçı Elması saraya nasıl girdi? Defterdar Sarı Mehmed Paşa'nın anlattığı 1679 kaydını, Pigot Elması ve Tepedelenli Ali Paşa rivayetini, Napolyon'un annesiyle ilgili hikâyeyi ve 2022'deki \"elmas kayboldu\" iddiasına verilen cevabı anlatıyoruz.\n\nBu videoda tarihçilerin ve müze kayıtlarının bilgileri kullanılmıştır; kesin olmayan bilgiler \"tahminlere göre\" ya da \"rivayete göre\" diye belirtilmiştir. Pigot Elması ve Napolyon'un annesiyle ilgili hikâyeler uzmanların çoğu tarafından doğrulanmış kabul edilmemektedir. Görseller temsilidir.\n\n#kaşıkçıelması #topkapısarayı #osmanlıtarihi #gizlitarih",
- "etiketler": [
-  "Kaşıkçı Elması",
-  "Kaşıkçı Elması hikayesi",
-  "Topkapı Sarayı",
-  "Topkapı hazine",
-  "Pigot Elması",
-  "Tepedelenli Ali Paşa",
-  "Dördüncü Mehmed",
-  "Sarı Mehmed Paşa",
-  "Osmanlı tarihi",
-  "Gizli Tarih"
- ],
- "bolumler": [
-  {
-   "sahne": 1,
-   "ad": "Giriş: Üç kaşığa bir taş"
-  },
-  {
-   "sahne": 4,
-   "ad": "Elmasın kendisi"
-  },
-  {
-   "sahne": 8,
-   "ad": "Balıkçı rivayeti"
-  },
-  {
-   "sahne": 13,
-   "ad": "Saray tarihçisinin kaydı"
-  },
-  {
-   "sahne": 19,
-   "ad": "Pigot Elması rivayeti"
-  },
-  {
-   "sahne": 26,
-   "ad": "Napolyon'un annesi"
-  },
-  {
-   "sahne": 29,
-   "ad": "Aynı adı taşıyan başka taş"
-  },
-  {
-   "sahne": 32,
-   "ad": "Bugün ve 2022 iddiası"
-  },
-  {
-   "sahne": 37,
-   "ad": "Kapanış"
-  }
- ],
- "kapak_sahne": 2,
- "sahneler": [
-  {
-   "metin": "Bir balıkçı, İstanbul kıyısında çöplerin arasında parlak bir taş buluyor. Ona göre bu sadece güzel bir cam parçası. Ve onu üç kaşığa değişiyor.",
-   "nesne": "poor fisherman's hand picking up a shining stone among litter on a rocky shore",
-   "arama": "Kaşıkçı Elması balıkçı",
-   "gorsel": "poor fisherman's weathered hand picking up a small shining stone among pebbles and litter on a rocky seashore at dawn, wooden fishing boat on calm open sea behind, close-up, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Rivayete göre o taş, bugün Topkapı Sarayı'nda sergilenen, dünyanın en ünlü elmaslarından biri: Kaşıkçı Elması.",
-   "nesne": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant glowing in a dark museum display case",
-   "arama": "Kaşıkçı Elması Topkapı",
-   "gorsel": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, glowing inside a dark glass display case on deep red velvet, dramatic spotlight, sparkling reflections, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Bu taş gerçekten çöplükte mi bulundu? Napolyon'un annesiyle ne ilgisi var? Bu videoda Kaşıkçı Elması'nın bilinen gerçeklerini ve birbirini tutmayan rivayetlerini tek tek anlatıyoruz.",
-   "nesne": "three old silver spoons and a sparkling stone on a dark wooden table",
-   "arama": "Kaşıkçı Elması gizemi",
-   "gorsel": "three old hand-made silver spoons lying next to a single sparkling rough stone on a dark wooden table lit by one candle, deep shadows, sense of mystery, NO people's faces, NO text, NO letters, NO logos, NO labels, NO modern objects"
-  },
-  {
-   "metin": "Önce elmasın kendisine bakalım. Topkapı Sarayı'nın hazine bölümünde, bir camekânın içinde duran bu taş, seksen altı karat ağırlığında.",
-   "nesne": "treasury hall with glass display cases in an Ottoman palace",
-   "arama": "Topkapı hazine",
-   "gorsel": "quiet treasury hall of an Ottoman palace with domed ceiling and Iznik tiles, softly lit glass display cases holding jewels, empty room, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Bu yaklaşık on yedi gram demek. Biçimi bir armuda, ya da yere düşmek üzere olan bir damlaya benziyor.",
-   "nesne": "pear-shaped diamond next to a single water drop",
-   "arama": "pear shaped diamond",
-   "gorsel": "extreme close-up of a large pear-shaped colorless diamond next to a single falling water drop, both catching light, black background, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Etrafını ise çift sıra halinde dizilmiş tam kırk dokuz küçük elmas çeviriyor. Uzaktan bakınca, ortadaki taş sanki ışıktan bir çerçevenin içinde asılı duruyor.",
-   "nesne": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, close-up of the double row frame",
-   "arama": "Kaşıkçı Elması 49 pırlanta",
-   "gorsel": "close-up of a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, the double row of small diamonds forming a glittering frame, black velvet background, light rays, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Bazı kaynaklar onu kendi türünde dünyanın dördüncü büyük elması olarak gösteriyor. Peki böyle bir taş, saraya nasıl girdi?",
-   "nesne": "Ottoman palace gate at dusk",
-   "arama": "Topkapı Sarayı kapısı",
-   "gorsel": "grand stone gate of an Ottoman palace with conical towers at dusk, warm torchlight, empty cobbled path, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "En çok anlatılan hikâye bir balıkçıyla başlar. Rivayete göre fakir bir balıkçı, İstanbul'un kıyısında, çöplerin arasında parlak bir taş görür.",
-   "nesne": "fisherman walking along a shore with nets",
-   "arama": "Istanbul fisherman 17th century",
-   "gorsel": "poor fisherman seen from behind walking along a pebbly shore carrying a fishing net, small wooden boats on calm open sea, early morning mist, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Kimi anlatımlarda bu yer Eğrikapı, kimilerinde Yenikapı olarak geçer. Balıkçı taşı cebine koyar ve çarşının yolunu tutar.",
-   "nesne": "old city walls of Istanbul with a small gate",
-   "arama": "Istanbul city walls gate",
-   "gorsel": "old Byzantine stone city walls with a small arched gate, wooden houses beyond, a lone man in simple Ottoman clothes walking through seen from behind, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Taşı bir kaşıkçıya gösterir. Kaşıkçı taşa bakar, balıkçıya bunun değersiz bir cam parçası olduğunu söyler.",
-   "nesne": "spoon maker's small workshop with wooden spoons hanging",
-   "arama": "Ottoman spoon maker workshop",
-   "gorsel": "small spoon maker's workshop in an Ottoman bazaar, carved wooden and silver spoons hanging on the wall, craftsman's hands holding a small shining stone up to the light, close-up of hands only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Ama acıdığını söyleyerek bir teklif yapar: Taşa karşılık üç kaşık. Balıkçı, boş elle dönmektense kaşıkları alıp gider.",
-   "nesne": "hand giving three spoons across a wooden counter",
-   "arama": "three spoons exchange",
-   "gorsel": "close-up of a craftsman's hand placing three spoons into a poor fisherman's open palm across a worn wooden counter, warm lamp light, hands only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Elmasın adının bu alışverişten geldiği anlatılır: Kaşıkçı Elması. Ama hikâye burada bitmiyor. Çünkü saray kayıtlarında başka bir anlatım daha var.",
-   "nesne": "old Ottoman manuscript book closed with a ribbon on a desk",
-   "arama": "Ottoman chronicle manuscript",
-   "gorsel": "closed old leather-bound manuscript book with gold ornaments and a ribbon on a low wooden writing desk, inkwell and reed pen beside it, candlelight, decorative patterns only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Osmanlı tarihçisi Defterdar Sarı Mehmed Paşa, bin altı yüz yetmiş dokuz yılına ait olayları anlatırken bu taştan da söz eder.",
-   "nesne": "Ottoman scholar's hand writing with a reed pen",
-   "arama": "Ottoman historian writing",
-   "gorsel": "hand of an Ottoman scholar in a robe writing with a reed pen on a manuscript page filled with abstract decorative marks, low desk, oil lamp, close-up of hand only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Onun anlatımında taşı yine İstanbul'da, bir çöplükte bulan biri vardır. Ama bu kişi taşı bir eskiciye verir; eskici de onu bir kuyumcuya satar.",
-   "nesne": "junk dealer's cart in a narrow Ottoman street",
-   "arama": "Ottoman junk dealer",
-   "gorsel": "old junk dealer's wooden handcart full of worn household items in a narrow cobbled Ottoman street with wooden houses, man seen from behind pushing it, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Kuyumcu taşın değerini anlayınca işler karışır. Taşın kime ait olduğu konusunda bir anlaşmazlık çıkar ve mesele saraya kadar ulaşır.",
-   "nesne": "jeweller's shop in an Ottoman covered bazaar",
-   "arama": "Ottoman jeweller bazaar",
-   "gorsel": "jeweller's small shop in an old Ottoman covered bazaar with vaulted ceiling, scales and small boxes on the counter, two men arguing seen from behind, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Sonunda sarayın baş kuyumcusu araya girer, taraflara para ödeyerek taşı alır. Taş, padişahın emriyle hazineye konur.",
-   "nesne": "velvet pouch of coins and a shining stone on a palace table",
-   "arama": "Ottoman palace jeweller",
-   "gorsel": "small velvet pouch of gold coins next to a shining stone on a carved table in an Ottoman palace room, hands of an official in a kaftan, hands only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "O dönemin padişahı Dördüncü Mehmed'dir. Kayıtlarda taşın ağırlığı seksen dört karat olarak geçer. Tahminlere göre bugünkü seksen altı karatla aradaki fark, eski ve yeni karat ölçülerinden kaynaklanıyor.",
-   "nesne": "old brass jeweller's balance scale with a diamond",
-   "arama": "antique jeweller scale",
-   "gorsel": "antique brass jeweller's balance scale holding a large pear-shaped diamond on one pan and small weights on the other, dark background, warm light, NO people's faces, NO text, NO letters, NO logos, NO labels, NO modern objects"
-  },
-  {
-   "metin": "Yani balıkçı hikâyesinin bir gerçek payı olabilir: Taş gerçekten çöpte bulunmuş ve önce değeri bilinmeyen ellerden geçmiş olabilir. Ama üç kaşık kısmı, halkın hikâyeye kattığı bir süs de olabilir.",
-   "nesne": "rough stone being passed from hand to hand",
-   "arama": "diamond legend",
-   "gorsel": "series of hands passing a small rough shining stone from one to another in dim light, close-up of hands only, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Kaşıkçı Elması'nın bir de bambaşka bir rivayeti var. Bu hikâye İstanbul'da değil, binlerce kilometre ötede, Hindistan'da başlıyor.",
-   "nesne": "old sailing ship on open sea heading east",
-   "arama": "East India ship 18th century",
-   "gorsel": "large 18th century sailing ship with full sails on the open ocean at sunset, no land visible, 18th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "On sekizinci yüzyılda Madras'ın İngiliz valisi George Pigot'un elinde ünlü bir elmas vardı. Bu taşa onun adıyla Pigot Elması denildi.",
-   "nesne": "oval diamond in an 18th century wooden jewel box",
-   "arama": "Pigot diamond",
-   "gorsel": "oval brilliant cut diamond resting in an open 18th century wooden jewel box lined with silk, on a colonial era desk with a quill, warm light, 18th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Yıllar sonra bu elmas İngiltere'de ilginç bir yolla el değiştirdi. Bin sekiz yüz bir yılında Londra'da bir piyangonun ödülü oldu. Bu piyango için on bir bin dört yüz yirmi sekiz bilet satılmıştı.",
-   "nesne": "lottery wheel in a grand hall in London 1801",
-   "arama": "Pigot diamond lottery 1801",
-   "gorsel": "wooden lottery drum wheel in a grand old London hall with columns, crowd in 1800s clothing seen from behind, early 19th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Bazı anlatımlara göre bu elmas daha sonra Tepedelenli Ali Paşa'nın eline geçti. Paşanın mal varlığına devlet el koyunca da elmas Osmanlı hazinesine girdi.",
-   "nesne": "ornate jewel chest being carried into a palace treasury",
-   "arama": "Ottoman treasury chest",
-   "gorsel": "ornate wooden chest with brass fittings carried by two servants seen from behind into a dim Ottoman palace treasury room, early 19th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Bu rivayete göre Kaşıkçı Elması aslında Pigot Elması'ydı. Ama burada küçük bir sorun var: Ağırlık.",
-   "nesne": "two diamonds side by side on black velvet",
-   "arama": "two diamonds comparison",
-   "gorsel": "two diamonds side by side on black velvet, one oval and smaller, one larger pear-shaped, soft spotlight, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Kaynaklara göre Pigot Elması kırk yedi ile kırk dokuz karat arasında, oval bir taştı. Kaşıkçı Elması ise seksen altı karat ve armut biçimli.",
-   "nesne": "jeweller's magnifying loupe over a diamond",
-   "arama": "diamond loupe",
-   "gorsel": "old brass jeweller's magnifying loupe held over a large pear-shaped diamond, extreme close-up, dark background, NO people's faces, NO text, NO letters, NO logos, NO labels, NO modern objects"
-  },
-  {
-   "metin": "Bu yüzden uzmanların çoğu, iki taşın aynı olduğu fikrine katılmıyor. Üstelik Osmanlı kayıtları bu elmasın saraya, Pigot hikâyesinden çok önce, bin altı yüz seksenli yıllarda girdiğini gösteriyor.",
-   "nesne": "old archive shelves with rolled documents",
-   "arama": "Ottoman archive documents",
-   "gorsel": "old archive room with wooden shelves full of rolled documents and leather bound books, beam of light through a small window, empty room, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "İşin içine Napolyon bile karışıyor. Çok tekrarlanan bir hikâyeye göre bu elmas bir zamanlar Napolyon'un annesi Letizia'ya aitti.",
-   "nesne": "elegant woman's hand holding a diamond pendant near a window",
-   "arama": "Napoleon mother diamond legend",
-   "gorsel": "elegant woman's hand in an early 19th century silk dress holding a large diamond pendant near a tall window, hand only, early 19th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Anlatılana göre Letizia, oğlunun sürgündeki günlerinde ona yardım edebilmek için elmasını satmak zorunda kaldı. Taş el değiştire değiştire İstanbul'a ulaştı.",
-   "nesne": "jewel box closing on a table with a letter seal",
-   "arama": "diamond sold legend",
-   "gorsel": "small velvet jewel box being closed on a table beside a folded letter with a wax seal, candlelight, hands only, early 19th century, historically accurate costumes, NO cars, NO electric wires, NO modern objects, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Ama tarihçiler bu hikâyeyi doğrulayan bir belge bulamadı. Bugün çoğu kaynak bunu, ünlü bir taşın etrafında zamanla büyüyen rivayetlerden biri olarak görüyor.",
-   "nesne": "empty historian's desk with old papers and a magnifying glass",
-   "arama": "historian research",
-   "gorsel": "empty historian's desk with stacks of old papers and a magnifying glass, dim lamp, sense of unanswered questions, NO people's faces, NO text, NO letters, NO logos, NO labels, NO modern objects"
-  },
-  {
-   "metin": "Hikâyeyi daha da karıştıran bir ayrıntı daha var. Saray kayıtlarında Kaşıkçı Elması adıyla anılan, Dördüncü Mehmed'e ait olduğu söylenen bir yüzük taşından da söz edilir.",
-   "nesne": "Ottoman ring with a large stone on a velvet cushion",
-   "arama": "Ottoman ring",
-   "gorsel": "antique Ottoman gold ring with a large clear stone on a small red velvet cushion, close-up, warm light, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Bu taşın ağırlığı on ile on iki gram arası, yani elli ile altmış karat kadar. Yani bu isim, zaman içinde farklı taşlar için kullanılmış olabilir.",
-   "nesne": "two different jewels under a single candle",
-   "arama": "jewel mystery",
-   "gorsel": "two different antique jewels, a ring and a pendant, lying apart on a dark table under a single candle, mysterious mood, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Belki de Kaşıkçı Elması'nın asıl sırrı tam da bu: Herkesin bildiği bir isim, ama kimsenin kesin olarak bilmediği bir geçmiş.",
-   "nesne": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant half in shadow",
-   "arama": "diamond in shadow",
-   "gorsel": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, half in deep shadow and half lit by a thin ray of light, black background, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Peki bugün bu elmas nerede? Kaşıkçı Elması yıllardır Topkapı Sarayı'nda sergileniyor. İki bin on dokuz yılında da hazine bölümündeki yeni yerinde yeniden ziyarete açıldı.",
-   "nesne": "palace courtyard with plane trees and domed pavilions",
-   "arama": "Topkapı Sarayı avlu",
-   "gorsel": "quiet inner courtyard of an Ottoman palace with old plane trees and domed pavilions on a sunny day, empty paths, NO people's faces, NO text, NO letters, NO logos, NO labels, NO cars, NO electric wires"
-  },
-  {
-   "metin": "İki bin yirmi iki yılında sosyal medyada şaşırtıcı bir iddia yayıldı: Kaşıkçı Elması kaybolmuş, yerine sahtesi konmuştu.",
-   "nesne": "empty velvet display stand under a spotlight",
-   "arama": "empty display case",
-   "gorsel": "empty red velvet display stand inside a glass case under a spotlight, dark room, sense of alarm, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Saray yetkilileri hemen elmasın önünde açıklama yaptı. Sahtecilik söz konusu olmadığını, elmasın otuz iki aydır aynı salonda sergilendiğini söylediler.",
-   "nesne": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant safely in a glass case",
-   "arama": "Kaşıkçı Elması sergi",
-   "gorsel": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, safely displayed in a lit glass case on red velvet in a museum hall, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Yani elmas hâlâ yerinde ve ziyaretçiler her gün camekânın önünde durup bu küçük ışık damlasına bakıyor.",
-   "nesne": "silhouettes of visitors in front of a lit display case",
-   "arama": "museum visitors silhouette",
-   "gorsel": "dark silhouettes of visitors seen from behind standing in front of a glowing glass display case in a museum hall, faces not visible, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Ziyaretçilerin çoğu, elmasın kendisi kadar onun hikâyesini de merak ediyor. Çünkü bir çöplükten saray hazinesine uzanan bir yol, her gün yaşanmaz.",
-   "nesne": "rocky seashore at golden hour with a lone wooden sailing boat on open sea",
-   "arama": "shore to palace",
-   "gorsel": "rocky seashore at golden hour looking out to calm open sea with a single small wooden sailing boat, no land on the horizon, warm sunlight on wet stones, 17th century Ottoman era, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO buildings, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Toparlayalım. Kaşıkçı Elması seksen altı karat, armut biçimli ve çevresinde kırk dokuz küçük elmas var. Bunlar kesin bilgiler.",
-   "nesne": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant centered on black",
-   "arama": "Kaşıkçı Elması",
-   "gorsel": "a large pear-shaped colorless diamond surrounded by a double row of small brilliant diamonds, hanging as a pendant, perfectly centered on black background, crisp sparkle, NO people's faces, NO text, NO letters, NO logos, NO labels"
-  },
-  {
-   "metin": "Çöplükte bulunup kuyumcular aracılığıyla saraya gelmesi, saray tarihçisinin anlattığı en eski kayıt. Üç kaşık hikâyesi ise halkın diline yerleşmiş en güzel rivayet.",
-   "nesne": "three old spoons beside a pear-shaped diamond on dark velvet",
-   "arama": "spoons and manuscript",
-   "gorsel": "three old hand-made silver spoons lying beside a large pear-shaped diamond on dark red velvet, warm candlelight, close-up, NO paper, NO books, NO text, NO letters, NO logos, NO modern objects"
-  },
-  {
-   "metin": "Pigot Elması ve Napolyon'un annesiyle ilgili hikâyeler ise uzmanların çoğuna göre ünlü bir taşın etrafında büyüyen efsaneler.",
-   "nesne": "wooden sailing ship model next to a candle on a dark desk",
-   "arama": "legends of a diamond",
-   "gorsel": "small antique wooden sailing ship model next to a single burning candle on a dark wooden desk, soft shadows, dreamy mood, NO paper, NO maps, NO books, NO text, NO letters, NO logos, NO modern objects"
-  },
-  {
-   "metin": "Bir balıkçı ya da bir eskici, elindeki taşın değerini bilseydi, tarih bugün bambaşka mı anlatılırdı? Belki de bu taşın en değerli yanı, karatı değil hikâyesidir.",
-   "nesne": "silhouette of a fisherman with a net on a shore at sunset",
-   "arama": "fisherman sunset",
-   "gorsel": "silhouette of a barefoot fisherman in simple loose 17th century Ottoman clothes and a small cloth cap, seen from behind, holding a folded fishing net, standing on a rocky shore at sunset looking at calm open sea, face not visible, NO hat brim, NO guns, 17th century Ottoman era, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO buildings, NO text, NO letters, no faces visible"
-  },
-  {
-   "metin": "Sence Kaşıkçı Elması'nın gerçek hikâyesi hangisi: Üç kaşık mı, saray kayıtları mı, yoksa Napolyon'un annesi mi? Yorumlara yaz. Gizli Tarih'e abone olmayı unutma.",
-   "nesne": "old book opening with light next to three spoons",
-   "arama": "mystery history book",
-   "gorsel": "old leather book opening on a wooden table with warm light rising from its pages, three old spoons beside it, dark background, NO text, NO letters"
-  }
- ]
+  "baslik": "Hezarfen Ahmed Çelebi: Galata Kulesi'nden Gerçekten Uçtu mu?",
+  "kapak_yazi": "GERÇEKTEN UÇTU MU?",
+  "aciklama": "Evliya Çelebi'ye göre 17. yüzyılda, lodosun estiği bir gün Hezarfen Ahmed Çelebi kollarına bağladığı kanatlarla Galata Kulesi'nden atladı ve Üsküdar'daki Doğancılar Meydanı'na indi. IV. Murad ona bir kese altın verdi, sonra da Cezayir'e sürdü. Peki bu uçuş gerçekten oldu mu? Okmeydanı denemelerini, 1633'te Sarayburnu'nda roketle havalanan Lagari Hasan Çelebi'yi, bilim insanlarının değerlendirmesini ve hikâyenin neden tek bir kaynağa dayandığını anlatıyoruz.\n\nBu videoda Evliya Çelebi Seyahatnamesi'ne dayanan bilgiler ve TDV İslâm Ansiklopedisi gibi kaynaklar kullanılmıştır. Uçuşla ilgili ayrıntılar rivayete göre aktarılmıştır; tarih gibi kesin olmayan bilgiler tahminlere göre verilmiştir. Görseller temsilidir.\n\n#hezarfen #galatakulesi #osmanlıtarihi #evliyaçelebi #gizlitarih",
+  "etiketler": [
+    "Hezarfen Ahmed Çelebi",
+    "Hezarfen Ahmet Çelebi",
+    "Galata Kulesi",
+    "Hezarfen gerçekten uçtu mu",
+    "Lagari Hasan Çelebi",
+    "Evliya Çelebi Seyahatname",
+    "IV. Murad",
+    "Osmanlı tarihi",
+    "ilk uçuş",
+    "Gizli Tarih"
+  ],
+  "bolumler": [
+    {
+      "sahne": 1,
+      "ad": "Giriş: Kuledeki adam"
+    },
+    {
+      "sahne": 4,
+      "ad": "Hezarfen kimdi?"
+    },
+    {
+      "sahne": 9,
+      "ad": "Okmeydanı denemeleri"
+    },
+    {
+      "sahne": 15,
+      "ad": "Galata Kulesi"
+    },
+    {
+      "sahne": 21,
+      "ad": "Uçuş"
+    },
+    {
+      "sahne": 27,
+      "ad": "Ödül ve sürgün"
+    },
+    {
+      "sahne": 31,
+      "ad": "Lagari Hasan Çelebi'nin roketi"
+    },
+    {
+      "sahne": 40,
+      "ad": "Bilim ne diyor?"
+    },
+    {
+      "sahne": 46,
+      "ad": "Tek kaynak sorunu"
+    },
+    {
+      "sahne": 50,
+      "ad": "Bugün"
+    },
+    {
+      "sahne": 53,
+      "ad": "Kapanış"
+    }
+  ],
+  "kapak_sahne": 1,
+  "sahneler": [
+    {
+      "metin": "Saat öğleden sonra. İstanbul'da lodos esiyor. Galata Kulesi'nin tepesinde bir adam, kollarına bağlı iki büyük kanatla aşağıya bakıyor.",
+      "nesne": "man with large feathered wings strapped to his arms standing on top of a stone tower, seen from behind",
+      "arama": "Hezarfen Ahmed Çelebi Galata Kulesi",
+      "gorsel": "man seen from behind wearing loose 17th century Ottoman clothes with two large feathered wings strapped to his arms, standing on the stone parapet at the top of a medieval round stone tower, windy sky, wide view of the Bosphorus water far below, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Karşı kıyıda, Sarayburnu'ndaki bir köşkten padişah ve bütün İstanbul onu izliyor. Adam bir adım atıyor ve kendini boşluğa bırakıyor.",
+      "nesne": "crowd of Ottoman people on a seashore looking up at the sky",
+      "arama": "Galata Kulesi uçuş",
+      "gorsel": "crowd of 17th century Ottoman people in turbans and kaftans seen from behind on a stone seashore, all looking up at the sky, wooden pavilion on the shore, calm Bosphorus water, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Peki o gün gerçekten ne oldu? Hezarfen Ahmed Çelebi denizi aşıp Üsküdar'a uçtu mu, yoksa bu bir efsane mi? Bu videoda bilinenleri, rivayetleri ve bilim insanlarının hesaplarını tek tek açıyoruz.",
+      "nesne": "old manuscript page and a single large feather on a wooden table",
+      "arama": "Hezarfen gerçekten uçtu mu",
+      "gorsel": "old open handwritten manuscript with blank aged pages and a single large eagle feather lying on it, on a dark wooden table lit by one candle, mysterious mood, NO text, NO letters, NO readable writing, NO modern objects"
+    },
+    {
+      "metin": "Önce adamı tanıyalım. Ona Hezarfen deniyordu. Farsçada bin anlamına gelen hezar ile bilim, sanat anlamına gelen fen kelimelerinden oluşuyor: bin fenli adam.",
+      "nesne": "scholar's desk with astrolabe, compass and books in candlelight",
+      "arama": "Hezarfen ne demek",
+      "gorsel": "17th century Ottoman scholar's wooden desk with a brass astrolabe, drawing compass, rolled papers and old leather books in warm candlelight, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Bu lakap ona, çeşitli bilim ve sanatlardan anladığı için verilmişti. Asıl adı Ahmed'di ve on yedinci yüzyılda, Dördüncü Murad döneminde İstanbul'da yaşadı.",
+      "nesne": "Ottoman man's hands drawing on paper with a reed pen",
+      "arama": "Hezarfen Ahmed Çelebi kimdir",
+      "gorsel": "close-up of a 17th century Ottoman man's hands drawing bird wing sketches with a reed pen on aged paper, ink pot beside, candlelight, only hands visible, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Dördüncü Murad, bin altı yüz yirmi üç ile bin altı yüz kırk yılları arasında tahtta kalan, sert ve güçlü bir padişahtı.",
+      "nesne": "Ottoman palace pavilion overlooking the sea",
+      "arama": "Dördüncü Murad dönemi",
+      "gorsel": "elegant 17th century Ottoman palace pavilion with wide eaves and wooden columns at the tip of a peninsula overlooking calm sea, cypress trees, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Hezarfen'in hayatı hakkında bildiğimiz hemen her şey tek bir kaynaktan geliyor. Bu kaynak, dünyanın en ünlü seyahat kitaplarından biri: Evliya Çelebi'nin Seyahatnamesi.",
+      "nesne": "a thick old leather-bound travel book on a desk",
+      "arama": "Evliya Çelebi Seyahatname",
+      "gorsel": "a thick old leather-bound book with ornate Ottoman binding closed on a wooden desk, travel bag and walking stick beside it, warm light, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Evliya Çelebi, kırk yıldan fazla gezip gördüklerini on cilt hâlinde anlatan bir gezgin. Ama aynı zamanda abartılı ve renkli anlatımıyla da bilinir. Bunu aklımızda tutalım, çünkü hikâyenin sırrı burada.",
+      "nesne": "Ottoman traveler on horseback on a mountain road",
+      "arama": "Evliya Çelebi gezgin",
+      "gorsel": "17th century Ottoman traveler on horseback seen from behind riding along a dirt mountain road at sunrise, saddle bags, wide landscape with no buildings, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Evliya'nın anlattığına göre Hezarfen işe hemen kuleden atlayarak başlamadı. Önce kuşları inceledi. Kanatların nasıl açıldığını, rüzgârı nasıl tuttuğunu izledi.",
+      "nesne": "eagle gliding with wide open wings",
+      "arama": "kuş kanadı inceleme",
+      "gorsel": "a large eagle gliding with wide open wings against a cloudy sky, feathers spread, seen from below, NO buildings, NO wires, NO text"
+    },
+    {
+      "metin": "Sonra kendine kanatlar yaptı. Rivayete göre bunlar kartal kanadına benzeyen büyük kanatlardı ve kollarına bağlanıyordu.",
+      "nesne": "craftsman's workshop with large handmade feathered wings on a wooden frame",
+      "arama": "Hezarfen kanatları",
+      "gorsel": "17th century craftsman's workshop with a pair of large handmade eagle-like feathered wings on a light wooden frame leaning against a stone wall, tools and feathers on the table, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Kanatların neyden yapıldığı da tartışmalı. Bir kaynak kartal kanatlarından söz ederken, bir başkası yapma kanatlar der. Hezarfen'in kendi çizimi ya da kanadın bir parçası günümüze ulaşmadı.",
+      "nesne": "pile of eagle feathers next to wooden ribs and leather straps",
+      "arama": "Hezarfen kanat malzemesi",
+      "gorsel": "pile of large eagle feathers next to thin wooden ribs, linen cloth and leather straps on a workbench, candlelight, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "İlk denemelerini Okmeydanı'nda yaptı. Rüzgârın sert estiği günlerde, yüksekçe bir yerden kendini bırakıp kısa mesafeler süzüldü. Evliya bunun sekiz dokuz kez tekrarlandığını yazar.",
+      "nesne": "man with wings jumping from a small stone platform on an open hill",
+      "arama": "Okmeydanı Hezarfen deneme",
+      "gorsel": "man in loose 17th century Ottoman clothes with feathered wings on his arms jumping from a small stone platform on a wide grassy open hill on a windy day, seen from behind, distant cypress trees, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Okmeydanı, adından da anlaşılacağı gibi, Osmanlı okçularının yarıştığı geniş bir açık alandı. Rüzgâr serbestçe eser, önünde engel olmazdı. Bir kanat denemesi için ideal bir yerdi.",
+      "nesne": "Ottoman archers on a wide open field",
+      "arama": "Okmeydanı okçuluk",
+      "gorsel": "17th century Ottoman archers seen from behind drawing bows on a wide open grassy field, stone marker pillars, windy sky, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Yani o büyük gün bir anda gelmedi. Önce defalarca deneme yapıldı, ölçüldü, rüzgâr kollandı.",
+      "nesne": "grass bending in strong wind on an open hill",
+      "arama": "rüzgar deneme",
+      "gorsel": "tall grass and cypress trees bending in strong wind on an open hill under dramatic clouds, no people, NO buildings, NO wires, NO text"
+    },
+    {
+      "metin": "Ve sıra en büyük denemeye geldi. Seçilen yer, şehrin en yüksek yapılarından biri olan Galata Kulesi'ydi.",
+      "nesne": "medieval round stone tower with conical roof on a hill above the sea",
+      "arama": "Galata Kulesi tarihi",
+      "gorsel": "medieval round stone tower with a conical roof on a hill above the Golden Horn, surrounded by low old wooden and stone houses, sailing ships on the water, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Kuleyi Cenevizliler bin üç yüz kırk sekiz yılında yaptırmıştı. Onlar ona İsa Kulesi diyordu. Osmanlı döneminde ise Galata Kulesi adıyla anıldı.",
+      "nesne": "Genoese stone walls and a tower under construction, medieval",
+      "arama": "Galata Kulesi Cenevizliler",
+      "gorsel": "medieval stone masons building a massive round stone tower with wooden scaffolding, seen from a distance, 14th century, NO modern objects, NO cars, NO wires, NO text, no faces visible"
+    },
+    {
+      "metin": "Kule, yüzyıllar boyunca hem gözetleme hem de yangın kulesi olarak kullanıldı. Yangın gözcüleri şehri buradan izlerdi.",
+      "nesne": "watchman on a stone tower balcony overlooking rooftops at dusk",
+      "arama": "Galata Kulesi yangın gözcüsü",
+      "gorsel": "watchman seen from behind on the stone balcony of a tower overlooking old wooden rooftops of a city at dusk, smoke rising in the distance, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Bugün gördüğümüz kule ise Hezarfen'in gördüğüyle tam olarak aynı değil. Kule, bin yedi yüz doksan dört ve bin sekiz yüz otuz bir yıllarında büyük yangınlar geçirdi, külahı yandı ve yeniden yapıldı.",
+      "nesne": "stone tower with smoke rising from its roof at night",
+      "arama": "Galata Kulesi yangın",
+      "gorsel": "medieval round stone tower with smoke rising from its burning wooden conical roof at night, distant view, old wooden houses, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Kulenin bugünkü sivri külahı ise bin dokuz yüz altmışlı yıllardaki onarımda yapıldı. Yani Hezarfen'in çıktığı tepe, bugün turistlerin çıktığı tepeyle birebir aynı değildi.",
+      "nesne": "stone masons repairing the top of a round tower",
+      "arama": "Galata Kulesi restorasyon",
+      "gorsel": "stone masons seen from behind repairing the top of a medieval round stone tower with wooden scaffolding, NO cranes, NO modern machines, NO cars, NO wires, NO text, no faces visible"
+    },
+    {
+      "metin": "Bugün kulenin yüksekliği yaklaşık altmış üç metre. Üstelik zaten bir tepenin üzerinde duruyor. Yani tepeden bakan biri için deniz çok aşağıda kalıyor.",
+      "nesne": "view from top of a stone tower down to the sea",
+      "arama": "Galata Kulesi yüksekliği",
+      "gorsel": "dizzying view from the top of a medieval stone tower looking down over old tiled rooftops to the Bosphorus water far below, sailing boats, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Evliya Çelebi'ye göre o gün lodos esiyordu. Hezarfen kulenin en tepesine çıktı ve kanatlarını açtı.",
+      "nesne": "man on a tower top opening large wings in the wind",
+      "arama": "Hezarfen uçuşu lodos",
+      "gorsel": "man seen from behind on top of a stone tower spreading two large feathered wings attached to his arms, cloak blowing in strong wind, dramatic sky, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Padişah Dördüncü Murad, karşı kıyıda, Sarayburnu'ndaki Sinan Paşa Köşkü'nden bu anı izliyordu.",
+      "nesne": "Ottoman sultan seen from behind sitting in a seaside pavilion",
+      "arama": "Sinan Paşa Köşkü",
+      "gorsel": "Ottoman sultan seen from behind in a large white turban and fur-lined kaftan, sitting in a seaside wooden pavilion, looking across the water, attendants standing at a distance, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Rivayete göre Hezarfen kendini boşluğa bıraktı, Boğaz'ın üzerinden süzüldü ve karşı kıyıda, Üsküdar'daki Doğancılar Meydanı'na indi.",
+      "nesne": "winged man gliding high above the Bosphorus strait",
+      "arama": "Galata'dan Üsküdar'a uçuş",
+      "gorsel": "small silhouette of a man with large feathered wings gliding high above the wide blue Bosphorus strait, sailing ships below, hills on both shores without modern buildings, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Galata'dan Doğancılar'a kuş uçuşu mesafe yaklaşık üç kilometre. Bir insanın, kollarına bağlı kanatlarla bu mesafeyi geçmesi, dört yüz yıl sonra bile insanları şaşırtıyor.",
+      "nesne": "old map style view of a strait with two shores",
+      "arama": "Galata Üsküdar mesafe",
+      "gorsel": "aerial view of a wide calm strait between two green hilly shores with small old villages, sailing ships, soft evening light, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Kalabalık şaşkınlık içindeydi. Bir insan, kuş gibi uçmuştu. Peki padişah bu olaya nasıl tepki verdi?",
+      "nesne": "astonished crowd pointing at the sky on a seashore",
+      "arama": "Hezarfen halk",
+      "gorsel": "crowd of 17th century Ottoman people seen from behind on a stone seashore pointing at the sky in astonishment, turbans and kaftans, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Ama durun. Bu hikâyede henüz anlatmadığımız bir ayrıntı var. Ve bu ayrıntı, mutlu sonu tamamen değiştiriyor.",
+      "nesne": "dark storm clouds gathering over a palace on the sea",
+      "arama": "Hezarfen gizem",
+      "gorsel": "dark storm clouds gathering over an Ottoman palace on a peninsula by the sea, dramatic light, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Evliya'ya göre Dördüncü Murad, Hezarfen'e bir kese altın verdi. Buraya kadar her şey bir zafer hikâyesi gibi.",
+      "nesne": "a small leather pouch of gold coins on a velvet cushion",
+      "arama": "Hezarfen ödül kese altın",
+      "gorsel": "a small leather pouch spilling gold coins onto a red velvet cushion, warm candlelight, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Ama sonra beklenmedik bir şey oldu. Padişahın şöyle dediği anlatılır: Bu adam korkulacak bir adamdır. Ne isterse yapabilir. Böyle kimselerin burada kalması doğru değil.",
+      "nesne": "Ottoman palace hall with an empty throne-like seat in shadows",
+      "arama": "Dördüncü Murad Hezarfen sürgün",
+      "gorsel": "dim 17th century Ottoman palace hall with a low cushioned divan in shadow, carved wooden ceiling, tense atmosphere, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Ve Hezarfen, Kuzey Afrika'daki Cezayir'e sürgün edildi. Rivayete göre ömrünün geri kalanını orada geçirdi.",
+      "nesne": "sailing ship leaving a harbor at sunset",
+      "arama": "Hezarfen Cezayir sürgün",
+      "gorsel": "17th century wooden sailing galleon leaving on the open sea at sunset, no land visible, calm waves, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Neden? Tarihçiler bunu kesin olarak bilmiyor. Bazıları, yeni ve kontrol edilemeyen bir gücün o dönemde bir tehdit gibi görüldüğünü düşünüyor. Ama bu da bir yorum.",
+      "nesne": "a single feather falling in dark air",
+      "arama": "Hezarfen neden sürüldü",
+      "gorsel": "a single white feather slowly falling through dark air with a beam of light, minimalist, mysterious, NO text"
+    },
+    {
+      "metin": "Hikâyenin ikinci kahramanı da var. Evliya Çelebi aynı dönemde bir başka cesur denemeyi daha anlatır. Bu sefer kanat değil, barut kullanılmıştır.",
+      "nesne": "Ottoman fireworks lighting up the night sky over the sea",
+      "arama": "Lagari Hasan Çelebi",
+      "gorsel": "17th century Ottoman fireworks bursting in the night sky over a calm sea, reflections on the water, palace silhouette on the shore, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Bu adamın adı Lagari Hasan Çelebi. Yıl, bin altı yüz otuz üç. Dördüncü Murad'ın kızı Kaya Sultan dünyaya gelmiş ve İstanbul'da şenlikler yapılıyor.",
+      "nesne": "festival on the Ottoman seashore with lanterns",
+      "arama": "Kaya Sultan doğum şenlik",
+      "gorsel": "festive night on the 17th century Ottoman seashore with oil lanterns, decorated boats, crowds seen from behind, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Lagari, Sarayburnu'nda yedi kollu dev bir fişek hazırlatır. İçine elli okka barut macunu konmuştur. Bu, bugünkü ölçüyle altmış kilogramı aşan bir ağırlık.",
+      "nesne": "large cone-shaped wooden rocket with seven tubes on a seashore",
+      "arama": "Lagari yedi kollu fişek",
+      "gorsel": "large cone-shaped handmade rocket device with seven tubes bound together with rope, standing on a wooden platform on a stone seashore at dusk, barrels beside it, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Fitil ateşlenir. Fişek, Lagari ile birlikte gökyüzüne yükselir. Havada başka fişekleri de yakar ve denizin üstünü aydınlatır.",
+      "nesne": "rocket flying into the night sky leaving a trail of fire",
+      "arama": "Lagari roket uçuşu",
+      "gorsel": "a primitive rocket with a small human figure rising into the night sky leaving a bright trail of fire and sparks over dark sea, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Barut bittiğinde, sırtındaki kartal kanatlarını açar ve paraşüt gibi süzülerek, Sinan Paşa Köşkü'nün önünde denize iner.",
+      "nesne": "figure with wings descending toward the sea at night",
+      "arama": "Lagari denize iniş",
+      "gorsel": "small silhouette of a man with outspread feathered wings descending toward calm dark sea at night, lit by the last fireworks, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "İslam Ansiklopedisi'ndeki bir hesaba göre Lagari yaklaşık iki yüz elli metre yükselmiş olabilir. Kartal kanatları da bir paraşüt gibi düşüşünü yavaşlatmış olabilir. Yani bu iniş, hesaplara göre imkânsız değil.",
+      "nesne": "night sky with a falling trail of sparks over calm sea",
+      "arama": "Lagari yükseklik hesap",
+      "gorsel": "a long fading trail of sparks curving down from high in the night sky toward calm sea, stars visible, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Sonra yüzerek padişahın yanına gelir. Ödülü bir kese akçe ve sipahi olarak bir görevdir. İlginç olan şu: Lagari sürgün edilmez. Rivayete göre daha sonra Kırım'a gider ve orada ölür.",
+      "nesne": "man swimming to a stone seashore at night",
+      "arama": "Lagari ödül sipahi",
+      "gorsel": "man seen from behind swimming toward a stone seashore with lanterns at night, calm water, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Hezarfen sürgün edildi, Lagari ödüllendirildi. Bu fark, iki hikâyeyi daha da gizemli yapıyor.",
+      "nesne": "two feathers, one white one dark, on an old table",
+      "arama": "Hezarfen ve Lagari",
+      "gorsel": "two large feathers, one white and one dark, lying crossed on an old wooden table in candlelight, mysterious, NO text, NO modern objects"
+    },
+    {
+      "metin": "Evliya Çelebi, Lagari'den yakın dostu diye söz eder. Bu da onun anlattıklarına bir parça daha ilgi katıyor. Peki aynı yazar Hezarfen için de mi bu kadar yakındı?",
+      "nesne": "two Ottoman men walking together along a seaside path seen from behind",
+      "arama": "Evliya Çelebi Lagari dostluk",
+      "gorsel": "two 17th century Ottoman men in turbans seen from behind walking together along a seaside stone path at sunset, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Şimdi asıl soruya gelelim. Bir insan, kollarına bağladığı kanatlarla gerçekten uçabilir mi?",
+      "nesne": "close-up of a hand-built feathered wing frame",
+      "arama": "insan kanatla uçabilir mi",
+      "gorsel": "close-up of a hand-built wing made of wooden ribs, leather straps and feathers, warm workshop light, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Bilim insanlarının cevabı net: Kas gücüyle kuş gibi kanat çırparak uçmak mümkün değil. İnsanın göğüs kasları, vücudunu havada tutacak kadar güçlü değil.",
+      "nesne": "bird wing muscles anatomy drawing style on parchment",
+      "arama": "insan kas gücü uçuş",
+      "gorsel": "old style anatomical drawing of a bird skeleton and wing bones on aged parchment, sepia ink, NO text, NO letters, NO labels"
+    },
+    {
+      "metin": "Ama kanat çırpmak ile süzülmek aynı şey değil. Yüksek bir yerden atlayıp, hava akımlarını kullanarak süzülmek, yani basit bir planör gibi davranmak, mümkün olabilir.",
+      "nesne": "glider-like wings catching wind above a hill",
+      "arama": "süzülme planör",
+      "gorsel": "large handmade fabric and wood wing shape gliding above a grassy hill in warm wind, no person visible, dramatic sky, NO modern aircraft, NO text"
+    },
+    {
+      "metin": "İslam Ansiklopedisi'ndeki değerlendirmede de böyle bir sonuca varılır: Kanat çırparak uçmak imkânsızdır, ama basit bir planörle hava akımlarından yararlanarak süzülmenin mümkün olabileceği düşünülür.",
+      "nesne": "old library with shelves of books",
+      "arama": "Hezarfen bilimsel değerlendirme",
+      "gorsel": "quiet old library with tall wooden shelves of leather books and a reading table under a window, dust in sunlight, NO text, NO modern objects"
+    },
+    {
+      "metin": "Peki üç kilometre? İşte burada şüpheler başlıyor. Kanat yapısı bilinmeden yapılan hesaplar, bu mesafenin o dönemin malzemeleriyle çok zor olduğunu gösteriyor.",
+      "nesne": "long view across a wide strait to the far shore",
+      "arama": "üç kilometre uçuş mümkün mü",
+      "gorsel": "very long view across a wide strait to a distant hazy shore, emphasizing great distance, sailing boat small in the middle, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Rüzgâr da önemli bir ayrıntı. Kaynaklardan biri lodosun yardımıyla uçtuğunu söylerken, başka bir okuma lodosa karşı uçtuğunu yazar. Lodos güneybatıdan eser. Rüzgâr yönü, hikâyenin inandırıcılığını doğrudan etkiler.",
+      "nesne": "storm clouds and waves pushed by southwest wind",
+      "arama": "lodos rüzgarı",
+      "gorsel": "dark storm clouds and choppy waves pushed by strong wind over a wide strait, gulls fighting the wind, NO modern objects, NO wires, NO text"
+    },
+    {
+      "metin": "Bir başka sorun da kaynak. Hezarfen'in uçuşunu anlatan başka bir çağdaş belge yok. Ne bir saray kaydı, ne bir yabancı elçinin mektubu, ne de bir çizim.",
+      "nesne": "empty archive shelves with scrolls",
+      "arama": "Hezarfen tek kaynak",
+      "gorsel": "dim Ottoman archive room with wooden shelves of rolled scrolls and stacked papers, one empty shelf lit by a beam of light, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Hatta uçuşun hangi yıl yapıldığı bile kesin değil. Bazı kaynaklar, Lagari'nin denemesinden bir yıl önce, yani tahminlere göre bin altı yüz otuz iki yılında olduğunu söylüyor.",
+      "nesne": "old calendar wheel and hourglass on a desk",
+      "arama": "Hezarfen uçuş tarihi",
+      "gorsel": "an old brass hourglass and a circular astronomical calendar disk on a wooden desk in candlelight, NO text, NO numbers, NO letters"
+    },
+    {
+      "metin": "Evliya Çelebi o yıllarda henüz yirmili yaşlarının başında bir gençti. Olayı gözüyle mi gördü, yoksa duyduğunu mu yazdı? Bunu bilmiyoruz.",
+      "nesne": "young man listening to stories in a coffeehouse",
+      "arama": "Evliya Çelebi gözlem",
+      "gorsel": "17th century Ottoman coffeehouse interior with men in turbans seen from behind listening to a storyteller, copper coffee pots, low cushions, 17th century Ottoman interior, historically accurate, NO modern objects, NO electric lights, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Evliya'nın kitabında, gerçekle hayal gücünün iç içe geçtiği pek çok hikâye var. Bu yüzden tarihçiler onun anlattıklarını değerli ama dikkatle okunması gereken bir kaynak olarak görüyor.",
+      "nesne": "old book with light and shadow, half illuminated",
+      "arama": "Seyahatname güvenilir mi",
+      "gorsel": "an old open book half lit by warm candlelight and half in deep shadow on a wooden table, symbolic, NO text, NO letters, NO readable writing"
+    },
+    {
+      "metin": "Peki bugün ne biliyoruz? Lagari'nin denemesi, yüzyıllar sonra bir televizyon programında da denendi. İki bin dokuz yılında yapılan bu denemede roket havada patladı ve deneme başarısız sayıldı.",
+      "nesne": "rocket bursting into sparks in the air over a field",
+      "arama": "Lagari roket deneme",
+      "gorsel": "a primitive bundle rocket bursting into sparks and smoke in the air above an empty field, no people, dramatic, NO text, NO logos"
+    },
+    {
+      "metin": "Ama hikâye unutulmadı. Bin dokuz yüz doksan altı yılında çekilen İstanbul Kanatlarımın Altında filmi, Hezarfen ve Lagari'nin hikâyesini beyaz perdeye taşıdı.",
+      "nesne": "old film reel and projector light beam",
+      "arama": "İstanbul Kanatlarımın Altında",
+      "gorsel": "old cinema film reel and a beam of projector light in a dark room with dust particles, NO text, NO logos, NO faces"
+    },
+    {
+      "metin": "Yani bir rivayet, dört yüz yıl sonra bile şehrin hafızasında yaşıyor. Galata Kulesi'ne çıkan pek çok kişi, bugün hâlâ aşağı bakıp Hezarfen'i düşünüyor.",
+      "nesne": "Galata tower silhouette at sunset with birds flying",
+      "arama": "Hezarfen adı",
+      "gorsel": "silhouette of a medieval round stone tower at sunset with a flock of birds flying past, warm orange sky, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Toparlayalım. Hezarfen'in kuşları inceleyip kanat yaptığı ve denemeler yaptığı oldukça olası görülüyor. Galata'dan Üsküdar'a uzanan uçuş ise tek bir kaynağa dayanıyor.",
+      "nesne": "feather and quill pen on an old map",
+      "arama": "Hezarfen gerçek mi efsane mi",
+      "gorsel": "a large feather and a reed pen lying on an old hand-drawn map of a strait with no writing, candlelight, NO text, NO letters, NO labels"
+    },
+    {
+      "metin": "Belki tam üç kilometre uçmadı. Belki kısa bir süzülüşü, anlatanlar büyüttü. Ama bir şey kesin: Dört yüz yıl önce İstanbul'da biri, insanın uçabileceğini hayal etti ve bunu denedi.",
+      "nesne": "man on a hill watching birds fly over the sea",
+      "arama": "Hezarfen hayal",
+      "gorsel": "man in 17th century Ottoman clothes seen from behind sitting on a hill watching birds fly over the sea at sunset, 17th century Ottoman Istanbul, historically accurate costumes, NO cars, NO electric wires, NO power pylons, NO power lines, NO modern objects, NO modern buildings, NO text, NO letters, NO logos, no faces visible"
+    },
+    {
+      "metin": "Bu hayal, insanlığın uçağa giden uzun yolunda, İstanbul'dan atılmış küçük ama cesur bir adımdı.",
+      "nesne": "eagle soaring into a bright sky",
+      "arama": "uçma hayali",
+      "gorsel": "an eagle soaring upward into a bright golden sky through clouds, inspiring, NO buildings, NO aircraft, NO text"
+    },
+    {
+      "metin": "Sence Hezarfen Ahmed Çelebi gerçekten Galata Kulesi'nden Üsküdar'a uçtu mu, yoksa bu Evliya Çelebi'nin renkli bir hikâyesi mi? Yorumlara yaz, en ilginç yorumları bir sonraki videoda okuyalım.",
+      "nesne": "old book opening with light and a feather",
+      "arama": "Hezarfen yorum",
+      "gorsel": "old leather book opening on a wooden table with warm light rising from its pages and a single feather on top, dark background, NO text, NO letters"
+    },
+    {
+      "metin": "Tarihin saklı kalmış sayfalarını merak ediyorsan, Gizli Tarih Dosyası'na katıl. Bir sonraki dosyada görüşmek üzere.",
+      "nesne": "candle and old documents in a dark room",
+      "arama": "mystery history",
+      "gorsel": "a lit candle beside a stack of old sealed documents and a feather in a dark room, warm glow, NO text, NO letters, NO logos"
+    }
+  ]
 }
