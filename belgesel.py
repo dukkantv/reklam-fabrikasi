@@ -100,6 +100,11 @@ def alakali_mi(img, metin, nesne):
         print("Görsel kontrolü kota/hata nedeniyle kapatıldı — bundan sonra internet fotoğrafı kullanılmaz, sahneler çizilir")
         KONTROL_KAPALI = True
         return None
+    # 3 Ara 2026: Gemini bazen [{"puan": .., "neden": ..}] gibi liste döndürüyor; iş bu yüzden çöktü.
+    if isinstance(c, list):
+        c = next((x for x in c if isinstance(x, dict)), {})
+    if not isinstance(c, dict):
+        return 0
     print(f"   kontrol {c.get('puan')}/10 — {c.get('neden', '')[:70]}")
     try:
         return float(c.get("puan", 0))
