@@ -1,7 +1,7 @@
 """Yorumlara bilgisayarsız cevap (30 Kas 2026, Levent: "bilgisayar kapalı olsa da olsun").
 
 İki adım (ikisi de GitHub'da çalışır, kanal izinleri burada):
-  topla  → YouTube (tüm kanallar) + Instagram + Facebook sayfalarındaki cevaplanmamış yorumları rapor/yorum_bekleyen.json'a yazar.
+  topla  → YouTube (tüm kanallar) + Instagram + Facebook sayfaları + Google Play uygulamalarındaki cevaplanmamış yorumları rapor/yorum_bekleyen.json'a yazar.
   gonder → rapor/yorum_cevap.json'daki cevapları gönderir, sonucu rapor/yorum_gunluk.json'a işler.
 Cevapları buluttaki Claude görevi yazar (bekleyen dosyayı okur, cevap dosyasını yazar → push → gonder).
 
@@ -23,6 +23,7 @@ from yt_ortak import erisim_anahtari, istek, kanal_bilgi, kanallar, yt  # noqa: 
 BEKLEYEN = os.path.join(KOK, "rapor", "yorum_bekleyen.json")
 CEVAP = os.path.join(KOK, "rapor", "yorum_cevap.json")
 GUNLUK = os.path.join(KOK, "rapor", "yorum_gunluk.json")
+GERI_BILDIRIM = os.path.join(KOK, "rapor", "uygulama_geri_bildirim.json")   # Play yorumları arşivi (180 gün)
 GUN = 3                 # son kaç günün yorumları
 KANAL_BASI = 25         # kanal başına en fazla bekleyen yorum
 AZAMI_YT = 20           # bir çalışmada en fazla YouTube cevabı (kota: 20 × 50 = 1.000 birim)
@@ -176,17 +177,62 @@ def fb_topla(islenen):
     return sonuc, hatalar
 
 
+def play_topla(islenen):
+    """Google Play uygulama yorumları (3 Ara 2026). Hepsi ayrıca uygulama geri bildirim arşivine yazılır
+    (uygulamaları geliştirmek için: hata bildirimi, istek, puan)."""
+    if not os.path.exists(os.path.join(KOK, "kasa", "play_servis.json")):
+        return [], []
+    from play_ortak import UYGULAMALAR, yorumlar
+    sonuc, hatalar = [], []
+    arsiv = oku(GERI_BILDIRIM, {"yorumlar": {}})
+    sinir = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=180)).isoformat()
+    for paket, ad in UYGULAMALAR.items():
+        try:
+            liste = yorumlar(paket)
+        except Exception as e:
+            hatalar.append(f"Play {ad}: {str(e)[:160]}")
+            continue
+        for r in liste:
+            kul, gel = None, None
+            for c in r.get("comments", []):
+                kul = kul or c.get("userComment")
+                gel = gel or c.get("developerComment")
+            if not kul:
+                continue
+            zaman = dt.datetime.fromtimestamp(int(kul["lastModified"]["seconds"]), dt.timezone.utc).isoformat()
+            metin = (kul.get("text") or "").strip()
+            kayit = {"paket": paket, "uygulama": ad, "yazar": r.get("authorName", ""), "metin": metin[:1000],
+                     "orijinal": kul.get("originalText"), "yildiz": kul.get("starRating"),
+                     "surum": kul.get("appVersionName"), "cihaz": (kul.get("deviceMetadata") or {}).get("productName"),
+                     "android": kul.get("androidOsVersion"), "dil": kul.get("reviewerLanguage"), "tarih": zaman,
+                     "cevaplandi": bool(gel)}
+            eski = arsiv["yorumlar"].get(r["reviewId"], {})
+            arsiv["yorumlar"][r["reviewId"]] = {**eski, **kayit}
+            if gel or r["reviewId"] in islenen or not metin:
+                continue
+            sonuc.append({"platform": "play", "kanal": paket, "kanal_ad": ad, "id": r["reviewId"],
+                          "yazar": r.get("authorName", ""), "metin": metin[:600], "yildiz": kul.get("starRating"),
+                          "surum": kul.get("appVersionName"), "tarih": zaman, "video_baslik": ad,
+                          "dil": (kul.get("reviewerLanguage") or "tr")[:2]})
+    arsiv["yorumlar"] = {k: v for k, v in arsiv["yorumlar"].items() if v.get("tarih", "") >= sinir}
+    arsiv["guncelleme"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    yaz(GERI_BILDIRIM, arsiv)
+    return sonuc, hatalar
+
+
 def topla():
     g = gunluk()
     y1, h1 = yt_topla(g["islenen"])
     y2, h2 = ig_topla(g["islenen"])
     y3, h3 = fb_topla(g["islenen"])
-    y2, h2 = y2 + y3, h2 + h3
+    y4, h4 = play_topla(g["islenen"])
+    y2, h2 = y2 + y3 + y4, h2 + h3 + h4
     veri = {"zaman": dt.datetime.now(dt.timezone.utc).isoformat(), "yorumlar": y1 + y2, "hatalar": h1 + h2,
             "azami_youtube_cevap": AZAMI_YT}
     yaz(BEKLEYEN, veri)
     yaz(GUNLUK, g)
-    print(f"bekleyen: YouTube {len(y1)}, Instagram+Facebook {len(y2)} (Facebook {len(y3)}); hata: {len(h1 + h2)}")
+    print(f"bekleyen: YouTube {len(y1)}, Instagram+Facebook {len(y2) - len(y4)} (Facebook {len(y3)}), "
+          f"Play {len(y4)}; hata: {len(h1 + h2)}")
     for h in h1 + h2:
         print(" -", h)
 
@@ -242,6 +288,9 @@ def gonder():
             ok, hata = ig_cevapla(c["kanal"], yid, metin[:300])
         elif c.get("platform") == "facebook":
             ok, hata = fb_cevapla(c["kanal"], yid, metin[:500])
+        elif c.get("platform") == "play":
+            from play_ortak import cevapla
+            ok, hata = cevapla(c["kanal"], yid, metin[:350])
         else:
             continue
         if ok:
