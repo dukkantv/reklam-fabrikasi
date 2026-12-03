@@ -20,3 +20,27 @@ for kanal in ["dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva"]:
         print("MEDYA", m["timestamp"], m.get("media_product_type"), v, m.get("permalink"), "|", (m.get("caption") or "").replace("\n", " / ")[:160])
     if kod != 200:
         print("MEDYA HATA", kod, r)
+
+# İsteğe bağlı: uzun videonun fragmanını yapıp Instagram'a YAYINLAMADAN dener (kapsayıcı açılır, yayınlanmaz)
+import os, sys, time, json
+if len(sys.argv) > 1 and sys.argv[1]:
+    import kasa, yt_kuyruk
+    kayit = json.load(open(sys.argv[1]))
+    kasa.gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+    f = yt_kuyruk.meta_video(kayit, "/tmp/" + kayit["dosya"])
+    print("FRAGMAN", f, os.path.getsize(f) // 1048576, "MB")
+    print("ACIKLAMA", repr(yt_kuyruk.ig_aciklama(kayit)))
+    h = ig_hesap(kayit["kanal"])
+    url, ad = kasa.gecici_yukle(f)
+    try:
+        kod, _, kap = istek(f"{API}/{h['ig_id']}/media", veri={"media_type": "REELS", "video_url": url,
+                                                               "caption": "test", "access_token": h["token"]})
+        print("KAPSAYICI", kod, kap)
+        for _ in range(30):
+            time.sleep(10)
+            d = istek(f"{API}/{kap['id']}?fields=status_code,status&access_token={h['token']}")[2]
+            if d.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+                break
+        print("FRAGMAN SONUC (yayınlanmadı):", d)
+    finally:
+        kasa.gecici_sil(ad)
