@@ -88,6 +88,17 @@ jobs:
         if: success() && !inputs.deneme && inputs.bolum_no == ''
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          # 3 Ara 2026: iş ~3 saat sürüyor; bu arada katil-kim state.json'daki v2_index'i ilerletiyor.
+          # Eski kopyayı yazmak (pull -X theirs) v2_index'i geri alıyordu → sadece uzun_index'i güncel dosyaya işle.
+          python3 - <<'PY'
+          import json, subprocess, kasa
+          ui = json.load(open("dedektif/state.json", encoding="utf-8")).get("uzun_index", 0)
+          subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+          veri = subprocess.run(["git", "show", "origin/main:dedektif/state.json.enc"], capture_output=True, check=True).stdout
+          d = json.loads(kasa.coz_bayt(veri))
+          d["uzun_index"] = max(ui, d.get("uzun_index", 0))
+          json.dump(d, open("dedektif/state.json", "w", encoding="utf-8"), ensure_ascii=False, indent=4)
+          PY
           python3 kasa.py kapat && git add -A kuyruk dedektif
           git diff --cached --quiet || (git commit -qm "Dedektif Dosyası kuyruğa" && (git push || (git pull --rebase -X theirs -q origin main && git push)))
       - name: Hata bildirimi
