@@ -18,6 +18,7 @@ import datetime as dt
 import glob
 import hashlib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -45,7 +46,7 @@ def ig_paylasildi_mesaji(ad, kayit, link):
 
 def meta_bildir(kayit, ad, zaman):
     """1 Ara 2026 (Levent): video sisteme yüklenince Instagram/Facebook yayın saatini sade bildir."""
-    yerler = [y for y, var in (("Instagram", ig_hesap_var(kayit["kanal"]) and not kayit.get("uzun")),
+    yerler = [y for y, var in (("Instagram", ig_hesap_var(kayit["kanal"])),
                                ("Facebook", fb_bekliyor(kayit))) if var]
     if not yerler:
         return
@@ -146,6 +147,54 @@ def ig_kodla(yol):
     return yeni
 
 
+FRAGMAN_SN = 59
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def ig_fragman(yol, baslik=""):
+    """3 Ara 2026 (Levent: "Gizli Tarih gibi yayınlanmayan kanallar var"): uzun videolar Instagram/Facebook'a hiç
+    gitmiyordu. Uzun videonun ilk 59 saniyesinden dikey (1080x1920) fragman yapar: arkada bulanık büyütülmüş görüntü,
+    ortada videonun kendisi, üstte başlık, altta "TAMAMI YOUTUBE'DA". Instagram'ın önerdiği kodlamayla."""
+    import textwrap
+    if subprocess.run(["which", "ffmpeg"], capture_output=True).returncode != 0:
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, check=True)
+    yeni = yol[:-4] + "_fragman.mp4"
+    boyut = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", yol], capture_output=True, text=True).stdout.strip().split(",")
+    try:
+        gen, yuk = int(boyut[0]), int(boyut[1])
+    except Exception:
+        gen, yuk = 1920, 1080
+    if yuk >= gen:   # zaten dikey: sadece kısalt
+        vf = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1"
+    else:
+        vf = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=25:2,eq=brightness=-0.12[bg];"
+              "[0:v]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1")
+    if os.path.exists(FONT):
+        temiz = re.sub(r"#\w+", "", baslik.split("|")[0]).strip()
+        temiz = "".join(c for c in temiz if c.isalnum() or c in " ?!.,:;'’-–()%&").strip()
+        satirlar = textwrap.wrap(temiz, 24)[:3]
+        bas_dosya = yol[:-4] + "_fragman_baslik.txt"
+        open(bas_dosya, "w", encoding="utf-8").write("\n".join(satirlar))
+        yazi = (f"drawtext=fontfile={FONT}:textfile={bas_dosya}:fontsize=64:fontcolor=white:line_spacing=14:"
+                "box=1:boxcolor=black@0.55:boxborderw=24:x=(w-text_w)/2:y=230,"
+                f"drawtext=fontfile={FONT}:text='TAMAMI YOUTUBE’DA':fontsize=58:fontcolor=black:"
+                "box=1:boxcolor=0xFFC43D@0.95:boxborderw=22:x=(w-text_w)/2:y=h-420")
+        vf = (vf + "," + yazi) if yuk >= gen else (vf + "[v];[v]" + yazi)
+    komut = ["ffmpeg", "-y", "-loglevel", "error", "-t", str(FRAGMAN_SN), "-i", yol]
+    komut += (["-vf", vf] if yuk >= gen else ["-filter_complex", vf])
+    komut += ["-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
+              "-b:v", "3500k", "-maxrate", "5000k", "-bufsize", "7000k", "-c:a", "aac", "-ar", "48000", "-ac", "2",
+              "-b:a", "128k", "-movflags", "+faststart", yeni]
+    subprocess.run(komut, check=True)
+    return yeni
+
+
+def meta_video(kayit, yol):
+    """Instagram/Facebook'a gidecek dosya: kısa video olduğu gibi, uzun video için dikey fragman."""
+    return ig_fragman(yol, kayit.get("baslik", "")) if kayit.get("uzun") else yol
+
+
 # Kayıt olmayan durum dosyası kuyruk/*.json dışında durmalı: kontrol() her kuyruk/*.json'u video kaydı sanıyor (24 Kas 2026 KeyError: 'kanal')
 IG_MOLA = os.path.join(KOK, "kuyruk", "durum", "ig_mola.json")
 
@@ -213,7 +262,7 @@ def ig_sira_sec(kayitlar):
 
 def ig_bekliyor(kayit):
     """Bu kanal için Instagram bağlıysa ve henüz paylaşılmadıysa True."""
-    if kayit.get("ig") in ("paylasildi", "hata") or kayit.get("uzun") or ig_molada():
+    if kayit.get("ig") in ("paylasildi", "hata") or ig_molada():
         return False
     # Reddedilen video için araları açarak dene: 30 dk, 1 saat, 1,5 saat... (25 Kas 2026: eskiden 2/4/8 saatti
     # ve "Request processing failed" bütün hesapları 3 saat durduruyordu; tek bir sorunlu video kuyruğu kilitliyordu)
@@ -241,7 +290,7 @@ def ig_hesap_var(kanal):
 
 def fb_bekliyor(kayit):
     """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
-    if kayit.get("fb") in ("paylasildi", "hata") or kayit.get("uzun"):
+    if kayit.get("fb") in ("paylasildi", "hata"):
         return False
     try:
         return fb_bekliyor_mu(kayit["kanal"])
@@ -253,13 +302,18 @@ def fb_bekliyor(kayit):
 GONDER = {"ilturnuva": "📩 Şehrini savunacak arkadaşına gönder!",
           "kasakurgu": "📩 Çözemeyeceğini düşündüğün arkadaşına gönder 🕵️",
           "dramabite": "📩 Bu hikâyeyi okuması gereken birine gönder.",
-          "dukkantv": "📩 Bunu yaşayan arkadaşına gönder 😂",
+          "dukkantv": "📩 Bunu bilmesi gereken birine gönder, dolandırılmasın 🔐",
           "gizlitarih": "📩 Merak eden bir arkadaşına gönder."}
 
 
 def ig_aciklama(kayit):
-    baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
-    etiket = " ".join("#" + e.replace(" ", "") for e in kayit.get("etiketler", [])[:8])
+    baslik = re.sub(r"\s*#shorts\b", "", kayit["baslik"], flags=re.I).strip(" |")
+    # 3 Ara 2026: "#shorts" YouTube'a özel; Instagram açıklamasında işe yaramıyor, etiketlerden de çıkar
+    etiket = " ".join("#" + e.replace(" ", "").lstrip("#") for e in kayit.get("etiketler", [])
+                      if e.replace(" ", "").lstrip("#").lower() not in ("shorts", "short", "youtubeshorts"))
+    etiket = " ".join(etiket.split()[:8])
+    if kayit.get("uzun"):
+        baslik += "\n\n▶️ Bu bir fragman. Videonun tamamı YouTube kanalımızda (profildeki link)."
     urun = kisa_urun_satiri()
     gonder = GONDER.get(kayit.get("kanal"), "")
     return f"{baslik}\n\n" + (f"{gonder}\n\n" if gonder else "") + (f"{urun}\n\n" if urun else "") + etiket
@@ -768,7 +822,7 @@ def kontrol():
                 # doğrudan yükleme hiç denenmiyordu ve video günlerce takılı kalıyordu.
                 try:
                     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
-                    yol = os.path.join("/tmp", kayit["dosya"])
+                    yol = meta_video(kayit, os.path.join("/tmp", kayit["dosya"]))
                     onceki = _meta_onceki(kayit["kanal"], ig_aciklama(kayit), "ig")
                     if onceki:
                         print(f"Instagram: {kayit['id']} zaten paylaşılmış ({onceki[0]}), tekrar paylaşılmıyor")
@@ -786,7 +840,7 @@ def kontrol():
                             v_url, v_ad = kasa.gecici_yukle(igk)
                             geciciler.append(v_ad)
                             k_url = None
-                            if kayit.get("kisa_kapak") and kayit.get("kapak"):
+                            if kayit.get("kisa_kapak") and kayit.get("kapak") and not kayit.get("uzun"):
                                 gh("release", "download", "kuyruk", "-p", kayit["kapak"], "-D", "/tmp", "--clobber")
                                 k_url, k_ad = kasa.gecici_yukle(os.path.join("/tmp", kayit["kapak"]))
                                 geciciler.append(k_ad)
@@ -841,7 +895,7 @@ def kontrol():
                         kaydet(kayit)
                         raise _ZatenVar()
                     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
-                    fid = fb_reels_yukle(kayit["kanal"], os.path.join("/tmp", kayit["dosya"]), ig_aciklama(kayit))
+                    fid = fb_reels_yukle(kayit["kanal"], meta_video(kayit, os.path.join("/tmp", kayit["dosya"])), ig_aciklama(kayit))
                     kayit.update(fb="paylasildi", fb_id=fid)
                     kaydet(kayit)
                     print(f"📘 {ad}: \"{kayit['baslik']}\" Facebook'ta paylaşıldı.")
@@ -861,10 +915,10 @@ def kontrol():
             # Instagram denemesi bekleme süresindeyse (saatte bir dener) arşivleme: yoksa paylaşılmadan kalır.
             # 16 Kasım 2026: Drama Bite "Gece Gelen Mesaj" bu yüzden Instagram'a gitmeden arşivlendi.
             # 25 Kas 2026: Instagram'a gitmemiş video 72 saat boyunca beklenir (30 saatte arşivlenip kayboluyordu)
-            if (kayit.get("ig") not in ("paylasildi", "hata") and not kayit.get("uzun") and ig_hesap_var(kayit["kanal"])
+            if (kayit.get("ig") not in ("paylasildi", "hata") and ig_hesap_var(kayit["kanal"])
                     and simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=72)):
                 continue
-            for _d in (kayit["dosya"], kayit["dosya"][:-4] + "_ig.mp4"):
+            for _d in (kayit["dosya"], kayit["dosya"][:-4] + "_ig.mp4", kayit["dosya"][:-4] + "_fragman_ig.mp4"):
                 try:
                     gh("release", "delete-asset", "kuyruk", _d, "-y")
                 except subprocess.CalledProcessError:
@@ -878,7 +932,7 @@ YORUM_SABLON = {
     "ilturnuva": "🏆 Bütün maçlar sırayla burada 👉 {link}\nŞehrin hangi grupta? Yorumlara yaz, takip et, maçını kaçırma!",
     "kasakurgu": "🕵️ Serinin bütün videoları burada 👉 {link}\nSen ne düşünüyorsun? Cevabını yorumlara yaz 👇",
     "dramabite": "💔 Bütün hikâyeler burada 👉 {link}\nSen olsan ne yapardın? Yorumlara yaz 👇",
-    "dukkantv": "😂 Levent & Cemo'nun bütün skeçleri burada 👉 {link}\nEn çok hangisine güldün? Yaz bakalım 👇",
+    "dukkantv": "📲 Bu serinin bütün videoları burada 👉 {link}\nSen bunu yaşadın mı? Yorumlara yaz 👇",
     "gizlitarih": "📜 Bütün bölümler burada 👉 {link}\nSıradaki bölümde hangi sırrı anlatalım? Yorumlara yaz 👇",
 }
 
