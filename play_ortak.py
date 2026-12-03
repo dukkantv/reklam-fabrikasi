@@ -25,20 +25,23 @@ UYGULAMALAR = {
     "tv.dukkan.borckaza": "Ezan Vakti, Kaza, Borç Defteri",
 }
 _token = {}
+KAPSAM_PLAY = "https://www.googleapis.com/auth/androidpublisher"
+KAPSAM_DEPO = "https://www.googleapis.com/auth/devstorage.read_only"
 
 
 def _b64(b):
     return base64.urlsafe_b64encode(b).rstrip(b"=")
 
 
-def erisim():
-    """Servis hesabıyla 1 saatlik erişim anahtarı."""
-    if _token.get("bitis", 0) > time.time() + 60:
-        return _token["deger"]
+def erisim(kapsam=KAPSAM_PLAY):
+    """Servis hesabıyla 1 saatlik erişim anahtarı (kapsam başına ayrı)."""
+    t = _token.get(kapsam, {})
+    if t.get("bitis", 0) > time.time() + 60:
+        return t["deger"]
     k = json.load(open(ANAHTAR, encoding="utf-8"))
     simdi = int(time.time())
     bas = _b64(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
-    govde = _b64(json.dumps({"iss": k["client_email"], "scope": "https://www.googleapis.com/auth/androidpublisher",
+    govde = _b64(json.dumps({"iss": k["client_email"], "scope": kapsam,
                              "aud": k["token_uri"], "iat": simdi, "exp": simdi + 3600}).encode())
     imzalanacak = bas + b"." + govde
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
@@ -54,8 +57,8 @@ def erisim():
                                                "assertion": jwt}, method="POST")
     if kod != 200:
         raise RuntimeError(f"Play anahtarı alınamadı: {kod} {str(veri)[:160]}")
-    _token.update(deger=veri["access_token"], bitis=simdi + int(veri.get("expires_in", 3600)))
-    return _token["deger"]
+    _token[kapsam] = {"deger": veri["access_token"], "bitis": simdi + int(veri.get("expires_in", 3600))}
+    return veri["access_token"]
 
 
 def yorumlar(paket):
