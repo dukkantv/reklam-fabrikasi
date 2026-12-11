@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,17 +31,25 @@ def istek(url, veri=None, method=None, headers=None, json_govde=None, ham=None, 
         govde = urllib.parse.urlencode(veri).encode()
     elif ham is not None:
         govde = ham
-    req = urllib.request.Request(url, data=govde, headers=h, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=zaman) as r:
-            icerik = r.read()
-            return r.status, dict(r.headers), (json.loads(icerik) if icerik.strip().startswith(b"{") else icerik)
-    except urllib.error.HTTPError as e:
-        icerik = e.read()
+    # Ağ kopmalarında (Connection reset, zaman aşımı) 3 kez yeniden dene;
+    # 9 ve 11 Aralık 2026'da "YouTube Yayın" işi bu yüzden düştü.
+    for deneme in range(4):
+        req = urllib.request.Request(url, data=govde, headers=h, method=method)
         try:
-            return e.code, dict(e.headers), json.loads(icerik)
-        except Exception:
-            return e.code, dict(e.headers), icerik
+            with urllib.request.urlopen(req, timeout=zaman) as r:
+                icerik = r.read()
+                return r.status, dict(r.headers), (json.loads(icerik) if icerik.strip().startswith(b"{") else icerik)
+        except urllib.error.HTTPError as e:
+            icerik = e.read()
+            try:
+                return e.code, dict(e.headers), json.loads(icerik)
+            except Exception:
+                return e.code, dict(e.headers), icerik
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            if deneme == 3:
+                raise
+            print(f"ağ hatası ({e}); {5 * (deneme + 1)} sn sonra yeniden denenecek", flush=True)
+            time.sleep(5 * (deneme + 1))
 
 
 def kanallar():
