@@ -1,0 +1,86 @@
+{
+ "baslik_tr": "Rusya",
+ "baslik_en": "Russia · Every Year",
+ "kisa_en": "Russia: From Moscow to Empire",
+ "alt_en": "Every Year",
+ "adlar": [
+  "Grand Duchy of Moscow",
+  "Tsardom of Muscovy",
+  "Russian Empire",
+  "Russia"
+ ],
+ "vasallar": true,
+ "renk": [
+  40,
+  140,
+  80
+ ],
+ "vasal_renk": [
+  40,
+  95,
+  65
+ ],
+ "bolge": [
+  20,
+  180,
+  35,
+  75
+ ],
+ "yil_bas": 1300,
+ "yil_son": 1914,
+ "sure_sn": 28,
+ "yillar": [
+  1300,
+  1492,
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900,
+  1914
+ ],
+ "olaylar": [
+  {
+   "yil": 1480,
+   "tr": "Ugra'da duruş",
+   "en": "Great Stand on the Ugra",
+   "lon": 36.0,
+   "lat": 54.5
+  },
+  {
+   "yil": 1547,
+   "tr": "İlk Çar",
+   "en": "Ivan IV crowned first Tsar",
+   "lon": 37.6,
+   "lat": 55.75
+  },
+  {
+   "yil": 1639,
+   "tr": "Pasifik'e ulaştı",
+   "en": "Russians reach the Pacific",
+   "lon": 143.2,
+   "lat": 59.4
+  },
+  {
+   "yil": 1721,
+   "tr": "Rus İmparatorluğu",
+   "en": "Russian Empire proclaimed",
+   "lon": 30.3,
+   "lat": 59.94
+  },
+  {
+   "yil": 1867,
+   "tr": "Alaska satıldı",
+   "en": "Alaska sold to the USA",
+   "lon": -150.0,
+   "lat": 61.2
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}

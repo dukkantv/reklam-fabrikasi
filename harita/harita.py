@@ -43,15 +43,15 @@ def dosya_adi(yil):
 
 
 def basliklar(seri):
-    """Küresel kanal: büyük satır İngilizce, küçük satır 'Every Year · <Türkçe ad>' (30 Kas 2026)."""
+    """Küresel (İngilizce) kanal: büyük satır İngilizce ad, küçük satır İngilizce alt başlık.
+    11 Ara 2026: ekranda Türkçe kalmadı (yabancı izleyici karışıklığı); alt satır seri["alt_en"] ya da 'Every Year'."""
     en = seri["baslik_en"].split(" · ")[0]
-    tr = seri["baslik_tr"].split(" · ")[0].split(" Yıl Yıl")[0].split(" (")[0]
-    return en.upper(), f"Every Year · {tr}"
+    return en.upper(), seri.get("alt_en", "Every Year")
 
 
 def yil_yazi(yil):
-    """Ekranda yıl: MÖ yıllar 'MÖ 500' (İngilizce alt satırda '500 BC')."""
-    return (f"MÖ {-yil}", f"{-yil} BC") if yil < 0 else (str(yil), "")
+    """Ekranda yıl: MÖ yıllar '500 BC' (11 Ara 2026: İngilizce kanal; ikinci satır yok)."""
+    return (f"{-yil} BC", "") if yil < 0 else (str(yil), "")
 
 
 def geojson(yil):
@@ -219,7 +219,7 @@ def susle(resim, seri, yil, olay, olay_alfa):
         ciz.text((W - 40 - bw, 28), b2, font=font(FONT_YAZI, 32), fill=ALTIN)
         # yıl: sol alt köşe
         ciz.rounded_rectangle([30, H - 230, 470, H - 40], 24, fill=(8, 12, 20, 215), outline=ALTIN + (255,), width=3)
-        fy = font(FONT_SAYI, 120 if len(tr_yil) <= 4 else 96)
+        fy = font(FONT_SAYI, 120 if len(tr_yil) <= 4 else 96 if len(tr_yil) <= 7 else 80)
         w = ciz.textlength(tr_yil, font=fy)
         ciz.text((250 - w / 2, H - 222), tr_yil, font=fy, fill=(255, 255, 255))
         if en_yil:
@@ -228,10 +228,9 @@ def susle(resim, seri, yil, olay, olay_alfa):
         if olay and olay_alfa > 0:
             a = int(255 * olay_alfa)
             f1, f2 = font(FONT_BASLIK, 44), font(FONT_YAZI, 32)
-            gen = max(ciz.textlength(olay["en"], font=f1), ciz.textlength(olay["tr"], font=f2)) + 60
-            ciz.rounded_rectangle([W - 30 - gen, H - 190, W - 30, H - 40], 24, fill=(8, 12, 20, int(215 * olay_alfa)))
-            ciz.text((W - gen, H - 172), olay["en"], font=f1, fill=(255, 214, 140, a))
-            ciz.text((W - gen, H - 108), olay["tr"], font=f2, fill=(200, 205, 215, a))
+            gen = ciz.textlength(olay["en"], font=f1) + 60
+            ciz.rounded_rectangle([W - 30 - gen, H - 160, W - 30, H - 40], 24, fill=(8, 12, 20, int(215 * olay_alfa)))
+            ciz.text((W - gen, H - 140), olay["en"], font=f1, fill=(255, 214, 140, a))
     else:
         ciz.rectangle([0, 0, W, 330], fill=(8, 12, 20, 235))
         ciz.rectangle([0, H - 470, W, H], fill=(8, 12, 20, 235))
@@ -243,11 +242,13 @@ def susle(resim, seri, yil, olay, olay_alfa):
             boy -= 2
         ortala(ciz, b1, font(FONT_BASLIK, boy), 92 + (66 - boy) // 2, (255, 255, 255))
         ortala(ciz, b2, font(FONT_YAZI, 44), 186, ALTIN)
-        ortala(ciz, tr_yil, font(FONT_SAYI, 230 if len(tr_yil) <= 4 else 170), H - 455, (255, 255, 255))
+        ortala(ciz, tr_yil, font(FONT_SAYI, 230 if len(tr_yil) <= 4 else 170 if len(tr_yil) <= 7 else 140), H - 455, (255, 255, 255))
         if olay and olay_alfa > 0:
             a = int(255 * olay_alfa)
             f1, f2 = font(FONT_BASLIK, 50), font(FONT_YAZI, 38)
-            for metin, f, y, renk in ((olay["en"], f1, H - 168, (255, 214, 140)), (olay["tr"], f2, H - 105, (200, 205, 215))):
+            for metin, f, y, renk in ((olay["en"], f1, H - 140, (255, 214, 140)),):
+                while f.size > 30 and ciz.textlength(metin, font=f) > W - 60:
+                    f = font(FONT_BASLIK, f.size - 2)
                 w = ciz.textlength(metin, font=f)
                 ciz.text(((W - w) / 2 + 2, y + 2), metin, font=f, fill=(0, 0, 0, a))
                 ciz.text(((W - w) / 2, y), metin, font=f, fill=renk + (a,))

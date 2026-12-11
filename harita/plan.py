@@ -20,7 +20,7 @@ TR = dt.timezone(dt.timedelta(hours=3))
 YILLAR = [-2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
           800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800,
           1815, 1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1994, 2000, 2010]
-KUNYE = "Sınırlar yaklaşıktır · Borders approximate · Data: historical-basemaps (aourednik)"
+KUNYE = "Borders approximate · Data: historical-basemaps (aourednik)"
 
 # Bölgeler: (Türkçe ad, İngilizce ad, [lon0, lon1, lat0, lat1])
 BOLGE = {
@@ -44,14 +44,19 @@ BOLGE = {
 
 # Sıralar (her tür kendi listesinde ilerler). "imp:" = tek imparatorluk serisi (seriler/<ad>.json),
 # "bolge:" = bölgenin MÖ 2000 → 2010 haritası (dünya modu, her devlet kendi renginde).
+# 11 Ara 2026 (Levent onayı): History Maps yalnız Shorts; 25–30 sn, tek imparatorluğun yükselişi/çöküşü öne.
+# (Rakip veri: 20–27 sn tek imparatorluk videoları kendi ortalamasının 17–31 katı; bizim 58 sn'lik videolarda
+#  izleyici ortalama 24–30 sn kalıyordu.) Uzun ve orta videolar şimdilik üretilmez.
 SIRA = {
-    "kisa": ["imp:osmanli", "bolge:anadolu", "imp:roma", "bolge:balkanlar", "bolge:ortaasya", "bolge:ortadogu",
-             "bolge:kafkasya", "bolge:iber", "bolge:italya", "bolge:kuzeyafrika", "bolge:cin", "bolge:hindistan"],
+    "kisa": ["imp:mogol", "imp:bizans", "imp:rusya", "imp:ispanya", "imp:ingiliz", "imp:osmanli", "imp:roma",
+             "bolge:balkanlar", "bolge:anadolu", "bolge:kafkasya", "bolge:ortaasya", "bolge:iber", "bolge:italya",
+             "bolge:kuzeyafrika", "bolge:cin", "bolge:hindistan", "bolge:ortadogu"],
     "orta": ["imp:osmanli_uzun", "bolge:avrupa", "bolge:ortadogu", "imp:roma_uzun", "bolge:asya",
              "bolge:akdeniz", "bolge:afrika", "bolge:amerika"],
     "uzun": ["imp:dunya", "bolge:avrasya", "bolge:akdeniz", "bolge:avrupa"],
 }
-SURE = {"kisa": 58, "orta": 540, "uzun": 1800}
+SURE = {"kisa": 28, "orta": 540, "uzun": 1800}
+KISA_OLAY = 5   # 28 sn'de en fazla 5 duraklama
 
 
 def _dunya_olaylari():
@@ -69,7 +74,7 @@ def bolge_serisi(anahtar, tur):
     tr, en, kutu = BOLGE[anahtar]
     lon0, lon1, lat0, lat1 = kutu
     olaylar = [o for o in _dunya_olaylari() if "lon" in o and lon0 <= o["lon"] <= lon1 and lat0 <= o["lat"] <= lat1]
-    sinir = {"kisa": 7, "orta": 18, "uzun": 26}[tur]
+    sinir = {"kisa": KISA_OLAY, "orta": 18, "uzun": 26}[tur]
     if len(olaylar) > sinir:   # zamana yayılmış seçim
         adim = len(olaylar) / sinir
         olaylar = [olaylar[int(i * adim)] for i in range(sinir)]
@@ -92,8 +97,14 @@ def durum():
     return json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {"kisa": 0, "orta": 0, "uzun": 0}
 
 
-def gunun_turu(gun=None):
+def gunun_turu(gun=None, kanal=None):
+    """11 Ara 2026 (Levent onayı): History Maps her gün Shorts; Ring Out Race her gün Shorts + Pazar 100 ülkelik
+    büyük turnuva ("uzun"). 8–10 dk'lık "orta" videolar bırakıldı (30, 5, 13, 12 izlenme)."""
     gun = gun or dt.datetime.now(TR)
+    if kanal == "historymaps":
+        return "kisa"
+    if kanal == "ringout":
+        return "uzun" if gun.weekday() == 6 else "kisa"
     return {6: "uzun", 1: "orta", 3: "orta"}.get(gun.weekday(), "kisa")
 
 
@@ -104,6 +115,12 @@ def sonraki(tur, cikti, ilerlet=True):
     cesit, ad = oge.split(":")
     seri = bolge_serisi(ad, tur) if cesit == "bolge" else imp_serisi(ad, tur)
     seri["_tur"] = tur
+    if tur == "kisa":
+        seri["sure_sn"] = SURE["kisa"]
+        ol = sorted(seri.get("olaylar", []), key=lambda o: o["yil"])
+        if len(ol) > KISA_OLAY:   # zamana yayılmış seçim (ilk ve son olay kalır)
+            ol = [ol[round(i * (len(ol) - 1) / (KISA_OLAY - 1))] for i in range(KISA_OLAY)]
+        seri["olaylar"] = ol
     seri["_tekrar"] = d[tur] // len(liste)   # liste bittiyse kaçıncı tur (haftalık görev yenilerini eklemeli)
     json.dump(seri, open(cikti, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if ilerlet:

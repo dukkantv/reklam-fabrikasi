@@ -1,0 +1,89 @@
+{
+ "baslik_tr": "Britanya İmparatorluğu",
+ "baslik_en": "British Empire · Every Year",
+ "kisa_en": "Rise of the British Empire",
+ "alt_en": "Every Year",
+ "adlar": [
+  "England",
+  "England and Ireland",
+  "United Kingdom",
+  "UK",
+  "Great Britain",
+  "United Kingdom of Great Britain and Ireland",
+  "British East India Company",
+  "Canada",
+  "Australia",
+  "New Zealand"
+ ],
+ "vasallar": true,
+ "renk": [
+  205,
+  40,
+  70
+ ],
+ "vasal_renk": [
+  235,
+  70,
+  95
+ ],
+ "bolge": [
+  -130,
+  155,
+  -45,
+  65
+ ],
+ "yil_bas": 1600,
+ "yil_son": 1914,
+ "sure_sn": 28,
+ "yillar": [
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900,
+  1914
+ ],
+ "olaylar": [
+  {
+   "yil": 1600,
+   "tr": "Doğu Hindistan Şirketi",
+   "en": "East India Company founded",
+   "lon": -0.13,
+   "lat": 51.5
+  },
+  {
+   "yil": 1607,
+   "tr": "Jamestown",
+   "en": "Jamestown founded",
+   "lon": -76.8,
+   "lat": 37.2
+  },
+  {
+   "yil": 1757,
+   "tr": "Plassey",
+   "en": "Battle of Plassey",
+   "lon": 88.25,
+   "lat": 23.8
+  },
+  {
+   "yil": 1776,
+   "tr": "ABD bağımsızlığı",
+   "en": "American independence declared",
+   "lon": -75.16,
+   "lat": 39.95
+  },
+  {
+   "yil": 1858,
+   "tr": "Britanya Hindistanı",
+   "en": "British Raj begins",
+   "lon": 77.2,
+   "lat": 28.6
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "Dominyonlar (Kanada, Avustralya, Yeni Zelanda) veri setinde ayrı ülke görünüyor; İmparatorluk içinde sayıldı. yil_son 1914."
+}

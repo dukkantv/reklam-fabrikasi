@@ -58,7 +58,7 @@
    "yaricap_son": 1.2
   }
  ],
- "kunye": "Sınırlar yaklaşıktır · Borders approximate · Data: historical-basemaps (aourednik)",
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
  "baslik_tr": "Roma İmparatorluğu",
  "baslik_en": "Roman Empire · Every Year",
  "bolge": [
@@ -125,5 +125,7 @@
    "lon": 28.98,
    "lat": 41.01
   }
- ]
+ ],
+ "kisa_en": "Rise and Fall of the Roman Empire",
+ "alt_en": "Rise and Fall"
 }

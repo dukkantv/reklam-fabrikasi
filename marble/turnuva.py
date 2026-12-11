@@ -1,7 +1,7 @@
 """Ring Out Race turnuvası — uzun videolar (yatay 1920x1080).
 
 orta (8-10 dk): 32 ülke → 4 grup (ilk 2) → 2 yarı final (ilk 2) → final (4 ülke, 1 kazanan)
-uzun (~30 dk): 64 ülke → 8 grup (ilk 4) → 4 grup (ilk 2) → 2 yarı final (ilk 2) → final
+uzun (~33 dk, 11 Ara 2026'dan beri): 100 ülke → 10 grup (ilk 5) → 5 grup (ilk 4) → 4 grup (ilk 2) → 2 yarı final → final
 
 Her yarış dikey olarak yaris.py ile çizilir, ortaya yerleştirilir; solda tur bilgisi,
 sağda turnuva tablosu (geçenler) durur. Turlar arasında 4 sn'lik ara kartı var.
@@ -29,8 +29,11 @@ DUZEN = {
     # (ölçüm: gerçek süre ≈ hedef × 0,9 + 8 sn giriş/çıkış) → orta ≈ 9 dk, uzun ≈ 30 dk
     "orta": {"ulke": 32, "turlar": [("GROUP STAGE", 4, 8, 2, 80), ("SEMI-FINALS", 2, 4, 2, 58),
                                     ("GRAND FINAL", 1, 4, 1, 100)]},
-    "uzun": {"ulke": 64, "turlar": [("ROUND 1", 8, 8, 4, 122), ("ROUND 2", 4, 8, 2, 130),
-                                    ("SEMI-FINALS", 2, 4, 2, 120), ("GRAND FINAL", 1, 4, 1, 240)]},
+    # 11 Ara 2026 (Levent onayı): Pazar büyük turnuvası 100 ülke (rakipte "100 Countries Marble Race" 11,9 mn).
+    # 100 → 10×10 (ilk 5) → 50 → 5×10 (ilk 4) → 20 → 4×5 (ilk 2) → 8 → 2×4 (ilk 2) → 4 → final ≈ 33 dk
+    "uzun": {"ulke": 100, "turlar": [("ROUND 1", 10, 10, 5, 88), ("ROUND 2", 5, 10, 4, 100),
+                                     ("QUARTER-FINALS", 4, 5, 2, 70), ("SEMI-FINALS", 2, 4, 2, 80),
+                                     ("GRAND FINAL", 1, 4, 1, 200)]},
 }
 
 

@@ -101,7 +101,9 @@ def history_maps(tur, deneme):
     video = os.path.join(CIKTI, f"historymaps-{seri['_ad']}.mp4")
     harita.uret(seri_yolu, video)
     konu = en if en.lower().startswith("the ") or en.lower().startswith("world") else en
-    if tur == "kisa":
+    if tur == "kisa" and seri.get("kisa_en"):   # 11 Ara 2026: tek imparatorluk → "Rise and Fall of ..."
+        baslik = f"{seri['kisa_en']} ({aralik}) #shorts"
+    elif tur == "kisa":
         baslik = f"{konu}: Every Year ({aralik}) #shorts"
     elif tur == "orta":
         baslik = f"History of {konu} Every Year ({aralik}) | Map Animation"
@@ -145,9 +147,12 @@ def ring_out(tur, deneme):
         yaris.yaris(secilen, video, tohum, baslik=ekran, mod=mod, hedef=42)
         sifat = {"EUROPE": "European", "ASIA": "Asian", "AMERICAS": "American", "AFRICA": "African",
                  "WORLD CUP NATIONS": "World Cup"}.get(ad, "")
-        baslik = f"{len(secilen)} {sifat} Countries in a Ring – Only 1 Survives 🏆 #shorts"
-        if ad == "WORLD":
-            baslik = f"{len(secilen)} Countries Marble Race – Last One Standing Wins 🌍 #shorts"
+        # 11 Ara 2026: başlıkta oyunun kuralı (rakipte "Touch X and You're Deleted – Only 1 Survives" kalıbı tutuyor)
+        ulke = f"{len(secilen)} {sifat + ' ' if sifat else ''}Countries"
+        kural = {"kacis": f"Fall Out of the Ring and You're Eliminated – {ulke} 🏆 #shorts",
+                 "cift_kapi": f"2 Exits, Only 1 Survivor – {ulke} in a Ring 🏆 #shorts",
+                 "ters_dunya": f"Gravity Spins, Fall Out = Eliminated – {ulke} 🌀 #shorts"}
+        baslik = kural.get(mod, f"{ulke} in a Ring – Only 1 Survives 🏆 #shorts")
         adlar = ", ".join(yaris.ADLAR[k].title() for k in secilen)
         aciklama = (f"{len(secilen)} countries race inside the ring — {yaris.MODLAR[mod]['ad'].title()} mode. "
                     f"Whoever escapes is out; the last one inside wins.\n\nCountries: {adlar}\n\n"
@@ -160,7 +165,7 @@ def ring_out(tur, deneme):
         n = len(sonuc["ulkeler"])
         dk = round(sonuc["sure"] / 60)
         baslik = (f"{n} Countries Marble Tournament – Only 1 Champion 🏆 ({dk} min)" if tur == "orta" else
-                  f"{n} Countries Marble Race Tournament | {dk} Minutes – Who Will Be Champion?")
+                  f"{n} Countries Marble Race – Only 1 Champion 🏆 | {dk} Min Tournament")
         turlar = "\n".join(f"{t['ad'].title()}: {len(t['gecenler'])} advance" for t in sonuc["turlar"])
         adlar = ", ".join(yaris.ADLAR[k].title() for k in sorted(sonuc["ulkeler"], key=lambda k: yaris.ADLAR[k]))
         aciklama = (f"{n} countries, one ring, one champion. Group races with three game modes "
@@ -184,7 +189,7 @@ def main():
         tur = sys.argv[sys.argv.index("--tur") + 1]
     else:
         import plan
-        tur = plan.gunun_turu()
+        tur = plan.gunun_turu(kanal=kanal)
     if not deneme and not os.path.exists(os.path.join(KOK, "tokens", f"{kanal}.enc")):
         print(f"{kanal}: YouTube izni yok (tokens/{kanal}.enc) — üretim atlandı")
         return

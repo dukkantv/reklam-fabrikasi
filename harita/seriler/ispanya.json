@@ -1,0 +1,91 @@
+{
+ "baslik_tr": "İspanyol İmparatorluğu",
+ "baslik_en": "Spanish Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Spanish Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Castile",
+  "Spain",
+  "Spanish Habsburg"
+ ],
+ "vasallar": true,
+ "renk": [
+  225,
+  170,
+  30
+ ],
+ "vasal_renk": [
+  245,
+  195,
+  60
+ ],
+ "bolge": [
+  -125,
+  125,
+  -45,
+  55
+ ],
+ "yil_bas": 1492,
+ "yil_son": 1900,
+ "sure_sn": 28,
+ "yillar": [
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900
+ ],
+ "olaylar": [
+  {
+   "yil": 1492,
+   "tr": "Kolomb Amerika'da",
+   "en": "Columbus reaches the Americas",
+   "lon": -70.0,
+   "lat": 19.0
+  },
+  {
+   "yil": 1521,
+   "tr": "Tenochtitlan",
+   "en": "Fall of Tenochtitlan",
+   "lon": -99.13,
+   "lat": 19.43
+  },
+  {
+   "yil": 1533,
+   "tr": "Cusco",
+   "en": "Conquest of Cusco",
+   "lon": -71.97,
+   "lat": -13.53
+  },
+  {
+   "yil": 1571,
+   "tr": "Manila",
+   "en": "Manila founded",
+   "lon": 120.98,
+   "lat": 14.6
+  },
+  {
+   "yil": 1898,
+   "tr": "İspanyol-Amerikan Savaşı",
+   "en": "Spanish–American War",
+   "lon": -82.4,
+   "lat": 23.1
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "baslangic": [
+  {
+   "yil_bas": 1492,
+   "yil_son": 1529,
+   "lon": -3.7,
+   "lat": 40.4,
+   "yaricap": 3.0,
+   "yaricap_son": 4.5
+  }
+ ]
+}

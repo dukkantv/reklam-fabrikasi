@@ -1,0 +1,83 @@
+{
+ "baslik_tr": "Moğol İmparatorluğu",
+ "baslik_en": "Mongol Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Mongol Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Mongols",
+  "Mongol Empire",
+  "Great Khanate",
+  "Chagatai Khanate",
+  "Ilkhanate",
+  "Khanate of the Golden Horde",
+  "Golden Horde",
+  "Blue Horde",
+  "White Horde"
+ ],
+ "vasallar": true,
+ "renk": [
+  52,
+  120,
+  190
+ ],
+ "vasal_renk": [
+  40,
+  80,
+  120
+ ],
+ "bolge": [
+  15,
+  140,
+  15,
+  65
+ ],
+ "yil_bas": 1206,
+ "yil_son": 1500,
+ "sure_sn": 28,
+ "yillar": [
+  1200,
+  1279,
+  1300,
+  1400,
+  1492,
+  1500
+ ],
+ "olaylar": [
+  {
+   "yil": 1206,
+   "tr": "Cengiz Han",
+   "en": "Genghis Khan proclaimed",
+   "lon": 108.0,
+   "lat": 48.0
+  },
+  {
+   "yil": 1241,
+   "tr": "Mohi Savaşı",
+   "en": "Battle of Mohi",
+   "lon": 20.9,
+   "lat": 48.0
+  },
+  {
+   "yil": 1258,
+   "tr": "Bağdat'ın düşüşü",
+   "en": "Fall of Baghdad",
+   "lon": 44.4,
+   "lat": 33.3
+  },
+  {
+   "yil": 1271,
+   "tr": "Yuan Hanedanı",
+   "en": "Yuan dynasty founded",
+   "lon": 116.4,
+   "lat": 39.9
+  },
+  {
+   "yil": 1368,
+   "tr": "Yuan'ın sonu",
+   "en": "Yuan dynasty falls",
+   "lon": 116.4,
+   "lat": 39.9
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}

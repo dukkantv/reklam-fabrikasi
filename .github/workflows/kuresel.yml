@@ -70,4 +70,8 @@ jobs:
         if: steps.izin.outputs.var == '1'
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 kasa.py kapat && for f in harita/durum.json marble/durum.json kuyruk; do [ -e "$f" ] && git add "$f"; done; git diff --cached --quiet || (git commit -qm "Küresel kanal: ${{ matrix.kanal }} videosu sıraya girdi" && (git push || (git pull --rebase origin main && git push)))
+          python3 kasa.py kapat && for f in harita/durum.json marble/durum.json kuyruk; do [ -e "$f" ] && git add "$f"; done; git diff --cached --quiet && exit 0
+          git commit -qm "Küresel kanal: ${{ matrix.kanal }} videosu sıraya girdi"
+          # 11 Ara 2026: iki kanal aynı anda kaydedince push reddedilip kayıt kayboluyordu (9 Ara Ring Out) → 6 deneme
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

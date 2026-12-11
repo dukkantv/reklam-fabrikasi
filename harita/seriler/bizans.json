@@ -1,0 +1,83 @@
+{
+ "baslik_tr": "Bizans İmparatorluğu",
+ "baslik_en": "Byzantine Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Byzantine Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Eastern Roman Empire",
+  "Byzantine Empire"
+ ],
+ "vasallar": true,
+ "renk": [
+  128,
+  48,
+  150
+ ],
+ "vasal_renk": [
+  90,
+  50,
+  110
+ ],
+ "bolge": [
+  -12,
+  50,
+  22,
+  50
+ ],
+ "yil_bas": 395,
+ "yil_son": 1453,
+ "sure_sn": 28,
+ "yillar": [
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1279,
+  1300,
+  1400,
+  1492
+ ],
+ "olaylar": [
+  {
+   "yil": 395,
+   "tr": "Roma ikiye ayrıldı",
+   "en": "Roman Empire splits in two",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 537,
+   "tr": "Ayasofya",
+   "en": "Hagia Sophia completed",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1071,
+   "tr": "Malazgirt",
+   "en": "Battle of Manzikert",
+   "lon": 42.5,
+   "lat": 39.1
+  },
+  {
+   "yil": 1204,
+   "tr": "4. Haçlı Seferi",
+   "en": "Fourth Crusade sacks Constantinople",
+   "lon": 28.98,
+   "lat": 41.01
+  },
+  {
+   "yil": 1453,
+   "tr": "İstanbul'un Fethi",
+   "en": "Fall of Constantinople",
+   "lon": 28.98,
+   "lat": 41.01
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}
