@@ -20,6 +20,13 @@ GUNLUK = 2   # 23 Kas 2026 (Levent): odak kanal, sabah ve akşam → günde 2 b�
 SAAT_TERCIH = ["12:30", "20:00", "15:00", "13:30", "20:30", "21:15"]
 VO, ARA = 0.3, 0.18
 TIKTOK_ETIKET = "#neolur #bilgi #merak #senaryo #keşfet #fyp"
+# 11 Ara 2026 (Levent): Gizli Tarih sadece tarih; kısa videolar artık Osmanlı'nın gizli/entrikalı olayları ("tur": "tarih").
+# Bu bölümler tarih olduğu için YouTube'a da gider; eski "Ne Olur?" bölümleri (tur yok) yalnız TikTok/Instagram/Facebook.
+TIKTOK_ETIKET_TARIH = "#osmanlı #tarih #osmanlıtarihi #gizlitarih #keşfet #fyp"
+
+
+def tarih_mi(b):
+    return b.get("tur") == "tarih"
 
 
 def sh(*a, **k):
@@ -271,6 +278,11 @@ def yayin_saati(tarih):
 
 
 def aciklama(b):
+    if tarih_mi(b):
+        return (f"{b['ozet']}\n\n{b.get('not') or 'Bilgiler tarih kaynaklarına dayanır; rivayetler rivayet olarak anlatılmıştır.'} "
+                f"Görseller temsilidir, seslendirme yapay zekâ ile üretilmiştir.\n\n"
+                f"📜 Gizli Tarih Dosyası: Osmanlı'nın saklanan sayfaları. Sıradaki dosya için takip et!\n\n"
+                f"#osmanlı #tarih #osmanlıtarihi #gizlitarihdosyasi")
     ilk = ("Bilgiler genel kabul görmüş kaynaklara dayanır. " if b.get("not") else
            "Bu video bir senaryodur; bilgiler genel bilimsel tahminlere dayanır, kesin tahmin değildir. ")
     return (f"{b['ozet']}\n\n{ilk}"
@@ -282,12 +294,17 @@ def kuyruga_koy(b, mp4, zaman):
     import yt_kuyruk
     from yt_ortak import telegram
     os.environ["SABIT_YAYIN"] = zaman.isoformat()
-    os.environ["YT_ATLA"] = "1"   # 1 Ara 2026: Ne Olur? YouTube Gizli Tarih Dosyası'na gitmez (kanal sadece tarih)
+    if tarih_mi(b):
+        os.environ.pop("YT_ATLA", None)   # 11 Ara 2026: Osmanlı tarihi kısa videosu → YouTube'a da gider
+    else:
+        os.environ["YT_ATLA"] = "1"   # 1 Ara 2026: Ne Olur? YouTube Gizli Tarih Dosyası'na gitmez (kanal sadece tarih)
     yt_kuyruk.ekle("gizlitarih", mp4, b["baslik"], aciklama(b), ",".join(b["etiketler"]))
     # TikTok: Gizli Tarih'in TikTok bağlantısı yok → Levent elle yükler, video + hazır açıklama Telegram'a
     tt_baslik = b["baslik"].replace(" #shorts", "")
-    metin = (f"📱 TikTok'a yüklenecek · Gizli Tarih \"Ne Olur?\"\n🕘 Önerilen saat: {zaman:%d.%m %H:%M} "
-             f"(YouTube ile aynı)\n\nAçıklama (kopyala):\n{tt_baslik} Sen olsan ne yapardın? 👇 {TIKTOK_ETIKET}")
+    soru, etiket = (("Sence gerçekte ne oldu? 👇", TIKTOK_ETIKET_TARIH) if tarih_mi(b)
+                    else ("Sen olsan ne yapardın? 👇", TIKTOK_ETIKET))
+    metin = (f"📱 TikTok'a yüklenecek · Gizli Tarih kısa video\n🕘 Önerilen saat: {zaman:%d.%m %H:%M} "
+             f"(YouTube ile aynı)\n\nAçıklama (kopyala):\n{tt_baslik} {soru} {etiket}")
     from tt_ortak import tt_hesap
     if tt_hesap("gizlitarih"):
         return  # TikTok bağlı: video yayın saatinde TikTok taslaklarına kendiliğinden gider

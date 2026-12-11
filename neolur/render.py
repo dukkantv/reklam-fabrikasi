@@ -48,6 +48,60 @@ class Video:
 
     # ------------- şehir -------------
     def _sehir(self):
+        if self.b.get("tur") == "tarih":
+            return self._eski_sehir()
+        self._modern_sehir()
+
+    def _eski_sehir(self):
+        """11 Ara 2026: Osmanlı tarihi bölümleri için gökdelen yerine kubbe + minareli eski İstanbul silueti,
+        alçak ahşap evlerde seyrek kandil ışıkları."""
+        rnd = random.Random(11)
+        self.bina, self.pencere = [], []
+        A = self.asama_bas
+        sil = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(sil)
+        cati = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(cati)
+        KOYU = (10, 9, 20, 255)
+        ALTIN = (255, 196, 61)
+        # alçak evler (eğimli çatılı) ve kandil pencereleri
+        x = -20
+        while x < W + 20:
+            bw, top = rnd.randint(80, 150), rnd.randint(1560, 1680)
+            d.rectangle([x, top, x + bw, H], fill=KOYU)
+            d.polygon([(x - 6, top), (x + bw / 2, top - rnd.randint(28, 46)), (x + bw + 6, top)], fill=KOYU)
+            for _ in range(rnd.randint(0, 2)):
+                px, py = rnd.randint(x + 12, x + bw - 24), rnd.randint(top + 20, H - 80)
+                off = rnd.uniform(A[0] + 1.5, A[2] + 2) if self.efekt == "karartma_yavas" else 1e9
+                self.pencere.append((px, py, 12, 16, off, rnd.choice([(255, 200, 120), (255, 176, 90), (255, 220, 150)])))
+            x += bw + rnd.randint(-4, 6)
+        # camiler: kubbe + yarım kubbeler + minareler
+        for cx, r in ((300, 150), (820, 115)):
+            taban = 1500
+            d.rectangle([cx - r - 70, taban, cx + r + 70, H], fill=KOYU)
+            for k, rr in ((-1, r * 0.55), (1, r * 0.55)):
+                ox = cx + k * (r * 0.95)
+                d.pieslice([ox - rr, taban - rr, ox + rr, taban + rr], 180, 360, fill=KOYU)
+            d.pieslice([cx - r, taban - r, cx + r, taban + r], 180, 360, fill=KOYU)
+            d.rectangle([cx - 4, taban - r - 40, cx + 4, taban - r], fill=KOYU)        # alem
+            cd.arc([cx - r, taban - r, cx + r, taban + r], 180, 360, fill=ALTIN + (255,), width=4)
+            for mx in (cx - r - 55, cx + r + 55):
+                mt = taban - r - 170
+                d.rectangle([mx - 9, mt, mx + 9, H], fill=KOYU)
+                d.polygon([(mx - 11, mt), (mx, mt - 70), (mx + 11, mt)], fill=KOYU)
+                d.rectangle([mx - 15, mt + 60, mx + 15, mt + 70], fill=KOYU)             # şerefe
+                cd.line([mx - 15, mt + 60, mx + 15, mt + 60], fill=CYAN + (255,), width=3)
+        # sur / Galata kulesi benzeri kule
+        tx = 560
+        d.rectangle([tx - 30, 1380, tx + 30, H], fill=KOYU)
+        d.polygon([(tx - 36, 1380), (tx, 1290), (tx + 36, 1380)], fill=KOYU)
+        cd.line([tx - 30, 1380, tx + 30, 1380], fill=PINK + (255,), width=3)
+        isik = cati.filter(ImageFilter.GaussianBlur(10))
+        isik.putalpha(isik.getchannel("A").point(lambda v: min(255, v * 3)))
+        self.sil = Image.alpha_composite(Image.alpha_composite(sil, isik), cati)
+        self._ortak(rnd, modern=False)
+
+    def _modern_sehir(self):
         rnd = random.Random(7)
         self.bina, self.pencere = [], []
         A = self.asama_bas
@@ -68,10 +122,18 @@ class Video:
                         col = rnd.choice([(255, 214, 140), (255, 232, 180), (120, 230, 255), (255, 120, 200), (255, 200, 120)])
                         self.pencere.append((x + 10 + c * 22, yy, 12, 16, off, col))
             x += bw + rnd.randint(-6, 4)
+        self._ortak(rnd, modern=True)
+
+    def _ortak(self, rnd, modern=False):
         self.yildiz = [(rnd.randint(0, W), rnd.randint(0, 1350), rnd.uniform(0.3, 1.0), rnd.uniform(0, 6.28))
                        for _ in range(420)]
         self.kar = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(40, 110), rnd.uniform(2, 5)) for _ in range(160)]
         self.uydu = [(rnd.uniform(0, W), rnd.uniform(80, 900), rnd.uniform(-60, 60), rnd.uniform(10, 30)) for _ in range(9)]
+        if modern:
+            self._modern_siluet(rnd)
+        self._parca_havuz(rnd)
+
+    def _modern_siluet(self, rnd):
         self.sil = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(self.sil)
         cati = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -88,6 +150,8 @@ class Video:
         isik.putalpha(isik.getchannel("A").point(lambda v: min(255, v * 3)))
         self.sil = Image.alpha_composite(self.sil, isik)
         self.sil = Image.alpha_composite(self.sil, cati)
+
+    def _parca_havuz(self, rnd):
         # yüzen neon parçacıklar
         self.parca = [(rnd.uniform(0, W), rnd.uniform(0, 1250), rnd.uniform(-12, 12), rnd.uniform(-30, -8),
                        rnd.choice([CYAN, PINK, YEL]), rnd.uniform(2, 5), rnd.uniform(0, 6.28)) for _ in range(24)]
