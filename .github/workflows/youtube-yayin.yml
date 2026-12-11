@@ -111,6 +111,11 @@ jobs:
         run: python3 uretim_nobet.py || true
       - name: Onayları kontrol et ve yükle
         run: python3 yt_kuyruk.py kontrol
+      - name: TikTok paketleri (Telegram'a video + kapak + başlık/açıklama/etiket)
+        # 11 Ara 2026 (Levent): TikTok'u kendisi paylaşıyor; her video Telegram'a aynı sırayla 3 mesaj olarak gelir
+        run: |
+          pip install -q requests
+          python3 yt_kuyruk.py tg_paketler || true
       - name: Yayındaki videolara seri yorumu
         run: python3 yt_kuyruk.py yorumlar || true
       - name: Eksik kapak resimlerini tamamla

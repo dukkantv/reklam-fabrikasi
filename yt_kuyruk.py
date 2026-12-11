@@ -55,14 +55,142 @@ def meta_bildir(kayit, ad, zaman):
     telegram(f"{baslik}\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}")
 
 
+# 11 Ara 2026 (Levent: "videoları Telegram'a gönder, TikTok'ta ben yayınlayayım; video, altında kapak, altında
+# başlık-açıklama-etiket olsun, kafam karışmaz"): TikTok'a otomatik taslak gönderimi kapatıldı (aynı video iki yoldan
+# gelip iki kez paylaşılmasın). Yeniden açmak için iş akışında TT_TASLAK=1.
+TT_TASLAK = os.environ.get("TT_TASLAK", "0") == "1"
+TG_PAKET_BASLANGIC = "2026-12-11T22:00"   # bu andan sonra sıraya giren her video için Telegram paketi
+TG_TUR_SINIRI = 4                         # bir çalışmada en fazla bu kadar paket (iş 30 dk'yı aşmasın)
+TG_SINIR = 49 * 1024 * 1024               # Telegram botu en fazla 50 MB video gönderebilir
+
+
 def tt_bekliyor(kayit):
     """Bu kanal için TikTok bağlıysa ve video henüz gönderilmediyse True."""
+    if not TT_TASLAK:
+        return False
     if kayit.get("tt") in ("taslak", "hata") or kayit.get("uzun"):
         return False
     try:
         return tt_hesap(kayit["kanal"]) is not None
     except Exception:
         return False
+
+
+def tg_bekliyor(kayit):
+    if kayit.get("durum") != "yuklendi" or kayit.get("tg_paket") in ("gonderildi", "hata"):
+        return False
+    return bool(kayit.get("tg_paket_iste")) or kayit.get("eklendi", "") >= TG_PAKET_BASLANGIC
+
+
+def _ffmpeg_hazir():
+    if subprocess.run(["which", "ffmpeg"], capture_output=True).returncode != 0:
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, check=True)
+
+
+def _sure(yol):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", yol],
+                                capture_output=True, text=True).stdout or 0)
+
+
+def _tg_dosya(yontem, alan, yol, **veri):
+    import requests
+    with open(yol, "rb") as f:
+        return requests.post(f"{TG}/{yontem}", data={"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), **veri},
+                             files={alan: f}, timeout=600).json()
+
+
+def tg_etiketler(kayit):
+    ek = "#fyp #foryou" if kayit.get("kanal") in INGILIZCE_KANALLAR else "#fyp #keşfet"
+    et = " ".join("#" + e.replace(" ", "").replace("#", "") for e in kayit.get("etiketler", [])[:8] if e.strip())
+    return (et + " " + ek).strip()
+
+
+def tg_paket(kayit, ad):
+    """TikTok'ta Levent'in elle paylaşması için Telegram'a 3 mesaj, hep aynı sırayla:
+    1) video  2) kapak resmi  3) başlık + açıklama + etiketler (her biri dokununca kopyalanır)."""
+    import html
+    _ffmpeg_hazir()
+    gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+    video = os.path.join("/tmp", kayit["dosya"])
+    sure = _sure(video)
+    try:
+        saat = f"{dt.datetime.fromisoformat(kayit['yayin']).astimezone(TR):%d.%m %H:%M}"
+    except Exception:
+        saat = "-"
+    # 1) VİDEO — 50 MB'ı aşarsa küçültülür; çok uzunsa (kalite çok düşerdi) gönderilmez, not düşülür
+    gonderilecek, not_ = video, ""
+    if os.path.getsize(video) > TG_SINIR:
+        hiz = int(48 * 1024 * 1024 * 8 / max(sure, 1)) - 128_000
+        if hiz >= 350_000:
+            gonderilecek = video + ".tg.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf",
+                            "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264",
+                            "-preset", "veryfast", "-b:v", str(hiz), "-maxrate", str(int(hiz * 1.2)),
+                            "-bufsize", str(hiz * 2), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                            gonderilecek], check=True)
+            not_ = " (Telegram sınırı için küçültüldü)"
+        else:
+            gonderilecek = None
+            not_ = f" — video {round(sure / 60)} dk, Telegram'ın 50 MB sınırına sığmıyor; YouTube'dan izlenebilir"
+    ust = f"🎵 TİKTOK 1/3 · {ad}\n🕘 Önerilen saat: {saat}{not_}"
+    if gonderilecek:
+        c = _tg_dosya("sendVideo", "video", gonderilecek, caption=ust[:1024], supports_streaming="true")
+        if not c.get("ok"):
+            raise RuntimeError(f"video gönderilemedi: {str(c)[:200]}")
+    else:
+        telegram(ust)
+    # 2) KAPAK — kayıtta kapak varsa o, yoksa videonun %30'undan bir kare
+    kapak = None
+    if kayit.get("kapak"):
+        try:
+            gh("release", "download", "kuyruk", "-p", kayit["kapak"], "-D", "/tmp", "--clobber")
+            kapak = os.path.join("/tmp", kayit["kapak"])
+        except Exception as e:
+            print("Kapak indirilemedi:", str(e)[:150])
+    if not kapak or not os.path.exists(kapak):
+        kapak = video + ".kapak.jpg"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{sure * 0.3:.1f}", "-i", video,
+                        "-frames:v", "1", "-q:v", "3", kapak], check=True)
+    c = _tg_dosya("sendPhoto", "photo", kapak, caption="🖼 TİKTOK 2/3 · Kapak")
+    if not c.get("ok"):
+        print("Kapak gönderilemedi:", str(c)[:200])
+    # 3) BAŞLIK + AÇIKLAMA + ETİKETLER
+    baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
+    aciklama = (kayit.get("aciklama") or "").strip()[:1800]
+    metin = (f"📝 TİKTOK 3/3 · {html.escape(ad)}\n(dokun, kopyalanır)\n\n"
+             f"<b>Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
+             + (f"<b>Açıklama</b>\n<code>{html.escape(aciklama)}</code>\n\n" if aciklama else "")
+             + f"<b>Etiketler</b>\n<code>{html.escape(tg_etiketler(kayit))}</code>")
+    telegram(metin[:4000], parse_mode="HTML")
+    kayit["tg_paket"] = "gonderildi"
+    kaydet(kayit)
+    for y in (video + ".tg.mp4", video + ".kapak.jpg"):
+        if os.path.exists(y):
+            os.remove(y)
+
+
+def tg_paketler():
+    """Yayına alınmış (YouTube'a planlı yüklenmiş ya da YouTube'a gitmeyen) videoların TikTok paketlerini gönderir.
+    En eski önce; bir çalışmada en fazla TG_TUR_SINIRI paket."""
+    kayitlar = []
+    for p in sorted(glob.glob(os.path.join(KUYRUK, "*.json"))):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(k, dict) and "kanal" in k and tg_bekliyor(k):
+            kayitlar.append(k)
+    for k in kayitlar[:TG_TUR_SINIRI]:
+        try:
+            tg_paket(k, kanal_bilgi(k["kanal"])["ad"])
+            print("Telegram paketi gönderildi:", k["id"])
+        except Exception as e:
+            print(f"Telegram paketi hatası ({k['id']}):", str(e)[:300])
+            k["tg_deneme"] = k.get("tg_deneme", 0) + 1
+            if k["tg_deneme"] >= 3:
+                k["tg_paket"] = "hata"
+                telegram(f"⚠️ {k['id']}: TikTok paketi 3 kez gönderilemedi: {str(e)[:200]}")
+            kaydet(k)
 
 
 def tt_gonder(kayit, ad):
@@ -1224,3 +1352,5 @@ if __name__ == "__main__":
         kapaklari_tamamla()
     elif sys.argv[1] == "basliklar":
         basliklari_duzelt()
+    elif sys.argv[1] == "tg_paketler":
+        tg_paketler()
