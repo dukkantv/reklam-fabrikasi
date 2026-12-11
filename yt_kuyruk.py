@@ -117,28 +117,40 @@ def tg_paket(kayit, ad):
         saat = f"{dt.datetime.fromisoformat(kayit['yayin']).astimezone(TR):%d.%m %H:%M}"
     except Exception:
         saat = "-"
-    # 1) VİDEO — 50 MB'ı aşarsa küçültülür; çok uzunsa (kalite çok düşerdi) gönderilmez, not düşülür
-    gonderilecek, not_ = video, ""
-    if os.path.getsize(video) > TG_SINIR:
-        hiz = int(48 * 1024 * 1024 * 8 / max(sure, 1)) - 128_000
-        if hiz >= 350_000:
-            gonderilecek = video + ".tg.mp4"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf",
-                            "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264",
-                            "-preset", "veryfast", "-b:v", str(hiz), "-maxrate", str(int(hiz * 1.2)),
-                            "-bufsize", str(hiz * 2), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
-                            gonderilecek], check=True)
-            not_ = " (Telegram sınırı için küçültüldü)"
-        else:
-            gonderilecek = None
-            not_ = f" — video {round(sure / 60)} dk, Telegram'ın 50 MB sınırına sığmıyor; YouTube'dan izlenebilir"
-    ust = f"🎵 TİKTOK 1/3 · {ad}\n🕘 Önerilen saat: {saat}{not_}"
-    if gonderilecek:
-        c = _tg_dosya("sendVideo", "video", gonderilecek, caption=ust[:1024], supports_streaming="true")
-        if not c.get("ok"):
-            raise RuntimeError(f"video gönderilemedi: {str(c)[:200]}")
+    # 1) VİDEO
+    # 12 Ara 2026 (Levent: "hangi şekilde uzun videolar gelirse öyle yap"): Telegram botu en fazla 50 MB gönderebiliyor.
+    # 50 MB'a sığmayan ya da 10 dakikadan uzun video, iyi kalitede (720p) ~5 dakikalık bölümlere ayrılır ve
+    # "Bölüm 1/N, 2/N…" diye sırayla gelir (TikTok'ta uzun içerik de böyle bölüm bölüm paylaşılıyor).
+    # Yarıda kesilirse kaldığı bölümden devam eder (aynı bölüm iki kez gelmez).
+    BOLUM_SN, PARCA_HIZ = 300, 1_100_000
+    if os.path.getsize(video) <= TG_SINIR and sure <= 600:
+        parcalar = [(0.0, sure)]
     else:
-        telegram(ust)
+        n = max(1, -(-int(sure) // BOLUM_SN))
+        parcalar = [(i * sure / n, sure / n) for i in range(n)]
+    n = len(parcalar)
+    for i, (bas, uzunluk) in enumerate(parcalar):
+        if i < kayit.get("tg_parca", 0):
+            continue
+        if n == 1 and os.path.getsize(video) <= TG_SINIR:
+            parca = video
+        else:
+            parca = f"{video}.b{i + 1}.mp4"
+            hiz = PARCA_HIZ if n > 1 else min(PARCA_HIZ * 2, int(47 * 1024 * 1024 * 8 / max(sure, 1)) - 128_000)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}",
+                            "-i", video, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
+                            "-c:v", "libx264", "-preset", "veryfast", "-b:v", str(hiz),
+                            "-maxrate", str(int(hiz * 1.25)), "-bufsize", str(hiz * 2),
+                            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", parca], check=True)
+        bolum = f" · Bölüm {i + 1}/{n}" if n > 1 else ""
+        ust = f"🎵 TİKTOK 1/3 · {ad}{bolum}\n🕘 Önerilen saat: {saat}"
+        c = _tg_dosya("sendVideo", "video", parca, caption=ust[:1024], supports_streaming="true")
+        if parca != video and os.path.exists(parca):
+            os.remove(parca)
+        if not c.get("ok"):
+            raise RuntimeError(f"video gönderilemedi (bölüm {i + 1}/{n}): {str(c)[:200]}")
+        kayit["tg_parca"] = i + 1
+        kaydet(kayit)
     # 2) KAPAK — kayıtta kapak varsa o, yoksa videonun %30'undan bir kare
     kapak = None
     if kayit.get("kapak"):
@@ -157,14 +169,20 @@ def tg_paket(kayit, ad):
     # 3) BAŞLIK + AÇIKLAMA + ETİKETLER
     baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
     aciklama = (kayit.get("aciklama") or "").strip()[:1800]
+    if n > 1:   # bölümlü video: her bölüm için ayrı başlık (TikTok'ta "Bölüm 1/N" diye paylaşılır)
+        ek = " – Part {}/{}" if kayit.get("kanal") in INGILIZCE_KANALLAR else " – Bölüm {}/{}"
+        basliklar = "\n".join(f"<code>{html.escape(baslik + ek.format(i + 1, n))}</code>" for i in range(n))
+        baslik_blok = f"<b>Başlıklar ({n} bölüm, sırayla paylaş)</b>\n{basliklar}\n\n"
+    else:
+        baslik_blok = f"<b>Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
     metin = (f"📝 TİKTOK 3/3 · {html.escape(ad)}\n(dokun, kopyalanır)\n\n"
-             f"<b>Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
+             + baslik_blok
              + (f"<b>Açıklama</b>\n<code>{html.escape(aciklama)}</code>\n\n" if aciklama else "")
              + f"<b>Etiketler</b>\n<code>{html.escape(tg_etiketler(kayit))}</code>")
     telegram(metin[:4000], parse_mode="HTML")
     kayit["tg_paket"] = "gonderildi"
     kaydet(kayit)
-    for y in (video + ".tg.mp4", video + ".kapak.jpg"):
+    for y in (video, video + ".kapak.jpg"):
         if os.path.exists(y):
             os.remove(y)
 
@@ -180,7 +198,12 @@ def tg_paketler():
             continue
         if isinstance(k, dict) and "kanal" in k and tg_bekliyor(k):
             kayitlar.append(k)
+    import time
+    bas = time.time()
     for k in kayitlar[:TG_TUR_SINIRI]:
+        if time.time() - bas > 12 * 60:   # uzun videolar bölünürken iş 30 dk sınırını aşmasın; kalanlar sonraki tura
+            print("Telegram paketleri: süre doldu, kalanlar sonraki çalışmada")
+            break
         try:
             tg_paket(k, kanal_bilgi(k["kanal"])["ad"])
             print("Telegram paketi gönderildi:", k["id"])
