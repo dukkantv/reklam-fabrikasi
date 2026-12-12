@@ -134,10 +134,31 @@ def kanal_rozet(kanal, ad=""):
     return no, renk, isim, dosya
 
 
-def tg_etiketler(kayit):
+def tg_etiketler(kayit, adet=8):
     ek = "#fyp #foryou" if kayit.get("kanal") in INGILIZCE_KANALLAR else "#fyp #keşfet"
-    et = " ".join("#" + e.replace(" ", "").replace("#", "") for e in kayit.get("etiketler", [])[:8] if e.strip())
+    et = " ".join("#" + e.replace(" ", "").replace("#", "") for e in kayit.get("etiketler", [])[:adet] if e.strip())
     return (et + " " + ek).strip()
+
+
+def tt_kisa_aciklama(aciklama, baslik=""):
+    """YouTube açıklamasından TikTok için 1-2 cümlelik kısa metin: linkler, etiket satırları, başlık tekrarı çıkar."""
+    satirlar = []
+    for st in aciklama.splitlines():
+        st = st.strip()
+        if not st or "http" in st or "www." in st or st.startswith("#") or st.strip(" |") == baslik:
+            continue
+        st = re.sub(r"(?:^|\s)#\S+", "", st).strip()
+        if st:
+            satirlar.append(st)
+    metin = " ".join(satirlar)
+    cumleler = re.findall(r"[^.!?…]+[.!?…]+|[^.!?…]+$", metin)
+    kisa = ""
+    for c in cumleler:
+        if len(kisa) + len(c) > 180 and kisa:
+            break
+        kisa += c
+    kisa = kisa.strip()
+    return kisa if len(kisa) <= 220 else kisa[:200].rsplit(" ", 1)[0] + "…"
 
 
 def _gorunen(metin):
@@ -201,26 +222,25 @@ def tg_paket(kayit, ad):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{sure * 0.3:.1f}", "-i", video,
                         "-frames:v", "1", "-q:v", "3", kapak], check=True)
 
-    # 3) YAZILAR — başlık, açıklama, etiketler (her biri dokununca kopyalanır)
+    # 3) TİKTOK YAZISI — 12 Ara 2026 (Levent: "TikTok'ta başlık, açıklama, etiket hepsi aynı yere yazılıyor;
+    # uzun ve ayrı olmasına gerek yok"): başlık + 1-2 cümlelik kısa açıklama + 5 etiket TEK metin, tek dokunuşla kopyalanır.
     baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
-    aciklama = (kayit.get("aciklama") or "").strip()[:1800]
+    kisa = tt_kisa_aciklama(kayit.get("aciklama") or "", baslik)
+    etiket = tg_etiketler(kayit, adet=5)
+    def tiktok_metni(b):
+        return "\n\n".join(x for x in (b, kisa, etiket) if x)
     if n > 1:
         ek = " – Part {}/{}" if kayit.get("kanal") in INGILIZCE_KANALLAR else " – Bölüm {}/{}"
-        basliklar = "\n".join(f"<code>{html.escape(baslik + ek.format(i + 1, n))}</code>" for i in range(n))
-        baslik_blok = f"<b>📌 Başlıklar ({n} bölüm, sırayla paylaş)</b>\n{basliklar}\n\n"
+        bloklar = "\n\n".join(f"<b>Bölüm {i + 1}/{n}</b>\n<code>{html.escape(tiktok_metni(baslik + ek.format(i + 1, n)))}</code>"
+                              for i in range(n))
+        govde = f"📋 <b>TikTok yazıları</b> (dokun, kopyalanır; sırayla paylaş)\n\n{bloklar}"
     else:
-        baslik_blok = f"<b>📌 Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
-    ust = f"{rozet}\n🕘 Paylaşma saati: {saat}\n\n"
-    aciklama_blok = f"<b>📝 Açıklama</b>\n<code>{html.escape(aciklama)}</code>\n\n" if aciklama else ""
-    etiket_blok = f"<b>🏷 Etiketler</b>\n<code>{html.escape(tg_etiketler(kayit))}</code>"
-    tam = ust + baslik_blok + aciklama_blok + etiket_blok
+        govde = f"📋 <b>TikTok yazısı</b> (dokun, kopyalanır)\n<code>{html.escape(tiktok_metni(baslik))}</code>"
+    tam = f"{rozet}\n🕘 Paylaşma saati: {saat}\n\n{govde}"
     if _gorunen(tam) <= 1024:
         yazi, ayri_aciklama = tam, ""
-    else:   # açıklama sığmıyorsa yarım kesilmesin: hemen altına, aynı renkli numarayla ayrı mesaj
-        yazi, ayri_aciklama = ust + baslik_blok + etiket_blok, aciklama_blok
-        if _gorunen(yazi) > 1024:
-            yazi = ust + baslik_blok[:700] + "…"
-            ayri_aciklama = baslik_blok + aciklama_blok + etiket_blok
+    else:   # çok bölümlü uzun videoda sığmazsa: yazılar hemen altına, aynı renkli numarayla
+        yazi, ayri_aciklama = f"{rozet}\n🕘 Paylaşma saati: {saat}", govde
 
     ilk_id = None
     if n == 1:
