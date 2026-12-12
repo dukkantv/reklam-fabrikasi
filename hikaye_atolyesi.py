@@ -108,6 +108,11 @@ KONULAR = [
     "annesinin rehberinde sadece “Arama” diye kayıtlı tek bir numaranın sahibi",
     "kapanan postanenin kutusunda yıllardır bekleyen, kendi adına yazılmış bir mektup",
     "babasının kilitli defterinin şifresi, kimsenin hatırlamadığı bir tarih çıkıyor",
+    # 12 Ara 2026: mesaj ekranı hikâyelerinde en çok tutanlar yanlış numara ve "iyilik + yanlış anlaşılma + sonda adalet".
+    "hırsızlıkla suçlanan yaşlı temizlik görevlisinin çantasından çıkan şey herkesi utandırıyor",
+    "yanlış numaraya bir yıl boyunca her sabah “günaydın” yazan kadın, sonunda karşıdakinin kim olduğunu öğreniyor",
+    "apartmanda “cimri” diye bilinen adamın her kış kapıcıya gizlice yaptığı iyilik ortaya çıkıyor",
+    "markette eksik parasını tamamladığı genci, kasiyer yıllar sonra iş görüşmesinde karşısında buluyor",
 ]
 
 BICIMLER = {
