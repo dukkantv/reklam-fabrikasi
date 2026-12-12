@@ -52,7 +52,8 @@ def meta_bildir(kayit, ad, zaman):
         return
     ikon = {"Instagram": "📸", "Facebook": "📘"}
     baslik = " + ".join(f"{ikon[y]} {y.upper()}" for y in yerler)
-    telegram(f"{baslik}\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}")
+    no, renk, isim, _ = kanal_rozet(kayit.get("kanal"), ad)
+    telegram(f"{baslik}\n{renk} {no} · {isim} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}")
 
 
 # 11 Ara 2026 (Levent: "videoları Telegram'a gönder, TikTok'ta ben yayınlayayım; video, altında kapak, altında
@@ -92,11 +93,45 @@ def _sure(yol):
                                 capture_output=True, text=True).stdout or 0)
 
 
-def _tg_dosya(yontem, alan, yol, **veri):
+def _tg_dosya(yontem, alan, yol, dosya_adi=None, **veri):
     import requests
     with open(yol, "rb") as f:
         return requests.post(f"{TG}/{yontem}", data={"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), **veri},
-                             files={alan: f}, timeout=600).json()
+                             files={alan: (dosya_adi or os.path.basename(yol), f)}, timeout=600).json()
+
+
+def _tg_album(video, video_adi, kapak, caption):
+    """Video + kapak tek albüm (tek balon) olarak; yazılar albümün altında. İlk mesajın kimliğini döndürür."""
+    import requests
+    medya = [{"type": "video", "media": "attach://v", "caption": caption, "parse_mode": "HTML",
+              "supports_streaming": True},
+             {"type": "photo", "media": "attach://k"}]
+    with open(video, "rb") as fv, open(kapak, "rb") as fk:
+        c = requests.post(f"{TG}/sendMediaGroup",
+                          data={"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), "media": json.dumps(medya)},
+                          files={"v": (video_adi, fv), "k": (video_adi.rsplit(".", 1)[0] + "_kapak.jpg", fk)},
+                          timeout=900).json()
+    if not c.get("ok"):
+        raise RuntimeError(str(c)[:200])
+    return c["result"][0]["message_id"]
+
+
+# 12 Ara 2026 (Levent: "videolar çok karışık, bulmakta zorlanıyorum; her kanalın kendine özgü rengi veya numarası
+# olsun, galeride de bulamıyorum"): her kanalın sabit numarası + rengi var. Her mesaj ve her dosya adı bununla başlar.
+KANAL_ROZET = {
+    "dukkantv":    ("1", "🟨", "KANAL DENEYİ",        "KanalDeneyi"),
+    "dramabite":   ("2", "🟥", "DRAMA BITE",          "DramaBite"),
+    "kasakurgu":   ("3", "🟪", "KASA KURGU",          "KasaKurgu"),
+    "gizlitarih":  ("4", "🟫", "GİZLİ TARİH DOSYASI", "GizliTarih"),
+    "ilturnuva":   ("5", "🟩", "İLLER SAVAŞI",        "IllerSavasi"),
+    "historymaps": ("6", "🟦", "HISTORY MAPS",        "HistoryMaps"),
+    "ringout":     ("7", "🟧", "RING OUT RACE",       "RingOutRace"),
+}
+
+
+def kanal_rozet(kanal, ad=""):
+    no, renk, isim, dosya = KANAL_ROZET.get(kanal, ("0", "⬜", (ad or kanal).upper(), re.sub(r"\W", "", ad or kanal)))
+    return no, renk, isim, dosya
 
 
 def tg_etiketler(kayit):
@@ -105,52 +140,54 @@ def tg_etiketler(kayit):
     return (et + " " + ek).strip()
 
 
+def _gorunen(metin):
+    """HTML etiketleri çıkarılmış hâliyle uzunluk (Telegram açıklama sınırı 1024 bunu sayar)."""
+    import html
+    # Telegram uzunluğu UTF-16 birimiyle sayar (emoji = 2); güvenlik payı için 1000'de kesilir
+    return len(html.unescape(re.sub(r"<[^>]+>", "", metin)).encode("utf-16-le")) // 2 + 24
+
+
 def tg_paket(kayit, ad):
-    """TikTok'ta Levent'in elle paylaşması için Telegram'a 3 mesaj, hep aynı sırayla:
-    1) video  2) kapak resmi  3) başlık + açıklama + etiketler (her biri dokununca kopyalanır)."""
+    """TikTok'ta Levent'in elle paylaşması için TEK PAKET (12 Ara 2026):
+    üstte video, yanında kapak (tek albüm), hemen altında renkli kanal numarası + başlık + açıklama + etiketler.
+    Uzun (bölümlü) videolarda bölümler sırayla gelir, en sonda kapak + yazılar."""
     import html
     _ffmpeg_hazir()
     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
     video = os.path.join("/tmp", kayit["dosya"])
     sure = _sure(video)
     try:
-        saat = f"{dt.datetime.fromisoformat(kayit['yayin']).astimezone(TR):%d.%m %H:%M}"
+        yayin = dt.datetime.fromisoformat(kayit["yayin"]).astimezone(TR)
+        saat = f"{yayin:%d.%m %H:%M}"
     except Exception:
-        saat = "-"
-    # 1) VİDEO
-    # 12 Ara 2026 (Levent: "hangi şekilde uzun videolar gelirse öyle yap"): Telegram botu en fazla 50 MB gönderebiliyor.
-    # 50 MB'a sığmayan ya da 10 dakikadan uzun video, iyi kalitede (720p) ~5 dakikalık bölümlere ayrılır ve
-    # "Bölüm 1/N, 2/N…" diye sırayla gelir (TikTok'ta uzun içerik de böyle bölüm bölüm paylaşılıyor).
-    # Yarıda kesilirse kaldığı bölümden devam eder (aynı bölüm iki kez gelmez).
-    BOLUM_SN, PARCA_HIZ = 300, 1_100_000
-    if os.path.getsize(video) <= TG_SINIR and sure <= 600:
+        yayin, saat = dt.datetime.now(TR), "-"
+    no, renk, isim, dosya_kok = kanal_rozet(kayit.get("kanal"), ad)
+    # Galeride bulmak için dosya adı: "4_GizliTarih_12.12_1827.mp4" (kanal numarasıyla başlar)
+    dosya_adi = f"{no}_{dosya_kok}_{yayin:%d.%m_%H%M}.mp4"
+    rozet = f"{renk}{renk} <b>{no} · {html.escape(isim)}</b> {renk}{renk}"
+
+    # 1) VİDEO — Telegram botu en fazla 50 MB gönderebiliyor; albümde kapakla birlikte gideceği için tek parça
+    # videolar 45 MB'a sığdırılır. 10 dakikadan uzunsa ~5 dakikalık bölümlere ayrılır (TikTok'ta bölüm bölüm).
+    BOLUM_SN, PARCA_HIZ, ALBUM_SINIR = 300, 1_100_000, 45 * 1024 * 1024
+    if sure <= 600:
         parcalar = [(0.0, sure)]
     else:
         n = max(1, -(-int(sure) // BOLUM_SN))
         parcalar = [(i * sure / n, sure / n) for i in range(n)]
     n = len(parcalar)
-    for i, (bas, uzunluk) in enumerate(parcalar):
-        if i < kayit.get("tg_parca", 0):
-            continue
-        if n == 1 and os.path.getsize(video) <= TG_SINIR:
-            parca = video
-        else:
-            parca = f"{video}.b{i + 1}.mp4"
-            hiz = PARCA_HIZ if n > 1 else min(PARCA_HIZ * 2, int(47 * 1024 * 1024 * 8 / max(sure, 1)) - 128_000)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}",
-                            "-i", video, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
-                            "-c:v", "libx264", "-preset", "veryfast", "-b:v", str(hiz),
-                            "-maxrate", str(int(hiz * 1.25)), "-bufsize", str(hiz * 2),
-                            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", parca], check=True)
-        bolum = f" · Bölüm {i + 1}/{n}" if n > 1 else ""
-        ust = f"🎵 TİKTOK 1/3 · {ad}{bolum}\n🕘 Önerilen saat: {saat}"
-        c = _tg_dosya("sendVideo", "video", parca, caption=ust[:1024], supports_streaming="true")
-        if parca != video and os.path.exists(parca):
-            os.remove(parca)
-        if not c.get("ok"):
-            raise RuntimeError(f"video gönderilemedi (bölüm {i + 1}/{n}): {str(c)[:200]}")
-        kayit["tg_parca"] = i + 1
-        kaydet(kayit)
+
+    def parca_hazirla(i, bas, uzunluk):
+        if n == 1 and os.path.getsize(video) <= ALBUM_SINIR:
+            return video
+        parca = f"{video}.b{i + 1}.mp4"
+        hiz = PARCA_HIZ if n > 1 else min(PARCA_HIZ * 2, int(43 * 1024 * 1024 * 8 / max(sure, 1)) - 128_000)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}",
+                        "-i", video, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
+                        "-c:v", "libx264", "-preset", "veryfast", "-b:v", str(hiz),
+                        "-maxrate", str(int(hiz * 1.25)), "-bufsize", str(hiz * 2),
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", parca], check=True)
+        return parca
+
     # 2) KAPAK — kayıtta kapak varsa o, yoksa videonun %30'undan bir kare
     kapak = None
     if kayit.get("kapak"):
@@ -163,23 +200,68 @@ def tg_paket(kayit, ad):
         kapak = video + ".kapak.jpg"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{sure * 0.3:.1f}", "-i", video,
                         "-frames:v", "1", "-q:v", "3", kapak], check=True)
-    c = _tg_dosya("sendPhoto", "photo", kapak, caption="🖼 TİKTOK 2/3 · Kapak")
-    if not c.get("ok"):
-        print("Kapak gönderilemedi:", str(c)[:200])
-    # 3) BAŞLIK + AÇIKLAMA + ETİKETLER
+
+    # 3) YAZILAR — başlık, açıklama, etiketler (her biri dokununca kopyalanır)
     baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
     aciklama = (kayit.get("aciklama") or "").strip()[:1800]
-    if n > 1:   # bölümlü video: her bölüm için ayrı başlık (TikTok'ta "Bölüm 1/N" diye paylaşılır)
+    if n > 1:
         ek = " – Part {}/{}" if kayit.get("kanal") in INGILIZCE_KANALLAR else " – Bölüm {}/{}"
         basliklar = "\n".join(f"<code>{html.escape(baslik + ek.format(i + 1, n))}</code>" for i in range(n))
-        baslik_blok = f"<b>Başlıklar ({n} bölüm, sırayla paylaş)</b>\n{basliklar}\n\n"
+        baslik_blok = f"<b>📌 Başlıklar ({n} bölüm, sırayla paylaş)</b>\n{basliklar}\n\n"
     else:
-        baslik_blok = f"<b>Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
-    metin = (f"📝 TİKTOK 3/3 · {html.escape(ad)}\n(dokun, kopyalanır)\n\n"
-             + baslik_blok
-             + (f"<b>Açıklama</b>\n<code>{html.escape(aciklama)}</code>\n\n" if aciklama else "")
-             + f"<b>Etiketler</b>\n<code>{html.escape(tg_etiketler(kayit))}</code>")
-    telegram(metin[:4000], parse_mode="HTML")
+        baslik_blok = f"<b>📌 Başlık</b>\n<code>{html.escape(baslik)}</code>\n\n"
+    ust = f"{rozet}\n🕘 Paylaşma saati: {saat}\n\n"
+    aciklama_blok = f"<b>📝 Açıklama</b>\n<code>{html.escape(aciklama)}</code>\n\n" if aciklama else ""
+    etiket_blok = f"<b>🏷 Etiketler</b>\n<code>{html.escape(tg_etiketler(kayit))}</code>"
+    tam = ust + baslik_blok + aciklama_blok + etiket_blok
+    if _gorunen(tam) <= 1024:
+        yazi, ayri_aciklama = tam, ""
+    else:   # açıklama sığmıyorsa yarım kesilmesin: hemen altına, aynı renkli numarayla ayrı mesaj
+        yazi, ayri_aciklama = ust + baslik_blok + etiket_blok, aciklama_blok
+        if _gorunen(yazi) > 1024:
+            yazi = ust + baslik_blok[:700] + "…"
+            ayri_aciklama = baslik_blok + aciklama_blok + etiket_blok
+
+    ilk_id = None
+    if n == 1:
+        parca = parca_hazirla(0, 0.0, sure)
+        try:
+            ilk_id = _tg_album(parca, dosya_adi, kapak, yazi)
+        except Exception as e:   # albüm olmazsa: önce video, hemen altında kapak + yazılar
+            print("Albüm gönderilemedi, tek tek gönderiliyor:", str(e)[:200])
+            c = _tg_dosya("sendVideo", "video", parca, dosya_adi=dosya_adi,
+                          caption=f"{renk}{renk} {no} · {isim} — VİDEO", supports_streaming="true")
+            if not c.get("ok"):
+                raise RuntimeError(f"video gönderilemedi: {str(c)[:200]}")
+            c = _tg_dosya("sendPhoto", "photo", kapak, caption=yazi, parse_mode="HTML")
+            if not c.get("ok"):
+                raise RuntimeError(f"kapak gönderilemedi: {str(c)[:200]}")
+            ilk_id = c["result"]["message_id"]
+        finally:
+            if parca != video and os.path.exists(parca):
+                os.remove(parca)
+    else:
+        for i, (bas, uzunluk) in enumerate(parcalar):
+            if i < kayit.get("tg_parca", 0):
+                continue
+            parca = parca_hazirla(i, bas, uzunluk)
+            ad_i = dosya_adi.replace(".mp4", f"_bolum{i + 1}.mp4")
+            c = _tg_dosya("sendVideo", "video", parca, dosya_adi=ad_i,
+                          caption=f"{renk}{renk} <b>{no} · {html.escape(isim)}</b> · Bölüm {i + 1}/{n}",
+                          parse_mode="HTML", supports_streaming="true")
+            if parca != video and os.path.exists(parca):
+                os.remove(parca)
+            if not c.get("ok"):
+                raise RuntimeError(f"video gönderilemedi (bölüm {i + 1}/{n}): {str(c)[:200]}")
+            kayit["tg_parca"] = i + 1
+            kaydet(kayit)
+        c = _tg_dosya("sendPhoto", "photo", kapak, caption=yazi, parse_mode="HTML")
+        if not c.get("ok"):
+            raise RuntimeError(f"kapak gönderilemedi: {str(c)[:200]}")
+        ilk_id = c["result"]["message_id"]
+    if ayri_aciklama:
+        ek = {"reply_to_message_id": ilk_id} if ilk_id else {}
+        telegram((f"{rozet}\n" + ayri_aciklama)[:4000], parse_mode="HTML", **ek)
     kayit["tg_paket"] = "gonderildi"
     kaydet(kayit)
     for y in (video, video + ".kapak.jpg"):
