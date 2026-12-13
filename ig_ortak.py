@@ -14,7 +14,9 @@ from yt_ortak import CSEC, KOK, istek, telegram
 API = "https://graph.facebook.com/v25.0"
 KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakurgu.tr": "kasakurgu", "81ilturnuvasi": "ilturnuva",
                    # 29 Kas 2026 ad değişiklikleri: Dükkan TV → Kanal Deneyi, 81 İl → İller Savaşı
-                   "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva"}
+                   "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva",
+                   # 13 Ara 2026: İngilizce küresel kanallar Instagram'a da açıldı
+                   "ringoutrace": "ringout", "historymaps": "historymaps", "gizlitarihhistorymaps": "historymaps"}
 
 
 def _sifrele(metin, yol):
@@ -71,7 +73,8 @@ def kurulum():
             eksik.append(s["name"])
             continue
         kanal = KULLANICI_KANAL.get(ig["username"], ig["username"].replace(".", "_"))
-        if "gizli" in ig["username"].lower() and "tarih" in ig["username"].lower():
+        if ("gizli" in ig["username"].lower() and "tarih" in ig["username"].lower()
+                and "history" not in ig["username"].lower()):
             kanal = "gizlitarih"   # Gizli Tarih hangi kullanıcı adıyla açılırsa açılsın YouTube kanalıyla eşleşsin
         _sifrele(s["access_token"], os.path.join(KOK, "tokens", f"ig_{kanal}.enc"))
         json.dump({"kanal": kanal, "kullanici": ig["username"], "ig_id": ig["id"], "sayfa": s["name"],

@@ -404,7 +404,7 @@ FRAGMAN_SN = 59
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def ig_fragman(yol, baslik=""):
+def ig_fragman(yol, baslik="", ingilizce=False):
     """3 Ara 2026 (Levent: "Gizli Tarih gibi yayınlanmayan kanallar var"): uzun videolar Instagram/Facebook'a hiç
     gitmiyordu. Uzun videonun ilk 59 saniyesinden dikey (1080x1920) fragman yapar: arkada bulanık büyütülmüş görüntü,
     ortada videonun kendisi, üstte başlık, altta "TAMAMI YOUTUBE'DA". Instagram'ın önerdiği kodlamayla."""
@@ -427,11 +427,12 @@ def ig_fragman(yol, baslik=""):
         temiz = re.sub(r"#\w+", "", baslik.split("|")[0]).strip()
         temiz = "".join(c for c in temiz if c.isalnum() or c in " ?!.,:;'’-–()%&").strip()
         satirlar = textwrap.wrap(temiz, 24)[:3]
+        alt_yazi = "FULL VIDEO ON YOUTUBE" if ingilizce else "TAMAMI YOUTUBE’DA"
         bas_dosya = yol[:-4] + "_fragman_baslik.txt"
         open(bas_dosya, "w", encoding="utf-8").write("\n".join(satirlar))
         yazi = (f"drawtext=fontfile={FONT}:textfile={bas_dosya}:fontsize=64:fontcolor=white:line_spacing=14:"
                 "box=1:boxcolor=black@0.55:boxborderw=24:x=(w-text_w)/2:y=230,"
-                f"drawtext=fontfile={FONT}:text='TAMAMI YOUTUBE’DA':fontsize=58:fontcolor=black:"
+                f"drawtext=fontfile={FONT}:text='{alt_yazi}':fontsize=58:fontcolor=black:"
                 "box=1:boxcolor=0xFFC43D@0.95:boxborderw=22:x=(w-text_w)/2:y=h-420")
         vf = (vf + "," + yazi) if yuk >= gen else (vf + "[v];[v]" + yazi)
     komut = ["ffmpeg", "-y", "-loglevel", "error", "-t", str(FRAGMAN_SN), "-i", yol]
@@ -445,7 +446,8 @@ def ig_fragman(yol, baslik=""):
 
 def meta_video(kayit, yol):
     """Instagram/Facebook'a gidecek dosya: kısa video olduğu gibi, uzun video için dikey fragman."""
-    return ig_fragman(yol, kayit.get("baslik", "")) if kayit.get("uzun") else yol
+    return (ig_fragman(yol, kayit.get("baslik", ""), kayit.get("kanal") in INGILIZCE_KANALLAR)
+            if kayit.get("uzun") else yol)
 
 
 # Kayıt olmayan durum dosyası kuyruk/*.json dışında durmalı: kontrol() her kuyruk/*.json'u video kaydı sanıyor (24 Kas 2026 KeyError: 'kanal')
@@ -545,6 +547,8 @@ def fb_bekliyor(kayit):
     """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
     if kayit.get("fb") in ("paylasildi", "hata"):
         return False
+    if kayit.get("kanal") in INGILIZCE_KANALLAR:   # 13 Ara 2026: İngilizce kanallar yalnız YouTube + Instagram
+        return False
     try:
         return fb_bekliyor_mu(kayit["kanal"])
     except Exception:
@@ -556,7 +560,10 @@ GONDER = {"ilturnuva": "📩 Şehrini savunacak arkadaşına gönder!",
           "kasakurgu": "📩 Çözemeyeceğini düşündüğün arkadaşına gönder 🕵️",
           "dramabite": "📩 Bu hikâyeyi okuması gereken birine gönder.",
           "dukkantv": "📩 Bunu bilmesi gereken birine gönder, dolandırılmasın 🔐",
-          "gizlitarih": "📩 Merak eden bir arkadaşına gönder."}
+          "gizlitarih": "📩 Merak eden bir arkadaşına gönder.",
+          # 13 Ara 2026: İngilizce kanallar Instagram'a açıldı
+          "historymaps": "📩 Send this to a friend who loves history.",
+          "ringout": "📩 Send this to a friend and pick your country!"}
 
 
 def ig_aciklama(kayit):
@@ -566,8 +573,10 @@ def ig_aciklama(kayit):
                       if e.replace(" ", "").lstrip("#").lower() not in ("shorts", "short", "youtubeshorts"))
     etiket = " ".join(etiket.split()[:8])
     if kayit.get("uzun"):
-        baslik += "\n\n▶️ Bu bir fragman. Videonun tamamı YouTube kanalımızda (profildeki link)."
-    urun = kisa_urun_satiri()
+        baslik += ("\n\n▶️ This is a preview. Watch the full video on our YouTube channel (link in bio)."
+                   if kayit.get("kanal") in INGILIZCE_KANALLAR else
+                   "\n\n▶️ Bu bir fragman. Videonun tamamı YouTube kanalımızda (profildeki link).")
+    urun = "" if kayit.get("kanal") in INGILIZCE_KANALLAR else kisa_urun_satiri()
     gonder = GONDER.get(kayit.get("kanal"), "")
     return f"{baslik}\n\n" + (f"{gonder}\n\n" if gonder else "") + (f"{urun}\n\n" if urun else "") + etiket
 
@@ -575,7 +584,8 @@ def ig_aciklama(kayit):
 # Her video Telegram'a "Durdur" düğmesiyle gelir; Levent istemezse yüklenmeden önce durdurur.
 YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"}
 # 30 Kas 2026 (Levent): küresel, yalnız YouTube'da yayınlanan İngilizce kanallar (sessiz/müzikli videolar).
-# Türkçe kapak/SEO ve ürün satırı eklenmez; Instagram/TikTok/Facebook hesabı yok, oralara gitmez.
+# Türkçe kapak/SEO ve ürün satırı eklenmez. 13 Ara 2026 (Levent): Instagram'a da gider (İngilizce açıklama,
+# fragman yazısı İngilizce); Facebook'a gitmez. TikTok'u Levent Telegram paketinden kendisi yükler.
 INGILIZCE_KANALLAR = {"historymaps", "ringout"}
 
 KUYRUK = os.path.join(KOK, "kuyruk")
