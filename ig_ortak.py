@@ -17,8 +17,9 @@ KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakur
                    "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva",
                    # 13 Ara 2026: İngilizce küresel kanallar Instagram'a da açıldı
                    "ringoutrace": "ringout", "historymaps": "historymaps", "gizlitarihhistorymaps": "historymaps",
-                   # 13 Ara 2026: @gizlitarihtv (noktasız) = History Maps; @gizlitarih.tv (noktalı) = Türkçe Gizli Tarih Dosyası
-                   "gizlitarihtv": "historymaps", "gizlitarih.tv": "gizlitarih",
+                   # 13 Ara 2026: @gizlitarihtv (noktasız) = History Maps. Türkçe Gizli Tarih Dosyası, Levent'in kararıyla
+                   # eski @gizlitarih.tv'den YouTube adıyla aynı olan @gizlitarihdosyasi'na taşındı; eski hesap kullanılmaz.
+                   "gizlitarihtv": "historymaps", "gizlitarihdosyasi": "gizlitarih", "gizlitarih.tv": "gizlitarih_eski",
                    # Levent: @sagacraftarc History Maps'ten AYRI bir kanal (13 Ara 2026)
                    "sagacraftarc": "sagacraftarc"}
 
