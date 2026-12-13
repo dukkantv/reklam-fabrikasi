@@ -463,6 +463,36 @@ def yorum_dene():
         print("YORUM HATA", str(e)[:400])
 
 
+# 13 Ara 2026: Gizli Tarih artık yalnız Osmanlı; eski "Ne Olur?" videoları tanıtım videosu olmasın
+TANITIM_KURAL = {"gizlitarih": "!Ne Olur"}
+
+
+def bozuk_baslik(kanal="gizlitarih", ara="raliçeden"):
+    """Bozuk başlıklı videoyu bulur, başlığını ve açıklamasının başını yazdırır (düzeltmeden önce bakmak için)."""
+    yuk = yt_get(kanal, "channels?part=contentDetails&mine=true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    idler, sayfa = [], ""
+    while True:
+        v = yt_get(kanal, f"playlistItems?part=contentDetails&maxResults=50&playlistId={yuk}{sayfa}")
+        idler += [i["contentDetails"]["videoId"] for i in v.get("items", [])]
+        if not v.get("nextPageToken"):
+            break
+        sayfa = "&pageToken=" + v["nextPageToken"]
+    for i in range(0, len(idler), 50):
+        for v in yt_get(kanal, "videos?part=snippet,status&id=" + ",".join(idler[i:i+50])).get("items", []):
+            t = v["snippet"]["title"]
+            if ara.lower() in t.lower() or t.startswith("K #"):
+                print("VIDEO", v["id"], repr(t), v["status"].get("privacyStatus"))
+                print("ACIKLAMA", repr(v["snippet"].get("description", "")[:400]))
+                print("ETIKET", v["snippet"].get("tags"))
+                yeni = os.environ.get("YENI_BASLIK")
+                if yeni:
+                    sn = {k: v["snippet"][k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
+                                                      "defaultAudioLanguage") if k in v["snippet"]}
+                    sn["title"] = yeni
+                    yt_post(kanal, "videos?part=snippet", {"id": v["id"], "snippet": sn}, method="PUT")
+                    print("BAŞLIK DÜZELTİLDİ →", yeni)
+
+
 def tanitim():
     """Her kanalın en çok izlenen herkese açık videosunu kanal sayfasının tanıtım videosu (abone olmayanlara
     gösterilen) yapar. Daha iyi bir video öne geçerse tekrar çalıştırmak yeterli."""
@@ -474,7 +504,8 @@ def tanitim():
             if not idler:
                 print(kanal, "video yok"); continue
             vs = yt_get(kanal, "videos?part=statistics,status,snippet&id=" + ",".join(idler[:50])).get("items", [])
-            vs = [v for v in vs if v["status"].get("privacyStatus") == "public"]
+            vs = [v for v in vs if v["status"].get("privacyStatus") == "public"
+                  and kural_uyar(TANITIM_KURAL.get(kanal, "*"), v["snippet"]["title"])]
             if not vs:
                 print(kanal, "herkese açık video yok"); continue
             en = max(vs, key=lambda v: int(v["statistics"].get("viewCount", 0)))
@@ -502,4 +533,4 @@ def eksikleri_tamamla():
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
-     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim}[sys.argv[1]]()
+     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik}[sys.argv[1]]()

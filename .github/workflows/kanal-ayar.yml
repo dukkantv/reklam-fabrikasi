@@ -4,11 +4,14 @@ name: Kanal Ayar
 on:
   workflow_dispatch:
     inputs:
+      yeni_baslik:
+        description: "bozuk_baslik için yeni başlık (boşsa sadece gösterir)"
+        default: ""
       komut:
         description: "denetle ya da guncelle"
         type: choice
         default: denetle
-        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim]
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik]
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
@@ -29,3 +32,5 @@ jobs:
       - if: inputs.komut == 'fikstur_paylas'
         run: pip install -q pillow numpy
       - run: python3 kanal_ayar.py ${{ inputs.komut }}
+        env:
+          YENI_BASLIK: ${{ inputs.yeni_baslik }}
