@@ -16,7 +16,7 @@ KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakur
                    # 29 Kas 2026 ad değişiklikleri: Dükkan TV → Kanal Deneyi, 81 İl → İller Savaşı
                    "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva",
                    # 13 Ara 2026: İngilizce küresel kanallar Instagram'a da açıldı
-                   "ringoutrace": "ringout", "sagacraftarc": "historymaps", "historymaps": "historymaps", "gizlitarihhistorymaps": "historymaps"}
+                   "ringoutrace": "ringout", "sagacraftarc": "sagacraftarc",   # Levent: History Maps'ten AYRI kanal (13 Ara 2026) "historymaps": "historymaps", "gizlitarihhistorymaps": "historymaps"}
 
 
 def _sifrele(metin, yol):

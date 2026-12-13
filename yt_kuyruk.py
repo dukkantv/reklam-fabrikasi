@@ -583,8 +583,8 @@ def ig_aciklama(kayit):
 YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"}
 # 30 Kas 2026 (Levent): küresel, yalnız YouTube'da yayınlanan İngilizce kanallar (sessiz/müzikli videolar).
 # Türkçe kapak/SEO ve ürün satırı eklenmez. 13 Ara 2026 (Levent): Instagram'a da gider (İngilizce açıklama,
-# fragman yazısı İngilizce) ve Facebook sayfalarına da gider. Instagram: Ring Out Race → @ringoutrace,
-# History Maps → @sagacraftarc (Levent'in açtığı ayrı İngilizce harita hesabı). TikTok'u Levent kendisi yükler.
+# fragman yazısı İngilizce) ve Facebook sayfalarına da gider. Instagram: Ring Out Race → @ringoutrace.
+# History Maps'in Instagram hesabı yok; @sagacraftarc Levent'in AYRI kanalı, History Maps oraya gitmez.
 INGILIZCE_KANALLAR = {"historymaps", "ringout"}
 
 KUYRUK = os.path.join(KOK, "kuyruk")
