@@ -464,7 +464,7 @@ def yorum_dene():
 
 
 # 13 Ara 2026: Gizli Tarih artık yalnız Osmanlı; eski "Ne Olur?" videoları tanıtım videosu olmasın
-TANITIM_KURAL = {"gizlitarih": "!Ne Olur"}
+TANITIM_KURAL = {"gizlitarih": "osmanlı|sultan|paşa|padişah|saray|kanuni|fatih|ibrahim|cem |hürrem|yeniçeri"}
 
 
 def bozuk_baslik(kanal="gizlitarih", ara="raliçeden"):
