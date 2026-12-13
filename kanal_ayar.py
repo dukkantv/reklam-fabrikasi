@@ -84,8 +84,8 @@ def guncelle():
         ch = br.get("channel", {})
         ch["description"] = a["aciklama"]
         ch["keywords"] = a["anahtar_kelimeler"]
-        ch["country"] = "TR"
-        ch["defaultLanguage"] = "tr"
+        ch["country"] = a.get("ulke", "TR")
+        ch["defaultLanguage"] = a.get("dil", "tr")
         govde = {"id": c["id"], "brandingSettings": {"channel": ch}}
         tok = erisim_anahtari(kanal)
         kod, _, veri = istek(f"{YT}/channels?part=brandingSettings", method="PUT",
@@ -123,7 +123,8 @@ def kanal_listeleri(kanal, olustur=False):
         pid = mevcut.get(l["ad"])
         if not pid and olustur:
             pid = yt_post(kanal, "playlists?part=snippet,status", {
-                "snippet": {"title": l["ad"], "description": l["aciklama"], "defaultLanguage": "tr"},
+                "snippet": {"title": l["ad"], "description": l["aciklama"],
+                            "defaultLanguage": ayarlar().get(kanal, {}).get("dil", "tr")},
                 "status": {"privacyStatus": "public"}})["id"]
             print(f"{kanal}: liste açıldı → {l['ad']}")
         if pid:
@@ -194,10 +195,77 @@ def banner():
         print(kanal, "banner ayarlandı" if kod == 200 else f"HATA {kod} {str(v2)[:300]}")
 
 
-FB_WEB = {"dukkantv": "https://dukkantv.github.io/",
+FB_WEB = {"dukkantv": "https://www.youtube.com/@kanaldeneyi",
           "dramabite": "https://www.youtube.com/@dramabitetr",
           "kasakurgu": "https://www.youtube.com/@kasakurgu",
-          "ilturnuva": "https://www.youtube.com/@81ilturnuvasi"}
+          "ilturnuva": "https://www.youtube.com/@illersavasi",
+          "gizlitarih": "https://www.youtube.com/@gizlitarihdosyasi",
+          "historymaps": "https://www.youtube.com/@gizlitarihhistorymaps",
+          "ringout": "https://www.youtube.com/@ringoutrace"}
+
+# 13 Ara 2026 bakım: Facebook sayfa "hakkında" metinleri (kanalların güncel konusuna göre)
+FB_HAKKINDA = {
+    "dukkantv": "Dijital hayatın pratik rehberi 🧪 Telefon ipuçları, WhatsApp/Instagram güvenliği, dolandırıcılık tuzakları ve yapay zekâ. Her konu adım adım, sade ve kaynaklı.",
+    "gizlitarih": "📜 Osmanlı'nın gizli kalmış hikâyeleri: saray entrikaları, padişahların bilinmeyen anları, büyük savaşların perde arkası. Kaynaklarıyla, belgesel tadında.",
+    "ilturnuva": "⚔️ Türkiye'nin 81 ili kapışıyor! Her gün yeni maç, gruplar, turlar ve büyük final. Senin ilin kaçıncı olacak? İlini yorumlara yaz!",
+    "historymaps": "🗺️ Empires year by year, on the map. Ottoman, Roman, Mongol, Byzantine and more — no narration, just maps, dates and music. New map every day!",
+    "ringout": "🌍 Countries race inside a spinning ring. Escape the ring = OUT. Last country inside wins! New race every day — comment your country.",
+}
+
+
+def fb_bakim():
+    """Facebook sayfaları: web sitesi + hakkında metni + kapak yoksa YouTube kanal görselinden kapak."""
+    import subprocess
+    from ig_ortak import API, ig_hesap
+    for kanal, web in FB_WEB.items():
+        try:
+            h = ig_hesap(kanal)
+        except Exception:
+            h = None
+        pid = h and (h.get("sayfa_id") or h.get("page_id"))
+        if not pid:
+            print(kanal, "Facebook sayfası bilgisi yok"); continue
+        tok = h["token"]
+        veri = {"website": web, "access_token": tok}
+        if kanal in FB_HAKKINDA:
+            veri["about"] = FB_HAKKINDA[kanal]
+        kod, _, v = istek(f"{API}/{pid}", veri=veri)
+        print(kanal, "web+hakkında:", "tamam" if kod == 200 else f"HATA {kod} {str(v)[:250]}")
+        _, _, p = istek(f"{API}/{pid}?fields=cover&access_token={tok}")
+        if (p or {}).get("cover"):
+            print(kanal, "kapak zaten var"); continue
+        try:
+            c = yt_get(kanal, "channels?part=brandingSettings&mine=true")["items"][0]
+            url = c.get("brandingSettings", {}).get("image", {}).get("bannerExternalUrl")
+        except Exception as e:
+            url = None; print(kanal, "YouTube banner okunamadı:", str(e)[:150])
+        if not url:
+            print(kanal, "kapak için görsel yok"); continue
+        ham, kapak = f"/tmp/{kanal}_banner.jpg", f"/tmp/{kanal}_fbkapak.jpg"
+        subprocess.run(["curl", "-sSL", "-o", ham, url + "=w2560"], check=True)
+        # YouTube banner 2560x1440, güvenli alan ortadaki 1546x423; Facebook kapağı 1640x624
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ham, "-vf",
+                        "scale=2560:-2,crop=2560:974:0:(ih-974)/2,scale=1640:624", "-q:v", "2", kapak], check=True)
+        r = subprocess.run(["curl", "-sS", "-F", f"source=@{kapak}", "-F", "published=false",
+                            "-F", f"access_token={tok}", f"{API}/{pid}/photos"], capture_output=True, text=True)
+        try:
+            foto = json.loads(r.stdout).get("id")
+        except Exception:
+            foto = None
+        if not foto:
+            print(kanal, "kapak yüklenemedi:", (r.stdout or r.stderr)[:250]); continue
+        kod, _, v = istek(f"{API}/{pid}", veri={"cover": foto, "access_token": tok})
+        print(kanal, "kapak:", "tamam" if kod == 200 else f"HATA {kod} {str(v)[:250]}")
+
+
+def bakim():
+    """13 Ara 2026 genel bakım: YouTube açıklama/anahtar kelime, tanıtım videosu, oynatma listeleri, Facebook."""
+    for ad, fn in (("youtube", guncelle), ("tanıtım", tanitim), ("listeler", listeler), ("facebook", fb_bakim)):
+        print(f"\n######## {ad}")
+        try:
+            fn()
+        except Exception as e:
+            print(ad, "HATA:", str(e)[:300])
 
 
 def facebook():
@@ -434,4 +502,4 @@ def eksikleri_tamamla():
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
-     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla}[sys.argv[1]]()
+     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim}[sys.argv[1]]()
