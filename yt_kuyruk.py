@@ -543,9 +543,16 @@ def ig_hesap_var(kanal):
         return False
 
 
+# 13 Ara 2026: @gizlitarih.tv History Maps'e geçti ama hâlâ Türkçe "Gizli Tarih Dosyası" Facebook sayfasına bağlı;
+# History Maps'in kendi Facebook sayfası bağlanana kadar Facebook'a gönderilmez.
+FB_KAPALI = {"historymaps"}
+
+
 def fb_bekliyor(kayit):
     """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
     if kayit.get("fb") in ("paylasildi", "hata"):
+        return False
+    if kayit.get("kanal") in FB_KAPALI:
         return False
     try:
         return fb_bekliyor_mu(kayit["kanal"])
