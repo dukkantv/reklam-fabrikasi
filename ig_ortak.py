@@ -17,6 +17,8 @@ KULLANICI_KANAL = {"dukkan.tv": "dukkantv", "dramabitetr": "dramabite", "kasakur
                    "kanaldeneyi": "dukkantv", "illersavasi": "ilturnuva",
                    # 13 Ara 2026: İngilizce küresel kanallar Instagram'a da açıldı
                    "ringoutrace": "ringout", "historymaps": "historymaps", "gizlitarihhistorymaps": "historymaps",
+                   # 13 Ara 2026 (Levent): @gizlitarih.tv artık History Maps hesabı; Türkçe Gizli Tarih Dosyası → @gizlitarihdosyasi
+                   "gizlitarih.tv": "historymaps", "gizlitarihtv": "historymaps", "gizlitarihdosyasi": "gizlitarih",
                    # Levent: @sagacraftarc History Maps'ten AYRI bir kanal (13 Ara 2026)
                    "sagacraftarc": "sagacraftarc"}
 
@@ -75,8 +77,8 @@ def kurulum():
             eksik.append(s["name"])
             continue
         kanal = KULLANICI_KANAL.get(ig["username"], ig["username"].replace(".", "_"))
-        if ("gizli" in ig["username"].lower() and "tarih" in ig["username"].lower()
-                and "history" not in ig["username"].lower()):
+        if (ig["username"] not in KULLANICI_KANAL and "gizli" in ig["username"].lower()
+                and "tarih" in ig["username"].lower() and "history" not in ig["username"].lower()):
             kanal = "gizlitarih"   # Gizli Tarih hangi kullanıcı adıyla açılırsa açılsın YouTube kanalıyla eşleşsin
         _sifrele(s["access_token"], os.path.join(KOK, "tokens", f"ig_{kanal}.enc"))
         json.dump({"kanal": kanal, "kullanici": ig["username"], "ig_id": ig["id"], "sayfa": s["name"],
