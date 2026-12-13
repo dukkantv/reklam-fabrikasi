@@ -12,7 +12,7 @@ import sys
 
 from yt_ortak import KOK, erisim_anahtari, istek
 
-KANALLAR = ["dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva"]
+KANALLAR = ["dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"]  # 13 Ara: İngilizce kanallar eklendi
 YT = "https://www.googleapis.com/youtube/v3"
 
 
@@ -65,8 +65,11 @@ def ig_denetle(kanal):
         print("Instagram:", json.dumps(d, ensure_ascii=False))
         if h.get("sayfa_id") or h.get("page_id"):
             pid = h.get("sayfa_id") or h.get("page_id")
-            _, _, p = istek(f"{API}/{pid}?fields=name,about,website,category_list,emails,phone&access_token={h['token']}")
-            print("Facebook sayfası:", json.dumps(p, ensure_ascii=False)[:500])
+            _, _, p = istek(f"{API}/{pid}?fields=name,about,website,category_list,followers_count,cover,"
+                            f"picture.type(large)%7Bis_silhouette%7D&access_token={h['token']}")
+            p["cover"] = bool(p.get("cover"))
+            p["profil_resmi_var"] = not (p.pop("picture", {}) or {}).get("data", {}).get("is_silhouette", True)
+            print("Facebook sayfası:", json.dumps(p, ensure_ascii=False)[:600])
     except Exception as e:
         print("Instagram okunamadı:", str(e)[:200])
 
