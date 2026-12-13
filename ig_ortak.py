@@ -43,6 +43,42 @@ def ig_hesap(kanal):
     return bilgi
 
 
+def sayfa_yenile():
+    """Kullanıcı anahtarı olmadan: kayıtlı (süresiz) sayfa anahtarlarıyla her sayfaya şu an hangi Instagram
+    hesabının bağlı olduğunu okur ve tokens/ig_<kanal>.json eşleşmesini günceller (hesap değişimi için)."""
+    import glob
+    sayfalar = {}
+    for js in glob.glob(os.path.join(KOK, "tokens", "ig_*.json")):
+        b = json.load(open(js, encoding="utf-8"))
+        enc = js[:-5] + ".enc"
+        if b.get("sayfa_id") and os.path.exists(enc):
+            sayfalar[b["sayfa_id"]] = (b, _coz(enc))
+    bagli = []
+    for pid, (b, ptok) in sayfalar.items():
+        kod, _, v = istek(f"{API}/{pid}?fields=name,instagram_business_account%7Busername%7D&access_token={ptok}")
+        ig = (v or {}).get("instagram_business_account")
+        if kod != 200 or not ig:
+            print("sayfa", b.get("sayfa"), "→ bağlı Instagram yok", kod)
+            continue
+        kanal = KULLANICI_KANAL.get(ig["username"], ig["username"].replace(".", "_"))
+        _sifrele(ptok, os.path.join(KOK, "tokens", f"ig_{kanal}.enc"))
+        json.dump({**b, "kanal": kanal, "kullanici": ig["username"], "ig_id": ig["id"]},
+                  open(os.path.join(KOK, "tokens", f"ig_{kanal}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        bagli.append(f"@{ig['username']}→{kanal}")
+    # artık hiçbir sayfaya bağlı olmayan eski kayıtları kaldır
+    for js in glob.glob(os.path.join(KOK, "tokens", "ig_*.json")):
+        b = json.load(open(js, encoding="utf-8"))
+        if "kullanici" in b and f"@{b['kullanici']}→{b.get('kanal')}" not in bagli and b.get("sayfa_id") in sayfalar:
+            print("eski kayıt kaldırıldı:", os.path.basename(js))
+            os.remove(js)
+            if os.path.exists(js[:-5] + ".enc"):
+                os.remove(js[:-5] + ".enc")
+    mesaj = "📸 Instagram bağlantıları yenilendi: " + ", ".join(bagli)
+    print(mesaj)
+    telegram(mesaj)
+    return bool(bagli)
+
+
 def kurulum():
     """IG_USER_TOKEN (60 günlük kullanıcı anahtarı) ile sayfa anahtarlarını alır ve şifreli kaydeder."""
     tok = "".join(os.environ.get("IG_USER_TOKEN", "").split())
@@ -55,12 +91,22 @@ def kurulum():
     if not (app_id and app_sec):
         telegram("❌ Instagram kurulumu: IG_APP_ID ve IG_APP_SECRET gizli anahtarları eksik (anahtar birkaç saatte biterdi).")
         sys.exit("IG_APP_ID / IG_APP_SECRET yok")
+    kayitli = os.path.join(KOK, "tokens", "ig_kullanici_uzun.enc")
     kod, _, uzun = istek(f"{API}/oauth/access_token?grant_type=fb_exchange_token&client_id={app_id}"
                          f"&client_secret={app_sec}&fb_exchange_token={tok}")
-    if kod != 200 or "access_token" not in (uzun or {}):
+    if (kod != 200 or "access_token" not in (uzun or {})) and os.path.exists(kayitli):
+        # 13 Ara 2026: Graph API Explorer anahtarı 1-2 saatte biter; ilk kurulumda alınan 60 günlük anahtarı kullan
+        print("IG_USER_TOKEN geçersiz; kayıtlı 60 günlük anahtar deneniyor")
+        kod, _, uzun = istek(f"{API}/oauth/access_token?grant_type=fb_exchange_token&client_id={app_id}"
+                             f"&client_secret={app_sec}&fb_exchange_token={_coz(kayitli)}")
+    if (kod != 200 or "access_token" not in (uzun or {})):
+        print("Kullanıcı anahtarı yok; sayfa anahtarlarıyla Instagram bağlantıları yenileniyor")
+        if sayfa_yenile():
+            return
         telegram(f"❌ Instagram: uzun süreli anahtar alınamadı: {str(uzun)[:300]}")
         sys.exit(f"hata: {uzun}")
     tok = uzun["access_token"]
+    _sifrele(tok, kayitli)   # sonraki kurulumlar Levent'ten yeni anahtar istemeden çalışsın
     # Facebook sayfasına Reels paylaşma izni var mı? (pages_manage_posts) — sayfa anahtarları bu izni miras alır
     _, _, dbg = istek(f"{API}/debug_token?input_token={tok}&access_token={app_id}|{app_sec}")
     izinler = set(((dbg or {}).get("data") or {}).get("scopes", []))
