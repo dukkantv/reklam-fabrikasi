@@ -547,8 +547,6 @@ def fb_bekliyor(kayit):
     """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
     if kayit.get("fb") in ("paylasildi", "hata"):
         return False
-    if kayit.get("kanal") in INGILIZCE_KANALLAR:   # 13 Ara 2026: İngilizce kanallar yalnız YouTube + Instagram
-        return False
     try:
         return fb_bekliyor_mu(kayit["kanal"])
     except Exception:
@@ -585,7 +583,8 @@ def ig_aciklama(kayit):
 YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"}
 # 30 Kas 2026 (Levent): küresel, yalnız YouTube'da yayınlanan İngilizce kanallar (sessiz/müzikli videolar).
 # Türkçe kapak/SEO ve ürün satırı eklenmez. 13 Ara 2026 (Levent): Instagram'a da gider (İngilizce açıklama,
-# fragman yazısı İngilizce); Facebook'a gitmez. TikTok'u Levent Telegram paketinden kendisi yükler.
+# fragman yazısı İngilizce) ve Facebook sayfalarına da gider. Instagram: Ring Out Race → @ringoutrace,
+# History Maps → @sagacraftarc (Levent'in açtığı ayrı İngilizce harita hesabı). TikTok'u Levent kendisi yükler.
 INGILIZCE_KANALLAR = {"historymaps", "ringout"}
 
 KUYRUK = os.path.join(KOK, "kuyruk")
