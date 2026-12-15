@@ -3,8 +3,7 @@ name: Kasa Kurgu - Dedektif Dosyası (uzun)
 # 1 Ara 2026 (Levent onayladı): haftada 2 uzun "Dedektif Dosyası" (Salı + Perşembe, 20:43 yayın).
 # Bir bölümde zorluğu artan 3 kurgusal vaka; yatay 16:9, ~9–11 dk. Bölümleri sabah görevi yazar (dedektif/uzun_dosyalar.json).
 on:
-  schedule:
-    - cron: "43 5 * * 2,4"   # Salı ve Perşembe 08:43 TR
+  # 15 Ara 2026: cron kaldırıldı (saatlerce geç başlıyordu); Salı/Perşembe 08:40'ta uretim_nobet.py başlatır.
   workflow_dispatch:
     inputs:
       bolum_no:

@@ -1411,10 +1411,24 @@ def urunleri_kaldir():
 
 
 def kapaklari_tamamla():
-    """Yüklenmiş ama kapak resmi henüz konamamış uzun videolara kapağı yeniden dener (kanal doğrulandıktan sonra)."""
-    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+    """Yüklenmiş ama kapak resmi henüz konamamış uzun videolara kapağı yeniden dener (kanal doğrulandıktan sonra).
+
+    15 Ara 2026: telefon doğrulaması olmayan kanalların (History Maps, Ring Out) eski kapakları her çalışmada yeniden
+    denendiği için günlük YouTube kotası bitiyordu (thumbnails.set = 50 birim). Artık yetki hatası alan kanal 7 gün
+    denenmez; kota bittiyse o çalışmada hiç denenmez ve deneme sayılmaz."""
+    bugun = dt.date.today()
+    yollar = glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json"))
+    yetkisiz = set()
+    for p in yollar:
+        k = json.load(open(p, encoding="utf-8"))
+        son = k.get("kapak_yetki_yok") if isinstance(k, dict) else None
+        if son and (bugun - dt.date.fromisoformat(son)).days < 7:
+            yetkisiz.add(k["kanal"])
+    for p in yollar:
         k = json.load(open(p, encoding="utf-8"))
         if not k.get("kapak") or not k.get("video_id") or k.get("kapak_tamam") or k.get("kapak_vazgec"):
+            continue
+        if k["kanal"] in yetkisiz:
             continue
         try:
             token = erisim_anahtari(k["kanal"])
@@ -1437,6 +1451,13 @@ def kapaklari_tamamla():
                 json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                 if not k.get("kisa_kapak"):
                     telegram(f"🖼 Kapak resmi yüklendi: {k['baslik']}")
+            elif "quota" in str(v).lower():
+                print("Kapak: günlük YouTube kotası dolu, sonraki çalışmada denenecek")
+                return
+            elif not k.get("kisa_kapak") and kod == 403:
+                yetkisiz.add(k["kanal"])
+                k["kapak_yetki_yok"] = bugun.isoformat()
+                json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif k.get("kisa_kapak"):
                 if k.get("kapak_deneme", 0) >= 4:   # kanal Shorts kapağına izin vermiyorsa kotayı boşa harcama
                     k["kapak_vazgec"] = True

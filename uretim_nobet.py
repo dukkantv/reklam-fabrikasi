@@ -32,7 +32,11 @@ ISLER = {
     "dukkan-uzun.yml": (["05:20"], {}),
     # 30 Kas 2026: küresel YouTube kanalları (History Maps + Ring Out Race); Pazar 30 dk render ~1 saat sürer
     "kuresel.yml": (["09:10"], {}),
+    # 15 Ara 2026: GitHub cron'u bu işi 8–15 saat geç başlatıyordu (8 Ara 20:10, 10 Ara 00:20) → buradan başlatılır.
+    "dedektif-uzun.yml": (["08:40"], {}),      # Kasa Kurgu uzun Dedektif Dosyası (yalnız Salı + Perşembe, 20:43 yayın)
 }
+# Yalnız belirli günlerde çalışan işler (0 = Pazartesi)
+GUNLER = {"dedektif-uzun.yml": (1, 3)}
 
 
 def gh(*a):
@@ -72,6 +76,8 @@ def calistir():
     simdi = dt.datetime.now(TR)
     bugun = simdi.date()
     for is_dosyasi, (saatler, girdi) in ISLER.items():
+        if bugun.weekday() not in GUNLER.get(is_dosyasi, range(7)):
+            continue
         gecen = sum(1 for s in saatler if saat(bugun, s) <= simdi)
         if not gecen:
             continue
@@ -97,7 +103,9 @@ def kalan_saatler():
     sonuc = []
     for gun in (0, 1):
         g = (simdi + dt.timedelta(days=gun)).date()
-        for saatler, _ in ISLER.values():
+        for is_dosyasi, (saatler, _) in ISLER.items():
+            if g.weekday() not in GUNLER.get(is_dosyasi, range(7)):
+                continue
             for s in saatler:
                 z = saat(g, s) + dt.timedelta(minutes=2)
                 if z > simdi:
