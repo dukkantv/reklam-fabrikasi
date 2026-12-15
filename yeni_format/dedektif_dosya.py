@@ -441,7 +441,8 @@ def main():
     print("Video hazır:", round(D.DUR, 1), "sn")
     tg_video(hedef, f"🕵️ Kasa Kurgu · Dosya #{no:02d}: {v['baslik']}\n\nYarınki videoda söyleyeceğin cevap:\n{v['cozum']}")
     json.dump({"video": hedef,
-               "baslik": f"{v['baslik']}: {soru_baslik(v)} Sadece %1 Çözer! 🕵️ #shorts"[:100],
+               # 15 Ara 2026: aynı başlık kalıbı her gün tekrar edince izlenme düştü → vakaya özel başlık ("yt_baslik")
+               "baslik": (v.get("yt_baslik") or f"{v['baslik']}: {soru_baslik(v)} Sadece %1 Çözer! 🕵️ #shorts")[:100],
                "aciklama": (f"Dosya #{no:02d}: {v['baslik']}\n\nİpuçlarını izle, şüphelini seç ve yorumlara A, B ya da C yaz! "
                             "Cevap bir sonraki dosyada açıklanacak. 🕵️\n\n📂 Zorluğu artan 3 vakalık uzun bölümler: her Salı ve Perşembe \"Dedektif Dosyası\" kanalda.\n\n#katilkim #dedektif #gizem #vaka #shorts"),
                "etiketler": "katil kim,hırsız kim,dedektif,gizem,vaka,bilmece,zeka sorusu,kurgusal hikaye"},
