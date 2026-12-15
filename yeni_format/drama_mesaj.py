@@ -130,6 +130,9 @@ for i, (who, txt, _) in enumerate(MSGS):
 
 
 def msg_time(i):
+    # 15 Ara 2026: hikâyede "saatler" listesi varsa (her mesaj için bir saat) o kullanılır (arada zaman geçen hikâyeler)
+    if len(HK.get("saatler", [])) == len(MSGS):
+        return HK["saatler"][i]
     hh, mm = map(int, HK.get("saat", "23:14").split(":"))
     mm += i // 3
     return f"{(hh + mm // 60) % 24:02d}:{mm % 60:02d}"
