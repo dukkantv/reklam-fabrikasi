@@ -50,7 +50,14 @@ def bugun_calisan(is_dosyasi, bugun):
     if r.returncode != 0:
         raise RuntimeError(r.stderr[:200])
     kosular = json.loads(r.stdout).get("workflow_runs", [])
-    return sum(1 for k in kosular if k.get("conclusion") not in ("cancelled", "skipped"))
+    # 15 Ara 2026: yedek cron "bugün üretildi" deyip ~20 sn'de çıkınca üretim sayılıyor, günün 2. Drama Bite'ı hiç
+    # başlamıyordu → cron'la başlayıp 60 sn'den kısa sürede biten (hiçbir şey üretmeyen) çalışmalar sayılmaz.
+    def bos(k):
+        if k.get("event") != "schedule" or k.get("conclusion") != "success":
+            return False
+        z = [dt.datetime.fromisoformat(k[a].replace("Z", "+00:00")) for a in ("run_started_at", "updated_at")]
+        return (z[1] - z[0]).total_seconds() < 60
+    return sum(1 for k in kosular if k.get("conclusion") not in ("cancelled", "skipped") and not bos(k))
 
 
 def arena_gerekli():

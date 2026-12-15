@@ -292,12 +292,16 @@ class Bolum:
                         dam[i] = ("TEMİZ", (70, 170, 100), 1.0 if tip == "analiz" else prog(lt, 3.0 + i * 0.4, 0.4))
             self.pano(img, k, isik=(p["ek"] if tip == "analiz" else d0), damga=dam, y=390, olcek=1.0)
             if tip == "cozum":
-                L = kart("ÇÖZÜM", v["cozum"], w=1600, renk=INK, fs=40, maxsatir=6)
+                # 15 Ara 2026: uzun çözüm metni alt kenara ve kanal yazısına taşıyordu → 410 px'e sığana kadar küçült
+                for fs in (40, 37, 34, 32, 30):
+                    L = kart("ÇÖZÜM", v["cozum"], w=1760, renk=INK, fs=fs, maxsatir=99)
+                    if L.height <= 410:
+                        break
             else:
                 i = p["ek"]
                 L = kart(f"{HARF[i]} · {tr_upper(v['supheliler'][i]['ad'])}", v["analiz"][i], w=1600,
                          renk=(INK if i == d0 else (70, 170, 100)), fs=40, maxsatir=5)
-            golgeli(img, L, (W / 2, 870), alpha=clamp(ease_out(prog(lt, 0.2, 0.4))))
+            golgeli(img, L, (W / 2, min(870, H - 65 - L.height / 2)), alpha=clamp(ease_out(prog(lt, 0.2, 0.4))))
             ust_yazi(img, f"VAKA {k + 1} · ÇÖZÜM", size=60)
         elif tip == "son":
             img.alpha_composite(KARA)
