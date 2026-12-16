@@ -1,10 +1,10 @@
-name: Gölge 3 sesi
+name: Gölge uzun sesi
 permissions:
   contents: write
 on:
   push:
-    branches: [golge3-deneme]
-    paths: ["sesler/golge3/metin.json.enc"]
+    branches: [golge-uzun-deneme]
+    paths: ["sesler/golgeu/metin.json.enc"]
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
@@ -29,7 +29,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
-      - run: python golge3_ses.py
+      - run: python golgeu_ses.py
       - run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 kasa.py kapat && git add sesler/golge3 && git commit -qm "Gölge 3 sesi" && for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep 7; done; exit 1
+          python3 kasa.py kapat && git add sesler/golgeu && git commit -qm "Gölge uzun sesi" && for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep 7; done; exit 1
