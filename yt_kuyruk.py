@@ -672,15 +672,18 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
     subprocess.run(["cp", video, kopya], check=True)
     gh("release", "upload", "kuyruk", kopya, "--clobber")
     etiket_listesi = [e.strip() for e in etiketler.split(",") if e.strip()][:15]
-    kisa_kapak = None
+    kisa_kapak = kapak_plan = None
     # 27 Kas 2026 (Levent): her videoya rakiplerden iyi başlık + aranan etiketler + 2-3 kelimelik kapak (kapak_seo.py).
     # Hata olursa video eski başlık/etiketlerle yine kuyruğa girer. Kapatmak için: KAPAK_SEO=0
     if os.environ.get("KAPAK_SEO", "1") != "0" and kanal not in INGILIZCE_KANALLAR:
         try:
             import kapak_seo
             uzun_mu = bool(kapak and os.path.exists(kapak))
-            yeni_baslik, yeni_etiket, kisa_kapak, _ = kapak_seo.hazirla(kanal, video, baslik, aciklama, etiket_listesi,
+            yeni_baslik, yeni_etiket, kisa_kapak, kp_ = kapak_seo.hazirla(kanal, video, baslik, aciklama, etiket_listesi,
                                                                        kisa=not uzun_mu)
+            kapak_plan = kp_.get("plan")
+            if uzun_mu and kisa_kapak:   # 16 Ara 2026: uzun videonun kapağı da konuyu göstersin (kapak_ciz.py, yatay)
+                kapak, kisa_kapak = kisa_kapak, None
             if os.environ.get("KAPAK_SEO_BASLIK", "1") == "0":
                 yeni_baslik = None   # 2 Ara 2026: kanalın kendi başlık biçimi korunsun (ör. İller Savaşı "A vs B!")
             baslik, etiket_listesi = yeni_baslik or baslik, yeni_etiket or etiket_listesi
@@ -689,6 +692,8 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
     kayit = {"id": kid, "kanal": kanal, "baslik": baslik[:100], "aciklama": aciklama[:4900],
              "etiketler": etiket_listesi,
              "dosya": dosya, "durum": "bekliyor", "eklendi": simdi.isoformat()}
+    if kapak_plan:
+        kayit["kapak_plan"] = kapak_plan
     if kisa_kapak and os.path.exists(kisa_kapak):   # Shorts kapağı: YouTube (işlendikten sonra) + Instagram kapak resmi
         kad = f"{kid}-kapak.jpg"
         subprocess.run(["cp", kisa_kapak, os.path.join("/tmp", kad)], check=True)
@@ -1449,7 +1454,7 @@ def kapaklari_tamamla():
             if kod == 200:
                 k["kapak_tamam"] = True
                 json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-                if not k.get("kisa_kapak"):
+                if not k.get("kisa_kapak") and not k.get("kapak_sessiz"):
                     telegram(f"🖼 Kapak resmi yüklendi: {k['baslik']}")
             elif "quota" in str(v).lower():
                 print("Kapak: günlük YouTube kotası dolu, sonraki çalışmada denenecek")

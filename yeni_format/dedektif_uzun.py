@@ -390,9 +390,14 @@ def main():
     kare.save(os.path.join(DED, "uzun_kare.jpg"), quality=92)
     try:
         sys.path.insert(0, os.path.join(BURA, ".."))
+        import kapak_ciz
         import kapak_seo
-        kapak_seo.ciz(os.path.join(DED, "uzun_kare.jpg"), "3 VAKA 1 YALANCI", kapak, "kasakurgu", dikey=False,
-                      vurgu="YALANCI", sembol="soru", rozet_yazi="")
+        # 16 Ara 2026 (Levent): kapakta bölümün vakaları görünsün → her vakanın nesnesi (kapak_ciz.py)
+        nes = []
+        for v in ep["vakalar"]:
+            nes += [x for x in kapak_seo.nesne_bul([(v["baslik"], 3), (v["olay"], 1)], "kasakurgu") if x not in nes][:1]
+        kapak_ciz.ciz("kasakurgu", {"konu": ep["vakalar"][-1]["baslik"], "kanca": "3 VAKA 3 YALANCI", "nesneler": nes[-2:],
+                                    "zemin": ep["no"] % 6}, kapak, dikey=False)
     except Exception as e:
         print("Kapak çizilemedi, kare kullanılıyor:", str(e)[:150])
         kare.save(kapak, quality=92)
