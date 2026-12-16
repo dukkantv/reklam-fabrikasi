@@ -37,6 +37,13 @@ ISLER = {
 }
 # Yalnız belirli günlerde çalışan işler (0 = Pazartesi)
 GUNLER = {"dedektif-uzun.yml": (1, 3)}
+# Belirli tarihlerde bilerek atlanan işler. 16 Ara 2026 (Levent onayladı): 24 Ara Perşembe 20:43'te Dedektif Gölge uzun
+# bölümü var; o günkü normal Dedektif Dosyası kendiliğinden sıradaki güne (29 Ara Salı) kayar. Elle başlatma!
+ATLA = {"dedektif-uzun.yml": {"2026-12-24"}}
+
+
+def gunu_mu(is_dosyasi, gun):
+    return gun.weekday() in GUNLER.get(is_dosyasi, range(7)) and gun.isoformat() not in ATLA.get(is_dosyasi, ())
 
 
 def gh(*a):
@@ -83,7 +90,7 @@ def calistir():
     simdi = dt.datetime.now(TR)
     bugun = simdi.date()
     for is_dosyasi, (saatler, girdi) in ISLER.items():
-        if bugun.weekday() not in GUNLER.get(is_dosyasi, range(7)):
+        if not gunu_mu(is_dosyasi, bugun):
             continue
         gecen = sum(1 for s in saatler if saat(bugun, s) <= simdi)
         if not gecen:
@@ -111,7 +118,7 @@ def kalan_saatler():
     for gun in (0, 1):
         g = (simdi + dt.timedelta(days=gun)).date()
         for is_dosyasi, (saatler, _) in ISLER.items():
-            if g.weekday() not in GUNLER.get(is_dosyasi, range(7)):
+            if not gunu_mu(is_dosyasi, g):
                 continue
             for s in saatler:
                 z = saat(g, s) + dt.timedelta(minutes=2)
