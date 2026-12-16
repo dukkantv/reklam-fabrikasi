@@ -1,0 +1,31 @@
+name: Kapakları yenile (tek seferlik)
+on:
+  push:
+    branches: [kapak-yenile]
+permissions:
+  contents: write
+concurrency:
+  group: kuyruk-yazma
+  cancel-in-progress: false
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/checkout@v4
+        with: {ref: kapak-yenile, path: dal}
+      - run: python3 kasa.py ac
+      - run: python3 dal/kapak_yenile/yenile.py
+      - run: |
+          git config user.name "Dükkan TV Bot"; git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add kuyruk
+          git diff --cached --stat | tail -1
+          git commit -qm "Kapaklar yenilendi (konuyu anlatan)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
