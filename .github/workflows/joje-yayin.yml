@@ -1,0 +1,35 @@
+name: Joje yayın (tek seferlik)
+on:
+  push:
+    branches: [joje-yayin]
+    paths: ["joje_yayin/**"]
+permissions:
+  contents: write
+concurrency:
+  group: kuyruk-yazma
+  cancel-in-progress: false
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ONAY_URL: https://dukkantv-onay.dukkan-tvstudio.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/checkout@v4
+        with: {ref: joje-yayin, path: dal}
+      - run: python3 kasa.py ac
+      - run: python3 dal/joje_yayin/ekle.py
+      - run: |
+          git config user.name "Dükkan TV Bot"; git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add kuyruk
+          git diff --cached --name-status
+          git commit -qm "Kuyruğa elle video eklendi (Joje)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
