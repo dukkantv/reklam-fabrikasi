@@ -178,7 +178,14 @@ Kapak yazısı: 1–3 kelime, en fazla 18 harf, BÜYÜK HARF, başlığı tekrar
 "KİM YAPTI?", "YASAK ODA", "%1 ÇÖZER", "SON MESAJ", "BU YANLIŞ!"). Sembol: soru | unlem | ok | carpi | rozet | yok.
 Rozet seçersen rozet_yazi en fazla 4 karakter ("%1", "7", "1730", "81").
 
-SADECE JSON: {{"baslik": "...", "kapak_yazi": "...", "vurgu": "kapak yazısından tek kelime", "sembol": "...",
+KAPAK KONUYU ANLATMALI (kanal sahibinin kuralı: "kapağa bakan videonun neyle ilgili olduğunu anlasın"):
+- "konu": videonun somut konusu, 1-3 kelime, en fazla 20 harf, BÜYÜK HARF ("ISLAK TELEFON", "KÖSEM SULTAN", "TAKSİ ŞOFÖRÜ").
+- "nesneler": konuyu GÖSTEREN 2 nesne, SADECE şu listeden, en önemlisi önce. Soyut değil somut seç; ölüm/idam/deprem gibi
+  konularda gülen yüz ya da neşeli simge seçme: {simgeler}
+- Son kapaklarda kullanıldı, mümkünse tekrar etme: {son}
+- kapak_yazi konuyu tekrar etmesin; konuyla birlikte okununca anlamlı olsun ("ISLAK TELEFON" + "PİRİNCE KONUR MU?").
+
+SADECE JSON: {{"baslik": "...", "konu": "...", "nesneler": ["...", "..."], "kapak_yazi": "...", "vurgu": "kapak yazısından tek kelime", "sembol": "...",
 "rozet_yazi": "", "etiketler": ["insanların aradığı 6-10 Türkçe ifade, küçük harf"]}}"""
 
 
@@ -241,6 +248,115 @@ def kural_paketi(kanal, baslik):
             "rozet_yazi": sayi.group(1) if sayi else ""}
 
 
+# ---------- Konuyu anlatan kapak planı (16 Ara 2026, Levent) ----------
+VARSAYILAN = {"dukkantv": "light-bulb", "kasakurgu": "magnifying-glass-tilted-left", "dramabite": "speech-balloon",
+              "gizlitarih": "scroll", "ilturnuva": "trophy"}
+# neşeli yüzler ciddi tarih konularında kullanılmaz
+GT_YASAK = {"prince", "princess", "person-wearing-turban", "person-with-crown", "man", "woman", "boy", "girl", "baby",
+            "old-man", "old-woman", "police-officer", "guard", "shushing-face", "lying-face", "party-popper", "balloon"}
+
+
+def _simge_listesi():
+    try:
+        return json.load(open(os.path.join(KOK, "simgeler", "liste.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def son_planlar(kanal, adet=8):
+    """Kanalın son kapak planları (yeniden eskiye): aynı nesne ve renk art arda gelmesin."""
+    import glob
+    o = []
+    for p in glob.glob(os.path.join(KOK, "kuyruk", "*.json")) + glob.glob(os.path.join(KOK, "kuyruk", "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+            if isinstance(k, dict) and k.get("kanal") == kanal and k.get("kapak_plan"):
+                o.append((k.get("eklendi", ""), k["kapak_plan"]))
+        except Exception:
+            pass
+    return [p for _, p in sorted(o, key=lambda x: x[0], reverse=True)[:adet]]
+
+
+def nesne_bul(metinler, kanal=""):
+    """Türkçe metinden nesne seçer (Gemini yoksa). metinler: [(metin, ağırlık)]; ağırlığı yüksek ve uzun kök kazanır."""
+    puan = {}
+    for metin, agirlik in metinler:
+        a = " " + re.sub(r"[^\wçğıöşüâî%]+", " ", alt(metin)) + " "
+        for ad, kokler in _simge_listesi().items():
+            if kanal == "gizlitarih" and ad in GT_YASAK:
+                continue
+            for k in kokler:
+                k = alt(k.replace("_", " "))
+                # kısa kökler (saz, su, at…) yalnız tam kelimeyse sayılır
+                if re.search(r" " + re.escape(k) + (r" " if len(k) <= 3 else ""), a):
+                    puan[ad] = max(puan.get(ad, 0), agirlik * 10 + len(k))
+    return sorted(puan, key=lambda x: -puan[x])
+
+
+def kapak_plani(kanal, baslik, aciklama, yazi, sembol, g=None):
+    g = g if isinstance(g, dict) else {}
+    var = _simge_listesi()
+    son = son_planlar(kanal)
+    b = re.sub(r"#\w+", "", baslik)
+    b = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", b).strip(" |")
+    konu = ust(str(g.get("konu") or "").strip())
+    if not (2 <= len(konu) <= 26):
+        konu = ""
+    plan = {"kanca": yazi, "rozet": sembol if sembol in ("soru", "unlem", "carpi") else "yok"}
+    adlar = [x for x in (g.get("nesneler") or []) if isinstance(x, str) and x in var
+             and not (kanal == "gizlitarih" and x in GT_YASAK)]
+    if kanal == "kasakurgu":
+        m = re.search(r"Dosya\s*#\d+:\s*(.+?)(?:\n|\s{2,}|İpuçlarını|$)", aciklama)
+        if m and len(m.group(1)) <= 30:
+            konu = ust(m.group(1).strip())
+    if kanal == "ilturnuva":
+        m = re.search(r"([A-ZÇĞİÖŞÜ]{2,})\s+vs\s+([A-ZÇĞİÖŞÜ]{2,})", b)
+        iller = json.load(open(os.path.join(KOK, "simgeler", "iller.json"), encoding="utf-8"))
+        if m and m.group(1) in iller and m.group(2) in iller:
+            plan["sehirler"] = [m.group(1), m.group(2)]
+            adlar = [iller[x] for x in plan["sehirler"]]
+            pl = {ad: no for no, ad in re.findall(r"\b(\d{2})\s+([A-ZÇĞİÖŞÜ]{2,})", aciklama)}
+            if all(x in pl for x in plan["sehirler"]):
+                plan["plakalar"] = [pl[x] for x in plan["sehirler"]]
+    if kanal == "gizlitarih":
+        m = re.search(r"\b(1[0-9]{3})\b", aciklama)
+        if m:
+            plan["yil"] = m.group(1)
+    if not konu:
+        konu = ust(" ".join(re.split(r"[:…?!.,|–—]", b)[0].split()[:3]))[:26].strip()
+    if not g.get("konu") and kanal != "kasakurgu":   # kurala dayalı konu: sondaki soru/bağlaç kelimeleri atılır
+        konu = re.sub(r"(\s+(NASIL|NEDEN|KENDİ|İLK|GERÇEK|SONRA|\d+|%\d+))+$", "", konu).strip() or konu
+    plan["konu"] = konu
+    # kanca konuyu tekrar ediyorsa (Gemini yokken sık olur) kanala uygun soru
+    if len(yazi) < 3 or len(_kokler(yazi) - _kokler(konu)) == 0 or re.fullmatch(r"\d* ?(YIL|ÇÖZER|İFADE|ŞARJ|YAPMAK)", yazi):
+        al = alt(b)
+        if kanal == "kasakurgu":
+            yazi = "SUÇLU KİM?" if "suçlu" in al else "YALANCI KİM?" if "yalan" in al else "HIRSIZ KİM?" if "hırsız" in al else "KATİL KİM?"
+        elif kanal == "gizlitarih":
+            yazi = "NASIL ÖLDÜ?" if re.search(r"öldü|ölüm|idam|suikast", al) else "PERDE ARKASI"
+        elif kanal == "dramabite":
+            yazi = "SONRA NE OLDU?"
+        elif kanal == "dukkantv":
+            yazi = "DOĞRU MU?" if re.search(r"\bm[iıuü]\b", al) else "BUNU BİL!"
+        plan["kanca"] = yazi
+    if kanal == "dramabite":
+        ilk = b.split("…")[0].strip() if "…" in b else b
+        plan["balon"] = (ilk if len(ilk) <= 64 else ilk[:62].rsplit(" ", 1)[0]) + "…"
+    if "sehirler" not in plan:
+        if len(adlar) < 2:
+            metin = [(konu, 4)] if kanal == "kasakurgu" and "Dosya #" in aciklama else [(konu, 4), (b, 3), (aciklama[:220], 1)]
+            adlar += [x for x in nesne_bul(metin, kanal) if x not in adlar]
+        onceki = [p["nesneler"][0] for p in son[:4] if p.get("nesneler")]
+        if len(adlar) > 1 and adlar[0] in onceki and adlar[1] not in onceki:
+            adlar[0], adlar[1] = adlar[1], adlar[0]     # öndeki nesne son 4 kapakta varsa ikinciyi öne al
+        if not adlar:
+            adlar = [VARSAYILAN.get(kanal, "light-bulb")]
+    plan["nesneler"] = adlar[:2]
+    son_renk = [p.get("zemin") for p in son[:5]]
+    plan["zemin"] = next((z for z in range(6) if z not in son_renk), 0)
+    return plan
+
+
 def paket(kanal, baslik, aciklama="", kisa=True, mevcut_etiketler=()):
     """Döndürür: {baslik, kapak_yazi, vurgu, sembol, rozet_yazi, etiketler}"""
     k = KANAL.get(kanal, {"ad": kanal, "konu": ""})
@@ -248,7 +364,9 @@ def paket(kanal, baslik, aciklama="", kisa=True, mevcut_etiketler=()):
     sonuc = {"baslik": baslik}
     g = _gemini(ISTEM.format(ad=k["ad"], konu=k["konu"], tur="YouTube Shorts (dikey, 1 dk altı)" if kisa else "uzun YouTube videosu",
                              baslik=temiz, aciklama=re.sub(r"\s+", " ", aciklama)[:600],
-                             koru=", ".join(x for x in KORU if alt(x) in alt(temiz)) or "(yok)"))
+                             koru=", ".join(x for x in KORU if alt(x) in alt(temiz)) or "(yok)",
+                             simgeler=", ".join(_simge_listesi()),
+                             son="; ".join(f"{'+'.join(p.get('nesneler', []))} ({p.get('kanca', '')})" for p in son_planlar(kanal)) or "(yok)"))
     if isinstance(g, dict):
         yeni = re.sub(r"\s*#shorts\b", "", str(g.get("baslik", "")), flags=re.I).strip().strip('"')
         if kisa and yeni:
@@ -267,6 +385,10 @@ def paket(kanal, baslik, aciklama="", kisa=True, mevcut_etiketler=()):
         ek = []
     if "kapak_yazi" not in sonuc:
         sonuc.update(kural_paketi(kanal, baslik))
+    try:
+        sonuc["plan"] = kapak_plani(kanal, baslik, aciklama, sonuc["kapak_yazi"], sonuc.get("sembol", "yok"), g)
+    except Exception as e:
+        print("kapak_seo: kapak planı çıkarılamadı:", str(e)[:150])
     sonuc["etiketler"] = etiket_sec(kanal, sonuc["baslik"], aciklama, mevcut_etiketler, ek)
     return sonuc
 
@@ -564,15 +686,23 @@ def hazirla(kanal, video, baslik, aciklama="", etiketler="", kisa=True):
     mevcut = [e.strip() for e in (etiketler.split(",") if isinstance(etiketler, str) else etiketler) if str(e).strip()]
     p = paket(kanal, baslik, aciklama, kisa, mevcut)
     kapak = None
-    if kisa and video and os.path.exists(video):
+    # 16 Ara 2026 (Levent): kapak konuyu anlatsın → kapak_ciz.py (konu adı + konunun nesnesi + kanca). Uzun videoda yatay.
+    if p.get("plan"):
+        try:
+            _paketler()
+            import kapak_ciz
+            kapak = kapak_ciz.ciz(kanal, p["plan"], os.path.join(tempfile.mkdtemp(), "kapak.jpg"), dikey=kisa)
+        except Exception as e:
+            print("kapak_seo: konulu kapak çizilemedi, eski tarza dönülüyor:", str(e)[:200])
+            kapak = None
+            p.pop("plan", None)
+    if not kapak and kisa and video and os.path.exists(video):   # yedek: eski neon kapak
         try:
             kare = kare_sec(video)
             if kare:
                 kapak = os.path.join(tempfile.mkdtemp(), "kapak.jpg")
-                # Shorts kapakları neon tarzında (27 Kas 2026, Levent). Eski tarz için KAPAK_STIL=klasik
-                cizici = ciz if os.environ.get("KAPAK_STIL") == "klasik" else ciz_neon
-                cizici(kare, p["kapak_yazi"], kapak, kanal, dikey=True, vurgu=p.get("vurgu", ""),
-                       sembol=p.get("sembol", "yok"), rozet_yazi=p.get("rozet_yazi", ""))
+                ciz_neon(kare, p["kapak_yazi"], kapak, kanal, dikey=True, vurgu=p.get("vurgu", ""),
+                         sembol=p.get("sembol", "yok"), rozet_yazi=p.get("rozet_yazi", ""))
         except Exception as e:
             print("kapak_seo: kapak çizilemedi:", str(e)[:200])
             kapak = None

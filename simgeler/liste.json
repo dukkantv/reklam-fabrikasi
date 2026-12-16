@@ -1,0 +1,1344 @@
+{
+"mobile-phone": [
+"telefon",
+"cep"
+],
+"mobile-phone-off": [
+"telefonu_kapat"
+],
+"battery": [
+"pil",
+"batarya",
+"şarj"
+],
+"low-battery": [
+"şarjı_bit",
+"şarj_bit",
+"pil_bit"
+],
+"electric-plug": [
+"priz",
+"fiş",
+"adaptör",
+"elektrik",
+"şarjda"
+],
+"high-voltage": [
+"çarp",
+"voltaj",
+"enerji"
+],
+"fire": [
+"yangın",
+"ateş",
+"yan"
+],
+"collision": [
+"patla",
+"çarpış"
+],
+"airplane": [
+"uçak",
+"uçuş"
+],
+"cloud": [
+"bulut"
+],
+"wireless": [
+"wifi",
+"wi-fi",
+"kablosuz",
+"internet"
+],
+"satellite-antenna": [
+"baz_istasyon",
+"sinyal",
+"çanak"
+],
+"laptop": [
+"bilgisayar",
+"laptop"
+],
+"computer-mouse": [
+"tıkla"
+],
+"keyboard": [
+"klavye"
+],
+"printer": [
+"yazıcı"
+],
+"camera": [
+"kamera",
+"fotoğraf"
+],
+"video-camera": [
+"video"
+],
+"clapper-board": [
+"film"
+],
+"television": [
+"televizyon"
+],
+"radio": [
+"radyo"
+],
+"robot": [
+"robot",
+"yapay_zeka",
+"yapay"
+],
+"e-mail": [
+"mail",
+"e-posta",
+"gmail"
+],
+"envelope": [
+"mektup",
+"zarf"
+],
+"love-letter": [
+"aşk_mektub"
+],
+"package": [
+"kargo",
+"paket",
+"kurye",
+"koli"
+],
+"delivery-truck": [
+"kamyon",
+"nakliye"
+],
+"shopping-cart": [
+"market_arab",
+"alışveriş"
+],
+"shopping-bags": [
+"ikinci_el",
+"ilan",
+"satış"
+],
+"receipt": [
+"fiş",
+"dekont",
+"fatura",
+"makbuz"
+],
+"credit-card": [
+"kart",
+"banka",
+"kartı"
+],
+"bank": [
+"banka"
+],
+"money-bag": [
+"para",
+"servet",
+"birikim",
+"kapora"
+],
+"dollar-banknote": [
+"dolar"
+],
+"money-with-wings": [
+"dolandır",
+"para_kaybet",
+"kayıp_para"
+],
+"coin": [
+"altın_para",
+"akçe"
+],
+"chart-increasing": [
+"izlenme",
+"yüksel",
+"artış"
+],
+"chart-decreasing": [
+"düşüş",
+"yatırım"
+],
+"locked": [
+"şifre",
+"kilit",
+"güvenlik"
+],
+"unlocked": [
+"hack",
+"çalındı"
+],
+"key": [
+"anahtar"
+],
+"old-key": [
+"kafes",
+"sandık_anahtar"
+],
+"shield": [
+"koruma"
+],
+"warning": [
+"uyarı",
+"dikkat",
+"tehlike"
+],
+"prohibited": [
+"yasak"
+],
+"stop-sign": [
+"dur"
+],
+"link": [
+"link",
+"bağlantı"
+],
+"bug": [
+"virüs",
+"böcek"
+],
+"microbe": [
+"mikrop",
+"bakteri"
+],
+"police-officer": [
+"polis",
+"savcı"
+],
+"police-car": [
+"polis_arab"
+],
+"guard": [
+"asker",
+"nöbet",
+"muhafız"
+],
+"judge": [
+"hakim",
+"mahkeme",
+"dava"
+],
+"balance-scale": [
+"icra",
+"adalet",
+"hukuk",
+"idam"
+],
+"scroll": [
+"ferman",
+"vasiyet",
+"belge",
+"e-devlet"
+],
+"page-facing-up": [
+"evrak",
+"mesaj",
+"dosya"
+],
+"clipboard": [
+"liste"
+],
+"memo": [
+"not",
+"notu",
+"notun",
+"notta"
+],
+"notebook": [
+"defter",
+"veresiye"
+],
+"ledger": [
+"hesap_defter"
+],
+"books": [
+"kitap"
+],
+"open-book": [
+"ansiklopedi"
+],
+"floppy-disk": [
+"depolama",
+"kayıt"
+],
+"inbox-tray": [
+"indir"
+],
+"file-folder": [
+"klasör"
+],
+"wastebasket": [
+"çöp",
+"sil"
+],
+"gear": [
+"ayar"
+],
+"wrench": [
+"tamir"
+],
+"hammer": [
+"çekiç"
+],
+"toolbox": [
+"alet"
+],
+"thermometer": [
+"ısı",
+"ateşi",
+"sıcaklık"
+],
+"snowflake": [
+"kar",
+"soğuk",
+"eksi",
+"buz",
+"don",
+"kırağı"
+],
+"ice": [
+"buzda",
+"buzlar"
+],
+"snowman-without-snow": [
+"kardan_adam"
+],
+"sun": [
+"güneş"
+],
+"hot-face": [
+"terleyen",
+"sıcakta"
+],
+"droplet": [
+"ıslak",
+"su",
+"damla"
+],
+"water-wave": [
+"sel",
+"dalga"
+],
+"cooked-rice": [
+"pirinç",
+"pilav"
+],
+"umbrella-with-rain-drops": [
+"yağmur"
+],
+"umbrella": [
+"şemsiye"
+],
+"tornado": [
+"fırtına"
+],
+"alarm-clock": [
+"alarm",
+"saat_kur"
+],
+"watch": [
+"kol_saat",
+"saat"
+],
+"mantelpiece-clock": [
+"saati"
+],
+"hourglass-not-done": [
+"zaman",
+"yıl_sonra"
+],
+"calendar": [
+"takvim",
+"tarih"
+],
+"light-bulb": [
+"ampul",
+"ışık",
+"lamba"
+],
+"candle": [
+"mum"
+],
+"flashlight": [
+"fener"
+],
+"door": [
+"kapı",
+"kapıda"
+],
+"window": [
+"pencere",
+"cam"
+],
+"house": [
+"ev",
+"evde"
+],
+"houses": [
+"mahalle",
+"komşu"
+],
+"office-building": [
+"apartman",
+"bina"
+],
+"hotel": [
+"otel"
+],
+"hospital": [
+"hastane"
+],
+"school": [
+"okul"
+],
+"graduation-cap": [
+"mezun",
+"üniversite",
+"öğrenci"
+],
+"classical-building": [
+"müze"
+],
+"mosque": [
+"cami",
+"ezan"
+],
+"castle": [
+"kale",
+"hisar"
+],
+"tent": [
+"çadır",
+"otağ"
+],
+"crown": [
+"sultan",
+"padişah",
+"şehzade",
+"taht",
+"taç"
+],
+"prince": [
+"şehzade",
+"genç_osman"
+],
+"princess": [
+"kösem",
+"hürrem",
+"hatun"
+],
+"top-hat": [
+"şapka"
+],
+"billed-cap": [
+"kasket"
+],
+"person-wearing-turban": [
+"paşa",
+"sadrazam",
+"vezir",
+"derviş"
+],
+"dagger": [
+"hançer",
+"suikast",
+"bıçakla"
+],
+"kitchen-knife": [
+"bıçak"
+],
+"crossed-swords": [
+"savaş",
+"yeniçeri",
+"isyan",
+"askerleri"
+],
+"bow-and-arrow": [
+"ok"
+],
+"bomb": [
+"bomba"
+],
+"military-helmet": [
+"ordu",
+"miğfer"
+],
+"amphora": [
+"testi",
+"küp",
+"çömlek"
+],
+"test-tube": [
+"zehir"
+],
+"skull": [
+"ölüm",
+"öldü",
+"öldür",
+"ölü"
+],
+"coffin": [
+"cenaze"
+],
+"headstone": [
+"mezar"
+],
+"knot": [
+"kement",
+"ip",
+"boğ"
+],
+"chains": [
+"zincir",
+"kapatıldı",
+"esir"
+],
+"compass": [
+"pusula",
+"keşif"
+],
+"world-map": [
+"harita"
+],
+"ship": [
+"gemi",
+"donanma"
+],
+"sailboat": [
+"yelken"
+],
+"anchor": [
+"liman"
+],
+"wing": [
+"kanat",
+"uçtu"
+],
+"feather": [
+"tüy"
+],
+"eagle": [
+"kartal"
+],
+"ring": [
+"yüzük",
+"nişan"
+],
+"gem-stone": [
+"mücevher",
+"elmas",
+"kolye",
+"takı"
+],
+"purse": [
+"çanta"
+],
+"clutch-bag": [
+"cüzdan"
+],
+"briefcase": [
+"evrak_çanta"
+],
+"luggage": [
+"bavul",
+"valiz"
+],
+"backpack": [
+"sırt_çanta"
+],
+"glasses": [
+"gözlük"
+],
+"sunglasses": [
+"güneş_gözlü"
+],
+"necktie": [
+"kravat"
+],
+"coat": [
+"palto",
+"mont",
+"ceket"
+],
+"dress": [
+"elbise",
+"gelinlik"
+],
+"running-shoe": [
+"ayakkabı"
+],
+"mans-shoe": [
+"kundura"
+],
+"hiking-boot": [
+"bot",
+"çizme"
+],
+"footprints": [
+"ayak_iz",
+"iz",
+"izi"
+],
+"scarf": [
+"atkı",
+"şal"
+],
+"gloves": [
+"eldiven"
+],
+"socks": [
+"çorap"
+],
+"lipstick": [
+"ruj"
+],
+"mirror": [
+"ayna"
+],
+"framed-picture": [
+"tablo",
+"resim"
+],
+"artist-palette": [
+"boya",
+"boyalı",
+"leke"
+],
+"paintbrush": [
+"fırça"
+],
+"bicycle": [
+"bisiklet",
+"lastik"
+],
+"motor-scooter": [
+"motor",
+"kurye_motor"
+],
+"automobile": [
+"araba",
+"otomobil"
+],
+"oncoming-taxi": [
+"taksi"
+],
+"bus": [
+"otobüs"
+],
+"auto-rickshaw": [
+"dolmuş"
+],
+"train": [
+"tren"
+],
+"metro": [
+"metro",
+"turnike"
+],
+"ticket": [
+"bilet"
+],
+"bus-stop": [
+"durak"
+],
+"fuel-pump": [
+"benzin"
+],
+"convenience-store": [
+"bakkal",
+"dükkan",
+"mağaza"
+],
+"department-store": [
+"avm"
+],
+"fork-and-knife-with-plate": [
+"lokanta",
+"yemek",
+"restoran"
+],
+"teacup-without-handle": [
+"çay",
+"bardak"
+],
+"hot-beverage": [
+"kahve",
+"kafe"
+],
+"teapot": [
+"çaydanlık"
+],
+"birthday-cake": [
+"pasta",
+"doğum_gün"
+],
+"shortcake": [
+"dilim",
+"tatlı"
+],
+"bread": [
+"ekmek",
+"fırın"
+],
+"doughnut": [
+"simit"
+],
+"cookie": [
+"kurabiye"
+],
+"chocolate-bar": [
+"çikolata"
+],
+"candy": [
+"şeker"
+],
+"ice-cream": [
+"dondurma"
+],
+"honey-pot": [
+"bal"
+],
+"cheese-wedge": [
+"peynir"
+],
+"egg": [
+"yumurta"
+],
+"meat-on-bone": [
+"et"
+],
+"poultry-leg": [
+"hindi",
+"tavuk"
+],
+"fish": [
+"balık"
+],
+"red-apple": [
+"elma"
+],
+"lemon": [
+"limon"
+],
+"watermelon": [
+"karpuz"
+],
+"grapes": [
+"üzüm"
+],
+"tomato": [
+"domates",
+"pazar",
+"pazaryeri"
+],
+"hot-pepper": [
+"biber"
+],
+"onion": [
+"soğan"
+],
+"pot-of-food": [
+"tencere",
+"aş"
+],
+"cooking": [
+"mutfak",
+"tava"
+],
+"bottle-with-popping-cork": [
+"şişe"
+],
+"baby-bottle": [
+"biberon"
+],
+"glass-of-milk": [
+"süt"
+],
+"tumbler-glass": [
+"bardağı"
+],
+"bouquet": [
+"çiçek",
+"buket"
+],
+"rose": [
+"gül"
+],
+"potted-plant": [
+"saksı"
+],
+"deciduous-tree": [
+"ağaç"
+],
+"evergreen-tree": [
+"orman",
+"çam"
+],
+"christmas-tree": [
+"yılbaşı"
+],
+"wrapped-gift": [
+"hediye",
+"harçlık"
+],
+"balloon": [
+"balon"
+],
+"party-popper": [
+"kutlama",
+"parti"
+],
+"wedding": [
+"düğün"
+],
+"trophy": [
+"kupa",
+"şampiyon",
+"final",
+"turnuva"
+],
+"1st-place-medal": [
+"birinci",
+"madalya"
+],
+"soccer-ball": [
+"futbol",
+"top",
+"maç"
+],
+"violin": [
+"keman"
+],
+"guitar": [
+"gitar"
+],
+"musical-notes": [
+"müzik",
+"şarkı"
+],
+"microphone": [
+"mikrofon"
+],
+"headphone": [
+"kulaklık"
+],
+"telephone-receiver": [
+"araması",
+"aradı",
+"çağrı"
+],
+"telephone": [
+"telefon_hat"
+],
+"speech-balloon": [
+"mesajı",
+"mesajlaş",
+"cevabı"
+],
+"bell": [
+"zil",
+"bildirim"
+],
+"bell-with-slash": [
+"sessiz"
+],
+"loudspeaker": [
+"anons"
+],
+"newspaper": [
+"gazete",
+"haber"
+],
+"syringe": [
+"aşı",
+"iğne"
+],
+"pill": [
+"ilaç",
+"hap"
+],
+"stethoscope": [
+"doktor"
+],
+"x-ray": [
+"röntgen"
+],
+"drop-of-blood": [
+"kan"
+],
+"bone": [
+"kemik"
+],
+"brain": [
+"beyin",
+"hafıza"
+],
+"eye": [
+"göz",
+"gördü"
+],
+"ear": [
+"kulak",
+"duydu"
+],
+"magnifying-glass-tilted-left": [
+"ipucu",
+"büyüteç"
+],
+"detective": [
+"dedektif"
+],
+"bust-in-silhouette": [
+"şüpheli",
+"kimdi"
+],
+"old-man": [
+"dede",
+"dedem",
+"yaşlı_adam",
+"baba",
+"babam"
+],
+"old-woman": [
+"teyze",
+"nine",
+"babaanne",
+"anneanne"
+],
+"woman": [
+"abla",
+"anne",
+"annem",
+"kadın"
+],
+"man": [
+"abi",
+"adam"
+],
+"boy": [
+"oğul",
+"oğlu",
+"oğluna",
+"çocuk"
+],
+"girl": [
+"kız"
+],
+"baby": [
+"bebek"
+],
+"man-cook": [
+"aşçı"
+],
+"man-mechanic": [
+"usta",
+"tamirci"
+],
+"man-farmer": [
+"çiftçi"
+],
+"man-teacher": [
+"öğretmen"
+],
+"man-firefighter": [
+"itfaiye"
+],
+"man-office-worker": [
+"patron",
+"müdür"
+],
+"man-student": [],
+"woman-health-worker": [
+"hemşire"
+],
+"man-superhero": [],
+"santa-claus": [
+"noel"
+],
+"ghost": [
+"hayalet"
+],
+"alien": [
+"uzaylı"
+],
+"ringed-planet": [
+"gezegen"
+],
+"rocket": [
+"roket"
+],
+"full-moon": [
+"ay",
+"gece",
+"geceyi"
+],
+"milky-way": [
+"uzay"
+],
+"globe-showing-europe-africa": [
+"dünya"
+],
+"volcano": [
+"yanardağ"
+],
+"mountain": [
+"dağ"
+],
+"desert-island": [
+"ada"
+],
+"camel": [
+"deve"
+],
+"horse": [
+"at"
+],
+"cow": [
+"inek"
+],
+"ram": [
+"koç"
+],
+"goat": [
+"keçi"
+],
+"rooster": [
+"horoz"
+],
+"chicken": [
+"kümes"
+],
+"duck": [
+"ördek"
+],
+"dove": [
+"güvercin"
+],
+"owl": [
+"baykuş"
+],
+"crocodile": [
+"timsah"
+],
+"turtle": [
+"kaplumbağa"
+],
+"octopus": [
+"ahtapot"
+],
+"jellyfish": [
+"ölümsüz",
+"denizana"
+],
+"shark": [
+"köpekbalığ"
+],
+"spouting-whale": [
+"balina"
+],
+"dolphin": [
+"yunus"
+],
+"lobster": [
+"ıstakoz"
+],
+"snake": [
+"yılan"
+],
+"spider": [
+"örümcek"
+],
+"scorpion": [
+"akrep"
+],
+"honeybee": [
+"arı"
+],
+"butterfly": [
+"kelebek"
+],
+"ant": [
+"karınca"
+],
+"mouse": [
+"fare"
+],
+"cat": [
+"kedi"
+],
+"dog": [
+"köpek"
+],
+"rabbit": [
+"tavşan"
+],
+"bear": [
+"ayı"
+],
+"wolf": [
+"kurt"
+],
+"lion": [
+"aslan"
+],
+"elephant": [
+"fil"
+],
+"dna": [
+"dna",
+"genetik"
+],
+"olive": [
+"zeytin"
+],
+"chestnut": [
+"kestane"
+],
+"peach": [
+"şeftali"
+],
+"cherries": [
+"kiraz"
+],
+"tangerine": [
+"mandalina"
+],
+"banana": [
+"muz"
+],
+"strawberry": [
+"çilek"
+],
+"ear-of-corn": [
+"mısır"
+],
+"sunflower": [
+"ayçiçe"
+],
+"tulip": [
+"lale"
+],
+"herb": [
+"ot",
+"yaprak"
+],
+"sheaf-of-rice": [
+"buğday"
+],
+"hot-springs": [
+"kaplıca",
+"termal"
+],
+"oil-drum": [
+"petrol",
+"varil"
+],
+"factory": [
+"fabrika",
+"sanayi"
+],
+"locked-with-key": [
+"gizli",
+"kilitli"
+],
+"card-index": [
+"alan_kodu",
+"rehber"
+],
+"identification-card": [
+"kimlik"
+],
+"name-badge": [],
+"elevator": [
+"asansör"
+],
+"ladder": [
+"merdiven"
+],
+"bed": [
+"yatak",
+"uyku"
+],
+"couch-and-lamp": [
+"salon",
+"koltuk"
+],
+"chair": [
+"sandalye",
+"masa"
+],
+"toilet": [
+"tuvalet"
+],
+"bathtub": [
+"banyo",
+"küvet"
+],
+"broom": [
+"süpürge"
+],
+"soap": [
+"sabun",
+"temizlik"
+],
+"basket": [
+"sepet"
+],
+"scissors": [
+"makas"
+],
+"thread": [
+"iplik",
+"dikiş"
+],
+"yarn": [
+"yün",
+"örgü"
+],
+"jar": [
+"kavanoz"
+],
+"magnet": [
+"mıknatıs"
+],
+"puzzle-piece": [
+"bulmaca"
+],
+"game-die": [
+"zar",
+"oyun"
+],
+"chess-pawn": [
+"satranç"
+],
+"joker": [],
+"performing-arts": [
+"tiyatro",
+"yalan",
+"maske"
+],
+"lying-face": [
+"yalancı",
+"yalanı"
+],
+"shushing-face": [
+"sır",
+"sakla",
+"saklandı"
+],
+"face-screaming-in-fear": [
+"şok",
+"korku"
+],
+"crying-face": [
+"ağla",
+"üzgün"
+],
+"loudly-crying-face": [
+"acı",
+"gözyaş"
+],
+"thinking-face": [
+"acaba",
+"neden"
+],
+"angry-face": [
+"kızgın"
+],
+"red-heart": [
+"sevgi",
+"kalp",
+"aşk"
+],
+"broken-heart": [
+"ayrılık",
+"kırık",
+"ihanet"
+],
+"nazar-amulet": [
+"nazar"
+],
+"prayer-beads": [
+"tesbih"
+],
+"palms-up-together": [
+"dua"
+],
+"kite": [
+"uçurtma"
+],
+"teddy-bear": [
+"oyuncak"
+],
+"hundred-points": [
+"%100"
+],
+"index-pointing-up": [],
+"bullseye": [
+"hedef"
+],
+"stopwatch": [
+"saniye"
+],
+"optical-disk": [],
+"videocassette": [],
+"wind-face": [
+"rüzgar"
+],
+"bridge-at-night": [
+"köprü"
+],
+"racing-car": [],
+"wheel": [],
+"tractor": [
+"traktör"
+],
+"carpentry-saw": [],
+"rock": [
+"taş",
+"kaya"
+],
+"brick": [
+"tuğla"
+],
+"wood": [
+"odun"
+],
+"sponge": [],
+"safety-pin": [],
+"fountain-pen": [
+"kalem",
+"imza",
+"mürekkep"
+],
+"crutch": [],
+"star": [
+"yıldız"
+],
+"sparkles": [],
+"cityscape": [
+"şehir"
+],
+"stadium": [
+"stadyum"
+],
+"beach-with-umbrella": [
+"plaj",
+"deniz_kenar"
+],
+"busts-in-silhouette": [
+"kalabalık"
+],
+"selfie": [],
+"person-with-crown": [
+"kral",
+"hükümdar",
+"padişahı"
+],
+"church": [
+"papa",
+"kilise"
+]
+}

@@ -1,0 +1,19 @@
+name: Kapak denemesi
+on:
+  push:
+    branches: [kapak-deneme]
+permissions:
+  contents: read
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - run: pip install -q requests
+      - run: python3 kapak_deneme/dene.py
