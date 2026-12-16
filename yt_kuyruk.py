@@ -915,7 +915,7 @@ def youtube_yukle(kayit):
             print("Kapak:", k, str(v)[:150])
             if k == 200:
                 kayit["kapak_tamam"] = True
-            if k != 200:
+            if k not in (200, 429):   # 429: kapak sınırı; kapaklari_tamamla sonra yeniden dener
                 telegram(f"⚠️ Kapak resmi yüklenemedi ({k}). Kanalda telefon doğrulaması gerekebilir: "
                          "youtube.com/verify")
         except Exception as e:
@@ -1429,6 +1429,11 @@ def kapaklari_tamamla():
         son = k.get("kapak_yetki_yok") if isinstance(k, dict) else None
         if son and (bugun - dt.date.fromisoformat(son)).days < 7:
             yetkisiz.add(k["kanal"])
+        # 16 Ara 2026: YouTube kanal başına kısa sürede çok kapağı reddediyor (429) → kanal 6 saat dinlendirilir,
+        # deneme sayılmaz, vazgeçilmez
+        mola = k.get("kapak_mola") if isinstance(k, dict) else None
+        if mola and dt.datetime.now(TR) - dt.datetime.fromisoformat(mola) < dt.timedelta(hours=6):
+            yetkisiz.add(k["kanal"])
     for p in yollar:
         k = json.load(open(p, encoding="utf-8"))
         if not k.get("kapak") or not k.get("video_id") or k.get("kapak_tamam") or k.get("kapak_vazgec"):
@@ -1453,9 +1458,16 @@ def kapaklari_tamamla():
             print("Kapak", k["id"], kod, str(v)[:120])
             if kod == 200:
                 k["kapak_tamam"] = True
+                k.pop("kapak_mola", None)
                 json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                 if not k.get("kisa_kapak") and not k.get("kapak_sessiz"):
                     telegram(f"🖼 Kapak resmi yüklendi: {k['baslik']}")
+            elif kod == 429:
+                yetkisiz.add(k["kanal"])
+                k["kapak_mola"] = dt.datetime.now(TR).isoformat(timespec="seconds")
+                if k.get("kisa_kapak"):
+                    k["kapak_deneme"] = max(0, k.get("kapak_deneme", 1) - 1)
+                json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif "quota" in str(v).lower():
                 print("Kapak: günlük YouTube kotası dolu, sonraki çalışmada denenecek")
                 return
