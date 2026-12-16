@@ -4,7 +4,7 @@ import ucretsiz_ses as u
 K = "sesler/golgeu"
 metin = json.load(open(f"{K}/metin.json", encoding="utf-8"))
 TT = [int(os.environ['TEKRAR'])]
-SATIR = [10]
+SATIR = list(range(len(metin)))
 for i, m in enumerate(metin):
     if i not in SATIR: continue
     for t in TT:
