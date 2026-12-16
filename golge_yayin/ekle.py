@@ -22,8 +22,8 @@ if B in var: raise SystemExit("zaten var: " + B)
 D = "dal/golge_uzun_video/"
 open("/tmp/guzun.mp4", "wb").write(kasa.coz_bayt(b"".join(open(f, "rb").read() for f in sorted(glob.glob(D + "v*.enc")))))
 open("/tmp/guzun.jpg", "wb").write(kasa.coz_bayt(open(D + "kapak.jpg.enc", "rb").read()))
-sn = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "/tmp/guzun.mp4"], capture_output=True, text=True).stdout or 379.7)
-assert 379 < sn < 381, sn
+import hashlib
+assert hashlib.sha256(open("/tmp/guzun.mp4", "rb").read()).hexdigest() == "428f92b526a8ed8f63f1a3c41f96f810b8c8aae9e6806ee89c16f21264af5dbe"
 os.environ["SABIT_YAYIN"] = "2026-12-24T20:43:00+03:00"
 once = set(glob.glob("kuyruk/*.json"))
 q.ekle("kasakurgu", "/tmp/guzun.mp4", B, A, ET, "", "/tmp/guzun.jpg", "24")
