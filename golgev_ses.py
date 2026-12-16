@@ -1,7 +1,7 @@
 # Gölge Dedektif (Kasa Kurgu) denemesi: satırları Levent'in ücretsiz klon sesiyle okur, iki tekrar üretir, kelime zamanlarını çıkarır.
 import json, os, subprocess
 import ucretsiz_ses as u
-K = "sesler/golgev"
+K = "sesler/golgev2"
 metin = json.load(open(f"{K}/metin.json", encoding="utf-8"))
 TT = [int(os.environ['TEKRAR'][0])]
 BOL = int(os.environ['TEKRAR'][1])
