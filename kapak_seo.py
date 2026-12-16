@@ -398,8 +398,19 @@ def _paketler():
     try:
         import numpy, PIL  # noqa: F401
     except ImportError:
+        import importlib
+        import site
         import sys
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow", "numpy"], timeout=300)
+        for ek in ([], ["--break-system-packages"]):   # ubuntu'nun kendi Python'u ikinci biçimi istiyor
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *ek, "pillow", "numpy"],
+                               capture_output=True, text=True, timeout=300)
+            if r.returncode == 0:
+                break
+            print("kapak_seo: pillow kurulamadı:", r.stderr[-200:])
+        yol = site.getusersitepackages()
+        if os.path.isdir(yol) and yol not in sys.path:
+            sys.path.append(yol)
+        importlib.invalidate_caches()
 
 
 # ---------- Videodan en iyi kare ----------
