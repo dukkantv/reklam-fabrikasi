@@ -1,19 +1,19 @@
 {
- "baslik": "Fatih'in Oğlu Şehzade Mustafa Kimdi? Neden Genç Öldü?",
- "kapak_yazi": "FATİH'İN KAYIP OĞLU",
- "aciklama": "Fatih Sultan Mehmed'in oğlu Şehzade Mustafa, Otlukbeli zaferinden kısa süre sonra, 1473 sonu ile 1474 arasında Bor'da genç yaşta öldü. Birkaç ay sonra sadrazam Mahmud Paşa Yedikule'de idam edildi. Bu iki ölüm arasında bir bağ var mı? Karaman'daki genç şehzadeden Otlukbeli'ne, Bor'daki kaplıcadan Fatih'in yasına ve Mahmud Paşa'nın düşüşüne kadar, belgeleri rivayetlerden ayırarak anlatıyoruz.\n\nKaynaklar: TDV İslâm Ansiklopedisi 'Mahmud Paşa, Veliyyüddin' (Ş. Tekindağ), İ. H. Uzunçarşılı (Belleten, 1949), Angiolello'nun hatıraları, Tursun Bey ve Kemalpaşazade'ye dayanan çalışmalar. Ölüm tarihi kaynaklara göre değişir ve tahminlere göre verilmiştir; zehirlenme iddiası ve Mahmud Paşa'nın yastaki tavrı rivayete göre anlatılmıştır. Görseller temsilidir.",
+ "baslik": "Şehzade Mehmed Neden Öldü? Kanuni'nin Veliaht Sandığı Oğul",
+ "kapak_yazi": "MEZARINDA TAHT VAR",
+ "aciklama": "Kanuni Sultan Süleyman ile Hürrem Sultan'ın ilk oğlu Şehzade Mehmed, 1543'te Manisa'da, babası Estergon zaferinden dönerken bir hafta içinde öldü. Sandukasının üzerinde bugün hâlâ bir taht duruyor. Neden? 1530 şenliğinden Manisa'ya, Üsküdar'daki cenaze alayından Mimar Sinan'ın Şehzade Camii'ne kadar, belgeleri rivayetlerden ayırarak anlatıyoruz.\n\nKaynaklar: Yusuf Sağır, 'Vakfiyelerine ve Belgelere Göre Şehzâde Mehmet Vakıfları' (Uluslararası Sosyal Araştırmalar Dergisi, 2016); TDV İslâm Ansiklopedisi 'Şehzade Külliyesi', 'Selim II'; Türk Edebiyatı İsimler Sözlüğü 'Mehmed, Şehzâde'; E. F. Alioğlu (Belleten, 2023). Ölüm günü kaynaklara göre 6 ya da 7 Kasım 1543'tür; kırk günlük yas ve Mahidevran hakkındaki anlatılar rivayettir, kanıtlanmamıştır. Görseller temsilidir.",
  "etiketler": [
+  "Şehzade Mehmed",
+  "Şehzade Mehmed neden öldü",
+  "Kanuni Sultan Süleyman",
+  "Hürrem Sultan",
   "Şehzade Mustafa",
-  "Fatih'in oğlu Şehzade Mustafa",
-  "Fatih Sultan Mehmed",
-  "Mahmud Paşa",
-  "Veli Mahmud Paşa",
-  "Otlukbeli Savaşı",
-  "Uzun Hasan",
-  "Cem Sultan",
-  "Muradiye",
-  "Osmanlı tarihi",
+  "Şehzade Camii",
+  "Mimar Sinan",
+  "Mahidevran",
+  "Manisa",
   "Osmanlı şehzadeleri",
+  "Osmanlı tarihi",
   "tarih belgeseli",
   "Gizli Tarih"
  ],
@@ -23,418 +23,421 @@
    "ad": "Giriş"
   },
   {
-   "sahne": 6,
-   "ad": "Fatih'in üç oğlu"
+   "sahne": 5,
+   "ad": "Hürrem'in ilk oğlu"
   },
   {
-   "sahne": 11,
-   "ad": "Karaman'da genç şehzade"
+   "sahne": 10,
+   "ad": "1530 şenliği"
   },
   {
-   "sahne": 18,
-   "ad": "Otlukbeli"
+   "sahne": 15,
+   "ad": "Seferler"
   },
   {
-   "sahne": 24,
-   "ad": "Bor'daki kaplıca"
+   "sahne": 17,
+   "ad": "Manisa hamlesi"
   },
   {
-   "sahne": 31,
-   "ad": "Fatih'in yası"
+   "sahne": 25,
+   "ad": "Manisa'daki bir yıl"
+  },
+  {
+   "sahne": 30,
+   "ad": "Hastalık"
   },
   {
    "sahne": 36,
-   "ad": "Sadrazam Mahmud Paşa"
+   "ad": "Son yolculuk"
   },
   {
-   "sahne": 41,
-   "ad": "Paşa ile şehzade arasında"
+   "sahne": 42,
+   "ad": "Babanın şifresi"
   },
   {
-   "sahne": 48,
-   "ad": "Yedikule"
+   "sahne": 45,
+   "ad": "Rivayetler"
+  },
+  {
+   "sahne": 47,
+   "ad": "Şehzade Camii"
   },
   {
    "sahne": 53,
-   "ad": "Zehir mi, hastalık mı?"
+   "ad": "Mezardaki taht"
   },
   {
-   "sahne": 57,
+   "sahne": 56,
    "ad": "Geriye kalan"
   }
  ],
- "kapak_sahne": 27,
+ "kapak_sahne": 2,
  "sahneler": [
   {
-   "metin": "Kış, bin dört yüz yetmiş üç. Niğde yakınlarında, Bor kasabasında bir kaplıcanın kapısı açılıyor. İçeriden, imparatorluğun en sevilen şehzadelerinden biri çıkıyor.",
-   "nesne": "steaming stone bathhouse doorway",
-   "arama": "Ottoman hamam",
-   "gorsel": "a steaming arched stone bathhouse doorway in a small Anatolian town in winter, warm light inside, snow on the ground, no people's faces, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Kasım, bin beş yüz kırk üç. Üsküdar iskelesinde bir tabut kayığa taşınıyor. İçinde yirmi iki yaşlarında bir şehzade var. Babası, dünyanın en güçlü hükümdarlarından biri: Kanuni Sultan Süleyman.",
+   "nesne": "covered wooden coffin on a rowing boat",
+   "arama": "Ottoman funeral boat",
+   "gorsel": "close-up of a wooden coffin draped in dark green cloth resting in a long wooden rowing boat at a stone pier at dawn, calm grey water and mist, no faces, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Adı Mustafa. Fatih Sultan Mehmed'in oğlu. Daha birkaç ay önce, büyük bir meydan savaşında babasının yanında zafer kazanmış genç bir komutan.",
-   "nesne": "young prince's turban and kaftan on a stand",
-   "arama": "Ottoman prince kaftan",
-   "gorsel": "a fine white Ottoman turban and a richly embroidered silk kaftan displayed on a wooden stand in a palace room, candlelight, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Bu şehzadenin türbesinde, bugün hâlâ görebileceğiniz tuhaf bir şey duruyor. Sandukanın tam üzerinde bir taht.",
+   "nesne": "wooden throne over a sarcophagus",
+   "arama": "Sehzade Mehmed tomb throne",
+   "gorsel": "an ornate four legged wooden throne frame inlaid with ivory standing over a cloth covered sarcophagus inside a tiled Ottoman tomb, soft colored light, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Ama o gün hamamdan çıktıktan kısa süre sonra hayatını kaybedecek. Yaşı henüz yirmi üç ya da yirmi dört civarında.",
-   "nesne": "single oil lamp going out on a stone ledge",
-   "arama": "oil lamp darkness",
-   "gorsel": "a single small oil lamp with a fading flame on a stone window ledge at night, dark room, melancholic, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Haberi alan Fatih'in yıkıldığı anlatılır. Ve birkaç ay sonra, devletin en güçlü adamlarından biri, sadrazam Mahmud Paşa, Yedikule'de idam edilecek.",
-   "nesne": "Yedikule fortress towers at dusk",
-   "arama": "Yedikule Fortress",
-   "gorsel": "close-up of a thick ancient stone city wall with square crenellations and a small arched gate at dusk, Byzantine masonry of alternating stone and brick bands, no pointed roofs, no spires, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/04.jpg"
-  },
-  {
-   "metin": "Bu iki ölüm arasında bir bağ var mı? Şehzade gerçekten hastalıktan mı öldü? Bu videoda belgelerin söylediklerini, rivayetlerden ayırarak anlatıyoruz. Dizilerde görmediğiniz gerçek hikâye bu.",
-   "nesne": "old manuscripts and wax seals by candlelight",
-   "arama": "Ottoman manuscript",
-   "gorsel": "a stack of old blank manuscripts with red wax seals and a reed pen on a wooden desk by candlelight, pages blank, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Hikâyeye en baştan başlayalım. Fatih Sultan Mehmed'in tarihte adı bilinen üç oğlu vardı: Bayezid, Mustafa ve Cem.",
-   "nesne": "three small ornate wooden cradles in a palace room",
-   "arama": "Ottoman palace interior",
-   "gorsel": "three small ornate wooden cradles side by side in an Ottoman palace room with carpets and arched windows, soft daylight, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Mustafa, tahminlere göre bin dört yüz elli civarında Manisa'da doğdu. Annesi Gülşah Hatun'du. Ağabeyi Bayezid'in annesi ise Gülbahar Hatun'du.",
-   "nesne": "Manisa hills and old town in morning mist",
-   "arama": "Manisa landscape",
-   "gorsel": "interior view from inside an old Ottoman room through an arched wooden window, a carved wooden cradle in the foreground, soft morning light, only sky and treetops visible outside, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/07.jpg"
-  },
-  {
-   "metin": "Bazı kaynaklar Gülşah Hatun'un Karamanoğlu ailesinden geldiğini yazar. Ama bu bilgi tartışmalıdır. Kesin olan, onun da oğlu gibi sonunda Bursa'da toprağa verildiğidir.",
-   "nesne": "Bursa old domes and green hills",
-   "arama": "Bursa Muradiye",
-   "gorsel": "old Ottoman domes and cypress trees in Bursa at the foot of a green mountain, soft morning light, no modern buildings, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/08.jpg"
-  },
-  {
-   "metin": "Bin dört yüz elli yedi yılında Mustafa ve Bayezid, Edirne'de büyük bir şenlikle birlikte sünnet edildi. Ardından Mustafa, şehzadelerin yönetimi öğrendiği sancaklara gönderildi.",
-   "nesne": "festive tents and banners in a meadow near Edirne",
-   "arama": "Ottoman festival tents",
-   "gorsel": "colorful Ottoman festival tents and banners in a wide meadow near a river, celebration preparations, people seen from far away, no faces, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Osmanlı'da şehzadeler küçük yaşta bir sancağa gönderilir, yanlarına deneyimli devlet adamları verilirdi. Bu, padişahlığa hazırlanmanın okuluydu.",
-   "nesne": "prince's council room with low cushions",
-   "arama": "Ottoman council room",
-   "gorsel": "a small Ottoman council room with low cushions, carpets and a writing desk, arched windows, morning light, empty, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Bin dört yüz altmışlı yılların sonunda Fatih, Karamanoğulları'nın toprağı Konya'yı aldı ve oraya oğlu Mustafa'yı gönderdi.",
-   "nesne": "Konya plain and old Seljuk city walls",
-   "arama": "Konya Seljuk",
-   "gorsel": "the old Seljuk city walls of Konya on a wide plain at sunset, domed tombs in the distance, no modern buildings, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/11.jpg"
-  },
-  {
-   "metin": "Bu sıradan bir görev değildi. Karaman, doğuda güçlenen Akkoyunlu hükümdarı Uzun Hasan'a karşı bir sınır bölgesiydi. Şehzade, en sıcak cephenin tam ortasındaydı.",
-   "nesne": "map-like view of Anatolian plateau with distant mountains",
-   "arama": "Anatolian plateau",
-   "gorsel": "a wide dry Anatolian plateau with distant snowy mountains under a dramatic sky, empty land, no roads, no modern objects, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Kaynaklar Mustafa'yı cesur, ata ve ava düşkün bir şehzade olarak anlatır. Birçok tarihçi onun babasının en sevdiği oğul olduğunu yazar.",
-   "nesne": "hunting falcon on a leather glove",
-   "arama": "Ottoman falconry",
-   "gorsel": "a hunting falcon perched on a leather glove with a hooded head, autumn forest background, close-up, no face of the person, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Bazı tarihçiler bu yüzden onun tahtın güçlü bir adayı görüldüğünü düşünür. Ama bunu açıkça söyleyen bir belge yoktur. Bu, bir yorumdur.",
-   "nesne": "empty golden throne in a dim hall",
+   "metin": "Hiç padişah olmamış bir adamın mezarının üzerine neden taht konur? Ve o adam, babası zaferden dönerken neden bir hafta içinde öldü?",
+   "nesne": "empty throne in shadows",
    "arama": "Ottoman throne",
-   "gorsel": "an empty golden Ottoman throne under a canopy in a dim hall with carpets, light from a high window, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "gorsel": "close-up of an ivory inlaid wooden throne leg and dark velvet cushion in deep shadow, single beam of light, dust in the air, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Bin dört yüz yetmiş iki yazında Akkoyunlu ordusu Anadolu'ya girdi. Başlarında Uzun Hasan'ın komutanı Yusufça Mirza vardı. Karaman tehlikeye girmişti. Osmanlı'nın doğu sınırı yanıyordu.",
-   "nesne": "dust cloud of an approaching cavalry army over hills",
-   "arama": "medieval cavalry army",
-   "gorsel": "a large dust cloud of an approaching cavalry army over dry hills seen from far away at sunset, no faces, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Bu videoda Şehzade Mehmed'in hikâyesini anlatıyoruz. Saraydaki taht hesabını, Manisa'daki o bir haftayı ve hakkındaki rivayetleri. Belgelerin söylediğini, söylentilerden ayırarak.",
+   "nesne": "manuscripts and candle on a desk",
+   "arama": "Ottoman manuscripts",
+   "gorsel": "a stack of old blank manuscripts with red wax seals and a reed pen on a wooden desk by candlelight, pages blank, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Genç şehzade, yanındaki Davud Paşa ile birlikte bu orduyu karşıladı. Kaynaklara göre savaş Beyşehir yakınlarında oldu ve Osmanlı kuvvetleri kesin bir zafer kazandı.",
-   "nesne": "lake shore with distant mountains and banners",
-   "arama": "Beysehir lake",
-   "gorsel": "the shore of a large Anatolian lake with distant mountains at morning, a few plain solid red swallow-tailed cloth banners without any symbols planted in the ground, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/16.jpg"
+   "metin": "Bin beş yüz yirmi bir yılına dönelim. Süleyman tahta çıkalı henüz bir yıl olmuş. Sarayda hem sevinç hem yas var.",
+   "nesne": "palace corridor with lanterns",
+   "arama": "Ottoman palace corridor",
+   "gorsel": "a long Ottoman palace corridor at night with brass lanterns, carpets and arched doorways, empty, half lit half dark, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Yusufça Mirza esir alındı. Şehzade Mustafa artık sadece bir padişah oğlu değil, zafer kazanmış bir komutandı.",
-   "nesne": "captured enemy banner folded on the ground",
-   "arama": "medieval banner",
-   "gorsel": "a captured dark enemy war banner folded on dry ground beside a broken spear, dusty light, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "O yıl padişah, küçük yaştaki iki oğlunu, Mahmud ile Murad'ı kaybetti. Aynı yıl, Hürrem Sultan ona bir oğul verdi. Adını Mehmed koydular.",
+   "nesne": "ornate wooden cradle beside two empty ones",
+   "arama": "Ottoman cradle",
+   "gorsel": "an ornate carved wooden cradle with white silk cover in an Ottoman palace room, morning light through a lattice window, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Ertesi yıl, bin dört yüz yetmiş üçte, Fatih büyük bir orduyla doğuya yürüdü. Amacı Uzun Hasan'la son hesaplaşmaydı. Ordunun içinde iki oğlu vardı: Bayezid ve Mustafa.",
-   "nesne": "long column of Ottoman army marching in a valley",
-   "arama": "Ottoman army march",
-   "gorsel": "a long column of Ottoman cavalry and infantry marching through a wide mountain valley, seen from far above, banners, no faces, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Mehmed, Süleyman'ın en büyük oğlu değildi. Altı yaşında bir ağabeyi vardı: Mustafa. Annesi Mahidevran'dı.",
+   "nesne": "small wooden sword and boy's kaftan",
+   "arama": "Ottoman child kaftan",
+   "gorsel": "a small child's embroidered silk kaftan and a toy wooden sword laid on a low divan in an Ottoman room, warm light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "On bir Ağustos, bin dört yüz yetmiş üç. Erzincan yakınlarındaki Otlukbeli'nde iki ordu karşı karşıya geldi.",
-   "nesne": "two armies facing each other on a highland plain",
-   "arama": "Otlukbeli battle",
-   "gorsel": "two medieval armies facing each other on a high grassy plain surrounded by mountains, seen from very far away, dust and banners, no faces, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Ama Hürrem'in ilk oğluydu. Ve Hürrem, sarayın bütün alışkanlıklarını değiştiren kadındı. Padişah onunla resmen evlendi.",
+   "nesne": "emerald ring on silk",
+   "arama": "Ottoman jewelry",
+   "gorsel": "a gold ring with a large emerald on folded crimson silk beside a small perfume bottle, candlelight, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Mustafa, Anadolu ve Karaman askerleriyle sol kanattaydı. Karşısında Uzun Hasan'ın oğlu Zeynel Mirza'nın kuvvetleri vardı.",
-   "nesne": "Ottoman cavalry wing with red banners",
-   "arama": "Ottoman cavalry",
-   "gorsel": "a wing of Ottoman cavalry with red banners and lances on a grassy plain, seen from behind, mountains ahead, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Osmanlı'da tahtın kime kalacağını söyleyen bir kanun yoktu. Her şehzade bir adaydı. Yani iki kardeş, daha çocukken birbirinin rakibiydi.",
+   "nesne": "two small turbans side by side",
+   "arama": "Ottoman turban",
+   "gorsel": "two small white turbans on separate wooden stands facing each other in a dim palace room, strong contrast of light and shadow, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Kaynaklara göre Mustafa'nın kanadı Zeynel Mirza'nın kuvvetlerini bozdu ve Zeynel Mirza savaşta hayatını kaybetti. Bu, savaşın kaderini etkileyen anlardan biriydi.",
-   "nesne": "fallen banner on a trampled battlefield",
-   "arama": "battlefield aftermath",
-   "gorsel": "a torn plain red cloth pennant without any symbols lying on a trampled grassy battlefield at dusk, smoke in the distance, no bodies, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/21.jpg"
+   "metin": "Bin beş yüz otuz yazında İstanbul, günlerce süren bir şenliğe uyandı. Üç şehzade birlikte sünnet ediliyordu: Mustafa, Mehmed ve Selim.",
+   "nesne": "festival tents and silk canopies",
+   "arama": "Ottoman circumcision festival",
+   "gorsel": "interior of a huge colorful Ottoman festival tent with silk canopies, gold tassels, carpets and trays of sugar ornaments, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Gün sonunda Osmanlı ordusu büyük bir zafer kazandı. Uzun Hasan savaş meydanından çekildi. Doğudaki büyük tehdit artık kırılmıştı.",
-   "nesne": "bronze Ottoman cannons on a hill",
-   "arama": "Ottoman cannon",
-   "gorsel": "several bronze Ottoman cannons on wooden carriages on a hill with smoke drifting, mountains behind, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Şenliğin merkezi Atmeydanı'ydı. Kaynaklar eğlencelerin haftalarca sürdüğünü yazar. Yabancı elçiler bile bu gösteriyi izlemeye çağrılmıştı.",
+   "nesne": "trays of sugar figures and lamps",
+   "arama": "Ottoman festival lamps",
+   "gorsel": "many hanging oil lamps and lanterns glowing at night above silk covered tables with fruit and sweets, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Ama savaşın ardından bir tartışma başladı: Kaçan Uzun Hasan neden takip edilmedi? Bu soru, birkaç ay sonra sadrazam Mahmud Paşa'nın önüne konacaktı. Ama önce, çok daha büyük bir acı yaşanacaktı.",
-   "nesne": "empty war tent council table with map scroll",
+   "metin": "Üç kardeş o gün yan yanaydı. Yirmi üç yıl sonra ise içlerinden yalnızca biri hayatta olacaktı. Geleceğin padişahı Selim.",
+   "nesne": "three candles, two going out",
+   "arama": "candles",
+   "gorsel": "three candles on a brass stand in a dark room, two of them just extinguished with smoke rising, one still burning, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Mehmed iyi bir eğitim aldı. Kaynaklar, babasının onun yetişmesine özel bir önem verdiğini yazar. Sanatı severdi, Türkçe şiirler yazardı.",
+   "nesne": "reed pen, inkwell and blank paper",
+   "arama": "Ottoman calligraphy tools",
+   "gorsel": "reed pens, a brass inkwell and blank polished paper on a low inlaid writing desk beside a window, soft daylight, completely blank paper, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Hatta büyük dedesi İkinci Bayezid'in bir gazeline, aynı ölçüyle bir karşılık yazdığı bilinir. Elimizde onu anlatan satırlar az. Ama çizdikleri kişi, kılıçtan çok kaleme yakın.",
+   "nesne": "closed leather poetry book with rose",
+   "arama": "Ottoman book binding",
+   "gorsel": "a closed leather bound book with gold ornament on a velvet cushion beside a fresh red rose, warm light, close-up, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Yine de bir şehzadeydi ve savaşı görmesi gerekiyordu. Bin beş yüz otuz yedide, on altı yaşındayken babasıyla birlikte Korfu seferine çıktı.",
+   "nesne": "Ottoman galleys on open sea",
+   "arama": "Ottoman galley",
+   "gorsel": "several Ottoman war galleys with oars and lateen sails on a wide open sea at sunrise, seen from a distance, no land, no people visible, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Dört yıl sonra, bin beş yüz kırk birde, bu kez Budin seferindeydi. Yanında kardeşi Selim vardı.",
+   "nesne": "two ornate saddles in a war tent",
    "arama": "Ottoman war tent",
-   "gorsel": "the inside of a large Ottoman war tent with a low table, a rolled blank map, candles and cushions, empty, night, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "gorsel": "two richly decorated saddles and two round shields inside a large Ottoman war tent, carpets and lantern light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Zaferden sonra Mustafa, Karaman'a döndü. Genç şehzadenin önünde parlak bir gelecek var gibiydi. Ama kaynaklara göre bir süre sonra hastalandı. Bir sefer sırasında hastalığı ağırlaştı.",
-   "nesne": "prince's tent in an autumn camp",
-   "arama": "Ottoman camp tent",
-   "gorsel": "the inside of a richly decorated Ottoman tent at dusk, carpets, cushions and a brass lantern, tent fabric walls all around, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/24.jpg"
+   "metin": "Ama aynı yaz, saray içinde çok daha sessiz bir hamle yapıldı. Ve bu hamle, iki şehzadenin kaderini değiştirdi.",
+   "nesne": "chess piece moved by lamplight",
+   "arama": "old chess",
+   "gorsel": "an old carved wooden chess set on a low table by lamplight, one piece standing alone in the center, dramatic shadows, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Haber İstanbul'a ulaşınca Fatih, saray hekimi Yakub Paşa'yı oğlunun yanına gönderdi. Bu, padişahın durumu ne kadar ciddiye aldığını gösteriyordu.",
-   "nesne": "physician's chest with herbs and glass bottles",
-   "arama": "Ottoman physician",
-   "gorsel": "an old wooden physician's chest with dried herbs, brass mortar and small glass bottles on a table, candlelight, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Şehzade Mustafa, Manisa'dan alındı ve Amasya'ya gönderildi. Tarih, on altı Haziran, bin beş yüz kırk bir.",
+   "nesne": "packed travel chests at a door",
+   "arama": "Ottoman travel chest",
+   "gorsel": "several packed wooden travel chests with leather straps and rolled carpets beside an open arched door, early morning light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Şehzade önce Niğde'ye götürüldü. Sonra şifa bulmak umuduyla Bor'daki kaplıcaya gitti.",
-   "nesne": "small Anatolian town with domed bathhouse",
-   "arama": "Nigde Bor",
-   "gorsel": "a small Anatolian town with a domed stone bathhouse and flat roofed houses in winter, mountains behind, no modern buildings, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Bu neden önemliydi? Çünkü Manisa sıradan bir sancak değildi. Zamanla, tahta aday görülen şehzadelere ayrılan yer olmuştu. İstanbul'a yakındı.",
+   "nesne": "blank old map with a brass compass",
+   "arama": "old map",
+   "gorsel": "an old blank parchment map with faint mountain drawings, a brass compass and a candle on a wooden table, no writing, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Venedikli Giovanni Maria Angiolello, o günlerde şehzadenin yanındaydı. Anlattığına göre Mustafa hamama girdi, çıktıktan kısa süre sonra hayatını kaybetti.",
-   "nesne": "steam inside an old domed bath with light beams",
-   "arama": "Ottoman hamam interior",
-   "gorsel": "the inside of an old domed Ottoman bathhouse with steam and beams of light through star shaped openings in the dome, marble basin, empty, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Üstelik Süleyman'ın kendisi de padişah olmadan önce Manisa'da sancakbeyiydi. Amasya ise İran sınırına doğru, uzak bir görevdi.",
+   "nesne": "Ottoman governor's room with cushions",
+   "arama": "Ottoman governor room",
+   "gorsel": "an Ottoman governor's reception room with low divan, red cushions, brazier and arched windows, morning light, empty, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Ölüm tarihi kaynaklarda farklıdır. Tarihçi İsmail Hakkı Uzunçarşılı'ya göre şehzade, bin dört yüz yetmiş üçün son günleri ile bin dört yüz yetmiş dördün ilk günleri arasında öldü. Bazı kaynaklar ise yetmiş dört yazını verir.",
-   "nesne": "old calendar pages and hourglass",
-   "arama": "Ottoman calendar",
-   "gorsel": "an hourglass beside old blank calendar pages and a reed pen on a wooden table, candlelight, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Mustafa gidince Manisa boş kaldı. Bir yıldan uzun süre herkes aynı soruyu sordu. Oraya kim gönderilecek?",
+   "nesne": "empty divan seat in a hall",
+   "arama": "empty Ottoman divan",
+   "gorsel": "a single empty divan seat with gold embroidered cushion in a quiet Ottoman hall, curtains moving, long shadows, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Kaynaklar ölüm sebebi olarak hastalığı gösterir. Bazı yazarlar, onun ava ve eğlenceye düşkünlüğünün hastalığını ağırlaştırdığını da yazar.",
-   "nesne": "cold empty room with a low bed and blankets",
-   "arama": "Ottoman room",
-   "gorsel": "a cold empty Ottoman room with a low bed covered with blankets, a brazier with dying embers, winter light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Ölüm önce gizli tutuldu. Haberin padişaha nasıl verileceği bile bir sorundu. Çünkü herkes, Fatih'in bu oğluna ne kadar düşkün olduğunu biliyordu.",
-   "nesne": "sealed letter on a silver tray",
-   "arama": "Ottoman letter",
-   "gorsel": "a folded sealed letter with a black wax seal on a silver tray in a dim palace corridor, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Angiolello'ya göre Fatih, haberi alınca üç gün yas ilan ettirdi ve ağladı. Daha sonraki anlatılara göre padişah, üç gün boyunca taş zeminde yattı. Bu ikinci ayrıntı bir rivayettir.",
-   "nesne": "bare stone floor of a palace room at dawn",
-   "arama": "Topkapi Palace room",
-   "gorsel": "a bare cold stone floor of an empty palace room at dawn, a single carpet rolled aside, pale light from a window, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Şehirde matem ilan edildi. Devlet adamları siyahlar giyerek taziyeye geldi.",
-   "nesne": "black cloaks hanging in a palace hall",
-   "arama": "mourning",
-   "gorsel": "several long black cloaks hanging on wooden pegs in a dim stone palace hall, candles, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Şehzadenin cenazesi Bursa'ya götürüldü. Kaynaklara göre önce amcası Alaeddin Bey'in türbesine konuldu. Bin dört yüz yetmiş dokuzda kendisi için yaptırılan türbeye taşındı.",
-   "nesne": "Muradiye tombs in Bursa among cypress trees",
-   "arama": "Muradiye Bursa",
-   "gorsel": "small domed Ottoman tombs among tall cypress trees and rose bushes in the Muradiye complex in Bursa, soft light, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Bu türbe bugün Muradiye Külliyesi'nde duruyor. Altıgen planlı, tek kubbeli bir yapı. İçerideki turkuaz çiniler beş yüz yılı aşkın süredir yerinde.",
-   "nesne": "turquoise hexagonal tiles inside a tomb",
-   "arama": "Cem Sultan tomb tiles",
-   "gorsel": "turquoise hexagonal tiles covering the lower walls inside a small domed Ottoman tomb, dark blue painted floral patterns on the dome, soft light, no text, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Mustafa'nın yerine Karaman'a, en küçük kardeşi Cem gönderildi. Yıllar sonra Cem de aynı türbeye gömülecekti. Ama bu, başka bir hikâyenin konusu.",
-   "nesne": "empty saddle on a horse at a palace gate",
-   "arama": "Ottoman horse",
-   "gorsel": "a saddled horse with an ornate empty saddle standing at an old stone palace gate in the morning, no rider, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Şimdi hikâyenin ikinci kahramanına geçelim. Sadrazam Mahmud Paşa. Fatih devrinin en güçlü ve en sevilen devlet adamlarından biri. Peki böyle bir adamın sonu nasıl bu kadar hızlı geldi?",
-   "nesne": "grand vizier's seal ring on velvet",
-   "arama": "Ottoman grand vizier",
-   "gorsel": "a heavy gold seal ring resting on dark red velvet beside an inkwell, candlelight, close-up, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Mahmud Paşa, Balkanlar'daki Angelos ailesinden geliyordu. Bin dört yüz yirmili yılların başında doğdu. Çocukken yolda yakalandı ve Edirne sarayında yetişti.",
-   "nesne": "Edirne old palace by a river",
-   "arama": "Edirne palace",
-   "gorsel": "an old Ottoman palace complex beside a calm river with plane trees in Edirne, morning mist, no modern buildings, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Zekâsı ve yeteneğiyle hızla yükseldi. Bin dört yüz elli altıda sadrazam oldu. Fatih'in seferlerinde ordulara komuta etti, önemli kaleleri aldı.",
-   "nesne": "Ottoman commander's tent with weapons",
-   "arama": "Ottoman commander",
-   "gorsel": "the entrance of an Ottoman commander's tent with a sword, a round shield and a bow on a stand, dusk, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Sadece bir asker de değildi. Adnî mahlasıyla şiirler yazdı. İstanbul'da kendi adını taşıyan bir cami, hamam, medrese, imaret ve büyük bir han yaptırdı.",
-   "nesne": "Mahmut Pasha mosque dome in old Istanbul",
-   "arama": "Mahmutpasa Mosque",
-   "gorsel": "an early Ottoman stone mosque with a large dome and a single minaret in a crowded old Istanbul market district, 15th century, no modern buildings, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Bir dönem gözden düştü, sonra bin dört yüz yetmiş ikide yeniden sadrazam oldu. Otlukbeli seferinde de ordunun başındaydı.",
-   "nesne": "grand vizier's turban on a cushion",
-   "arama": "Ottoman vizier turban",
-   "gorsel": "a tall white Ottoman vizier turban resting on a red velvet cushion in a dim council room, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Peki şehzade ile sadrazam arasında ne oldu? Kaynaklar, ikisi arasında ciddi bir gerginlik olduğunu yazar. Ama sebebini açıkça anlatmaz.",
-   "nesne": "two empty chairs facing apart in a dim room",
-   "arama": "tension",
-   "gorsel": "two ornate empty wooden seats facing away from each other in a dim palace room, single beam of light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Tarihçi Mustafa Âli, sadece aralarında bir kötülük yaşandığını söyler ve bunu paşanın ailesine dair bir suçlama olarak anar.",
-   "nesne": "closed wooden lattice window",
-   "arama": "Ottoman lattice window",
-   "gorsel": "a closed carved wooden lattice window in an old Ottoman house at night, warm light behind it, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Uzunçarşılı, Topkapı arşivinde bulduğu bir belgeye dayanarak meselenin bir aile meselesi olduğunu savunur. Mahmud Paşa, ailesinin onurunun zedelendiğini düşünmüş ve bunu affetmemişti.",
-   "nesne": "archive shelves with rolled documents",
-   "arama": "Ottoman archive",
-   "gorsel": "old wooden archive shelves filled with rolled documents tied with string, dust in the light, no text visible, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Ama bu anlatının ayrıntıları tartışmalıdır. Kesin olan şu: Şehzade öldüğünde paşa ile arası çok kötüydü. Ve bu, onun aleyhine kullanılacaktı.",
-   "nesne": "chess board with scattered pieces",
-   "arama": "chess",
-   "gorsel": "an old wooden chess board with a few scattered pieces on a low table, candlelight, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Şehzadenin ölümünden sonra Mahmud Paşa, taziye için İstanbul'a geldi. Rivayete göre hocası, onu saraya girmemesi için uyardı. Ama paşa dinlemedi.",
-   "nesne": "palace gate at night with torches",
-   "arama": "Topkapi gate",
-   "gorsel": "a massive Ottoman palace gate with two towers lit by torches at night, empty courtyard, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Rakipleri padişaha, paşanın şehzadenin ölümüne sevindiğini söylediler. Bir rivayete göre herkes siyahlar giymişken paşanın beyazlar giydiği anlatıldı.",
-   "nesne": "white kaftan among black cloaks",
-   "arama": "contrast",
-   "gorsel": "a single white silk kaftan hanging among several black cloaks on pegs in a dim hall, dramatic contrast, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Bu anlatı gerçek mi, yoksa onu düşürmek isteyenlerin bir hikâyesi mi? Bunu kesin olarak bilemiyoruz. Ama sonuç değişmedi: Fatih, en güvendiği adamlarından birine soğuk davrandı.",
-   "nesne": "cold empty council hall",
-   "arama": "Ottoman council hall",
-   "gorsel": "a cold empty Ottoman council hall with a domed ceiling and a grilled window high on the wall, grey light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Mahmud Paşa görevinden alındı ve Yedikule'ye hapsedildi. Yerine bir süre sonra Gedik Ahmed Paşa sadrazam oldu.",
-   "nesne": "iron door in a stone tower",
-   "arama": "Yedikule dungeon",
-   "gorsel": "a heavy iron bound wooden door inside a round stone tower, a small barred window, dim light, empty, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Uzunçarşılı'nın verdiği tarihe göre, on sekiz Temmuz, bin dört yüz yetmiş dörtte Mahmud Paşa Yedikule'de idam edildi. Bazı kaynaklar ise Ağustos ayını verir.",
-   "nesne": "Yedikule walls at night",
-   "arama": "Yedikule night",
-   "gorsel": "the dark stone walls and towers of Yedikule fortress at night under a crescent moon, no people, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
-  },
-  {
-   "metin": "Kaynaklar idamın sebebi olarak dört suçlama sayar. Eflak voyvodasını serbest bırakması, Dulkadirli Şehsuvar Bey'i geri gönderip düşman kazanması, Otlukbeli'nde Uzun Hasan'ın takibine engel olması ve şehzade Mustafa ile düşmanlığı.",
-   "nesne": "four sealed scrolls on a table",
+   "metin": "Cevap, bin beş yüz kırk iki sonbaharında geldi. Manisa, Mehmed'in olmuştu. Kardeşi Selim de Karaman'a atandı.",
+   "nesne": "sealed decree with red wax and gold tassel",
    "arama": "Ottoman decree",
-   "gorsel": "four rolled sealed scrolls with red wax seals laid on a dark wooden table, candlelight, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "gorsel": "a rolled sealed parchment with red wax seal and gold tassel on a silver tray, dark background, close-up, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Yani resmî suçlamaların sadece biri şehzadeyle ilgiliydi. Diğerleri savaş ve siyasetle ilgili kararlardı. Ama halkın aklında kalan, iki ölümün birbirine bağlı olduğuydu.",
-   "nesne": "crowd silhouettes in old Istanbul street",
-   "arama": "old Istanbul street",
-   "gorsel": "close-up of a lit oil lantern hanging on the dark wooden wall of an old Ottoman house at night, narrow cobbled lane, shadows of people passing, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/51.jpg"
+   "metin": "Dönemin kaynaklarına dayanan araştırmalar, bu atamalarda Hürrem Sultan'ın etkisi olduğunu yazar. Böylece Mustafa'nın eski yeri, Hürrem'in oğluna geçmişti.",
+   "nesne": "lattice window with candlelight behind",
+   "arama": "harem lattice",
+   "gorsel": "a carved wooden lattice window at night with warm candlelight and a silk curtain behind it, mysterious, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Mahmud Paşa, İstanbul'da yaptırdığı caminin yanındaki türbesine gömüldü. Halk onu bir velî gibi andı. Hakkında menkıbeler yazıldı. Adı bugün hâlâ bir semtin adıdır: Mahmutpaşa.",
-   "nesne": "small tomb with geometric tiles near a mosque",
-   "arama": "Mahmut Pasha tomb",
-   "gorsel": "close-up of a small Ottoman tomb wall decorated with blue and white geometric stone mosaic, an arched window with iron grille, plane tree leaves, soft light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/52.jpg"
+   "metin": "Peki Kanuni gerçekten Mehmed'i mi tahta hazırlıyordu? Bunu açıkça söyleyen bir belge yok. Ama bütün işaretler aynı yönü gösteriyordu.",
+   "nesne": "hand drawn curtain revealing a throne",
+   "arama": "Ottoman throne hall",
+   "gorsel": "a heavy red curtain half open revealing part of a golden throne in a dim hall, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Peki şehzade gerçekten hastalıktan mı öldü? Bazı kaynaklar başka bir şey söyler.",
-   "nesne": "small glass vial on a dark table",
-   "arama": "poison vial",
-   "gorsel": "a small dark glass vial on a dark wooden table beside a single pear, candlelight, mysterious, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "On iki Kasım, bin beş yüz kırk iki. Şehzade Mehmed Manisa'ya ulaştı. Yirmi bir yaşlarındaydı. Önünde uzun bir gelecek var gibiydi.",
+   "nesne": "open palace door with autumn leaves",
+   "arama": "Ottoman palace door",
+   "gorsel": "an open carved wooden palace door leading to a courtyard with autumn leaves and a marble fountain, warm light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Mustafa Âli, paşanın şehzadeyi zehirlettiğini yazar. Bir başka anlatıya göre şehzade, ölüm döşeğinde suçu Mahmud Paşa'ya yüklemiştir. Bunlar rivayettir ve kanıtlanmamıştır.",
-   "nesne": "feather quill and ink spilled on paper",
-   "arama": "rumor",
-   "gorsel": "a feather quill and spilled ink on blank old paper by candlelight, dramatic shadows, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Yanında lalası ve defterdarı vardı. Lala, şehzadeye yol gösteren deneyimli devlet adamıydı. Defterdar ise gelir ve gideri tutardı. Küçük bir saray, küçük bir devlet demekti.",
+   "nesne": "ledger, coins and abacus on desk",
+   "arama": "Ottoman coins ledger",
+   "gorsel": "silver coins in small piles, a closed leather ledger and a brass pen case on a wooden desk, warm side light, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Bir rivayete göre şehzade, Otlukbeli'nde zehirli bir armut yemişti. Ama o günlerde yanında olan Angiolello bunu reddeder. Ona göre Mustafa savaştan sonra aylarca sağlıklı yaşamıştı.",
-   "nesne": "a single pear on a silver plate",
-   "arama": "pear",
-   "gorsel": "a single ripe pear on an engraved silver plate on a low table in a tent, soft light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Bin beş yüz kırk üçte bir de müjde geldi. Cariyesi Aya Hatun, bir kız çocuğu dünyaya getirdi. Adını Hümaşah koydular. Mehmed'in tek çocuğu oydu.",
+   "nesne": "silver rattle and baby blanket",
+   "arama": "Ottoman cradle",
+   "gorsel": "a silver baby rattle on a folded embroidered white blanket beside a small cradle, soft morning light, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Bugün tarihçilerin çoğu, belgelere bakarak ölüm sebebinin hastalık olduğunu kabul eder. Zehir iddiası ise her dönemde olduğu gibi, büyük bir ölümün arkasında sır arayanların anlatısı olarak kalır.",
-   "nesne": "historian's desk with books and magnifying lens",
-   "arama": "historian desk",
-   "gorsel": "an old desk with stacks of leather bound books, a magnifying lens and blank notes, warm lamp light, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Aynı yıl babası Macaristan'daydı. Ordu art arda kaleler alıyordu. Estergon düştüğünde, haber bütün imparatorlukta kutlandı.",
+   "nesne": "bronze cannon beside a stone wall",
+   "arama": "Ottoman cannon",
+   "gorsel": "a bronze Ottoman cannon beside a thick stone fortress wall with smoke drifting, dramatic sky, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Şehzade Mustafa'nın ölümü, Fatih'in hayatındaki en büyük acılardan biri oldu. Bazı tarihçilere göre bu kayıp, saraydaki dengeleri de değiştirdi.",
-   "nesne": "sunset over old Istanbul skyline",
-   "arama": "old Istanbul",
-   "gorsel": "silhouettes of old Ottoman domes and a single minaret against a deep orange sunset sky, tight crop showing mostly sky, no other structures, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/57.jpg"
+   "metin": "Manisa da kutluyordu. Meşaleler yandı, sofralar kuruldu. Genç sancakbeyi, babasının zaferini kendi şehrinde karşılıyordu.",
+   "nesne": "torches and feast table at night",
+   "arama": "Ottoman feast",
+   "gorsel": "a long low feast table with copper trays, bread and fruit lit by torches at night under silk awnings, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Fatih bin dört yüz seksen birde öldüğünde, tahta Bayezid ile Cem arasında bir taht kavgası başladı. Mustafa yaşasaydı bu kavga nasıl olurdu? Bunu hiçbir zaman bilemeyeceğiz.",
-   "nesne": "two roads diverging in a misty landscape",
-   "arama": "crossroads",
-   "gorsel": "ground level close-up of two narrow dirt paths splitting in a misty meadow with wild grass and a lone plane tree, no fences, no poles, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos",
-   "resim": "gorseller/sehzade-mustafa-fatih/58.jpg"
+   "metin": "Sonra, o kutlama günlerinde, şehzade birden hastalandı. Tarih, otuz bir Ekim, bin beş yüz kırk üç. Günlerden çarşamba.",
+   "nesne": "spilled cup on a feast cloth",
+   "arama": "copper cup",
+   "gorsel": "an overturned copper cup on a white cloth beside an abandoned plate of fruit, candle burning low, dark mood, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Bugün Bursa'daki türbede, şehzade Mustafa ile kardeşi Cem yan yana yatıyor. İkisi de tahta çıkamadı. İkisinin hikâyesi de sırlarla dolu.",
-   "nesne": "two tombs side by side under a tiled dome",
-   "arama": "Muradiye tomb interior",
-   "gorsel": "two cloth covered Ottoman tombs side by side under a small dome with turquoise tiles, soft light through a window, no text, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "metin": "Hastalığın adını, araştırmalar çiçek olarak verir. Çiçek, o çağın en korkulan hastalıklarından biriydi. Saray duvarı tanımaz, hükümdar çocuğu ayırmazdı.",
+   "nesne": "physician's bowls and herbs",
+   "arama": "Ottoman medicine",
+   "gorsel": "brass bowls, dried herbs, a mortar and folded linen cloths on a table in a dim sick room, candlelight, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   },
   {
-   "metin": "Sence şehzade Mustafa'nın ölümüyle Mahmud Paşa'nın idamı arasında bir bağ var mıydı? Fikrini yorumlara yaz. Osmanlı'nın gizli kalmış hikâyeleri için seni Gizli Tarih Dosyası'na bekliyoruz.",
+   "metin": "Bugün aşı sayesinde yeryüzünden silinmiş durumda. Ama o gün, en iyi hekimlerin bile elinde kesin bir çare yoktu. Beklemekten başka yapılacak pek bir şey kalmamıştı.",
+   "nesne": "hourglass near a sickbed curtain",
+   "arama": "hourglass",
+   "gorsel": "an old hourglass with falling sand on a small table beside a drawn bed curtain, dim candlelight, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Bir gün geçti. Sonra bir gün daha. Manisa sarayında ışıklar geceleri de sönmedi.",
+   "nesne": "palace windows glowing at night",
+   "arama": "Ottoman palace night",
+   "gorsel": "warm light glowing through arched windows of an old Ottoman palace wall at night, tight crop on the wall and windows, dark garden leaves, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Altı yedi gün sonra, Kasım'ın ilk haftasında, gece vakti hayatını kaybetti. Kaynaklar altı ya da yedi Kasım gününü verir.",
+   "nesne": "extinguished oil lamp with smoke",
+   "arama": "oil lamp smoke",
+   "gorsel": "a just extinguished oil lamp with a thin trail of smoke on a stone window sill at night, dark blue light, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Manisa'ya gelişinin üzerinden henüz bir yıl bile geçmemişti. Kızı Hümaşah ise daha kundaktaydı.",
+   "nesne": "empty embroidered kaftan on a stand",
+   "arama": "Ottoman prince kaftan",
+   "gorsel": "a fine silk embroidered kaftan hanging alone on a wooden stand in an empty dim room, cold morning light, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ertesi gün yola çıkıldı. Lala Paşa ile defterdar İbrahim Çelebi, genç şehzadeyi bu kez bir arabanın içinde, İstanbul'a geri götürüyordu.",
+   "nesne": "covered wooden cart on a muddy road",
+   "arama": "covered wooden cart",
+   "gorsel": "close-up of a covered wooden ox cart draped with dark cloth on a muddy forest path in autumn rain, no faces, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Peki babası? Süleyman, Macaristan'dan zaferle dönüyordu. Haberi yolda aldı. Bir kaynağa göre Çorlu yakınlarında, bir başka anlatıya göre Edirne'de.",
+   "nesne": "messenger's leather bag and letter in a tent",
+   "arama": "Ottoman messenger",
+   "gorsel": "a leather messenger bag and a folded letter with a black wax seal on a carpet inside a royal tent, lantern light, close-up, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Kaynaklar onun derinden sarsıldığını yazar. Bir anlatıya göre saatlerce ağlamıştı. Zafer alayı, bir anda bir yas yolculuğuna dönmüştü.",
+   "nesne": "victory banner lowered on the ground",
+   "arama": "lowered banner",
+   "gorsel": "a plain red silk banner without any symbols lying folded on wet ground beside a drum, rain, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Cenaze Üsküdar'a yaklaşınca, vezirler ve devlet adamları onu karşılamaya çıktı. Naaş, arabadan tabuta alındı.",
+   "nesne": "black cloaks and lanterns in rain",
+   "arama": "mourning cloaks",
+   "gorsel": "a row of men in long dark cloaks seen from behind holding lanterns in the rain at dusk, no faces, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Kayıkla karşıya geçirildi ve Bayezid Camii'ne götürüldü. On altı Kasım, bin beş yüz kırk üç. Namazı, İstanbul halkının da katılmasıyla orada kılındı. Sonra yeniçerilerin eski odalarının karşısında toprağa verildi.",
+   "nesne": "mosque courtyard with wet marble",
+   "arama": "Beyazit Mosque courtyard",
+   "gorsel": "an Ottoman mosque courtyard with marble columns and arches, wet marble floor reflecting grey light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Padişahın oğlu adına sadakalar dağıttığı, imaretlerde yoksullara yemek verdirdiği yazılır. Rivayete göre kırk gün boyunca oğlunun mezarını ziyaret etti.",
+   "nesne": "large copper cauldrons in an imaret kitchen",
+   "arama": "Ottoman imaret kitchen",
+   "gorsel": "large copper cauldrons steaming over fire in an Ottoman soup kitchen with stone arches, loaves of bread on a table, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Şair bir babaydı. Muhibbî adıyla yüzlerce gazel yazmıştı. Bu kez kalemi, oğlunun ölümü için aldı.",
+   "nesne": "quill and a tear stained blank page",
+   "arama": "Ottoman poetry",
+   "gorsel": "a reed pen lying across a blank sheet of paper with a few water drops on it, candlelight, close-up, completely blank paper, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ve şu satırı bıraktı: Şehzadeler güzidesi, Sultan Mehemmed'im. Yani şehzadelerin en seçkini, benim Mehmed'im.",
+   "nesne": "single white rose on dark velvet",
+   "arama": "white rose",
+   "gorsel": "a single white rose lying on dark velvet beside a burning candle, deep shadows, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Bu sadece bir ağıt değildi. Eski alfabede her harfin bir sayı değeri vardı. Araştırmacılar, bu satırın ölüm tarihini sakladığını söyler. Bir baba, acısını bir şifreye dönüştürmüştü.",
+   "nesne": "brass astrolabe and beads",
+   "arama": "astrolabe",
+   "gorsel": "a brass astrolabe, small counting beads and a candle on a dark wooden table, mysterious light, close-up, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Şimdi gelelim rivayetlere. Bazı yazarlar bu ölümün arkasında Mahidevran'ı aradı. Oğlu Mustafa'nın yerine Mehmed'in geçmesini hazmedemediği anlatıldı.",
+   "nesne": "shadow of a woman on a curtain",
+   "arama": "shadow curtain",
+   "gorsel": "the blurred shadow of a veiled figure on a silk curtain in a candlelit room, mysterious, no face visible, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ama bunu gösteren bir belge yok. Dönemi anlatan araştırmalar hastalıktan söz eder. Genç bir veliaht adayı ölünce, sarayda fısıltı eksik olmazdı. Bu da o fısıltılardan biri olarak kaldı.",
+   "nesne": "dark corridor with one open door",
+   "arama": "palace corridor night",
+   "gorsel": "a dark stone palace corridor with one slightly open door and a thin line of light on the floor, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Babası, oğlu için önce bir türbe yaptırdı. Sonra yanına bir cami, bir medrese ve bir imaret. Mimarı Sinan'dı.",
+   "nesne": "architect's tools on stone",
+   "arama": "Mimar Sinan tools",
+   "gorsel": "wooden compass, plumb line and a square ruler on a block of carved white marble, stone dust, warm light, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Burada ilginç bir soru var. Bir kaynağa göre inşaat, bin beş yüz kırk üç yılının Haziran ayında başlamıştı. Yani şehzade henüz hayattayken.",
+   "nesne": "foundation stones and wooden scaffolding",
+   "arama": "Ottoman construction",
+   "gorsel": "large cut foundation stones and wooden scaffolding beams at an old building site, morning mist, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "O hâlde bu külliye aslında kimin içindi? Bazı araştırmacılara göre Süleyman burayı kendisi için başlatmış, oğlunun ölümünden sonra ona adamıştı. Kesin cevabı hâlâ yok.",
+   "nesne": "half finished stone arch in fog",
+   "arama": "stone arch construction",
+   "gorsel": "a half finished stone arch with wooden supports in fog, mysterious light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Caminin temeli bin beş yüz kırk dört yılında atıldı. Kapıları dört yıl sonra, bin beş yüz kırk sekizde açıldı. Bir tarihçiye göre üç yüz bin altına mal oldu.",
+   "nesne": "chest of gold coins and marble dust",
+   "arama": "gold coins chest",
+   "gorsel": "an open wooden chest filled with plain gold coins beside a block of white marble, warm light, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ortada on dokuz metre çapında bir kubbe, dört yanında dört yarım kubbe. Kubbenin tepesi yerden otuz yedi metre yüksekte. Sinan'ın ilk büyük sultan eseriydi. Büyük usta, rivayete göre ona çıraklık eserim derdi.",
+   "nesne": "interior of a great dome with four half domes",
+   "arama": "Sehzade Mosque dome",
+   "gorsel": "view looking straight up into a great Ottoman mosque dome surrounded by four half domes, windows with light beams, painted floral patterns, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Türbenin içi ise bambaşka. Duvarlar, yerden yukarı sarı ve yeşil çinilerle kaplı. Dışarıda yas, içeride sanki bir cennet bahçesi var.",
+   "nesne": "yellow and green tiles in tomb",
+   "arama": "cuerda seca tiles",
+   "gorsel": "yellow, green and turquoise floral tiles covering the walls inside an Ottoman tomb, stained glass window light, close-up, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ve o taht. Dört ayaklı, fildişi kakmalı, ahşap bir taht. Sandukanın tam üzerinde duruyor. Tarihçiler bunu, Mehmed'in veliaht görüldüğünün işareti sayar.",
+   "nesne": "ivory inlaid throne above sarcophagus",
+   "arama": "Sehzade Mehmed throne",
+   "gorsel": "a four legged dark wooden throne frame with geometric ivory inlay above a cloth covered sarcophagus in a tiled tomb, light from stained glass, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Yani babası ona hayattayken veremediği şeyi, mezarının üzerine koydurmuştu. Sorumuzun cevabı büyük ihtimalle bu: Hiç çıkamadığı tahtın hatırası.",
+   "nesne": "light beam on ivory inlay",
+   "arama": "ivory inlay detail",
+   "gorsel": "macro close-up of geometric ivory inlay on dark walnut wood with a soft beam of colored light, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Türbede dört sanduka var. Biri Mehmed'in, biri kızı Hümaşah'ın, biri de kardeşi Cihangir'in. Dördüncüsünün kime ait olduğu ise kesin olarak bilinmiyor. Beş yüz yıla yakın bir süredir, yanı başlarında adı unutulmuş biri yatıyor.",
+   "nesne": "four cloth covered sarcophagi, one in shadow",
+   "arama": "Ottoman tomb sarcophagi",
+   "gorsel": "four cloth covered Ottoman sarcophagi in a row inside a tiled tomb, one of them in deep shadow, dim stained glass light, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Ama hikâye burada bitmiyor. Mehmed'in ölümü, taht yarışını yeniden açtı. Ertesi yıl Manisa'ya bu kez Selim gönderildi.",
+   "nesne": "new saddle and sword at a gate",
+   "arama": "Ottoman saddle sword",
+   "gorsel": "an ornate saddle and a curved sword in a jeweled scabbard resting beside a heavy wooden gate, dawn light, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "On yıl sonra, bin beş yüz elli üçte, Şehzade Mustafa babasının emriyle idam edildi. Aynı yıl küçük kardeş Cihangir de öldü ve Mehmed'in yanına gömüldü.",
+   "nesne": "two cloth covered sarcophagi",
+   "arama": "Ottoman tomb interior",
+   "gorsel": "two cloth covered sarcophagi side by side in a dim tiled Ottoman tomb, candlelight, no people, no writing, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Sonra Selim ile Bayezid savaştı. Kanuni öldüğünde geriye tek bir oğul kalmıştı. Tahta, kimsenin ilk sırada görmediği Selim oturdu.",
+   "nesne": "single turban with feather on throne",
+   "arama": "Ottoman sultan turban",
+   "gorsel": "a single large white turban with a jeweled feather resting on an empty golden throne, dim hall, close-up, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Küçük Hümaşah'ı ise babaannesi Hürrem büyüttü. Yıllar sonra, kuzeni Murad'a bir cariye hediye etti. O cariye, tarihe Safiye Sultan adıyla geçecekti.",
+   "nesne": "silk veil and pearl earrings on tray",
+   "arama": "Ottoman pearls",
+   "gorsel": "pearl earrings and a folded silk veil on a small silver tray, soft window light, close-up, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Safiye'nin oğlu padişah oldu. Adı neydi dersiniz? Mehmed. Yarım kalan o isim, sonunda tahta çıkmıştı. Bu elbette bir tesadüf. Ama tarih bazen böyle tesadüfleri sever.",
+   "nesne": "golden throne in morning light",
+   "arama": "Ottoman golden throne",
+   "gorsel": "an ornate golden Ottoman throne with red cushions in bright morning light in a palace hall, empty, no people, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
+  },
+  {
+   "metin": "Peki sence Şehzade Mehmed yaşasaydı, Mustafa'nın kaderi değişir miydi? Fikrini yorumlara yaz. Osmanlı'nın gizli kalmış hikâyeleri için seni Gizli Tarih Dosyası'na bekliyoruz.",
    "nesne": "blank parchment scroll and quill",
    "arama": "old parchment",
-   "gorsel": "an old blank parchment scroll and a quill on a desk beside a candle, warm light, completely blank paper, 15th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO cars, NO text, NO letters, NO logos"
+   "gorsel": "an old blank parchment scroll and a quill on a desk beside a candle, warm light, completely blank paper, 16th century Ottoman era, historically accurate costumes and architecture, NO modern objects, NO electric wires, NO power pylons, NO poles, NO cars, NO flags with star, NO text, NO letters, NO logos"
   }
  ]
 }
