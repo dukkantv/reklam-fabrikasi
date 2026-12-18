@@ -43,6 +43,11 @@ jobs:
       SENARYO_DOSYA: ${{ inputs.senaryo }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       BELGESEL_SES_MOTOR: ${{ inputs.kanal == 'gizlitarih' && 'klon' || inputs.ses }}   # Gizli Tarih: ElevenLabs bitene kadar klon
+      # 18 Ara 2026: Cloudflare kotası sahnelerin ortasında bitince video durmasın → kayıtlı AI Horde + makinede yerel çizim yedek
+      CIZIM_SIRA: "cf,horde,yerel"
+      HORDE_KEY: ${{ secrets.HORDE_KEY }}
+      HORDE_BEKLE_DK: "18"
+      YEREL_PY: /tmp/cizim/bin/python
     steps:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
@@ -59,6 +64,12 @@ jobs:
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
+      - name: Yedek yerel çizim ortamı (Cloudflare kotası biterse)
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/cizim
+          /tmp/cizim/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/cizim/bin/pip install -q diffusers transformers accelerate peft
       - name: Model önbelleği
         if: env.BELGESEL_SES_MOTOR == 'klon'
         uses: actions/cache@v4
