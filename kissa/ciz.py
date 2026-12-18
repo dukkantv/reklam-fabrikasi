@@ -708,3 +708,53 @@ def _bas(c, k, t, duygu, konus):
         c.line_to(r - 6, cy - 12)
         c.close_path()
         doldur_kontur(c, hx("#4a4740"), 4)
+
+
+def sofra(c, x, yer, s, t):
+    """Yer sofrası: pirinç tepsi, çorba kâsesi, ekmek; kâseden buhar yükselir."""
+    c.save()
+    c.translate(x, yer)
+    c.scale(s, s)
+    c.rectangle(-150, -70, 22, 70)
+    doldur_kontur(c, hx("#8a5a34"), 5)
+    c.rectangle(128, -70, 22, 70)
+    doldur_kontur(c, hx("#8a5a34"), 5)
+    c.save()
+    c.scale(1, 0.28)
+    daire(c, 0, -260, 190)
+    c.restore()
+    doldur_kontur(c, hx("#d4a537"), 6)
+    c.save()
+    c.scale(1, 0.28)
+    daire(c, 0, -260, 160)
+    c.restore()
+    c.set_source_rgba(1, 1, 1, 0.18)
+    c.fill()
+    # kâse
+    c.move_to(-60, -95)
+    c.curve_to(-55, -40, 55, -40, 60, -95)
+    c.close_path()
+    doldur_kontur(c, hx("#f4efe3"), 5)
+    c.save()
+    c.scale(1, 0.3)
+    daire(c, 0, -316, 58)
+    c.restore()
+    doldur_kontur(c, hx("#e67e22"), 4)
+    # ekmek
+    c.save()
+    c.translate(100, -80)
+    c.scale(1, 0.55)
+    daire(c, 0, 0, 34)
+    c.restore()
+    doldur_kontur(c, hx("#d9a35b"), 4)
+    # buhar
+    c.set_line_width(5)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(3):
+        faz = (t * 0.6 + i / 3) % 1.0
+        c.set_source_rgba(1, 1, 1, 0.7 * (1 - faz))
+        bx = -25 + i * 25
+        c.move_to(bx, -110 - faz * 90)
+        c.curve_to(bx + 15, -130 - faz * 90, bx - 15, -150 - faz * 90, bx, -170 - faz * 90)
+        c.stroke()
+    c.restore()

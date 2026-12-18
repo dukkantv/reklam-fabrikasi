@@ -268,6 +268,8 @@ def sahne_ciz(c, s, t, yerel, p, konusan, onceki):
             elif o["tip"] == "kaya":
                 dx = _ara(o.get("kay", 0), ciz.yumusak(max(0, (p - 0.2) / 0.7))) * W
                 ciz.kaya(c, x + dx, yer, o.get("boy", 1.0))
+            elif o["tip"] == "sofra":
+                ciz.sofra(c, x, yer, o.get("boy", 1.0), t)
             elif o["tip"] == "kese":
                 ciz.kese(c, x, yer, o.get("boy", 0.8), t)
     for _, tur, o in sorted(sirali, key=lambda a: a[0]):
