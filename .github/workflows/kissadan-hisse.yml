@@ -1,0 +1,131 @@
+name: Kıssadan Hisse (Drama Bite çizgi film)
+
+# 18 Ara 2026 (Levent: "Drama Bite için çizgi video ile kıssadan hisse yapalım, hep aynı tarzda insanlar sıkıldı"):
+# Halk kıssalarından uyarlanmış hareketli çizgi film Shorts. Çizim kodla (cairo), ses Levent'in ücretsiz klonu
+# ("hikaye" tarzı), müzik kodla üretilir — ücretsiz. Drama Bite = Yayın yetkisi: onaysız sıraya girer (Durdur butonu gelir).
+# Mesaj hikâyesiyle aynı gün çıkarsa ondan saatler sonra (20:17) yayınlanır.
+on:
+  schedule:
+    - cron: "23 5 */2 * *"   # iki günde bir 08:23 (Türkiye)
+  workflow_dispatch:
+    inputs:
+      kissa:
+        description: "Kıssa kimliği (boş = sıradaki)"
+        default: ""
+      mod:
+        description: "otomatik (üret+yayınla) / onizleme (üret, yayınlama) / onizlemeyi_yayinla"
+        default: "otomatik"
+      saat:
+        description: "Yayın zamanı (ör. 2026-12-18T20:17:00+03:00). Boş = o gün 20:17"
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MOD: ${{ github.event.inputs.mod || 'otomatik' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç (şifreli bilgiler)
+        run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Kurulum
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q cairocffi pillow numpy requests
+          if [ "$MOD" != "onizlemeyi_yayinla" ]; then
+            pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+            pip install -q chatterbox-tts faster-whisper
+          fi
+      - name: Model önbelleği
+        if: env.MOD != 'onizlemeyi_yayinla'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Çizgi filmi üret
+        if: env.MOD != 'onizlemeyi_yayinla'
+        env:
+          KISSA: ${{ github.event.inputs.kissa || 'sirada' }}
+        run: python kissa/kissa.py
+      - name: Kulak kontrolü (ses klonu doğru okudu mu?)
+        if: env.MOD != 'onizlemeyi_yayinla'
+        run: |
+          python - <<'PY'
+          import json, re, subprocess
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          s, _ = m.transcribe("kissa/out/kissa.mp4", language="tr")
+          duyulan = " ".join(x.text.strip() for x in s)
+          beklenen = open("kissa/out/altyazi.txt", encoding="utf-8").read()
+          sade = lambda t: set(re.findall(r"\w{4,}", t.lower()))
+          b = sade(re.sub(r"^[\d. -]+", "", beklenen, flags=re.M))
+          oran = len(b & sade(duyulan)) / max(1, len(b))
+          print("DUYULAN:", duyulan)
+          print(f"Kelime eşleşmesi: %{oran*100:.0f}")
+          open("kissa/out/kontrol.txt", "w").write(f"%{oran*100:.0f}\n{duyulan}\n")
+          if oran < 0.6:
+              raise SystemExit("Ses metinle uyuşmuyor, yayınlanmıyor")
+          PY
+      - name: Önizlemeyi sakla
+        if: env.MOD != 'onizlemeyi_yayinla'
+        run: |
+          cp kissa/out/kissa.mp4 /tmp/kissa-onizleme.mp4
+          cp kissa/out/kapak.jpg /tmp/kissa-onizleme-kapak.jpg
+          cp kissa/out/yayin.json /tmp/kissa-onizleme.json
+          python3 kasa.py gh release upload kuyruk /tmp/kissa-onizleme.mp4 /tmp/kissa-onizleme-kapak.jpg /tmp/kissa-onizleme.json --clobber -R ${{ github.repository }}
+      - uses: actions/upload-artifact@v4
+        if: env.MOD != 'onizlemeyi_yayinla'
+        with:
+          name: kissa
+          path: |
+            kissa/out/kissa.mp4
+            kissa/out/kapak.jpg
+            kissa/out/altyazi.txt
+            kissa/out/kontrol.txt
+      - name: Önizlemeyi indir
+        if: env.MOD == 'onizlemeyi_yayinla'
+        run: |
+          mkdir -p kissa/out && cd kissa/out
+          python3 ../../kasa.py gh release download kuyruk -p "kissa-onizleme*" --clobber -R ${{ github.repository }}
+          mv kissa-onizleme.mp4 kissa.mp4 && mv kissa-onizleme-kapak.jpg kapak.jpg && mv kissa-onizleme.json yayin.json
+          python3 -c "import json;y=json.load(open('yayin.json'));y['video']='kissa/out/kissa.mp4';y['kapak']='kissa/out/kapak.jpg';json.dump(y,open('yayin.json','w'),ensure_ascii=False)"
+      - name: Yayın kuyruğuna ekle (Drama Bite, onaysız; Durdur butonu gelir)
+        if: env.MOD != 'onizleme'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          KAPAK_SEO: "0"
+          SAAT: ${{ github.event.inputs.saat }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, datetime as dt
+          y = json.load(open("kissa/out/yayin.json", encoding="utf-8"))
+          tr = dt.timezone(dt.timedelta(hours=3))
+          saat = os.environ.get("SAAT") or dt.datetime.now(tr).strftime("%Y-%m-%dT20:17:00+03:00")
+          env = dict(os.environ, KISA_KAPAK=os.path.abspath(y["kapak"]), SABIT_YAYIN=saat)
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "dramabite", y["video"], y["baslik"], y["aciklama"],
+                          y["etiketler"]], check=True, env=env)
+          d = json.load(open("kissa/durum.json")) if os.path.exists("kissa/durum.json") else {"kullanilan": []}
+          d["kullanilan"].append(y["id"])
+          json.dump(d, open("kissa/durum.json", "w"), ensure_ascii=False, indent=1)
+          import glob
+          for f in sorted(glob.glob("kuyruk/*-dramabite.json"))[-1:]:
+              k = json.load(open(f)); k["seri"] = "kissa"; json.dump(k, open(f, "w"), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "dukkan-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk kissa
+          git diff --cached --quiet || (git commit -m "Yayın kuyruğu: Drama Bite Kıssadan Hisse" && (git push || (git pull --rebase origin main && git push)))

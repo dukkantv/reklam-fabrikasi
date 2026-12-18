@@ -117,3 +117,10 @@ yeni_format/out/
 
 # Harita/yarış ham verisi (iş sırasında indirilir)
 /harita/veri/
+
+# Kıssadan Hisse (18 Ara 2026): hikâye stoğu kasada
+/kissa/**/*.json
+/kissa/**/*.md
+/kissa/**/*.txt
+/kissa/**/*.wav
+kissa/out/

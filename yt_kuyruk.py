@@ -689,6 +689,9 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
             baslik, etiket_listesi = yeni_baslik or baslik, yeni_etiket or etiket_listesi
         except Exception as e:
             print("kapak_seo çalışmadı (eski başlık/etiket kullanılıyor):", str(e)[:200])
+    if os.environ.get("KISA_KAPAK") and os.path.exists(os.environ["KISA_KAPAK"]):
+        # 18 Ara 2026: videonun kendi sahnesinden çizilmiş hazır Shorts kapağı (ör. Kıssadan Hisse çizgi filmi)
+        kisa_kapak = os.environ["KISA_KAPAK"]
     kayit = {"id": kid, "kanal": kanal, "baslik": baslik[:100], "aciklama": aciklama[:4900],
              "etiketler": etiket_listesi,
              "dosya": dosya, "durum": "bekliyor", "eklendi": simdi.isoformat()}

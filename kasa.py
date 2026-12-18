@@ -28,7 +28,7 @@ DEPO = "dukkantv/reklam-fabrikasi"
 
 # Şifrelenen klasörler (içlerindeki bu uzantılı bütün dosyalar) ve tek dosyalar
 KLASORLER = ["kuyruk", "rapor", "senaryolar", "yeni_format", "neolur", "kasa", "dedektif",
-             "haber", "elektrik", "harcama", "arena", "docs", "sesler"]
+             "haber", "elektrik", "harcama", "arena", "docs", "sesler", "kissa"]
 # sesler: Levent'in ham ses kayıtları (açıkta durursa sesi başkası tarafından klonlanabilir)
 UZANTILAR = (".json", ".md", ".txt", ".csv", ".mp3", ".flac", ".wav", ".m4a")
 TEK_DOSYALAR = ["kanal_ayarlari.json", "urunler.json", "derleme_sayac.json"]
