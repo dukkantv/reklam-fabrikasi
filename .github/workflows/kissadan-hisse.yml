@@ -13,7 +13,7 @@ on:
         description: "Kıssa kimliği (boş = sıradaki)"
         default: ""
       mod:
-        description: "otomatik (üret+yayınla) / onizleme (üret, yayınlama) / onizlemeyi_yayinla"
+        description: "otomatik (üret+yayınla) / onizleme (üret, Telegram'a gönder, yayınlama) / onizlemeyi_gonder / onizlemeyi_yayinla"
         default: "otomatik"
       ekle:
         description: "Yeni kıssa(lar) ekle: base64 JSON listesi (aynı id varsa değiştirir). Boş = ekleme yok"
@@ -63,23 +63,23 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
           pip install -q cairocffi pillow numpy requests
-          if [ "$MOD" != "onizlemeyi_yayinla" ]; then
+          if [ "${MOD#onizlemeyi_}" = "$MOD" ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             pip install -q chatterbox-tts faster-whisper edge-tts
           fi
       - name: Model önbelleği
-        if: env.MOD != 'onizlemeyi_yayinla'
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
       - name: Çizgi filmi üret
-        if: env.MOD != 'onizlemeyi_yayinla'
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
         env:
           KISSA: ${{ github.event.inputs.kissa || 'sirada' }}
         run: python kissa/kissa.py
       - name: Kulak kontrolü (ses klonu doğru okudu mu?)
-        if: env.MOD != 'onizlemeyi_yayinla'
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
         run: |
           python - <<'PY'
           import json, re, subprocess
@@ -98,14 +98,14 @@ jobs:
               raise SystemExit("Ses metinle uyuşmuyor, yayınlanmıyor")
           PY
       - name: Önizlemeyi sakla
-        if: env.MOD != 'onizlemeyi_yayinla'
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
         run: |
           cp kissa/out/kissa.mp4 /tmp/kissa-onizleme.mp4
           cp kissa/out/kapak.jpg /tmp/kissa-onizleme-kapak.jpg
           cp kissa/out/yayin.json /tmp/kissa-onizleme.json
           python3 kasa.py gh release upload kuyruk /tmp/kissa-onizleme.mp4 /tmp/kissa-onizleme-kapak.jpg /tmp/kissa-onizleme.json --clobber -R ${{ github.repository }}
       - uses: actions/upload-artifact@v4
-        if: env.MOD != 'onizlemeyi_yayinla'
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
         with:
           name: kissa
           path: |
@@ -114,14 +114,14 @@ jobs:
             kissa/out/altyazi.txt
             kissa/out/kontrol.txt
       - name: Önizlemeyi indir
-        if: env.MOD == 'onizlemeyi_yayinla'
+        if: startsWith(env.MOD, 'onizlemeyi_')
         run: |
           mkdir -p kissa/out && cd kissa/out
           python3 ../../kasa.py gh release download kuyruk -p "kissa-onizleme*" --clobber -R ${{ github.repository }}
           mv kissa-onizleme.mp4 kissa.mp4 && mv kissa-onizleme-kapak.jpg kapak.jpg && mv kissa-onizleme.json yayin.json
           python3 -c "import json;y=json.load(open('yayin.json'));y['video']='kissa/out/kissa.mp4';y['kapak']='kissa/out/kapak.jpg';json.dump(y,open('yayin.json','w'),ensure_ascii=False)"
       - name: Yayın kuyruğuna ekle (Drama Bite, onaysız; Durdur butonu gelir)
-        if: env.MOD != 'onizleme'
+        if: env.MOD != 'onizleme' && env.MOD != 'onizlemeyi_gonder'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -155,3 +155,17 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add kissa
           git diff --cached --quiet || (git commit -m "Kıssa stoğu: yeni kıssa eklendi" && (git push || (git pull --rebase origin main && git push)))
+      - name: Önizlemeyi Telegram'a gönder (Levent izlesin)
+        if: env.MOD == 'onizleme' || env.MOD == 'onizlemeyi_gonder'
+        run: |
+          python3 - <<'PY'
+          import json, os, requests
+          y = json.load(open("kissa/out/yayin.json", encoding="utf-8"))
+          t, cid = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
+          with open("kissa/out/kissa.mp4", "rb") as f:
+              r = requests.post(f"https://api.telegram.org/bot{t}/sendVideo", timeout=300, files={"video": f},
+                                data={"chat_id": cid, "supports_streaming": "true",
+                                      "caption": "🟣 Drama Bite · Kıssadan Hisse ÖNİZLEME (yayınlanmadı)\n" + y["baslik"]})
+          print(r.status_code, r.text[:200])
+          r.raise_for_status()
+          PY
