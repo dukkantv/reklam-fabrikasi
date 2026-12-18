@@ -23,6 +23,11 @@ SR = 24000
 ALTIN, KOYU = (255, 196, 61), (34, 30, 40)
 
 
+def buyuk(metin):
+    """Türkçe büyük harf: i→İ, ı→I (Python'un upper()'ı 'i'yi 'I' yapar)."""
+    return metin.replace("i", "İ").replace("ı", "I").upper()
+
+
 def font(ad, boy):
     return ImageFont.truetype(os.path.join(FONT, ad), boy)
 
@@ -161,7 +166,7 @@ def ust_katman(baslik):
     gen = f1.getlength(yazi) + 70
     d.rounded_rectangle(((W - gen) / 2, 95, (W + gen) / 2, 160), 33, fill=KOYU + (235,), outline=ALTIN + (255,), width=4)
     d.text((W / 2, 128), yazi, font=f1, fill=ALTIN + (255,), anchor="mm")
-    baslik = baslik.upper().replace("i", "İ")
+    baslik = buyuk(baslik)
     boy = 74
     while boy > 46 and font("InterDisplay-Black.otf", boy).getlength(baslik) > 980:
         boy -= 2
@@ -419,10 +424,10 @@ def kapak_ciz(sahneler, k, hedef):
     d.rounded_rectangle(((W - gen) / 2, 290, (W + gen) / 2, 360), 35, fill=KOYU + (240,), outline=ALTIN + (255,), width=4)
     d.text((W / 2, 326), yazi, font=f1, fill=ALTIN + (255,), anchor="mm")
     boy = 118
-    while boy > 70 and len(satirla(k["kapak"].upper(), font("InterDisplay-Black.otf", boy), 980)) > 2:
+    while boy > 70 and len(satirla(buyuk(k["kapak"]), font("InterDisplay-Black.otf", boy), 980)) > 2:
         boy -= 4
     f2 = font("InterDisplay-Black.otf", boy)
-    for i, satir in enumerate(satirla(k["kapak"].upper(), f2, 980)[:2]):
+    for i, satir in enumerate(satirla(buyuk(k["kapak"]), f2, 980)[:2]):
         renk = (255, 255, 255, 255) if i == 0 else (255, 214, 64, 255)
         _konturlu(d, ((W - f2.getlength(satir)) / 2, 390 + i * 130), satir, f2, renk, 10)
     im.convert("RGB").save(hedef, quality=92)
@@ -473,6 +478,7 @@ def main():
                "Yorumlara yaz.\n\n#kıssadanhisse #hikaye #animasyon #shorts",
                "etiketler": ",".join(k["etiketler"])},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"cumleler": cumle_zaman, "toplam": toplam}, open(os.path.join(CIKTI, "plan.json"), "w"), ensure_ascii=False)
     with open(os.path.join(CIKTI, "altyazi.txt"), "w", encoding="utf-8") as f:
         for b, e, m, _ in cumle_zaman:
             f.write(f"{b:6.2f}-{e:6.2f}  {m}\n")
