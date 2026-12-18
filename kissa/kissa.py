@@ -154,16 +154,19 @@ def ust_katman(baslik):
     anahtar = ("ust", baslik)
     if anahtar in _onbellek:
         return _onbellek[anahtar]
-    im = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
+    im = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     f1 = font("InterDisplay-Black.otf", 40)
     yazi = "KISSADAN HİSSE"
     gen = f1.getlength(yazi) + 70
     d.rounded_rectangle(((W - gen) / 2, 95, (W + gen) / 2, 160), 33, fill=KOYU + (235,), outline=ALTIN + (255,), width=4)
     d.text((W / 2, 128), yazi, font=f1, fill=ALTIN + (255,), anchor="mm")
-    f2 = font("InterDisplay-Black.otf", 74)
-    for i, satir in enumerate(satirla(baslik.upper(), f2, 960)[:2]):
-        _konturlu(d, ((W - f2.getlength(satir)) / 2, 182 + i * 86), satir, f2, (255, 255, 255, 255), 8)
+    baslik = baslik.upper().replace("i", "İ")
+    boy = 74
+    while boy > 46 and font("InterDisplay-Black.otf", boy).getlength(baslik) > 980:
+        boy -= 2
+    f2 = font("InterDisplay-Black.otf", boy)
+    _konturlu(d, ((W - f2.getlength(baslik)) / 2, 182), baslik, f2, (255, 255, 255, 255), 8)
     sonuc = (np.array(im), 0, 0)
     _onbellek[anahtar] = sonuc
     return sonuc
@@ -278,13 +281,13 @@ def sahne_ciz(c, s, t, yerel, p, konusan, onceki):
             yuruyor = gp < 0.98
         else:
             x, yuruyor = x0 * W, False
-        poz = "yuru" if yuruyor else o.get("poz", "dur")
+        poz = o.get("poz", "dur") if (not yuruyor or o.get("poz") in ("itme", "kucak")) else "yuru"
         yon = o.get("yon", 1)
         if yuruyor and "git" in o:
             yon = 1 if o["git"] > x0 else -1
         ciz.kisi(c, onceki["karakterler"][kid], x, t + sum(map(ord, kid)) % 7, poz=poz,
                  duygu=o.get("duygu", "notr"), yon=yon, konus=(konusan == kid or (o.get("konus") and konusan == "*")),
-                 olcek=o.get("olcek", 1.0), nesne=o.get("nesne"))
+                 olcek=o.get("olcek", 1.0), nesne=o.get("nesne"), yuru_hiz=1.0 if yuruyor else 0.0)
     c.restore()
     ciz.gece_karartma(c, isik)
 
@@ -413,7 +416,10 @@ def kapak_ciz(sahneler, k, hedef):
     d = ImageDraw.Draw(im)
     d.rounded_rectangle(((W - gen) / 2, 290, (W + gen) / 2, 360), 35, fill=KOYU + (240,), outline=ALTIN + (255,), width=4)
     d.text((W / 2, 326), yazi, font=f1, fill=ALTIN + (255,), anchor="mm")
-    f2 = font("InterDisplay-Black.otf", 118)
+    boy = 118
+    while boy > 70 and len(satirla(k["kapak"].upper(), font("InterDisplay-Black.otf", boy), 980)) > 2:
+        boy -= 4
+    f2 = font("InterDisplay-Black.otf", boy)
     for i, satir in enumerate(satirla(k["kapak"].upper(), f2, 980)[:2]):
         renk = (255, 255, 255, 255) if i == 0 else (255, 214, 64, 255)
         _konturlu(d, ((W - f2.getlength(satir)) / 2, 390 + i * 130), satir, f2, renk, 10)

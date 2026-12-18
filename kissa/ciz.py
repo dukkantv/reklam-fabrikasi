@@ -438,7 +438,9 @@ def kisi(c, ozel, x, t, poz="dur", duygu="notr", yon=1, yuru_hiz=0.0, olcek=1.0,
     omuz_y = -gov + 22
     # kollar: (arka kol açısı, ön kol açısı) dikeyden, + öne doğru
     salla = math.sin(t * 1.8) * 0.05
-    if yuruyor:
+    if poz in ("kucak", "itme"):
+        kol = (1.3 + salla, 1.5 + salla)
+    elif yuruyor:
         kol = (-math.sin(faz) * 0.5, math.sin(faz) * 0.5)
     elif poz == "cekic":
         vur = (t * 2.2) % 1.0
