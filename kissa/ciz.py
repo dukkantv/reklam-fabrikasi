@@ -59,6 +59,8 @@ GOK = {
 
 
 def zemin(c, tur, t, isik="gunduz"):
+    if tur in ("salon", "mutfak"):
+        return ic_mekan(c, tur, t, isik)
     g1, g2, c1, c2 = (hx(x) for x in GOK[isik])
     p = cairo.LinearGradient(0, 0, 0, UFUK)
     p.add_color_stop_rgb(0, *g1)
@@ -757,4 +759,172 @@ def sofra(c, x, yer, s, t):
         c.move_to(bx, -110 - faz * 90)
         c.curve_to(bx + 15, -130 - faz * 90, bx - 15, -150 - faz * 90, bx, -170 - faz * 90)
         c.stroke()
+    c.restore()
+
+
+# ---------------------------------------------------------------- iç mekân (18 Ara 2026: aile dramları — gelin, kayınvalide)
+DUVAR = {"gunduz": "#f3dfc1", "sabah": "#f6e4c8", "aksam": "#e9c39a", "gece": "#8a7a8f"}
+
+
+def ic_mekan(c, tur, t, isik="gunduz"):
+    """Ev içi: desenli duvar, pencere (dışarısı ışığa göre), perde, çerçeve, halı. Ayak hizası YER."""
+    duvar = hx(DUVAR.get(isik, "#f3dfc1"))
+    taban = YER - 60
+    c.rectangle(0, 0, W, taban)
+    c.set_source_rgb(*duvar)
+    c.fill()
+    # duvar kâğıdı: ince dikey çizgi + küçük çiçek noktaları
+    c.set_source_rgba(*karis(duvar, (0.55, 0.3, 0.2), 0.18), 1)
+    for x in range(0, W, 90):
+        c.rectangle(x, 0, 6, taban)
+        c.fill()
+        for y in range(60, int(taban), 150):
+            daire(c, x + 45, y + (x // 90 % 2) * 75, 7)
+            c.fill()
+    # lambri (alt duvar tahtası)
+    c.rectangle(0, taban - 260, W, 260)
+    doldur_kontur(c, karis(hx("#a0673c"), duvar, 0.15 if isik != "gece" else 0.0), 5)
+    for x in range(40, W, 180):
+        yuvarlak_dikdortgen(c, x, taban - 230, 130, 190, 10)
+        c.set_source_rgba(0, 0, 0, 0.12)
+        c.fill()
+    # pencere
+    px, py, pw, ph = 610, 600, 320, 400
+    g1, g2 = hx(GOK[isik][0]), hx(GOK[isik][1])
+    yuvarlak_dikdortgen(c, px, py, pw, ph, 14)
+    gr = cairo.LinearGradient(0, py, 0, py + ph)
+    gr.add_color_stop_rgb(0, *g1)
+    gr.add_color_stop_rgb(1, *g2)
+    c.set_source(gr)
+    c.fill_preserve()
+    c.set_source_rgb(*KONTUR)
+    c.set_line_width(10)
+    c.stroke()
+    if isik == "gece":
+        c.set_source_rgb(*hx("#fff6d5"))
+        daire(c, px + 230, py + 110, 40)
+        c.fill()
+        c.set_source_rgb(*g1)
+        daire(c, px + 248, py + 98, 36)
+        c.fill()
+    else:
+        bulut(c, (px + 40 + t * 10) % (pw - 60) + px - 40, py + 120, 0.55, 0.9)
+    c.set_source_rgb(*hx("#f4efe3"))
+    c.rectangle(px + pw / 2 - 8, py, 16, ph)
+    c.rectangle(px, py + ph / 2 - 8, pw, 16)
+    c.fill()
+    # perdeler (hafifçe dalgalanır)
+    for yon in (-1, 1):
+        x0 = px - 30 if yon < 0 else px + pw + 30
+        c.move_to(x0, py - 40)
+        dal = math.sin(t * 1.3) * 8
+        c.line_to(x0 - yon * 110, py - 40)
+        c.curve_to(x0 - yon * (60 + dal), py + 200, x0 - yon * (120 - dal), py + 360, x0 - yon * 70, py + ph + 40)
+        c.line_to(x0, py + ph + 40)
+        c.close_path()
+        doldur_kontur(c, hx("#b8344a") if tur == "salon" else hx("#3e8e7e"), 5)
+    c.rectangle(px - 70, py - 52, pw + 140, 18)
+    doldur_kontur(c, hx("#6b4226"), 4)
+    # çerçeve (aile fotoğrafı) / mutfakta raf + çaydanlık
+    if tur == "salon":
+        yuvarlak_dikdortgen(c, 200, 690, 210, 250, 10)
+        doldur_kontur(c, hx("#c9973f"), 8)
+        yuvarlak_dikdortgen(c, 225, 715, 160, 200, 6)
+        c.set_source_rgb(*hx("#cfe3e8"))
+        c.fill()
+        for dx, boy in ((-35, 70), (35, 85)):
+            c.set_source_rgb(*hx("#5a4a42"))
+            daire(c, 305 + dx, 860 - boy, 20)
+            c.fill()
+            c.rectangle(305 + dx - 22, 880 - boy, 44, boy + 35)
+            c.fill()
+    else:
+        c.rectangle(150, 860, 330, 22)
+        doldur_kontur(c, hx("#6b4226"), 5)
+        for i, renk in enumerate(("#c0392b", "#e6b33a", "#2f6f8f")):
+            yuvarlak_dikdortgen(c, 175 + i * 100, 780, 70, 80, 12)
+            doldur_kontur(c, hx(renk), 5)
+    # zemin: tahta + halı
+    c.rectangle(0, taban, W, H - taban)
+    c.set_source_rgb(*hx("#9c6a43") if isik != "gece" else hx("#5e4433"))
+    c.fill()
+    c.set_source_rgba(0, 0, 0, 0.15)
+    c.set_line_width(4)
+    for y in range(int(taban) + 50, H, 70):
+        c.move_to(0, y)
+        c.line_to(W, y)
+        c.stroke()
+    c.save()
+    c.translate(W / 2, YER + 40)
+    c.scale(1, 0.32)
+    daire(c, 0, 0, 470)
+    c.restore()
+    doldur_kontur(c, hx("#a8323e"), 6)
+    c.save()
+    c.translate(W / 2, YER + 40)
+    c.scale(1, 0.32)
+    daire(c, 0, 0, 380)
+    c.restore()
+    c.set_source_rgba(*hx("#e8b04b"), 0.55)
+    c.set_line_width(8)
+    c.stroke()
+    if isik == "gece":   # tavandan sarı lamba ışığı
+        r = cairo.RadialGradient(W / 2, 300, 20, W / 2, 300, 900)
+        r.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.35)
+        r.add_color_stop_rgba(1, 1, 0.85, 0.5, 0)
+        c.rectangle(0, 0, W, H)
+        c.set_source(r)
+        c.fill()
+
+
+def kirik_tabak(c, x, yer, s, t):
+    """Yere düşüp kırılmış tabak parçaları."""
+    c.save()
+    c.translate(x, yer)
+    c.scale(s, s)
+    parca = ((-70, -8, 0.3), (-20, -2, -0.6), (35, -10, 1.1), (80, 0, -0.2), (5, 12, 0.7))
+    for px, py, a in parca:
+        c.save()
+        c.translate(px, py)
+        c.rotate(a)
+        c.move_to(-26, 0)
+        c.line_to(4, -16)
+        c.line_to(28, 4)
+        c.line_to(-6, 14)
+        c.close_path()
+        doldur_kontur(c, hx("#f4efe3"), 4)
+        c.move_to(-18, 2)
+        c.line_to(16, 2)
+        c.set_source_rgb(*hx("#2f6f8f"))
+        c.set_line_width(4)
+        c.stroke()
+        c.restore()
+    c.restore()
+
+
+def tahta_tabak(c, x, yer, s, t):
+    """Oyulmuş tahta kâse (yerde)."""
+    c.save()
+    c.translate(x, yer)
+    c.scale(s, s)
+    c.move_to(-75, -55)
+    c.curve_to(-70, 5, 70, 5, 75, -55)
+    c.close_path()
+    doldur_kontur(c, hx("#b07a45"), 6)
+    c.save()
+    c.scale(1, 0.25)
+    daire(c, 0, -220, 75)
+    c.restore()
+    doldur_kontur(c, hx("#8a5a34"), 5)
+    c.set_source_rgba(0, 0, 0, 0.18)
+    c.set_line_width(3)
+    for i in range(3):
+        c.move_to(-50 + i * 15, -40 + i * 12)
+        c.curve_to(-20, -30 + i * 12, 20, -30 + i * 12, 50 - i * 15, -40 + i * 12)
+        c.stroke()
+    # talaş
+    for i in range(6):
+        c.set_source_rgb(*hx("#d9b07a"))
+        daire(c, -110 + i * 45 + math.sin(i * 3) * 10, 12 + (i % 2) * 8, 7)
+        c.fill()
     c.restore()

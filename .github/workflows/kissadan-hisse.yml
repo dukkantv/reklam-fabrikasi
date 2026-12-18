@@ -15,6 +15,9 @@ on:
       mod:
         description: "otomatik (üret+yayınla) / onizleme (üret, yayınlama) / onizlemeyi_yayinla"
         default: "otomatik"
+      ekle:
+        description: "Yeni kıssa(lar) ekle: base64 JSON listesi (aynı id varsa değiştirir). Boş = ekleme yok"
+        default: ""
       saat:
         description: "Yayın zamanı (ör. 2026-12-18T20:17:00+03:00). Boş = o gün 20:17"
         default: ""
@@ -38,6 +41,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
         run: python3 kasa.py ac
+      - name: Yeni kıssa ekle (varsa)
+        if: github.event.inputs.ekle != ''
+        env:
+          EKLE: ${{ github.event.inputs.ekle }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+          yeni = json.loads(base64.b64decode(os.environ["EKLE"]).decode("utf-8"))
+          yol = "kissa/kissalar.json"
+          eski = json.load(open(yol, encoding="utf-8"))
+          ids = {k["id"] for k in yeni}
+          eski = [k for k in eski if k["id"] not in ids] + yeni
+          json.dump(eski, open(yol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("Eklendi:", sorted(ids), "· toplam", len(eski))
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -47,7 +65,7 @@ jobs:
           pip install -q cairocffi pillow numpy requests
           if [ "$MOD" != "onizlemeyi_yayinla" ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-            pip install -q chatterbox-tts faster-whisper
+            pip install -q chatterbox-tts faster-whisper edge-tts
           fi
       - name: Model önbelleği
         if: env.MOD != 'onizlemeyi_yayinla'
@@ -129,3 +147,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add kuyruk kissa
           git diff --cached --quiet || (git commit -m "Yayın kuyruğu: Drama Bite Kıssadan Hisse" && (git push || (git pull --rebase origin main && git push)))
+
+      - name: Yeni kıssayı kasaya kaydet (önizleme modunda da)
+        if: github.event.inputs.ekle != '' && env.MOD == 'onizleme'
+        run: |
+          git config user.name "dukkan-tv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kissa
+          git diff --cached --quiet || (git commit -m "Kıssa stoğu: yeni kıssa eklendi" && (git push || (git pull --rebase origin main && git push)))

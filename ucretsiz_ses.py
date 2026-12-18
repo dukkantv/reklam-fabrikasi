@@ -24,7 +24,8 @@ TARZLAR = {
     "gizemli":  ("gizemli", 0.45, 0.50, 0.7),    # gizem, gerilim, "Ne Olur?" karanlık senaryolar
     "spiker":   ("spiker", 0.80, 0.30, 0.8),     # 81 İl Turnuvası: coşkulu maç spikeri
     "hikaye":   ("belgesel", 0.55, 0.45, 0.75),  # Drama Bite: sıcak, duygulu (belgesel kaydından)
-    "dedektif": ("gizemli", 0.50, 0.45, 0.7),    # Kasa Kurgu: gergin, merak uyandıran
+    "dedektif": ("gizemli", 0.50, 0.45, 0.7),
+    "drama":    ("gizemli", 0.65, 0.40, 0.8),    # Drama Bite kıssa/aile dramı: daha dramatik, duygulu anlatıcı (18 Ara 2026)    # Kasa Kurgu: gergin, merak uyandıran
     "samimi":   ("neseli", 0.50, 0.40, 0.75),    # Kasa Kurgu günlük seri: arkadaşla konuşur gibi
     # 26 Kas 2026 (Levent: "bazı yerlerde yavaş, bazı yerlerde hızlı, bazı yerlerde heyecanlı, sohbet eder gibi"):
     # uzun eğitim videolarında her cümlenin tonu ayrı seçilir (yeni_format/uzun.py → ton_sec).

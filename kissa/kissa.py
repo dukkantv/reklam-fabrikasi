@@ -37,18 +37,103 @@ def cumleler(metin):
     return [c.strip() for c in re.split(r"(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ\"“'])", metin.strip()) if c.strip()]
 
 
-def seslendir(parcalar):
-    """parcalar: [metin,...] -> [(np.float32 dalga, süre)]"""
+# 18 Ara 2026 (Levent: "kadının sesi ayrı, yaşlı kadının sesi ayrı, çocuğun sesi ayrı olmalı; daha dramatik, daha akıcı"):
+# Anlatıcı = Levent'in klonu, "drama" tarzı. Tırnak içi konuşmalar = karakterin kendi sesi.
+# Kadın/erkek temel ses: edge-tts (Emel/Ahmet, ücretsiz) ile 12 sn'lik örnek üretilir, chatterbox o örneği klonlar
+# (duygu/abartı ayarı chatterbox'ta), sonra yaş/ton ffmpeg ile verilir (yaşlı: kalın+titrek+yavaş, çocuk: ince+hızlı).
+SES_TIPI = {   # ses -> (temel, perde çarpanı, hız, titreme)
+    "kadin_genc":  ("kadin", 1.00, 1.03, 0.0),
+    "kadin_yasli": ("kadin", 0.90, 0.88, 0.10),
+    "cocuk":       ("kadin", 1.30, 1.06, 0.0),
+    "erkek":       ("erkek", 1.00, 1.02, 0.0),
+    "erkek_yasli": ("erkek", 0.92, 0.88, 0.08),
+}
+TEMEL_ORNEK = {
+    "kadin": ("tr-TR-EmelNeural", "Bu evde kimse benim emeğimi görmüyor. Sabahtan akşama kadar çalışıyorum, "
+              "yine de bir teşekkür bile duymuyorum. Artık yoruldum, gerçekten çok yoruldum."),
+    "erkek": ("tr-TR-AhmetNeural", "Bak oğlum, hayat sandığın kadar kolay değil. İnsan bazen kaybederek öğrenir. "
+              "Ama düştüğün yerden kalkmasını bilirsen, kimse seni yenemez."),
+}
+
+
+def karakter_sesi(k, kid):
+    """Karakterin ses tipi: kıssada 'ses' yazılıysa o, yoksa karakter tipinden tahmin."""
+    if not kid or kid not in k.get("karakterler", {}):
+        return None
+    kar = k["karakterler"][kid]
+    if kar.get("ses") in SES_TIPI:
+        return kar["ses"]
+    tip = kar.get("tip", kid)
+    if tip in ("cocuk", "kiz"):
+        return "cocuk"
+    if tip == "kadin":
+        return "kadin_yasli" if kar.get("kambur") else "kadin_genc"
+    if tip == "yasli" or kar.get("kambur"):
+        return "erkek_yasli"
+    return "erkek"
+
+
+def _temel_ref(temel):
+    hedef = f"/tmp/kissa_ref_{temel}.wav"
+    if not os.path.exists(hedef):
+        ses, yazi = TEMEL_ORNEK[temel]
+        subprocess.run(["edge-tts", "--voice", ses, "--rate=-6%", "--text", yazi, "--write-media", hedef + ".mp3"],
+                       check=True, timeout=90)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", hedef + ".mp3", "-ac", "1", "-ar", "24000",
+                        "-af", "loudnorm=I=-18:TP=-2", hedef], check=True)
+    return hedef
+
+
+def _ton_ver(yol, ses):
+    _, perde, hiz, titreme = SES_TIPI[ses]
+    if perde == 1.0 and hiz == 1.0 and not titreme:
+        return
+    f = [f"asetrate={int(24000 * perde)}", "aresample=24000", f"atempo={hiz / perde:.4f}"]
+    if titreme:
+        f.append(f"vibrato=f=5.5:d={titreme}")
+    if perde < 1:
+        f.append("lowpass=f=7000")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol, "-af", ",".join(f), yol + ".t.wav"], check=True)
+    os.replace(yol + ".t.wav", yol)
+
+
+def _karakter_oku(metin, ses, yol):
+    import torch
+    import torchaudio as ta
+    import ucretsiz_ses
+    from turkce_sayi import duzelt
+    temel = SES_TIPI[ses][0]
+    bagir = metin.rstrip().endswith("!")
+    try:
+        ref = _temel_ref(temel)
+        m = ucretsiz_ses.model()
+        w = m.generate(duzelt(metin), language_id="tr", audio_prompt_path=ref,
+                       exaggeration=0.85 if bagir else 0.6, cfg_weight=0.35 if bagir else 0.45, temperature=0.8)
+        ta.save(yol, w, m.sr)
+    except Exception as e:   # edge-tts'e ulaşılamazsa: Levent'in klonu, perdesi değiştirilerek
+        print("karakter sesi yedeğe düştü:", e, flush=True)
+        ucretsiz_ses.oku("drama", metin, yol)
+        yedek = {"kadin_genc": 1.28, "kadin_yasli": 1.15, "cocuk": 1.5, "erkek": 1.0, "erkek_yasli": 0.92}[ses]
+        SES_TIPI["_yedek"] = ("erkek", yedek, SES_TIPI[ses][2], SES_TIPI[ses][3])
+        ses = "_yedek"
+    _ton_ver(yol, ses)
+
+
+def seslendir(parcalar, kimler=None):
+    """parcalar: [metin,...], kimler: [ses tipi ya da None(anlatıcı),...] -> [(np.float32 dalga, süre)]"""
     mod = os.environ.get("SES", "klon")
+    kimler = kimler or [None] * len(parcalar)
     os.makedirs(os.path.join(CIKTI, "ses"), exist_ok=True)
     sonuc = []
     if mod == "klon":
         import ucretsiz_ses
-        import torchaudio as ta
         for i, m in enumerate(parcalar):
             yol = os.path.join(CIKTI, "ses", f"c{i:02d}.wav")
             okunacak = m.replace("“", "").replace("”", "").replace('"', "")
-            ucretsiz_ses.oku(os.environ.get("KISSA_TARZ", "hikaye"), okunacak, yol)
+            if kimler[i]:
+                _karakter_oku(okunacak, kimler[i], yol)
+            else:
+                ucretsiz_ses.oku(os.environ.get("KISSA_TARZ", "drama"), okunacak, yol)
             # sessizlik kırp + 24 kHz mono
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol, "-af",
                             "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
@@ -57,10 +142,10 @@ def seslendir(parcalar):
             with wave.open(yol + ".k.wav") as w:
                 d = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
             sonuc.append((d, len(d) / SR))
-            print(f"ses {i + 1}/{len(parcalar)}: {len(d) / SR:.1f} sn · {m[:50]}", flush=True)
-    else:  # tahmin: ~13 harf/sn
+            print(f"ses {i + 1}/{len(parcalar)} [{kimler[i] or 'anlatıcı'}]: {len(d) / SR:.1f} sn · {m[:50]}", flush=True)
+    else:  # tahmin: ~14 harf/sn
         for m in parcalar:
-            sure = max(1.2, len(m) / 13.0)
+            sure = max(1.0, len(m) / 14.0)
             sonuc.append((np.zeros(int(sure * SR), np.float32), sure))
     return sonuc
 
@@ -87,18 +172,25 @@ def plan_kur(k):
     sahneler.append({"tur": "hisse", "metin": "Kıssadan hisse: " + k["hisse"], "zemin": sahneler[-1].get("zemin", "bahce"),
                      "isik": sahneler[-1].get("isik", "gunduz")})
     sahneler.append({"tur": "cta", "metin": k["cta"], "zemin": sahneler[-1]["zemin"], "isik": sahneler[-1]["isik"]})
-    parcalar, sahip = [], []
+    parcalar, sahip, kimler = [], [], []
     for si, s in enumerate(sahneler):
+        tirnak_acik = False   # çok cümleli konuşma: “Yeter artık! Bundan sonra ... yiyeceksin!” -> ikisi de karakterin
         for c in cumleler(s["metin"]):
             parcalar.append(c)
             sahip.append(si)
-    sesler = seslendir(parcalar)
+            konusuyor = (tirnak_acik or "“" in c or c.startswith('"')) and s.get("konusan")
+            kimler.append(karakter_sesi(k, s["konusan"]) if konusuyor and s.get("tur") not in ("hisse", "cta") else None)
+            if "“" in c or "”" in c:
+                tirnak_acik = c.rfind("“") > c.rfind("”")
+    sesler = seslendir(parcalar, kimler)
     t = 0.25
     cumle_zaman = []
     for i, (d, sure) in enumerate(sesler):
         son_cumle = i + 1 == len(sesler) or sahip[i + 1] != sahip[i]
         cumle_zaman.append((t, t + sure, parcalar[i], sahip[i]))
-        t += sure + (0.55 if son_cumle else 0.22)
+        # akıcılık: cümle arası kısa; anlatıcıdan karaktere geçişte kısa bir nefes
+        degisim = i + 1 < len(sesler) and kimler[i + 1] != kimler[i]
+        t += sure + (0.38 if son_cumle else (0.2 if degisim else 0.1))
     toplam = t + 1.2
     for si, s in enumerate(sahneler):
         s["bas"] = 0.0 if si == 0 else next(c[0] for c in cumle_zaman if c[3] == si) - 0.3
@@ -277,6 +369,10 @@ def sahne_ciz(c, s, t, yerel, p, konusan, onceki):
                 ciz.sofra(c, x, yer, o.get("boy", 1.0), t)
             elif o["tip"] == "kese":
                 ciz.kese(c, x, yer, o.get("boy", 0.8), t)
+            elif o["tip"] == "kirik":
+                ciz.kirik_tabak(c, x, yer, o.get("boy", 1.0), t)
+            elif o["tip"] == "tahta_tabak":
+                ciz.tahta_tabak(c, x, yer, o.get("boy", 1.0), t)
     for _, tur, o in sorted(sirali, key=lambda a: a[0]):
         if tur != "k":
             continue
@@ -343,7 +439,7 @@ def kare_ciz(sahneler, k, t, cumle):
 
 def cumle_konusan(metin, s):
     """Tırnak içindeki konuşmalarda konuşan karakterin ağzı oynar (sahnede 'konusan' belirtilir)."""
-    if ("“" in metin or '"' in metin) and s.get("konusan"):
+    if ("“" in metin or "”" in metin or '"' in metin) and s.get("konusan"):
         return s["konusan"]
     return "*"   # tırnaksız cümle: yalnız "konus": true olan karakterin ağzı oynar
 
