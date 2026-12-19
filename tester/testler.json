@@ -1,6 +1,6 @@
 {
- "grup_hazir": false,
- "_not": "Kapalı test tester sistemi (19 Ara 2026, Levent: 'yeni yapacağımız uygulamalara da sistem uysun'). Her yeni uygulama kapalı teste girince 'uygulamalar' listesine durum 'kapali_test' ile eklenir ve Play Console'da o uygulamanın kapalı test kanalına 'Test kullanıcıları > Google Gruplar' alanına grup adresi eklenir (ülkeler: tüm ülkeler). Üretime geçince durum 'uretim' yapılır; artık linki gönderilmez. Mail cevaplarını günlük 'Yorum + mail cevapları' görevi yapar (adım 4T). Tester adres havuzu şifreli: rapor/tester_havuz.json. grup_hazir false iken tester maillerine cevap yazılmaz, 'Claude-tester-bekliyor' etiketiyle bekletilir.",
+ "grup_hazir": true,
+ "_not": "Kapalı test tester sistemi (19 Ara 2026, Levent: 'yeni yapacağımız uygulamalara da sistem uysun'). Her yeni uygulama kapalı teste girince 'uygulamalar' listesine durum 'kapali_test' ile eklenir ve Play Console'da o uygulamanın kapalı test kanalına 'Test kullanıcıları > Google Gruplar' alanına grup adresi eklenir (ülkeler: tüm ülkeler). Üretime geçince durum 'uretim' yapılır; artık linki gönderilmez. Mail cevaplarını günlük 'Yorum + mail cevapları' görevi yapar (adım 4T). Tester adres havuzu şifreli: rapor/tester_havuz.json. grup_hazir false iken tester maillerine cevap yazılmaz, 'Claude-tester-bekliyor' etiketiyle bekletilir. 19 Ara 2026: Koi Escape, Spice Bazaar, Word Mosaic'te ikinci kapalı kanal 'Dukkan TV Testerlar' (grup bağlı) açıldı ve incelemeye gönderildi; eski 'Alpha' kanalı 28 kişilik 'Test Ekibi' listesiyle aynen duruyor. Yeni oyunlarda tek kanal + grup kullanılabilir.",
  "grup": {
   "ad": "Dükkan TV Testerlar",
   "eposta": "dkkan-tv-testerlar@googlegroups.com",
