@@ -113,6 +113,11 @@ KONULAR = [
     "yanlış numaraya bir yıl boyunca her sabah “günaydın” yazan kadın, sonunda karşıdakinin kim olduğunu öğreniyor",
     "apartmanda “cimri” diye bilinen adamın her kış kapıcıya gizlice yaptığı iyilik ortaya çıkıyor",
     "markette eksik parasını tamamladığı genci, kasiyer yıllar sonra iş görüşmesinde karşısında buluyor",
+    # 19 Ara 2026: en çok izlenen 5 mesaj hikâyesinin ortak teması: yanlış/gecikmiş mesaj, yıllar sonra gelen cevap, aile içinde söylenmemiş söz.
+    "babasının telefonu tamire verilince, ustanın fark ettiği ve hiç gönderilmemiş yüzlerce taslak mesaj",
+    "ilkokul öğretmenine 20 yıl sonra yazan adam, öğretmenin onun için sakladığı eski bir karne notunu öğreniyor",
+    "dedesinin eski cep telefonunda yalnızca “Sakın silme” diye kayıtlı bir ses kaydı bulunuyor",
+    "yanlışlıkla aile grubuna gönderilen bir mesaj, yıllardır küs iki kardeşi aynı gece aynı kapıda buluşturuyor",
 ]
 
 BICIMLER = {
