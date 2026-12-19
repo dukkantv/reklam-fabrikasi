@@ -3,8 +3,8 @@
  "_not": "Kapalı test tester sistemi (19 Ara 2026, Levent: 'yeni yapacağımız uygulamalara da sistem uysun'). Her yeni uygulama kapalı teste girince 'uygulamalar' listesine durum 'kapali_test' ile eklenir ve Play Console'da o uygulamanın kapalı test kanalına 'Test kullanıcıları > Google Gruplar' alanına grup adresi eklenir (ülkeler: tüm ülkeler). Üretime geçince durum 'uretim' yapılır; artık linki gönderilmez. Mail cevaplarını günlük 'Yorum + mail cevapları' görevi yapar (adım 4T). Tester adres havuzu şifreli: rapor/tester_havuz.json. grup_hazir false iken tester maillerine cevap yazılmaz, 'Claude-tester-bekliyor' etiketiyle bekletilir.",
  "grup": {
   "ad": "Dükkan TV Testerlar",
-  "eposta": "dukkantv-testerlar@googlegroups.com",
-  "katil": "https://groups.google.com/g/dukkantv-testerlar"
+  "eposta": "dkkan-tv-testerlar@googlegroups.com",
+  "katil": "https://groups.google.com/g/dkkan-tv-testerlar"
  },
  "uygulamalar": [
   {
@@ -38,10 +38,11 @@
    "ad": "Akıl Var Mı?: Bulmaca Oyunu",
    "paket": "tv.dukkan.akilvarmi",
    "dil": "tr",
-   "durum": "kapali_test",
+   "durum": "uretim",
    "test_baslangic": "2026-11-16",
    "katil": "https://play.google.com/apps/testing/tv.dukkan.akilvarmi",
-   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.akilvarmi"
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.akilvarmi",
+   "not": "19 Ara 2026: üretim erişimi onaylı, üretime sürüm gönderilmesi bekliyor"
   },
   {
    "ad": "Dolmuş Durağı: Bulmaca Oyunu",
@@ -58,7 +59,6 @@
  "gorevler": [
   "Koi Escape'te ilk 5 bölümü geç; hangisi zor geldi?",
   "Spice Bazaar'da bir sipariş turunu bitir; kafa karıştıran bir yer var mı?",
-  "Word Mosaic'te 3 bulmaca çöz; kelimeler çok mu kolay, çok mu zor?",
-  "Akıl Var Mı?'da 26. bölümden sonrasını dene; can sistemi adil mi?"
+  "Word Mosaic'te 3 bulmaca çöz; kelimeler çok mu kolay, çok mu zor?"
  ]
 }
