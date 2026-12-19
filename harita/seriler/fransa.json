@@ -1,0 +1,79 @@
+{
+ "baslik_tr": "Fransız Sömürge İmparatorluğu",
+ "baslik_en": "French Colonial Empire · Every Year",
+ "kisa_en": "Rise and Fall of the French Colonial Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "France"
+ ],
+ "vasallar": true,
+ "renk": [
+  40,
+  85,
+  190
+ ],
+ "vasal_renk": [
+  80,
+  125,
+  220
+ ],
+ "bolge": [
+  -110,
+  125,
+  -30,
+  62
+ ],
+ "yil_bas": 1600,
+ "yil_son": 1962,
+ "sure_sn": 28,
+ "yillar": [
+  1600,
+  1650,
+  1700,
+  1783,
+  1815,
+  1880,
+  1914,
+  1938,
+  1960
+ ],
+ "olaylar": [
+  {
+   "yil": 1608,
+   "tr": "Quebec kuruldu",
+   "en": "Quebec founded",
+   "lon": -71.2,
+   "lat": 46.8
+  },
+  {
+   "yil": 1763,
+   "tr": "Paris Antlaşması",
+   "en": "Treaty of Paris: New France lost",
+   "lon": 2.35,
+   "lat": 48.86
+  },
+  {
+   "yil": 1830,
+   "tr": "Cezayir'e çıkarma",
+   "en": "French rule in Algeria begins",
+   "lon": 3.06,
+   "lat": 36.75
+  },
+  {
+   "yil": 1887,
+   "tr": "Fransız Çinhindi",
+   "en": "French Indochina formed",
+   "lon": 105.85,
+   "lat": 21.03
+  },
+  {
+   "yil": 1962,
+   "tr": "Cezayir bağımsız",
+   "en": "Algeria becomes independent",
+   "lon": 3.06,
+   "lat": 36.75
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "19 Ara 2026 haftalık görev: veri setinde 1900 haritasında sömürgeler eksik, 1945'te işgal bölgesi (Germany (France)) Fransız görünüyor; bu iki yıl kullanılmadı. Sömürgeler SUBJECTO=France ile vasal rengiyle çizilir."
+}

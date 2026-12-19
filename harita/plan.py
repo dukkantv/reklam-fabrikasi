@@ -47,9 +47,10 @@ BOLGE = {
 # 11 Ara 2026 (Levent onayı): History Maps yalnız Shorts; 25–30 sn, tek imparatorluğun yükselişi/çöküşü öne.
 # (Rakip veri: 20–27 sn tek imparatorluk videoları kendi ortalamasının 17–31 katı; bizim 58 sn'lik videolarda
 #  izleyici ortalama 24–30 sn kalıyordu.) Uzun ve orta videolar şimdilik üretilmez.
+# 19 Ara 2026 haftalık görev: bekleyen imparatorluk kalmadı → fransa + pers, durum'daki sıranın hemen ilerisine (8, 9) eklendi.
 SIRA = {
     "kisa": ["imp:mogol", "imp:bizans", "imp:rusya", "imp:ispanya", "imp:ingiliz", "imp:osmanli", "imp:roma",
-             "bolge:balkanlar", "bolge:anadolu", "bolge:kafkasya", "bolge:ortaasya", "bolge:iber", "bolge:italya",
+             "bolge:balkanlar", "imp:fransa", "imp:pers", "bolge:anadolu", "bolge:kafkasya", "bolge:ortaasya", "bolge:iber", "bolge:italya",
              "bolge:kuzeyafrika", "bolge:cin", "bolge:hindistan", "bolge:ortadogu"],
     "orta": ["imp:osmanli_uzun", "bolge:avrupa", "bolge:ortadogu", "imp:roma_uzun", "bolge:asya",
              "bolge:akdeniz", "bolge:afrika", "bolge:amerika"],

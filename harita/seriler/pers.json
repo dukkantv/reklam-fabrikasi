@@ -1,0 +1,83 @@
+{
+ "baslik_tr": "Pers (Ahameniş) İmparatorluğu",
+ "baslik_en": "Persian Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Persian Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Achaemenid Empire"
+ ],
+ "vasallar": true,
+ "renk": [
+  150,
+  60,
+  140
+ ],
+ "vasal_renk": [
+  185,
+  100,
+  175
+ ],
+ "bolge": [
+  10,
+  80,
+  15,
+  50
+ ],
+ "yil_bas": -550,
+ "yil_son": -323,
+ "sure_sn": 28,
+ "yillar": [
+  -500,
+  -400,
+  -323
+ ],
+ "baslangic": [
+  {
+   "yil_bas": -550,
+   "yil_son": -501,
+   "lon": 53.2,
+   "lat": 30.2,
+   "yaricap": 2.5,
+   "yaricap_son": 15.0
+  }
+ ],
+ "olaylar": [
+  {
+   "yil": -550,
+   "tr": "Kiros imparatorluğu kurdu",
+   "en": "Cyrus the Great founds the empire",
+   "lon": 53.2,
+   "lat": 30.2
+  },
+  {
+   "yil": -539,
+   "tr": "Babil'in düşüşü",
+   "en": "Fall of Babylon",
+   "lon": 44.42,
+   "lat": 32.54
+  },
+  {
+   "yil": -525,
+   "tr": "Mısır'ın fethi",
+   "en": "Egypt conquered",
+   "lon": 32.55,
+   "lat": 31.03
+  },
+  {
+   "yil": -518,
+   "tr": "Persepolis yapılıyor",
+   "en": "Persepolis construction begins",
+   "lon": 52.89,
+   "lat": 29.93
+  },
+  {
+   "yil": -330,
+   "tr": "Persepolis yandı",
+   "en": "Persepolis burned by Alexander",
+   "lon": 52.89,
+   "lat": 29.93
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "19 Ara 2026 haftalık görev: veri setinde Ahameniş yalnız MÖ 500 ve MÖ 400 haritalarında var (MÖ 323'te yok → çöküş). MÖ 550-501 arası Pasargad çevresinde büyüyen başlangıç çemberi."
+}

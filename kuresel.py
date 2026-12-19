@@ -165,7 +165,8 @@ def ring_out(tur, deneme):
         n = len(sonuc["ulkeler"])
         dk = round(sonuc["sure"] / 60)
         baslik = (f"{n} Countries Marble Tournament – Only 1 Champion 🏆 ({dk} min)" if tur == "orta" else
-                  f"{n} Countries Marble Race – Only 1 Champion 🏆 | {dk} Min Tournament")
+                  # 19 Ara 2026 haftalık görev: Pazar turnuvasında da başlıkta kural (13 Ara "Only 1 Champion" başlığı analitiğe bile girmedi)
+                  f"{n} Countries Tournament – Fall Out of the Ring and You're Eliminated 🏆 ({dk} min)")
         turlar = "\n".join(f"{t['ad'].title()}: {len(t['gecenler'])} advance" for t in sonuc["turlar"])
         adlar = ", ".join(yaris.ADLAR[k].title() for k in sorted(sonuc["ulkeler"], key=lambda k: yaris.ADLAR[k]))
         aciklama = (f"{n} countries, one ring, one champion. Group races with three game modes "
