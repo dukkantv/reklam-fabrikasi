@@ -1,0 +1,64 @@
+{
+ "grup_hazir": false,
+ "_not": "Kapalı test tester sistemi (19 Ara 2026, Levent: 'yeni yapacağımız uygulamalara da sistem uysun'). Her yeni uygulama kapalı teste girince 'uygulamalar' listesine durum 'kapali_test' ile eklenir ve Play Console'da o uygulamanın kapalı test kanalına 'Test kullanıcıları > Google Gruplar' alanına grup adresi eklenir (ülkeler: tüm ülkeler). Üretime geçince durum 'uretim' yapılır; artık linki gönderilmez. Mail cevaplarını günlük 'Yorum + mail cevapları' görevi yapar (adım 4T). Tester adres havuzu şifreli: rapor/tester_havuz.json. grup_hazir false iken tester maillerine cevap yazılmaz, 'Claude-tester-bekliyor' etiketiyle bekletilir.",
+ "grup": {
+  "ad": "Dükkan TV Testerlar",
+  "eposta": "dukkantv-testerlar@googlegroups.com",
+  "katil": "https://groups.google.com/g/dukkantv-testerlar"
+ },
+ "uygulamalar": [
+  {
+   "ad": "Koi Escape",
+   "paket": "tv.dukkan.koiescape",
+   "dil": "en",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-12",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.koiescape",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.koiescape"
+  },
+  {
+   "ad": "Spice Bazaar",
+   "paket": "tv.dukkan.spicebazaar",
+   "dil": "en",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-12",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.spicebazaar",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.spicebazaar"
+  },
+  {
+   "ad": "Word Mosaic",
+   "paket": "tv.dukkan.wordmosaic",
+   "dil": "en",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-12",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.wordmosaic",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.wordmosaic"
+  },
+  {
+   "ad": "Akıl Var Mı?: Bulmaca Oyunu",
+   "paket": "tv.dukkan.akilvarmi",
+   "dil": "tr",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-11-16",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.akilvarmi",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.akilvarmi"
+  },
+  {
+   "ad": "Dolmuş Durağı: Bulmaca Oyunu",
+   "paket": "tv.dukkan.dolmusduragi",
+   "durum": "uretim"
+  },
+  {
+   "ad": "Ezan Vakti, Kaza, Borç Defteri",
+   "paket": "tv.dukkan.borckaza",
+   "durum": "uretim"
+  }
+ ],
+ "cevap_sablonu": "Merhaba!\n\nTester olmak istediğin için çok teşekkür ederiz 🎮 Şu adımları SIRAYLA, telefonundaki Play Store'da açık olan Google hesabıyla yap:\n\n1) Test grubumuza katıl (\"Gruba katıl\" düğmesine bas):\n{grup}\n\n2) Denemek istediğin oyunun test linkine dokun ve \"Test kullanıcısı olun\" düğmesine bas:\n{liste}\n\n3) Sayfadaki \"Google Play'den indir\" linkiyle oyunu yükle.\n\nTek ricamız: oyunu 14 gün silme, ara sıra açıp birkaç dakika oyna. Bir hata görürsen ya da bir fikrin olursa bu maile cevap yazman yeter.\n\nNot: Linkler \"uygulama bulunamadı\" derse birkaç saat sonra tekrar dene ve aynı Google hesabını kullandığından emin ol. Mail adresin sadece test için kullanılır, kimseyle paylaşılmaz.\n\nSevgiler,\nDükkan TV ekibi",
+ "gorevler": [
+  "Koi Escape'te ilk 5 bölümü geç; hangisi zor geldi?",
+  "Spice Bazaar'da bir sipariş turunu bitir; kafa karıştıran bir yer var mı?",
+  "Word Mosaic'te 3 bulmaca çöz; kelimeler çok mu kolay, çok mu zor?",
+  "Akıl Var Mı?'da 26. bölümden sonrasını dene; can sistemi adil mi?"
+ ]
+}
