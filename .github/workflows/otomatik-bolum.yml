@@ -107,7 +107,7 @@ jobs:
           git config user.name "dukkan-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add karakterler reklamlar harcama
-          git diff --cached --quiet || (git commit -m "Otomatik bölüm: ${{ github.event.inputs.asama }} / ${{ github.event.inputs.klasor }}" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -m "Otomatik bölüm: ${{ github.event.inputs.asama }} / ${{ github.event.inputs.klasor }}" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
 
       - name: Sadece seçili planların klipleri (montajsız, düzeltme için)
         if: github.event.inputs.asama == 'klip'
@@ -125,7 +125,7 @@ jobs:
           git config user.name "dukkan-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add reklamlar harcama
-          git diff --cached --quiet || (git commit -m "Otomatik bölüm klipleri: ${{ github.event.inputs.klasor }}" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -m "Otomatik bölüm klipleri: ${{ github.event.inputs.klasor }}" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
 
       - name: Videoyu indirilebilir olarak sakla
         if: github.event.inputs.asama == 'video' || github.event.inputs.asama == 'hepsi'
@@ -153,5 +153,5 @@ jobs:
           git config user.name "dukkan-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add kuyruk
-          git diff --cached --quiet || (git commit -m "Yayın kuyruğu: yeni bölüm" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -m "Yayın kuyruğu: yeni bölüm" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
 

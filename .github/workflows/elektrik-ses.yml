@@ -39,4 +39,4 @@ jobs:
       - name: Sesleri kaydet
         run: |
           git config user.name "Dükkan TV Bot"; git config user.email "dukkan.tvstudio@gmail.com"
-          python3 kasa.py kapat && git add elektrik/ses; git diff --cached --quiet || (git commit -qm "Elektriksiz Dünya seslendirme" && (git push || (git pull --rebase -X theirs origin main && git push)))
+          python3 kasa.py kapat && git add elektrik/ses; git diff --cached --quiet || (git commit -qm "Elektriksiz Dünya seslendirme" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -X theirs -q origin main; sleep $((i * 5)); done; exit 1))

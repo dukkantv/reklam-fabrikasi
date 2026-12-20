@@ -54,7 +54,7 @@ jobs:
           git config user.email "dukkan.tvstudio@gmail.com"
           python3 kasa.py kapat && git add gta6/cikti.mp4
           git commit -m "GTA 6 özel bölüm: önizleme videosu"
-          git pull --rebase -q && git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; [ $i = 5 ] && exit 1; sleep $((i * 5)); done
       - name: ElevenLabs sesli sürüm
         if: inputs.asama == 'eleven'
         env:
@@ -66,7 +66,7 @@ jobs:
           git config user.email "dukkan.tvstudio@gmail.com"
           python3 kasa.py kapat && git add gta6/cikti_eleven.mp4
           git commit -m "GTA 6 özel bölüm: ElevenLabs sesli sürüm"
-          git pull --rebase -q && git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; [ $i = 5 ] && exit 1; sleep $((i * 5)); done
       - name: Planlı videoları ElevenLabs sürümüyle değiştir
         if: inputs.asama == 'degistir'
         run: |
@@ -75,7 +75,7 @@ jobs:
           git config user.email "dukkan.tvstudio@gmail.com"
           python3 kasa.py kapat && git add -A kuyruk
           git commit -m "GTA 6 özel bölüm: ElevenLabs sürümüyle yeniden planlandı"
-          git pull --rebase -q && git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; [ $i = 5 ] && exit 1; sleep $((i * 5)); done
           gh workflow run youtube-yayin.yml --ref main -R "$GITHUB_REPOSITORY" || true
       - name: 5 kanala 11:00 için kuyruğa ekle
         if: inputs.asama == 'yayinla'
@@ -113,5 +113,5 @@ jobs:
           git config user.email "dukkan.tvstudio@gmail.com"
           python3 kasa.py kapat && git add -A kuyruk
           git commit -m "GTA 6 özel bölüm: 5 kanal, 19.11 11:00"
-          git pull --rebase -q && git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; [ $i = 5 ] && exit 1; sleep $((i * 5)); done
           gh workflow run youtube-yayin.yml --ref main -R "$GITHUB_REPOSITORY" || true

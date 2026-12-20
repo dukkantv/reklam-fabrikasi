@@ -112,7 +112,7 @@ jobs:
                           ",".join(y.get("etiketler", [])), "", y["kapak"], kat], check=True)
           PY
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 kasa.py kapat && git add kuyruk; git commit -qm "Uzun video kuyruğa: $KANAL" && (git push || (git pull --rebase origin main && git push))
+          python3 kasa.py kapat && git add kuyruk; git commit -qm "Uzun video kuyruğa: $KANAL" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
       - name: Sakla
         if: always()
         uses: actions/upload-artifact@v4
@@ -130,4 +130,4 @@ jobs:
           cp cikti/belgesel/senaryo.json cikti/belgesel/yayin.json cikti/belgesel/kapak.jpg $D/ 2>/dev/null || true
           for f in cikti/belgesel/k_*.jpg; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -vf scale=480:-2 -q:v 6 "$D/$(basename $f)"; done
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 kasa.py kapat && git add belgesel_deneme; git diff --cached --quiet || (git commit -qm "Belgesel deneme: resimler" && (git push || (git pull --rebase origin main && git push)))
+          python3 kasa.py kapat && git add belgesel_deneme; git diff --cached --quiet || (git commit -qm "Belgesel deneme: resimler" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))

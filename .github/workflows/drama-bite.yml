@@ -93,4 +93,4 @@ jobs:
           git config user.name "dukkan-tv-bot"
           git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add kuyruk yeni_format/durum.json.enc
-          git diff --cached --quiet || (git commit -m "Yayın kuyruğu: Drama Bite hikâyesi" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -m "Yayın kuyruğu: Drama Bite hikâyesi" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))

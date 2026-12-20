@@ -66,4 +66,4 @@ jobs:
       - name: Sezon tablosunu kaydet
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 kasa.py kapat && git add arena/sezon.json.enc arena/fikstur.jpg kuyruk; git diff --cached --quiet || (git commit -qm "81 İl Turnuvası: maç oynandı" && (git push || (git pull --rebase origin main && git push)))
+          python3 kasa.py kapat && git add arena/sezon.json.enc arena/fikstur.jpg kuyruk; git diff --cached --quiet || (git commit -qm "81 İl Turnuvası: maç oynandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))

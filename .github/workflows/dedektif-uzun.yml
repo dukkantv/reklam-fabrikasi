@@ -99,7 +99,7 @@ jobs:
           json.dump(d, open("dedektif/state.json", "w", encoding="utf-8"), ensure_ascii=False, indent=4)
           PY
           python3 kasa.py kapat && git add -A kuyruk dedektif
-          git diff --cached --quiet || (git commit -qm "Dedektif Dosyası kuyruğa" && (git push || (git pull --rebase -X theirs -q origin main && git push)))
+          git diff --cached --quiet || (git commit -qm "Dedektif Dosyası kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -X theirs -q origin main; sleep $((i * 5)); done; exit 1))
       - name: Hata bildirimi
         if: failure()
         run: |

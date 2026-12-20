@@ -70,4 +70,4 @@ jobs:
               "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" > /dev/null || true
           fi
           python3 kasa.py kapat && git add kasa/bolumler kuyruk
-          git diff --cached --quiet || (git commit -m "Kasa Kurgu: yeni gün" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -m "Kasa Kurgu: yeni gün" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))

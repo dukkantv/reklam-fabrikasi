@@ -152,7 +152,7 @@ jobs:
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add yeni_format/durum.json.enc kuyruk
-          git diff --cached --quiet || (git commit -qm "Dükkan TV uzun video: sıra / kuyruk" && (git push || (git pull --rebase origin main && git push)))
+          git diff --cached --quiet || (git commit -qm "Dükkan TV uzun video: sıra / kuyruk" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
       - name: Hata bildirimi
         if: failure()
         run: |

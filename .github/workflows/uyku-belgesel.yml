@@ -179,7 +179,7 @@ jobs:
             --data-urlencode text="🌙 Uyku modu belgeseli hazır: $(python3 -c 'import json;y=json.load(open("cikti/uyku/yayin.json"));print(y["baslik"], "·", y["sure_dk"], "dk")') — Gizli Tarih Dosyası, $SABIT_YAYIN" >/dev/null
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add -A kuyruk senaryolar
-          git diff --cached --quiet || (git commit -qm "Uyku belgeseli kuyruğa" && (git push || (git pull --rebase -X theirs -q origin main && git push)))
+          git diff --cached --quiet || (git commit -qm "Uyku belgeseli kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -X theirs -q origin main; sleep $((i * 5)); done; exit 1))
       - name: Hata bildirimi
         if: failure()
         run: |
