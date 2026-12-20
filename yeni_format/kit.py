@@ -398,10 +398,16 @@ def tg_video(yol, yazi):
     if not t:
         print("Telegram yok, gönderilmedi")
         return
-    with open(yol, "rb") as f:
-        r = requests.post(f"https://api.telegram.org/bot{t}/sendVideo", timeout=300, files={"video": f},
-                          data={"chat_id": c, "caption": yazi[:1000], "supports_streaming": "true"})
-    print("Telegram:", r.status_code)
+    # Telegram önizlemesi isteğe bağlı: zaman aşımı / bağlantı hatası videoyu ve yayını engellemesin.
+    for deneme in range(2):
+        try:
+            with open(yol, "rb") as f:
+                r = requests.post(f"https://api.telegram.org/bot{t}/sendVideo", timeout=300, files={"video": f},
+                                  data={"chat_id": c, "caption": yazi[:1000], "supports_streaming": "true"})
+            print("Telegram:", r.status_code)
+            return
+        except Exception as e:
+            print(f"Telegram gönderilemedi (deneme {deneme + 1}):", str(e)[:200])
 
 
 def sikistir(girdi, cikti, ses=None):
