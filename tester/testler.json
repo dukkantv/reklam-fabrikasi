@@ -35,6 +35,24 @@
    "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.wordmosaic"
   },
   {
+   "ad": "Mythbound Fighters",
+   "paket": "tv.dukkan.mythboundfighters",
+   "dil": "en+tr",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-21",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.mythboundfighters",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.mythboundfighters"
+  },
+  {
+   "ad": "Mythbound Clans",
+   "paket": "tv.dukkan.mythboundclans",
+   "dil": "en+tr",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-21",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.mythboundclans",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.mythboundclans"
+  },
+  {
    "ad": "Akıl Var Mı?: Bulmaca Oyunu",
    "paket": "tv.dukkan.akilvarmi",
    "dil": "tr",
