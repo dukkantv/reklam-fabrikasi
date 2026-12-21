@@ -112,6 +112,9 @@ def _parca(a):
 def render(ciz, SL, w, h, ses, cikti, klasor):
     from multiprocessing import get_context
     os.makedirs(klasor, exist_ok=True); isler = [(ciz, i, round(S["bas"] * 30), round((S["bas"] + S["sure"]) * 30), w, h, os.path.abspath(f"{klasor}/p{i:03d}.mp4")) for i, S in enumerate(SL)]
-    with get_context("fork").Pool(os.cpu_count() or 2) as hv: yol = hv.map(_parca, isler, chunksize=1)
+    global _w; _w = None
+    for S in SL: S.pop("x", None)
+    # "spawn" şart: ses modeli (torch) yüklüyken fork edilen süreçler kilitleniyordu (21 Ara 2026 denemesi)
+    with get_context("spawn").Pool(os.cpu_count() or 2) as hv: yol = hv.map(_parca, isler, chunksize=1)
     open(f"{klasor}/l.txt", "w").writelines(f"file '{y}'\n" for y in yol)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{klasor}/l.txt"] + (["-i", ses, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"] if os.path.exists(ses) and not SESSIZ else []) + ["-c:v", "copy", "-movflags", "+faststart", cikti], check=True)
