@@ -267,6 +267,7 @@ def s_suclu(cv, V, S, t, d):
     supheli(cv, V.k[i], x, mix(1010, 1030, e), s, t, bx=.9 * math.sin(t * 5) if t > z + .5 else 0, hal="sok" if t > z else "", kas=-.8 if t > z else 0, ter=float(t > z))
     zemin_kapat(cv, 1195); 
     if t > z: bas_(cv, V.ad[i] + "!", t - z, KIR, boy=176)
+    elif z > .8: bas_(cv, SORU.get(V.tur, "SUÇLU KİM?"), t, GRI, boy=120)
     if S.get("yazi"): S2 = [y for y in S["yazi"] if t >= an(S, y[1])]; [bas_(cv, y[0], t - an(S, y[1]), RENK[(y + [""])[2]], 420, 78) for y in S2[-1:]]
     return mekan("perde"), simsek(t, z)
 def s_masum(cv, V, S, t, d):
