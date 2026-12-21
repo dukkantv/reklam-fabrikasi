@@ -15,7 +15,9 @@ def _duy(yol):
     if _w is None:
         from faster_whisper import WhisperModel
         _w = WhisperModel("small", device="cpu", compute_type="int8")
-    g, _ = _w.transcribe(yol, language="tr", word_timestamps=True); return [(x.word.strip(), x.start, x.end) for s in g for x in s.words]
+    # dosya yolu yerine 16 kHz dizi: PyAV sürüm uyuşmazlığı (metadata_errors) işi durdurmasın
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", yol, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
+    g, _ = _w.transcribe(x, language="tr", word_timestamps=True); return [(x.word.strip(), x.start, x.end) for s in g for x in s.words]
 def _harfler(kel): return [(sade(p), i) for i, k in enumerate(kel) for p in duzelt(k).split() if sade(p)]
 def zamanla(kel, duyulan, bas, son):
     """beklenen kelimeleri duyulan kelimelerle eşler; eşleşmeyeni harf sayısına göre araya yerleştirir → ([[k,bas,son]], eşleşme oranı)"""
