@@ -26,3 +26,5 @@ jobs:
         run: |
           gh release view deneme -R ${{ github.repository }} >/dev/null 2>&1 || gh release create deneme -R ${{ github.repository }} --title "Denemeler" --notes "Claude kontrolü için geçici dosyalar"
           find a -type f -name "*.mp4" -exec gh release upload deneme {} --clobber -R ${{ github.repository }} \;
+          # şifreli denemeler (Dedektif Gölge): çalışma numarasıyla adlandırılır
+          for f in $(find a -type f -name "*.enc"); do cp "$f" "/tmp/${{ inputs.run_id }}-$(basename $f)"; gh release upload deneme "/tmp/${{ inputs.run_id }}-$(basename $f)" --clobber -R ${{ github.repository }}; done

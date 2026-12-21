@@ -14,6 +14,10 @@ on:
         description: "Sadece yeni vaka yaz (video üretme)"
         type: boolean
         default: false
+      deneme:
+        description: "Deneme: videoyu üret, yayın kuyruğuna ekleme (şifreli artifact)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,14 +43,15 @@ jobs:
       - name: Araçlar
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu
-          pip install requests pillow numpy edge-tts
+          sudo apt-get install -y ffmpeg fonts-dejavu libcairo2 fontconfig
+          pip install requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.fonts && cp ../yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
       - name: Klon ses kurulumu (Levent'in ücretsiz sesi)
         if: ${{ !inputs.sadece_stok }}
         continue-on-error: true
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
+          pip install -q chatterbox-tts faster-whisper
       - name: Model önbelleği
         if: ${{ !inputs.sadece_stok }}
         uses: actions/cache@v4
@@ -60,10 +65,20 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python vaka_uret.py ${{ inputs.sadece_stok && '--zorla' || '' }}
-      - name: "Vaka videosu - yeni dedektif dosyası şablonu (26 Kas 2026)"
-        id: yeni
+      # 21 Ara 2026 (Levent: "Kasa Kurgu için gölge dedektif sistemini kullanalım"): ana şablon Dedektif Gölge (golge/kisa.py)
+      - name: "Vaka videosu - Dedektif Gölge"
+        id: golge
         if: ${{ !inputs.sadece_stok }}
         continue-on-error: true
+        timeout-minutes: 50
+        working-directory: .
+        env:
+          PYTHONUNBUFFERED: "1"
+          VAKA_NO: ${{ inputs.vaka_no }}
+        run: python golge/kisa.py
+      - name: "Yedek: eski dedektif dosyası şablonu (Gölge hata verirse)"
+        id: yeni
+        if: ${{ !inputs.sadece_stok && !inputs.deneme && steps.golge.outcome != 'success' }}
         timeout-minutes: 45
         working-directory: .
         env:
@@ -72,15 +87,20 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VAKA_NO: ${{ inputs.vaka_no }}
         run: python yeni_format/dedektif_dosya.py
-      - name: "Vaka videosunu üret (eski şablon, yeni şablon hata verirse yedek)"
-        if: ${{ !inputs.sadece_stok && steps.yeni.outcome != 'success' }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          VAKA_NO: ${{ inputs.vaka_no }}
-        run: python generator.py
+      - name: Deneme videosunu şifreli sakla
+        if: ${{ inputs.deneme && steps.golge.outcome == 'success' }}
+        working-directory: .
+        run: python3 -c "import kasa; kasa.dosya_sifrele('dedektif/gunun_vakasi.mp4', 'deneme.enc'); kasa.dosya_sifrele('dedektif/gunun_kapagi.jpg', 'kapak.enc')"
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.deneme && steps.golge.outcome == 'success' }}
+        with:
+          name: golge-deneme
+          path: |
+            deneme.enc
+            kapak.enc
+          retention-days: 3
       - name: Yayın kuyruğuna ekle
-        if: success() && !inputs.sadece_stok && hashFiles('dedektif/yayin.json') != ''
+        if: success() && !inputs.sadece_stok && !inputs.deneme && hashFiles('dedektif/yayin.json') != ''
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,12 +111,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 - <<'PY'
-          import json, subprocess
+          import json, os, subprocess
           y = json.load(open("dedektif/yayin.json", encoding="utf-8"))
-          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "kasakurgu", y["video"], y["baslik"], y["aciklama"], y["etiketler"]], check=True)
+          env = dict(os.environ)
+          if y.get("kapak"):   # Dedektif Gölge: kapak videonun kendi sahnesinden, başlık vakaya özel
+              env.update(KISA_KAPAK=os.path.abspath(y["kapak"]), KAPAK_SEO="0")
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "kasakurgu", y["video"], y["baslik"], y["aciklama"], y["etiketler"]], check=True, env=env)
           PY
       - name: Sırayı ve kuyruğu kaydet
-        if: always()
+        if: ${{ always() && !inputs.deneme }}
         working-directory: .
         run: |
           git config user.name "dukkan-tv-bot"
