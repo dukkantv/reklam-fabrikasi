@@ -125,3 +125,8 @@ yeni_format/out/
 /kissa/**/*.wav
 kissa/out/
 golge/out/
+
+# 22 Ara 2026: Gölge uzun bölüm çıktıları depoya girmesin (310 MB push hatası)
+/dedektif/**/*.mp4
+/dedektif/uzun_kapak.jpg
+/dedektif/uzun_kare.jpg
