@@ -51,7 +51,7 @@ def seslendir(SL, klasor, hiz=1.0, en_az=0):
             iyi = None
             for dn in range(3):
                 if os.path.exists(yol): os.remove(yol)
-                x, kay = kit.seslendir(TARZ, duz, yol, hiz); d = _duy(yol); e = np.abs(x) > .02; a = np.argmax(e) / SR; b = len(x) / SR - np.argmax(e[::-1]) / SR
+                x, kay = S["oku"](duz, yol) if S.get("oku") else kit.seslendir(S.get("tarz", TARZ), duz, yol, hiz); d = _duy(yol); e = np.abs(x) > .02; a = np.argmax(e) / SR; b = len(x) / SR - np.argmax(e[::-1]) / SR
                 k, r = zamanla(kel, d, a, b); uz = (b - a) / max(1, len(duzelt(duz)))       # normal okuma ~0,06-0,09 sn/harf; çok uzunsa model takılmıştır
                 puan = r - (.4 if uz > .125 or uz < .035 else 0)
                 if iyi is None or puan > iyi[0]: iyi = (puan, x, k, r, kay)

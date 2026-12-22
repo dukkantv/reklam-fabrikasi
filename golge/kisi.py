@@ -43,7 +43,7 @@ def insan(cv, o, t, bx=0., by=0., goz=1., kas=0., hal="", ter=0.):
     """omuz + baş; (0,0) = boyun. Yaklaşık 200 yüksek, 220 geniş"""
     k = o["cins"] == "k"; sac = o["sac"]; sp = o.get("sapka"); gy = -64; a = 21; m = -26
     sr = (.70, .70, .73) if o.get("yas") else (.11, .11, .14) if o["to"] < 1.6 else (.27, .27, .32)
-    gen = 84 if k else 106; gv = SY if o["to"] < 2 else (.10, .10, .135); gs = o.get("giysi", "")
+    gen = 84 if k else 106; gv = SY if o["to"] < 2 else (.10, .10, .135); gv = o.get("govde") or gv; gs = o.get("giysi", "")
     # arka saç
     if k and sac == "uzun": yol(cv, lambda c: (c.move_to(-56, -112), c.curve_to(-96, -80, -62, -30, -80, 40), c.curve_to(-60, 62, 60, 62, 80, 40), c.curve_to(62, -30, 96, -80, 56, -112), c.close_path()), sr)
     if k and sac == "bob": yol(cv, lambda c: (c.move_to(-64, -100), c.curve_to(-84, -30, -74, -4, -56, -2), c.line_to(56, -2), c.curve_to(74, -4, 84, -30, 64, -100), c.close_path()), sr)
@@ -69,9 +69,11 @@ def insan(cv, o, t, bx=0., by=0., goz=1., kas=0., hal="", ter=0.):
     if not k or sac in ("topuz", "kuyruk"): [circ(cv, q * (53 if not k else 50), -58, 11, TEN) for q in (-1, 1)]
     if o.get("yuz") == "sakal":
         yol(cv, lambda c: (c.move_to(-56, -58), c.curve_to(-62, 30, 62, 30, 56, -58), c.curve_to(46, -40, 28, -44, 0, -44), c.curve_to(-28, -44, -46, -40, -56, -58), c.close_path()), sr if sr[0] > .2 else (.17, .17, .21)); m = -22
+    if o.get("yuz") == "uzunsakal":
+        yol(cv, lambda c: (c.move_to(-55, -62), c.curve_to(-66, 10, -34, 78, 0, 104), c.curve_to(34, 78, 66, 10, 55, -62), c.curve_to(44, -42, 26, -46, 0, -46), c.curve_to(-26, -46, -44, -42, -55, -62), c.close_path()), (.70, .70, .73)); m = -22
     # ön saç
     if k:
-        if sac == "topuz": circ(cv, 0, -140, 28, sr)
+        if sac == "topuz" and sp != "ortu": circ(cv, 0, -140, 28, sr)
         if sac == "kivircik": [circ(cv, -44 + 22 * q, -112 + 5 * abs(q - 2), 21, sr) for q in range(5)]
         elif sac == "bob": yol(cv, lambda c: (c.move_to(-66, -50), c.curve_to(-82, -148, 82, -148, 66, -50), c.curve_to(56, -70, 54, -84, 50, -90), c.line_to(-50, -90), c.curve_to(-54, -84, -56, -70, -66, -50), c.close_path()), sr)
         else: yol(cv, lambda c: (c.move_to(-57, -58), c.curve_to(-68, -146, 68, -146, 57, -58), c.curve_to(50, -92, 22, -104, -10, -108), c.curve_to(-30, -98, -48, -88, -57, -58), c.close_path()), sr)
@@ -87,6 +89,15 @@ def insan(cv, o, t, bx=0., by=0., goz=1., kas=0., hal="", ter=0.):
     elif sp == "bere": yol(cv, lambda c: (c.move_to(-62, -88), c.curve_to(-66, -168, 66, -168, 62, -88), c.close_path()), (.42, .42, .48)); box(cv, -66, -108, 132, 27, 12, (.60, .60, .66)); circ(cv, 0, -154, 17, KAG)
     elif sp == "kep": yol(cv, lambda c: (c.move_to(-60, -96), c.curve_to(-74, -150, 74, -150, 60, -96), c.close_path()), (.15, .15, .20), 1, GRI, 3); box(cv, -70, -104, 140, 14, 7, SY); circ(cv, 0, -120, 10, KAG)
     elif sp == "sef": [circ(cv, q * 34, -150 - (10 if q == 0 else 0), 31, KAG) for q in (-1, 0, 1)]; box(cv, -50, -142, 100, 48, 6, KAG); line(cv, [(-48, -100), (48, -100)], 4, GRI)
+    elif sp == "ortu":
+        yol(cv, lambda c: (c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD), c.move_to(0, -140), c.curve_to(-92, -138, -84, -40, -66, 4), c.curve_to(-84, 30, -92, 52, -84, 66), c.curve_to(-40, 40, 40, 40, 84, 66), c.curve_to(92, 52, 84, 30, 66, 4), c.curve_to(84, -40, 92, -138, 0, -140), c.close_path(),
+            c.move_to(0, -112), c.curve_to(54, -110, 50, -34, 25, -14), c.curve_to(12, -4, -12, -4, -25, -14), c.curve_to(-50, -34, -54, -110, 0, -112), c.close_path()), o.get("ortu", (.52, .52, .58))); cv.c.set_fill_rule(cairo.FILL_RULE_WINDING)
+        line(cv, [(-10, 8), (-26, 44)], 4, SY, .35); line(cv, [(10, 8), (24, 42)], 4, SY, .35)
+    elif sp == "sarik":
+        ell(cv, 0, -122, 74, 36, KAG); ell(cv, 0, -146, 40, 24, (.70, .69, .66)); [line(cv, [(-66 + 24 * q, -112), (-30 + 24 * q, -146)], 4, GRI, .7) for q in range(5)]
+    elif sp == "kavuk":
+        ell(cv, 0, -148, 84, 58, KAG); [line(cv, [(q * 30, -98), (q * 38, -190)], 4, GRI, .6) for q in (-1, 0, 1)]; line(cv, [(0, -160), (6, -236)], 13, GRI); circ(cv, 0, -140, 13, AMB, isik=.5)
+    elif sp == "fes": yol(cv, lambda c: (c.move_to(-46, -100), c.line_to(-38, -172), c.line_to(38, -172), c.line_to(46, -100), c.close_path()), (.26, .26, .32)); line(cv, [(0, -172), (44, -158), (48, -118)], 5, GRI)
     if hal == "sok": goz *= 1.25
     if hal == "uyku":
         for q in (-1, 1): circ(cv, q * a, gy - 4, 13, SY, 1, 6, 0, .35, 2.8)
@@ -96,6 +107,8 @@ def insan(cv, o, t, bx=0., by=0., goz=1., kas=0., hal="", ter=0.):
     ag = KAG if o.get("yuz") == "sakal" else SY
     if hal == "sok": ell(cv, 0, m + 3, 9, 12, ag)
     elif hal == "konus": ell(cv, 0, m, 11, 3 + 7 * abs(math.sin(t * 11 + math.sin(t * 5))), ag)
+    elif hal == "uzgun": line(cv, [(-13, m + 5), (-5, m - 1), (6, m - 1), (14, m + 5)], 6, ag)
+    elif hal == "gul": yol(cv, lambda c: (c.move_to(-19, m - 6), c.curve_to(-12, m + 13, 12, m + 13, 19, m - 6), c.curve_to(8, m, -8, m, -19, m - 6), c.close_path()), ag)
     elif hal == "sirit": line(cv, [(-13, m - 3), (0, m + 4), (15, m - 6)], 6, ag)
     else: line(cv, [(-10, m + 1), (0, m), (11, m - 2)], 6, ag)
     if ter:
