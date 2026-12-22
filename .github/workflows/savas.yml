@@ -1,0 +1,117 @@
+name: Harita Kapışması (İller Savaşı uzun)
+
+# 23 Ara 2026 (Levent: "Türkiye'nin bölgeleri savaşıyor, bitince illeri; dünya kıtaları, bitince ülkeler; videolar uzun olsun").
+# savas/ klasörü: canlı sınır savaşı + kum saati elemesi + kader çarkı + spiker klon sesi. Gün aşırı bir uzun video, 18:43'te yayında.
+# Sıra savas/uret.py SIRA listesinde (7 bölge + 6 kıta dönüşümlü, sonra 81 il ve bütün dünya). Seri bitince kendiliğinden durur.
+on:
+  schedule:
+    - cron: "23 7 * * *"     # 10:23 TR; gün aşırı kontrolü aşağıda
+  workflow_dispatch:
+    inputs:
+      harita:
+        description: "Harita (boş = sıradaki): marmara, avrupa, ege, ... turkiye, dunya"
+        default: ""
+      deneme:
+        description: "Sadece üret, yayınlama (şifreli saklanır)"
+        type: boolean
+        default: false
+      yayin:
+        description: "Yayın zamanı (ör. 2026-12-24T18:43:00+03:00). Boş = bugün 18:43"
+        default: ""
+      tohum:
+        description: "Maç tohumu (boş = bugünün tarihi)"
+        default: ""
+      hazir:
+        description: "Son denemeyi yayına al (yeniden üretme)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: savas
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç
+        run: python3 kasa.py ac
+      - name: Bugün sıra var mı? (gün aşırı, 24 Aralık'tan itibaren; aynı güne ikinci uzun video koyma)
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os
+          b = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date(); atla = False
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule":
+              atla = b < dt.date(2026, 12, 24) or (b - dt.date(2026, 12, 24)).days % 2 == 1
+              for f in glob.glob("kuyruk/*-ilturnuva.json") + glob.glob("kuyruk/arsiv/*-ilturnuva.json"):
+                  k = json.load(open(f, encoding="utf-8"))
+                  if k.get("uzun") and k.get("durum") != "iptal" and str(k.get("sabit_yayin") or k.get("yayin") or "").startswith(str(b)): atla = True
+          print("atla:", atla); open(os.environ["GITHUB_ENV"], "a").write(f"ATLA={'1' if atla else ''}\n")
+          PY
+      - uses: actions/setup-python@v5
+        if: ${{ !env.ATLA }}
+        with:
+          python-version: "3.11"
+      - name: Araçlar
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Videoyu üret
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          TOHUM: ${{ inputs.tohum }}
+        run: python savas/uret.py "${{ inputs.harita || 'sirada' }}"
+      - name: Şifreli sakla (inceleme için)
+        if: ${{ !env.ATLA && !inputs.hazir && hashFiles('savas/out/yayin.json') != '' }}
+        run: |
+          mkdir -p /tmp/s && cp savas/out/savas.mp4 /tmp/s/savas-son.mp4 && cp savas/out/kapak.jpg /tmp/s/savas-son-kapak.jpg && cp savas/out/yayin.json /tmp/s/savas-son.json
+          python3 kasa.py gh release upload kuyruk /tmp/s/savas-son.mp4 /tmp/s/savas-son-kapak.jpg /tmp/s/savas-son.json --clobber -R ${{ github.repository }}
+      - name: Son denemeyi indir
+        if: ${{ inputs.hazir }}
+        run: |
+          mkdir -p savas/out && cd savas/out && python3 ../../kasa.py gh release download kuyruk -p "savas-son*" --clobber -R ${{ github.repository }}
+          mv savas-son.mp4 savas.mp4 && mv savas-son-kapak.jpg kapak.jpg && mv savas-son.json yayin.json
+      - name: Yayın kuyruğuna ekle (kendi kanalımız, onaysız)
+        if: ${{ !env.ATLA && !inputs.deneme && hashFiles('savas/out/yayin.json') != '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          KAPAK_SEO: "0"
+          YAYIN: ${{ inputs.yayin }}
+        run: |
+          export SABIT_YAYIN="${YAYIN:-$(TZ=Europe/Istanbul date +%Y-%m-%d)T18:43:00+03:00}"
+          python3 - <<'PY'
+          import json, os, subprocess
+          y = json.load(open("savas/out/yayin.json", encoding="utf-8"))
+          if y["sure_dk"] < 8: raise SystemExit("8 dakikadan kısa, yayınlanmadı")
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "ilturnuva", y["video"], y["baslik"], y["aciklama"], ",".join(y["etiketler"]), "", y["kapak"], "24"], check=True)
+          p = "savas/durum.json"; d = json.load(open(p)) if os.path.exists(p) else {"yapilan": []}
+          if y["ad"] not in d["yapilan"]: d["yapilan"].append(y["ad"])
+          json.dump(d, open(p, "w"), indent=1)
+          PY
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk savas/durum.json
+          git diff --cached --quiet || (git commit -qm "Harita kapışması kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" --data-urlencode text="⚠️ Harita kapışması videosu üretilemedi, Claude'a söyle baksın." >/dev/null
