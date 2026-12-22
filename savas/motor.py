@@ -47,7 +47,7 @@ class Savas:
                     c = rg.integers(0, N, HZ); k = h.K[c, (rg.random(HZ) * h.derece[c]).astype(int)]; a, b = own[c], own[k]; m = (a != b); c, k, a, b = c[m], k[m], a[m], b[m]
                     if len(c):
                         nb = h.K[k]; no = np.where(nb >= 0, own[nb], -1); des = (no == a[:, None]).sum(1) / h.derece[k]; sav = (no == b[:, None]).sum(1) / h.derece[k]
-                        q = p[a] / (p[a] + de[b]); q = np.clip(1.5 * q ** 2.2 * (.25 + 1.6 * des) * (1.35 - .9 * sav), 0, .95); q[~canli[b]] = 1.; q[~canli[a]] = 0; q[bar[a, b] & canli[b]] = 0
+                        q = p[a] / (p[a] + de[b]); q = np.clip(1.5 * q ** 2.2 * (.25 + 1.6 * des) * (1.35 - .9 * sav), 0, .95); q[~canli[b]] = 1.; q[~canli[a]] = 0; q[bar[a, b] & canli[b]] = 0; q[canli[b] & (np.bincount(own, minlength=M)[b] <= 5)] = 0      # süre dolmadan kimse haritadan silinmez
                         m = rg.random(len(c)) < q; k, a = k[m], a[m]; own[k] = a; deg += list(zip(k.tolist(), a.tolist()))
                     for v in [v for v in dus]:      # elenenin toprağı komşulara akar
                         ic = np.nonzero(own == v)[0]

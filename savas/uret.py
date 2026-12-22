@@ -98,7 +98,7 @@ def kapak(V, yol):
     """haritanın kendisi + dev konu yazısı (16 Ara 2026 kuralı: kapak konuyu göstersin). Şampiyonu ELE VERMEZ: 1. turun ortasından kare"""
     c = Cizer(V); T = V.S.giris + 16; c.ilerle(int(T * 30)); z = 1.22 * min(1280 / V.h.w, 720 / V.h.h) if V.h.w > 1400 else 1.02; h = V.h; A = np.float32([[z, 0, 640 - h.w / 2 * z], [0, z, 470 - h.h / 2 * z]]); v = cv2.warpAffine(h.hm, A, (1280, 720), flags=0); cv = cv2.warpAffine(h.cev, A, (1280, 720), borderMode=cv2.BORDER_REPLICATE); im = cv2.resize(c.zem, (1280, 720)); im[cv > 127] = (62, 50, 44); L = np.zeros((h.N + 1, 3), np.uint8); L[1:] = np.clip(c.renk[c.own] * 1.05, 0, 255)[:, ::-1]; ow = np.zeros(h.N + 1, np.int16); ow[1:] = c.own + 1
     k = v > 0; g = np.zeros_like(k); g[12:] = k[:-12]; im[g & ~k] = (15, 8, 4); im[k] = L[v][k]; o = ow[v]; e = np.zeros((720, 1280), np.uint8); e[:, 1:] |= o[:, 1:] != o[:, :-1]; e[1:] |= o[1:] != o[:-1]; e = cv2.GaussianBlur(cv2.dilate(e * 255, np.ones((3, 3), np.uint8)), (3, 3), 0); im = np.maximum(im, e[..., None]); im[:330] = (im[:330] * np.linspace(.28, 1, 330)[:, None, None]).astype(np.uint8)
-    import cairocffi as cairo; sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1280, 720); c.c = cairo.Context(sf); b1 = {"turkiye": "81 İL KAPIŞIYOR", "dunya": "TÜM DÜNYA KAPIŞIYOR"}.get(V.ad, V.h.baslik.replace(" BÖLGESİ", "") + " KAPIŞIYOR"); c.yaz(b1, 640, 108, 150, (1, 1, 1), ol=26, mx=1210); il = h.tur == "il"; m = f"{h.M} {'İL' if il else 'ÜLKE'} → 1 ŞAMPİYON"; g = c.tw(m, 70) + 70; c.kut(640 - g / 2, 196, g, 98, 22, (.86, .10, .16), 1, (1, 1, 1), 6); c.yaz(m, 640, 245, 70, (1, .85, .25))
+    import cairocffi as cairo; sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1280, 720); c.c = cairo.Context(sf); b1 = {"turkiye": "81 İL KAPIŞIYOR", "dunya": "TÜM DÜNYA KAPIŞIYOR"}.get(V.ad, V.h.baslik.replace(" BÖLGESİ", "") + " KAPIŞIYOR"); c.yaz(b1, 640, 108, 150, (1, 1, 1), ol=26, mx=1210); il = h.tur == "il"; m = "TEK HARİTA → 1 ŞAMPİYON" if V.ad == "turkiye" else f"{h.M} {'İL' if il else 'ÜLKE'} → 1 ŞAMPİYON"; g = c.tw(m, 70) + 70; c.kut(640 - g / 2, 196, g, 98, 22, (.86, .10, .16), 1, (1, 1, 1), 6); c.yaz(m, 640, 245, 70, (1, .85, .25))
     if c.bay:      # ülkelerde büyük bayraklar
         t = [i for i in np.argsort(-V.S.alan0)][:40]; o2 = [i for i, u in enumerate(h.uye) if u[0] in ("tr", "br", "us", "de", "fr", "gb", "jp", "ar", "eg", "ng", "au", "mx", "it", "es", "sa", "za", "dz", "ma", "kr", "co", "ca", "nz", "az")]; o2 = ([i for i in o2 if h.uye[i][0] == "tr"] + [i for i in o2 if h.uye[i][0] != "tr"] + [i for i in t if i not in o2])[:6]
         for j, i in enumerate(o2): c.bayrak(int(i), 140 + 200 * j, 620, 150)
@@ -106,7 +106,7 @@ def kapak(V, yol):
         for i, q in c.et.items():
             x, y = A[0, 0] * q[0] + A[0, 2], A[1, 1] * q[1] + A[1, 2]; b = min(58, math.sqrt(q[2]) * z / 4.4)
             gw = c.tw(c.ad(i), b) / 2 + 12; x = min(max(x, gw), 1280 - gw)
-            if 325 < y < 690 and b > (17 if h.M < 30 else 24): c.yaz(c.ad(i), x, y, b, (1, 1, 1), ol=max(5, b * .24))
+            if 325 < y < 690 and b > (17 if h.M < 30 else 19): c.yaz(c.ad(i), x, y, b, (1, 1, 1), ol=max(5, b * .24))
     sf.flush(); fg = np.frombuffer(sf.get_data(), np.uint8).reshape(720, 1280, 4).astype(np.float32); cv2.imwrite(yol, np.clip(im * (1 - fg[..., 3:] / 255) + fg[..., :3], 0, 255).astype(np.uint8), [1, 90])
 
 
