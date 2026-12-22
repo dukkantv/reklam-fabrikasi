@@ -269,7 +269,7 @@ def karistir(SL, DUR, yol_, k):
     if os.environ.get("SESSIZ_TEST"): return
     zarf = np.convolve(np.abs(m.buf), np.ones(4800, np.float32) / 4800, "same") if len(m.buf) < 5e6 and 0 else cv2.blur(np.abs(m.buf).reshape(-1, 1), (1, 4801)).ravel()
     m.buf[:len(mz.buf)] += mz.buf * np.where(zarf[:len(mz.buf)] > .012, .34, .60).astype(np.float32); m.save(yol_ + ".ham.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol_ + ".ham.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={DUR - .8:.2f}:d=.8", "-ar", "48000", "-ac", "2", yol_], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol_ + ".ham.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={DUR - .8:.2f}:d=0.8", "-ar", "48000", "-ac", "2", yol_], check=True)
 
 
 def main():
