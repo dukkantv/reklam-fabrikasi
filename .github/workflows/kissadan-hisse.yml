@@ -1,9 +1,11 @@
-name: Kıssadan Hisse (Drama Bite çizgi film)
+name: Kıssadan Hisse (Drama Bite gölge)
 
 # 18 Ara 2026 (Levent: "Drama Bite için çizgi video ile kıssadan hisse yapalım, hep aynı tarzda insanlar sıkıldı"):
 # Halk kıssalarından uyarlanmış hareketli çizgi film Shorts. Çizim kodla (cairo), ses Levent'in ücretsiz klonu
 # ("hikaye" tarzı), müzik kodla üretilir — ücretsiz. Drama Bite = Yayın yetkisi: onaysız sıraya girer (Durdur butonu gelir).
 # Mesaj hikâyesiyle aynı gün çıkarsa ondan saatler sonra (20:17) yayınlanır.
+# 22 Ara 2026 (Levent: "gölge dedektif tarzı yapalım, tutarsa devam ederiz, kukla çizgi film pek olmadı"): videolar artık
+# kissa/golge_kissa.py ile siyah-beyaz gölge tarzında; eski çizgi film (kissa/kissa.py) yalnız hata olursa yedek.
 on:
   schedule:
     - cron: "23 5 */2 * *"   # iki günde bir 08:23 (Türkiye)
@@ -13,7 +15,7 @@ on:
         description: "Kıssa kimliği (boş = sıradaki)"
         default: ""
       mod:
-        description: "otomatik (üret+yayınla) / onizleme (üret, Telegram'a gönder, yayınlama) / onizlemeyi_gonder / onizlemeyi_yayinla"
+        description: "otomatik (üret+yayınla) / deneme (üret, sakla, kimseye gönderme) / onizleme (üret, Telegram'a gönder, yayınlama) / onizlemeyi_gonder / onizlemeyi_yayinla"
         default: "otomatik"
       ekle:
         description: "Yeni kıssa(lar) ekle: base64 JSON listesi (aynı id varsa değiştirir). Boş = ekleme yok"
@@ -31,7 +33,7 @@ env:
 jobs:
   uret:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -41,6 +43,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
         run: python3 kasa.py ac
+      - name: Bugün zaten kıssa var mı? (elle eklenmişse otomatik çalışma ikincisini koymasın)
+        id: gun
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os
+          bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%Y-%m-%d")
+          var = False
+          for f in glob.glob("kuyruk/*-dramabite.json") + glob.glob("kuyruk/arsiv/*-dramabite.json"):
+              k = json.load(open(f, encoding="utf-8"))
+              if k.get("seri") == "kissa" and k.get("durum") != "iptal" and str(k.get("sabit_yayin") or k.get("yayin") or "").startswith(bugun):
+                  var = True
+          atla = var and os.environ["GITHUB_EVENT_NAME"] == "schedule"
+          print("Bugün kıssa var:", var, "· atla:", atla)
+          open(os.environ["GITHUB_ENV"], "a").write(f"ATLA={'1' if atla else ''}\n")
+          PY
       - name: Yeni kıssa ekle (varsa)
         if: github.event.inputs.ekle != ''
         env:
@@ -61,8 +78,9 @@ jobs:
           python-version: "3.11"
       - name: Kurulum
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
-          pip install -q cairocffi pillow numpy requests
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q cairocffi pillow numpy requests opencv-python-headless
           if [ "${MOD#onizlemeyi_}" = "$MOD" ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             pip install -q chatterbox-tts faster-whisper edge-tts
@@ -73,19 +91,30 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
-      - name: Çizgi filmi üret
-        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
+      - name: Gölge kıssayı üret
+        id: golge
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') && !env.ATLA }}
+        continue-on-error: true
+        timeout-minutes: 70
+        env:
+          PYTHONUNBUFFERED: "1"
+          KISSA: ${{ github.event.inputs.kissa || 'sirada' }}
+        run: python kissa/golge_kissa.py
+      - name: "Yedek: eski çizgi film (gölge hata verirse)"
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') && !env.ATLA && steps.golge.outcome != 'success' }}
         env:
           KISSA: ${{ github.event.inputs.kissa || 'sirada' }}
         run: python kissa/kissa.py
       - name: Kulak kontrolü (ses klonu doğru okudu mu?)
-        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') && !env.ATLA }}
         run: |
           python - <<'PY'
           import json, re, subprocess
+          import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small", device="cpu", compute_type="int8")
-          s, _ = m.transcribe("kissa/out/kissa.mp4", language="tr")
+          x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "kissa/out/kissa.mp4", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
+          s, _ = m.transcribe(x, language="tr")
           duyulan = " ".join(x.text.strip() for x in s)
           beklenen = open("kissa/out/altyazi.txt", encoding="utf-8").read()
           sade = lambda t: set(re.findall(r"\w{4,}", t.lower()))
@@ -98,19 +127,17 @@ jobs:
               raise SystemExit("Ses metinle uyuşmuyor, yayınlanmıyor")
           PY
       - name: Önizlemeyi sakla
-        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') && !env.ATLA }}
         run: |
           cp kissa/out/kissa.mp4 /tmp/kissa-onizleme.mp4
           cp kissa/out/kapak.jpg /tmp/kissa-onizleme-kapak.jpg
           cp kissa/out/yayin.json /tmp/kissa-onizleme.json
           python3 kasa.py gh release upload kuyruk /tmp/kissa-onizleme.mp4 /tmp/kissa-onizleme-kapak.jpg /tmp/kissa-onizleme.json --clobber -R ${{ github.repository }}
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}
+        if: ${{ !startsWith(env.MOD, 'onizlemeyi_') && !env.ATLA }}
         with:
           name: kissa
           path: |
-            kissa/out/kissa.mp4
-            kissa/out/kapak.jpg
             kissa/out/altyazi.txt
             kissa/out/kontrol.txt
       - name: Önizlemeyi indir
@@ -121,7 +148,7 @@ jobs:
           mv kissa-onizleme.mp4 kissa.mp4 && mv kissa-onizleme-kapak.jpg kapak.jpg && mv kissa-onizleme.json yayin.json
           python3 -c "import json;y=json.load(open('yayin.json'));y['video']='kissa/out/kissa.mp4';y['kapak']='kissa/out/kapak.jpg';json.dump(y,open('yayin.json','w'),ensure_ascii=False)"
       - name: Yayın kuyruğuna ekle (Drama Bite, onaysız; Durdur butonu gelir)
-        if: env.MOD != 'onizleme' && env.MOD != 'onizlemeyi_gonder'
+        if: env.MOD != 'onizleme' && env.MOD != 'deneme' && env.MOD != 'onizlemeyi_gonder' && !env.ATLA
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
