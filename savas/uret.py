@@ -2,7 +2,7 @@
 import functools, json, math, os, subprocess, sys, datetime as dt
 BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(BURA); OUT = os.path.join(BURA, "out"); sys.path[:0] = [BURA, KOK, os.path.join(KOK, "yeni_format"), os.path.join(KOK, "golge")]
 import cv2, numpy as np
-import motor, anlatim
+import fetih, anlatim
 from cizer import Cizer, W, H
 SIRA = ["marmara", "avrupa", "ege", "guneyamerika", "icanadolu", "afrika", "karadeniz", "asya", "akdeniz", "kuzeyamerika", "doguanadolu", "okyanusya", "guneydogu", "turkiye", "dunya"]      # iki seri dönüşümlü; finaller en sonda
 HEDEF = dict(turkiye=1230, dunya=1530, avrupa=760, asya=760, afrika=760)
@@ -11,7 +11,7 @@ SESSIZ = bool(os.environ.get("SESSIZ_TEST"))
 
 class Video:
     def __init__(s, ad, tohum):
-        s.ad = ad; s.h = motor.Harita(ad); s.S = motor.Savas(s.h, tohum, HEDEF.get(ad, 570)); s.tohum = tohum; b = s.h.baslik; il = s.h.tur == "il"; from bilgi import guzel; n = s.h.M
+        s.ad = ad; s.h = fetih.Harita(ad); s.S = fetih.Savas(s.h, tohum, HEDEF.get(ad, 570)); s.tohum = tohum; b = s.h.baslik; il = s.h.tur == "il"; from bilgi import guzel; n = s.h.M
         kis = lambda x: " ".join(w[0] + w[1:].replace("I", "ı").replace("İ", "i").lower() for w in x.split())
         s.yer = {"turkiye": "Türkiye'nin seksen bir ili", "dunya": "Dünyanın bütün ülkeleri"}.get(ad) or (kis(b) if il else f"{kis(b)} kıtası"); s.temiz = kis(b); o = "İL" if il else "ÜLKE"
         s.ust = {"turkiye": "81 İL KAPIŞIYOR", "dunya": "DÜNYA KAPIŞIYOR"}.get(ad, b + (" KAPIŞIYOR" if len(b) < 13 else "")); s.kanca = (b if ad not in ("turkiye", "dunya") else ("81 İL SAVAŞIYOR" if il else "BÜTÜN DÜNYA KAPIŞIYOR"), f"{n} {o}  ·  1 ŞAMPİYON")
