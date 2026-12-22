@@ -366,6 +366,19 @@ def urunlu_aciklama(aciklama):
     return (aciklama.rstrip() + "\n\n" + blok)[:4900]
 
 
+SITE = "https://dukkantv.github.io"
+
+
+def siteli_aciklama(aciklama, dil="tr"):
+    """YouTube açıklamasının sonuna site linkini ekler (22 Ara 2026, Levent onayladı). Site artık satış yapmaz.
+    Link zaten varsa ya da YouTube'un 5000 bayt sınırı aşılacaksa açıklamaya dokunmaz."""
+    if "dukkantv.github.io" in aciklama:
+        return aciklama
+    satir = ("🌐 All our channels and apps: " if dil == "en" else "🌐 Tüm kanallarımız ve uygulamalarımız: ") + SITE
+    yeni = (aciklama.rstrip() + "\n\n" + satir).strip()
+    return yeni if len(yeni.encode("utf-8")) <= 5000 else aciklama
+
+
 def kisa_urun_satiri():
     return urun_bilgisi().get("kisa_satir", "")
 
@@ -892,6 +905,7 @@ def youtube_yukle(kayit):
     zaman = zaman_sec(kayit)
     dil = "en" if kayit["kanal"] in INGILIZCE_KANALLAR else "tr"
     aciklama = kayit["aciklama"] if dil == "en" else urunlu_aciklama(kayit["aciklama"])
+    aciklama = siteli_aciklama(aciklama, dil)
     ust = {"snippet": {"title": kayit["baslik"], "description": aciklama, "tags": kayit["etiketler"],
                        "categoryId": kayit.get("kategori") or "24", "defaultLanguage": dil, "defaultAudioLanguage": dil},
            "status": {"privacyStatus": "private", "publishAt": zaman.astimezone(dt.timezone.utc).isoformat()
