@@ -106,6 +106,7 @@ jobs:
         run: |
           mkdir -p lezzet/out && cd lezzet/out && python3 ../../kasa.py gh release download kuyruk -p "lezzet-$GUN*" --clobber -R ${{ github.repository }}
           mv lezzet-$GUN.mp4 video.mp4 && mv lezzet-$GUN-kapak.jpg kapak.jpg && mv lezzet-$GUN.json yayin.json
+          cd ../.. && python3 lezzet/yap.py tazele
       - name: Yayın kuyruğuna ekle (kendi kanalımız, onaysız)
         if: ${{ !env.ATLA && !inputs.deneme }}
         env:

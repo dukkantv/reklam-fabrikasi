@@ -29,6 +29,8 @@ def main():
         y = json.load(open(f"{sezon.BURA}/out/yayin.json", encoding="utf-8")); d2 = y["durum"]; k = y["ad"]; d2["yapilan"][k] = sys.argv[2]
         if y.get("kazanan"): d2["kazanan"][k] = y["kazanan"]
         sezon.yaz(d2); return
+    if sys.argv[1] == "tazele":      # hazır denemeyi yayınlarken başlık/açıklama güncel kurallardan yeniden yazılır
+        p = f"{sezon.BURA}/out/yayin.json"; y = json.load(open(p, encoding="utf-8")); tur, no = sezon.TAKVIM[y["gun"]]; y["baslik"], y["aciklama"], y["etiketler"] = metin(tur, no, y["durum"]); y["durum"] = {**d, **{k: {**d.get(k, {}), **v} for k, v in y["durum"].items()}}; json.dump(y, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); return
     gun = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else str(dt.datetime.now(sezon.TR).date())
     if gun not in sezon.TAKVIM: print("Bugün Lezzet Savaşı yok"); return
     tur, no = sezon.TAKVIM[gun]
