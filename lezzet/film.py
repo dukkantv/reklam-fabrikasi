@@ -58,6 +58,7 @@ class Sahne:
         for X, Y in ((-30, -14), (-13, 0), (0, -22), (13, 0), (30, -14), (26, 14)): c.line_to(X, Y)
         c.close_path(); c.set_source_rgb(*ALT); c.fill_preserve(); c.set_source_rgb(.3, .18, 0); c.set_line_width(4); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); c.restore()
     def esya(s, tip, x, y, k):
+        if k < .05: return
         c = s.c; c.save(); c.translate(x, y); c.scale(k, k); s.kut(-46, -46, 92, 92, 46, (1, .95, .85), 1, ALT, 6); c.set_line_cap(cairo.LINE_CAP_ROUND)
         if tip == "biber": c.move_to(-20, -14); c.curve_to(-26, 18, 0, 34, 30, 26); c.curve_to(12, 18, 12, 0, 10, -16); c.close_path(); c.set_source_rgb(.88, .10, .10); c.fill(); c.move_to(-4, -16); c.curve_to(-4, -26, 2, -30, 8, -32); c.set_line_width(8); c.set_source_rgb(.2, .6, .2); c.stroke()
         else: c.move_to(-20, -24); c.line_to(20, -24); c.line_to(14, 28); c.line_to(-14, 28); c.close_path(); c.set_source_rgb(.62, .80, .95); c.fill_preserve(); c.set_source_rgb(.3, .5, .7); c.set_line_width(4); c.stroke(); c.save(); c.scale(1, .3); c.arc(0, -80, 20, 0, 7); c.restore(); c.set_source_rgb(1, 1, 1); c.fill()
