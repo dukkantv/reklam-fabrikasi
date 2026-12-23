@@ -56,6 +56,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
           pip install -q "av==12.3.0" faster-whisper requests pillow numpy cairocffi opencv-python-headless
