@@ -11,7 +11,7 @@ on:
         description: "denetle ya da guncelle"
         type: choice
         default: denetle
-        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik]
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik, canli_durum]
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)

@@ -530,7 +530,17 @@ def eksikleri_tamamla():
             print(ad, "HATA:", str(e)[:300])
 
 
+def canli_durum():
+    """İller Savaşı'nda canlı yayın açık mı? (yalnız okur)"""
+    import yt_ortak as y
+    b = {"Authorization": "Bearer " + y.erisim_anahtari("ilturnuva")}
+    for ad, u in (("kanal", "channels?part=snippet,statistics,status&mine=true"), ("yayinlar", "liveBroadcasts?part=snippet,status,contentDetails&mine=true&maxResults=5"), ("akis", "liveStreams?part=snippet,status&mine=true")):
+        k, _, c = y.istek("https://www.googleapis.com/youtube/v3/" + u, headers=b)
+        if isinstance(c, dict) and "error" in c: print(ad, k, c["error"].get("message"), [e.get("reason") for e in c["error"].get("errors", [])]); continue
+        for i in c.get("items", []) or [{}]: print(ad, k, i.get("snippet", {}).get("title"), i.get("status"), i.get("statistics", ""))
+
+
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
-     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik}[sys.argv[1]]()
+     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum}[sys.argv[1]]()
