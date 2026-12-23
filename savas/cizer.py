@@ -58,15 +58,17 @@ class Cizer:
             if n[i] == 0: s.et.pop(i)
     def kare(s, f):
         s.ilerle(f); h, S = s.h, s.V.S; T = f / 30; z = s.kam[2]; A = np.float32([[z, 0, PX / 2 - s.kam[0] * z], [0, z, 560 - s.kam[1] * z]]); s.A = A
-        v = cv2.warpAffine(h.hm, A, (PX, MH), flags=cv2.INTER_NEAREST, borderValue=0); C = s.renk[s.own] * s.dok[:, None]; C = C + (255 - C) * (s.par * .75)[:, None]
+        if getattr(s, "zA", None) is None or np.abs(A - s.zA).max() > .02:       # kamera oynamadıysa zemin, deniz ve gölge yeniden hesaplanmaz
+            s.zA = A.copy(); v = s.zv = cv2.warpAffine(h.hm, A, (PX, MH), flags=cv2.INTER_NEAREST, borderValue=0); kara = s.zk = (v > 0).astype(np.uint8); s.taban_im = s.zem.copy(); m = s.taban_im[:, :PX]
+            if s.cev_var(): m[cv2.warpAffine(h.cev, A, (PX, MH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) > 127] = (62, 50, 44)
+            d = max(5, int(9 * z / s.taban)); g = np.zeros_like(kara); g[d:] = kara[:-d]; g = cv2.dilate(g, np.ones((d, 1), np.uint8), anchor=(0, d - 1)); m[(g > 0) & (kara == 0)] = (22, 13, 8)
+        v, kara = s.zv, s.zk; C = s.renk[s.own] * s.dok[:, None]; C = C + (255 - C) * (s.par * .75)[:, None]
         t0 = T - .3        # açılış: iller tek tek renklenir
         if T < S.giris: k = np.clip((t0 - 2.6 * np.arange(h.M) / h.M) / .3, 0, 1)[h.S0]; C = C * k[:, None] + 58 * (1 - k)[:, None]
-        L = np.zeros((h.N + 1, 3), np.uint8); L[1:] = np.clip(C, 0, 255)[:, ::-1]; ow = np.zeros(h.N + 1, np.int16); ow[1:] = s.own + 1
-        im = s.zem.copy(); m = im[:, :PX]; kara = (v > 0).astype(np.uint8)
-        if s.cev_var(): cv = cv2.warpAffine(h.cev, A, (PX, MH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); m[cv > 127] = (62, 50, 44)
-        d = max(5, int(9 * z / s.taban)); g = np.zeros_like(kara); g[d:] = kara[:-d]; g = cv2.dilate(g, np.ones((d, 1), np.uint8), anchor=(0, d - 1)); m[(g > 0) & (kara == 0)] = (22, 13, 8)
-        np.copyto(m, L[v], where=kara[..., None] > 0); o = ow[v]; e = np.zeros((MH, PX), np.uint8); e[:, 1:] |= (o[:, 1:] != o[:, :-1]); e[1:] |= (o[1:] != o[:-1]); e *= 255
-        e = cv2.GaussianBlur(cv2.dilate(e, np.ones((2, 2), np.uint8)), (3, 3), 0); m[:] = cv2.add(cv2.multiply(m, cv2.cvtColor(255 - e, cv2.COLOR_GRAY2BGR), scale=1 / 255), cv2.cvtColor((e * .97).astype(np.uint8), cv2.COLOR_GRAY2BGR))
+        L = np.zeros((h.N + 1, 4), np.uint8); L[1:, :3] = np.clip(C, 0, 255)[:, ::-1]; ow = np.zeros(h.N + 1, np.int16); ow[1:] = s.own + 1
+        im = s.taban_im.copy(); m = im[:, :PX]; bo = cv2.cvtColor(L.view(np.uint32).ravel().take(v).view(np.uint8).reshape(MH, PX, 4), cv2.COLOR_BGRA2BGR); m[:] = cv2.copyTo(bo, kara, m.copy())
+        o = ow.take(v); e = np.zeros((MH, PX), np.uint8); np.not_equal(o[:, 1:], o[:, :-1], out=e[:, 1:].view(bool)); e[1:] |= (o[1:] != o[:-1]); e *= 255
+        e = cv2.GaussianBlur(cv2.dilate(e, np.ones((2, 2), np.uint8)), (3, 3), 0); m[:] = cv2.add(cv2.multiply(m, cv2.cvtColor(255 - e, cv2.COLOR_GRAY2BGR), scale=1 / 255), cv2.cvtColor(cv2.convertScaleAbs(e, alpha=.97), cv2.COLOR_GRAY2BGR))
         s.son = next(((i, a, b, q) for i, (a, b, q) in enumerate(S.saat) if a <= T < b), None)
         sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = s.c = cairo.Context(sf); s.etiketler(T); s.ust(T); s.panel(T); s.olaylar(T); s.alt(T); sf.flush()
         fg = np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4); im = cv2.add(cv2.multiply(im, cv2.cvtColor(255 - fg[..., 3], cv2.COLOR_GRAY2BGR), scale=1 / 255), fg[..., :3])
