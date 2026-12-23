@@ -323,7 +323,7 @@ def karistir(V, R, yol):
         if ad in ("il0", "il1", "eslesme"): [fx(sfx_pop(520 + 120 * j, .1), x - .05, .6) for j, x in enumerate([x for x, _, _ in V.L if a <= x < b])]
         if ad == "takvim": [fx(sfx_pop(500 + 120 * j, .1), a + .2 + .45 * j, .6) for j in range(4)]
     import cv2; zf = cv2.blur(np.abs(m.buf).reshape(-1, 1), (1, 5001)).ravel(); m.buf[:len(mz.buf)] += mz.buf * np.where(zf > .012, .30, .70).astype(np.float32); m.save(yol + ".h.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol + ".h.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={V.sure - .5:.2f}:d=.5", "-ar", "48000", "-ac", "2", yol], check=True); os.remove(yol + ".h.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol + ".h.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={V.sure - .5:.2f}:d=0.5", "-ar", "48000", "-ac", "2", yol], check=True); os.remove(yol + ".h.wav")
 def kurul(tur, no, d, R):
     import re; V = Film(tur, no, d); return V.kur(lambda m: len(R[m]) / 44100 if m in R else .35 + len(m) / 15.5)
 def parca(a):

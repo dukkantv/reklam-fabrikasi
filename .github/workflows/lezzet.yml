@@ -70,7 +70,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
           pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
-          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts faster-whisper
       - uses: actions/cache@v4
@@ -83,8 +83,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /tmp/lezzet_ses
-          key: lezzet-ses-yok
-          restore-keys: lezzet-ses-
+          key: lezzet-ses2-yok
+          restore-keys: lezzet-ses2-
       - name: Videoyu üret
         if: ${{ !env.ATLA && !inputs.hazir }}
         env:
@@ -95,7 +95,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: /tmp/lezzet_ses
-          key: lezzet-ses-${{ github.run_id }}
+          key: lezzet-ses2-${{ github.run_id }}
       - name: Şifreli sakla (inceleme için)
         if: ${{ !env.ATLA && !inputs.hazir && hashFiles('lezzet/out/yayin.json') != '' }}
         run: |
