@@ -62,6 +62,6 @@ def sozler(V, tohum, baskent):
         elif len(r) > 2:
             a, b = A(r[0]), A(r[1]); fark = p[r[0]] / max(1, p[r[1]]); m = sec("bos", f"Zirvede {a} var, hemen arkasında {b}.", f"{a} ile {b} arasında kıyasıya bir yarış var!" if fark < 1.3 else f"{a} farkı açıyor, durduran yok!", f"Bu gidişle {A(r[-1])} bir sonraki turu göremeyebilir.", f"Sence şampiyon {a} mı olur, yoksa sürpriz mi çıkar?" if a[-1] in "aı" else f"Sence kim kazanır? Tahminini şimdi yaz!", "Sınırlar her saniye değişiyor, gözünü ayırma!", f"{b} fırsat kolluyor, {ek(a, 'in')} işi kolay değil.")
         else: a, b = A(r[0]), A(r[1]); m = sec("fin", f"{a} bastırıyor, {b} direniyor!", "Final nefes kesiyor!", f"Şu an önde olan {a}!", "Son kum tanelerine kadar belli olmaz!")
-        if m and sure(m) + .5 < sonra - t: D.append((t, t + sure(m), m)); t += sure(m) + R.uniform(1.6, 3.8)
+        if m and sure(m) + .5 < sonra - t: D.append((t, t + sure(m), m)); t += sure(m) + (R.uniform(1.6, 3.8) if h.M < 60 else R.uniform(5, 9))       # kalabalık haritada söz sayısı makul kalsın
         else: t += 1.5
     return sorted((round(a, 2), m) for a, _, m in D)

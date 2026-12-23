@@ -25,26 +25,39 @@ def kare(V, SZ, bas, t):
     if k not in _c: _c[k] = Cizer(V); _c[k].sozler = SZ
     f = min(V.S.kare - 1, int(round(t * 30))); return _c[k].kare(f)
 def parca(a):
+    try: return parca_(a)
+    except BaseException as e: import traceback; raise RuntimeError(traceback.format_exc()[-1500:]) from None      # CairoError geri taşınamadığı için havuz kilitleniyordu (23 Ara 2026)
+def parca_(a):
     ad, tohum, SZ, x, y, yol = a; cv2.setNumThreads(1); V = Video(ad, tohum); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-threads", "1", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-pix_fmt", "yuv420p", yol], stdin=subprocess.PIPE)
     for n in range(x, y): p.stdin.write(kare(V, SZ, 0, n / 30).tobytes())
     p.stdin.close(); assert p.wait() == 0; return yol
 
 
+SES = os.environ.get("SAVAS_SES", "/tmp/savas_ses")
+def soz_uret(a):
+    """tek söz: klon spiker; bozuksa bir kez daha dener. Sonuç dosyada saklanır (iş yarıda kalırsa tekrar üretilmez)"""
+    i, n, m = a; import hashlib; yol = f"{SES}/{hashlib.md5(m.encode()).hexdigest()[:16]}"
+    if os.path.exists(yol + ".npy"): return yol
+    try:
+        os.cpu_count = lambda: 2; import kit, film; iyi = None
+        for dn in range(2):
+            w = f"{yol}.{os.getpid()}.wav"; x, kay = kit.seslendir("spiker", m, w, 1.04 if len(m) > 60 else 1.0); d = film._duy(w); k, r = film.zamanla(m.split(), d, .05, len(x) / kit.SR - .05); p0, p1 = max(0, k[0][1] - .05), min(len(x) / kit.SR, k[-1][2] + .16); uz = (p1 - p0) / len(m); p = r - (.4 if uz > .13 or uz < .03 else 0)
+            if iyi is None or p > iyi[0]: iyi = (p, x[int(p0 * kit.SR):int(p1 * kit.SR)].copy(), r)
+            if os.path.exists(w): os.remove(w)
+            if p > .75: break
+        print(f"söz {i + 1}/{n} %{iyi[2] * 100:.0f} {len(iyi[1]) / kit.SR:.1f} sn · {m[:70]}", flush=True); np.save(yol + ".npy", iyi[1] if iyi[0] >= .5 else np.zeros(0, np.float32)); return yol
+    except Exception as e: print("söz atlandı:", m[:50], str(e)[:200], flush=True); return None
 def seslendir(L):
-    """[(t, metin)] → [(t, bitiş, metin, ses)] ; klon spiker sesi, bozuk okunan söz en çok 2 kez denenir, düzelmezse atılır"""
+    """[(t, metin)] → [(t, bitiş, metin, ses)]"""
     import kit
     if SESSIZ: return [(t, t + anlatim.sure(m), m, None) for t, m in L]
-    import film; C = []; D = "/tmp/savas_ses"; os.makedirs(D, exist_ok=True)
-    for i, (t, m) in enumerate(L):
-        yol = f"{D}/{i:03d}.wav"; iyi = None
-        for dn in range(2):
-            x, kay = kit.seslendir("spiker", m, yol, 1.04 if len(m) > 60 else 1.0); d = film._duy(yol); k, r = film.zamanla(m.split(), d, .05, len(x) / kit.SR - .05); a, b = max(0, k[0][1] - .05), min(len(x) / kit.SR, k[-1][2] + .16); uz = (b - a) / len(m); p = r - (.4 if uz > .13 or uz < .03 else 0)
-            if iyi is None or p > iyi[0]: iyi = (p, x[int(a * kit.SR):int(b * kit.SR)].copy(), r)
-            if p > .75: break
-            if os.path.exists(yol): os.remove(yol)
-        print(f"söz {i + 1}/{len(L)} %{iyi[2] * 100:.0f} {len(iyi[1]) / kit.SR:.1f} sn · {m[:70]}", flush=True)
-        if iyi[0] < .5: continue
-        x = iyi[1]; f = kit.SR // 100; x[:f] *= np.linspace(0, 1, f); x[-4 * f:] *= np.linspace(1, 0, 4 * f); g = x[np.abs(x) > .01]; x = np.tanh(x * .14 / (np.sqrt((g ** 2).mean()) + 1e-6) * 1.1) / 1.1; C.append([t, m, x])
+    from multiprocessing import get_context
+    os.makedirs(SES, exist_ok=True); tek = list(dict.fromkeys(m for _, m in L)); C = []
+    with get_context("spawn").Pool(2 if (os.cpu_count() or 2) >= 4 else 1) as hv: R = dict(zip(tek, hv.map(soz_uret, [(i, len(tek), m) for i, m in enumerate(tek)], chunksize=1)))
+    for t, m in L:
+        x = np.load(R[m] + ".npy") if R[m] else np.zeros(0)
+        if len(x) < 1000: continue
+        x = x.astype(np.float32).copy(); f = kit.SR // 100; x[:f] *= np.linspace(0, 1, f); x[-4 * f:] *= np.linspace(1, 0, 4 * f); g = x[np.abs(x) > .01]; x = np.tanh(x * .14 / (np.sqrt((g ** 2).mean()) + 1e-6) * 1.1) / 1.1; C.append([t, m, x])
     son = 0.; Y = []       # gerçek sürelerle çakışmayı gider: en çok 2,2 sn kayar, sığmazsa atılır
     for t, m, x in C:
         b = max(t, son + .12)

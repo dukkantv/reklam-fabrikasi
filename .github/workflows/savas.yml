@@ -74,12 +74,25 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
+      - name: Yarım kalan sesler (önceki çalışmadan)
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/savas_ses
+          key: savas-ses-yok
+          restore-keys: savas-ses-
       - name: Videoyu üret
         if: ${{ !env.ATLA && !inputs.hazir }}
         env:
           PYTHONUNBUFFERED: "1"
           TOHUM: ${{ inputs.tohum }}
         run: python savas/uret.py "${{ inputs.harita || 'sirada' }}"
+      - name: Sesleri sakla (hata olsa da)
+        if: ${{ always() && !env.ATLA && !inputs.hazir }}
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/savas_ses
+          key: savas-ses-${{ github.run_id }}
       - name: Şifreli sakla (inceleme için)
         if: ${{ !env.ATLA && !inputs.hazir && hashFiles('savas/out/yayin.json') != '' }}
         run: |

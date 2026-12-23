@@ -114,6 +114,7 @@ class Cizer:
             if i == lid and b > 15: s.tac(x, y - b * (1.05 if not s.bay else 1.75), b * .8)
         s.c.restore()
     def tac(s, x, y, b):
+        if b < 2: return
         c = s.c; c.save(); c.translate(x, y); c.scale(b / 40, b / 40); c.move_to(-26, 14)
         for X, Y in ((-30, -14), (-13, 0), (0, -22), (13, 0), (30, -14), (26, 14)): c.line_to(X, Y)
         c.close_path(); c.set_source_rgb(*ALT); c.fill_preserve(); c.set_source_rgb(.3, .18, 0); c.set_line_width(4); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); c.restore()
