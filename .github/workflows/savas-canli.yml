@@ -1,0 +1,65 @@
+name: Canlı yayın maçları (İller Savaşı)
+
+# 23 Ara 2026 (Levent: canlı yayın istiyor, bilgisayarı TikTok LIVE Studio'da donuyordu): maçlar burada hazır çizilir, bilgisayar yalnız gönderir (canli/).
+on:
+  workflow_dispatch:
+    inputs:
+      tohum:
+        description: "Maç tohumu (her yayında farklı sayı ver)"
+        default: ""
+      haritalar:
+        description: "JSON liste"
+        default: '["bekleme","marmara","ege","icanadolu","akdeniz","karadeniz","guneydogu","doguanadolu","turkiye"]'
+
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        harita: ${{ fromJSON(inputs.haritalar) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      CANLI: "1"
+      TOHUM: ${{ inputs.tohum }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/savas_ses
+          key: canli-ses-${{ matrix.harita }}-yok
+          restore-keys: canli-ses-${{ matrix.harita }}-
+      - name: Maçı üret
+        run: python savas/uret.py "${{ matrix.harita }}"
+      - uses: actions/cache/save@v4
+        if: ${{ always() && matrix.harita != 'bekleme' }}
+        with:
+          path: /tmp/savas_ses
+          key: canli-ses-${{ matrix.harita }}-${{ github.run_id }}
+      - name: Şifreli sakla
+        run: |
+          mkdir -p /tmp/s && cp savas/out/canli.mp4 "/tmp/s/canli-${{ matrix.harita }}.mp4"
+          for i in 1 2 3; do python3 kasa.py gh release upload kuyruk "/tmp/s/canli-${{ matrix.harita }}.mp4" --clobber -R ${{ github.repository }} && exit 0; cp savas/out/canli.mp4 "/tmp/s/canli-${{ matrix.harita }}.mp4"; sleep $((i * 15)); done; exit 1

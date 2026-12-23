@@ -18,6 +18,28 @@ class Video:
         j = [a for a in SIRA if (a in ("turkiye", "marmara", "ege", "icanadolu", "karadeniz", "akdeniz", "doguanadolu", "guneydogu")) == il]; k = j.index(ad); sn = json.load(open(f"{BURA}/veri/{j[k + 1]}.json", encoding="utf-8"))["baslik"] if k + 1 < len(j) else None
         yn = kis(sn) if sn else ""; s.kart = ("SIRADAKİ KAPIŞMA", "81 İL TEK HARİTADA!" if sn == "TÜRKİYE" else "BÜTÜN DÜNYA TEK HARİTADA!" if sn == "DÜNYA" else sn) if sn else ("TEŞEKKÜRLER!", "RÖVANŞ İSTEYEN YORUMA YAZSIN")
         s.kapanis = (("Sıradaki maç en büyüğü: seksen bir il tek haritada! " if sn == "TÜRKİYE" else "Sıradaki maç en büyüğü: bütün dünya tek haritada! " if sn == "DÜNYA" else f"Sıradaki kapışma: {yn}! ") + "Abone ol, kaçırma!") if sn else "Rövanş istiyorsan yorumlara yaz! Abone olmayı unutma!"
+        if os.environ.get("CANLI"):      # canlı yayın maratonu: sıradaki maç + "sohbete yaz"
+            k = CANLI_SIRA.index(ad); sn = json.load(open(f"{BURA}/veri/{CANLI_SIRA[k + 1]}.json", encoding="utf-8"))["baslik"] if k + 1 < len(CANLI_SIRA) else None
+            s.kart = ("BİRAZDAN YENİ MAÇ", "81 İL TEK HARİTADA!" if sn == "TÜRKİYE" else sn) if sn else ("MARATON BİTTİ", "KATILAN HERKESE TEŞEKKÜRLER!")
+            s.kapanis = ("Birazdan en büyük maç: seksen bir il tek haritada! Tahminini sohbete yaz!" if sn == "TÜRKİYE" else f"Birazdan yeni maç: {kis(sn)}! Tahminini sohbete yaz!") if sn else "Maratonun sonuna geldik! Katılan herkese teşekkürler! Abone olmayı unutma!"
+CANLI_SIRA = ["marmara", "ege", "icanadolu", "akdeniz", "karadeniz", "guneydogu", "doguanadolu", "turkiye"]
+CANLI_KOD = ["-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-b:v", "3000k", "-minrate", "3000k", "-maxrate", "3000k", "-bufsize", "6000k", "-x264-params", "nal-hrd=cbr", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
+def canli_kodla(gir, cik, ek=()):
+    """bütün parçalar birebir aynı ayarda: bilgisayar yayında yeniden kodlamaz, sadece gönderir (YouTube: 720p, sabit hız, 2 sn anahtar kare)"""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *gir, *CANLI_KOD, *ek, "-movflags", "+faststart", cik], check=True)
+def bekleme(sn=180):
+    """yayın başı geri sayım ekranı: arkada sessiz harita savaşı, önde sayaç"""
+    from cizer import BEY, ALT, SY
+    V = Video("turkiye", 4242); c = Cizer(V); os.makedirs(OUT, exist_ok=True); ol = V.S.olay; V.S.olay = []; karistir(V, [], f"{OUT}/b.wav"); V.S.olay = ol; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-ss", "4", "-t", str(sn), "-i", f"{OUT}/b.wav", "-map", "0:v", "-map", "1:a", *CANLI_KOD, "-af", f"volume=0.6,afade=t=out:st={sn - 2}:d=2", "-shortest", "-movflags", "+faststart", f"{OUT}/canli.mp4"], stdin=subprocess.PIPE)
+    import cairocffi as cairo
+    c.olaylar = lambda T: None
+    for f in range(sn * 30):
+        im = cv2.convertScaleAbs(c.kare(int(V.S.giris * 30) + 30 + f), alpha=.34); k = sn - f / 30; k = math.ceil(k); sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c.c = cairo.Context(sf)
+        c.yaz("İLLER SAVAŞI", 960, 190, 130, BEY, ol=20); c.yaz("YAYIN BİRAZDAN BAŞLIYOR", 960, 320, 70, ALT, ol=14); c.yaz(f"{k // 60}:{k % 60:02d}", 960, 550, 260, BEY, ol=26); c.kut(330, 730, 1260, 170, 30, (.80, .10, .16), .96); c.yaz("8 MAÇ: 7 BÖLGE + 81 İL FİNALİ", 960, 785, 56, BEY, mx=1180); c.yaz("Hangi şehirdensin? Sohbete yaz!", 960, 853, 46, ALT, mx=1180)
+        sf.flush(); g = np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4); im = cv2.add(cv2.multiply(im, cv2.cvtColor(255 - g[..., 3], cv2.COLOR_GRAY2BGR), scale=1 / 255), g[..., :3])
+        if len(sys.argv) > 2: cv2.imwrite(f"{OUT}/b.jpg", im); p.stdin.close(); p.wait(); return
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); assert p.wait() == 0
 _c = {}
 def kare(V, SZ, bas, t):
     """her süreç kendi Cizer'ını tutar; parça başında oraya kadar sessizce ilerler"""
@@ -125,11 +147,13 @@ def kapak(V, yol):
 
 def main():
     a = sys.argv[1] if len(sys.argv) > 1 else "sirada"; dy = f"{BURA}/durum.json"; dr = json.load(open(dy)) if os.path.exists(dy) else {"yapilan": []}
+    if a == "bekleme": return bekleme()
     if a == "sirada":
         k = [x for x in SIRA if x not in dr["yapilan"]]
         if not k: print("Seri bitti: bütün haritalar yayınlandı"); return
         a = k[0]
-    os.makedirs(OUT, exist_ok=True); tohum = int(os.environ.get("TOHUM") or int(dt.datetime.now().strftime("%Y%m%d"))); V = Video(a, tohum); S = V.S; B = json.load(open(f"{BURA}/veri/baskent.json", encoding="utf-8")); L = anlatim.sozler(V, tohum, B)
+    os.makedirs(OUT, exist_ok=True); tohum = int(os.environ.get("TOHUM") or int(dt.datetime.now().strftime("%Y%m%d"))); tohum += 700 if os.environ.get("CANLI") else 0; V = Video(a, tohum); S = V.S; B = json.load(open(f"{BURA}/veri/baskent.json", encoding="utf-8")); L = anlatim.sozler(V, tohum, B)
+    if os.environ.get("CANLI"): L = [(t, m.replace("Hemen yorumlara yaz", "Hemen sohbete yaz").replace("hemen yorumlara yaz", "hemen sohbete yaz").replace("Yorumlara yaz", "Sohbete yaz").replace("Tahminini şimdi yaz", "Tahminini sohbete yaz")) for t, m in L]
     print(f"{a}: {V.h.M} yarışmacı, {S.sure / 60:.1f} dk, {len(L)} söz, tohum {tohum}", flush=True)
     if len(sys.argv) > 2 and sys.argv[2] == "metin": [print(f"{t:6.1f} {m}") for t, m in L]; return
     Y = seslendir(L); SZ = [(p, q, m) for p, q, m, _ in Y]
@@ -142,6 +166,7 @@ def main():
     with get_context("spawn").Pool(n) as hv: yol = hv.map(parca, [(a, tohum, SZ, bl[i], bl[i + 1], os.path.abspath(f"{D}/{i}.mp4")) for i in range(n)], chunksize=1)
     open(f"{D}/l.txt", "w").writelines(f"file '{y}'\n" for y in yol); ses = ["-i", f"{OUT}/a.wav", "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"] if not SESSIZ else []
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{D}/l.txt"] + ses + ["-c:v", "copy", "-movflags", "+faststart", f"{OUT}/savas.mp4"], check=True); kapak(V, f"{OUT}/kapak.jpg")
+    if os.environ.get("CANLI"): canli_kodla(["-i", f"{OUT}/savas.mp4"], f"{OUT}/canli.mp4"); json.dump({"ad": a, "sampiyon": V.h.uye[S.sampiyon][1], "sure": S.sure}, open(f"{OUT}/canli.json", "w")); print("Canlı parçası hazır"); return
     il = V.h.tur == "il"; from bilgi import guzel; adlar = ", ".join(guzel(u[1], V.h.tur) for u in V.h.uye); N = V.h.M
     bas = {"turkiye": "81 İl Tek Haritada Kapışıyor! Türkiye'nin Şampiyonu Hangi Şehir?", "dunya": f"{N} Ülke Tek Haritada Kapışıyor! Dünyanın Şampiyonu Kim?"}.get(a) or (f"{V.temiz} Kapışıyor! {N} İl, Tek Şampiyon: Senin Şehrin Kaçıncı?" if il else f"{V.temiz} Kapışıyor! {N} Ülke, Tek Şampiyon Kim Olacak?")
     bol = ["0:00 Başlangıç"]; tn = 0; z = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"; adim = max(1, len(S.saat) // 8)
