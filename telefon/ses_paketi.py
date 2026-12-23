@@ -24,4 +24,13 @@ if __name__ == "__main__":
         b = b""; J = {}
         for f in sorted(glob.glob(f"{sys.argv[2]}/**/*.ogg", recursive=True)): v = open(f, "rb").read(); J[os.path.basename(f)[:-4]] = [len(b), len(v)]; b += v
         open(f"{sys.argv[2]}/ses.bin", "wb").write(b); json.dump(J, open(f"{sys.argv[2]}/ses.json", "w")); print(len(J), "ses", len(b), "bayt; eksik:", sorted(set(sozler()) - set(J)))
+    elif sys.argv[1] == "denetle":   # her cümleyi dinle, yazılandan uzaklaşanları ve süresi bozuk olanları bildir
+        import difflib; from faster_whisper import WhisperModel
+        M = WhisperModel("small", compute_type="int8"); L = sozler(); D = {}
+        t = lambda m: re.sub(r"[^a-zçğıöşü ]", "", m.replace("İ", "i").replace("I", "ı").lower())
+        for f in sorted(glob.glob(f"{sys.argv[2]}/**/*.ogg", recursive=True)):
+            k = os.path.basename(f)[:-4]; s, b = M.transcribe(f, language="tr"); y = " ".join(x.text.strip() for x in s); D[k] = [round(b.duration, 2), round(difflib.SequenceMatcher(None, t(L[k]), t(y)).ratio(), 2), L[k], y]
+        json.dump(D, open(f"{sys.argv[2]}/denetim.json", "w"), ensure_ascii=False)
+        for k, v in sorted(D.items(), key=lambda q: q[1][1])[:45]: print(k, v)
+        print("süre", min(v[0] for v in D.values()), max(v[0] for v in D.values()))
     else: L = sozler(); print(len(L), list(L.items())[-4:])

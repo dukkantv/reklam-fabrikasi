@@ -2,10 +2,15 @@ name: Telefon oyunu ses paketi (İller Savaşı)
 # 23 Ara 2026 (Levent: "Hazırla"): TikTok ekran paylaşımlı yayın için telefon oyununun klon ses cümleleri. Bir kez üretilir.
 on:
   workflow_dispatch:
+    inputs:
+      kosu:
+        description: 'Doluysa üretim yapılmaz; bu koşunun sesleri denetlenip birleştirilir'
+        default: ''
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
   ses:
+    if: inputs.kosu == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -38,3 +43,24 @@ jobs:
           name: ses-${{ matrix.p }}
           path: telefon/out/*.ogg
           retention-days: 7
+  topla:
+    needs: ses
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q faster-whisper requests pillow numpy cairocffi opencv-python-headless
+          mkdir -p /tmp/sp && gh run download "${{ inputs.kosu || github.run_id }}" -R ${{ github.repository }} -D /tmp/sp
+          python3 telefon/ses_paketi.py birlestir /tmp/sp
+          python3 telefon/ses_paketi.py denetle /tmp/sp
+          (cd /tmp/sp && zip -q -0 -r /tmp/telefon-ses.mp4 ses.bin ses.json denetim.json)
+          python3 kasa.py gh release upload kuyruk /tmp/telefon-ses.mp4 --clobber -R ${{ github.repository }}
