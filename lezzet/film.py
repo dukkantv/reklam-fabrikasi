@@ -275,7 +275,7 @@ def kapak(V, yol):
                 Y = 640 + 590 * n; s.kut(-20, Y - 215, 1120, 430, 0, tuple(v * .55 for v in s.rk(i))); [s.tabak(i, j, 190 + 350 * j, Y + 45, 160) for j in range(3)]; s.yaz(IL[i][0], 540, Y - 165, 128, BEY, ol=22)
             s.yaz("HANGİSİ YARIŞSIN?", 540, 330, 112, ALT, ol=22, mx=1000)
         else:
-            for i, j, x, Y in ((a, y[0], 320, 640), (b, y[1], 760, 1180)): s.kut(-20, Y - 265, 1120, 530, 0, tuple(v * .5 for v in s.rk(i))); q = 1 if x < 500 else -1; s.catal(x + q * 215, Y, 0 if q > 0 else math.pi, 190, 1.6); s.tabak(i, j, x, Y, 235); s.yaz(IL[i][0], 790 if x < 500 else 290, Y + (165 if q > 0 else -165), 120, BEY, ol=20, mx=500)
+            for i, j, x, Y in ((a, y[0], 320, 640), (b, y[1], 760, 1180)): s.kut(-20, Y - 265, 1120, 530, 0, tuple(v * .5 for v in s.rk(i))); q = 1 if x < 500 else -1; s.catal(x + q * 215, Y, 0 if q > 0 else math.pi, 190, 1.6); s.tabak(i, j, x, Y, 235); s.yaz(IL[i][0], 830 if x < 500 else 250, Y + (165 if q > 0 else -165), 116, BEY, ol=20, mx=400)
             s.vs(540, 910, 100); s.yaz(TUR[V.tur], 540, 310, 110, ALT, ol=20, mx=980)
     sf.flush(); import cv2; cv2.imwrite(yol, np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4)[..., :3], [1, 92])
 
