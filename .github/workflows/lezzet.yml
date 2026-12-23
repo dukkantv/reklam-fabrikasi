@@ -21,11 +21,14 @@ on:
         description: "Son denemeyi yayına al (yeniden üretme)"
         type: boolean
         default: false
+      oy_dene:
+        description: "Yorum okuma denemesi: kuyruk kimlikleri (boşlukla); başka hiçbir şey yapmaz"
+        default: ""
 
 permissions:
   contents: write
 concurrency:
-  group: lezzet-${{ inputs.deneme && inputs.gun || 'yayin' }}
+  group: lezzet-${{ inputs.oy_dene && 'oydene' || inputs.deneme && inputs.gun || 'yayin' }}
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 
@@ -36,6 +39,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GUN: ${{ inputs.gun }}
+      OY_DENE: ${{ inputs.oy_dene }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -44,12 +48,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kasayı aç
         run: python3 kasa.py ac
+      - name: Yorum okuma denemesi
+        if: ${{ inputs.oy_dene }}
+        run: pip install -q requests && python3 lezzet/yap.py oy_dene "${{ inputs.oy_dene }}"
       - name: Bugün iş var mı?
         run: |
           python3 - <<'PY'
           import datetime as dt, os, sys
           sys.path.insert(0, "lezzet"); import sezon
-          g = os.environ["GUN"] or str(dt.datetime.now(sezon.TR).date()); t = sezon.TAKVIM.get(g); d = sezon.oku(); atla = not t or f"{t[0]}{t[1]}" in d["yapilan"]
+          g = os.environ["GUN"] or str(dt.datetime.now(sezon.TR).date()); t = sezon.TAKVIM.get(g); d = sezon.oku(); atla = bool(os.environ.get("OY_DENE")) or not t or f"{t[0]}{t[1]}" in d["yapilan"]
           if os.environ["GITHUB_EVENT_NAME"] == "schedule" and t and t[0] == "lansman": atla = True      # lansman elle başlatılır
           print(g, t, "atla:", atla); open(os.environ["GITHUB_ENV"], "a").write(f"GUN={g}\nATLA={'1' if atla else ''}\n")
           PY
