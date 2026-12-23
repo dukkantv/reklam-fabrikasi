@@ -45,13 +45,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kasayı aç
         run: python3 kasa.py ac
-      - name: Bugün sıra var mı? (gün aşırı, 24 Aralık'tan itibaren; aynı güne ikinci uzun video koyma)
+      - name: Bugün sıra var mı? (gün aşırı, 25 Aralık'tan itibaren; aynı güne ikinci uzun video koyma)
         run: |
           python3 - <<'PY'
           import datetime as dt, glob, json, os
           b = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date(); atla = False
           if os.environ["GITHUB_EVENT_NAME"] == "schedule":
-              atla = b < dt.date(2026, 12, 24) or (b - dt.date(2026, 12, 24)).days % 2 == 1
+              atla = b < dt.date(2026, 12, 25) or (b - dt.date(2026, 12, 25)).days % 2 == 1
               for f in glob.glob("kuyruk/*-ilturnuva.json") + glob.glob("kuyruk/arsiv/*-ilturnuva.json"):
                   k = json.load(open(f, encoding="utf-8"))
                   if k.get("uzun") and k.get("durum") != "iptal" and str(k.get("sabit_yayin") or k.get("yayin") or "").startswith(str(b)): atla = True
