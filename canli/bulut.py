@@ -23,15 +23,18 @@ def cagir(yol, govde=None, method=None):
     if k >= 300 or (isinstance(c, dict) and "error" in c):
         e = c.get("error", {}) if isinstance(c, dict) else {}; raise RuntimeError(f"YouTube {yol.split('?')[0]} {k}: {e.get('message')} {[x.get('reason') for x in e.get('errors', [])]}")
     return c
-def ac(gizlilik, bas):
-    """yayın + akış oluşturur, bağlar → (yayın kimliği, akış kimliği, adres, anahtar)"""
-    y = cagir("liveBroadcasts?part=snippet,status,contentDetails", {"snippet": {"title": ("DENEME " if gizlilik == "private" else "") + BASLIK, "description": ACIKLAMA, "scheduledStartTime": bas.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+def olustur(gizlilik, bas):
+    return cagir("liveBroadcasts?part=snippet,status,contentDetails", {"snippet": {"title": ("DENEME " if gizlilik == "private" else "") + BASLIK, "description": ACIKLAMA, "scheduledStartTime": bas.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
         "status": {"privacyStatus": gizlilik, "selfDeclaredMadeForKids": False}, "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}, "latencyPreference": "normal"}})["id"]
+def ac(y, yeni):
+    """akış oluşturur, yayına bağlar → (akış kimliği, adres, anahtar)"""
     try:
         a = cagir("liveStreams?part=snippet,cdn,contentDetails", {"snippet": {"title": "İller Savaşı bulut"}, "cdn": {"ingestionType": "rtmp", "resolution": "720p", "frameRate": "30fps"}, "contentDetails": {"isReusable": False}})
         cagir(f"liveBroadcasts/bind?part=id&id={y}&streamId={a['id']}", {})
-    except Exception: sil(y); raise
-    i = a["cdn"]["ingestionInfo"]; return y, a["id"], i.get("rtmpsIngestionAddress") or i["ingestionAddress"], i["streamName"]
+    except Exception:
+        if yeni: sil(y)      # planlı (duyurulmuş) yayın asla silinmez
+        raise
+    i = a["cdn"]["ingestionInfo"]; return a["id"], i.get("rtmpsIngestionAddress") or i["ingestionAddress"], i["streamName"]
 def sil(y):
     try: cagir("liveBroadcasts?id=" + y, method="DELETE")
     except Exception as e: yaz("silinemedi:", e)
@@ -46,6 +49,14 @@ def kapat(y):
             except Exception as e: yaz("kapatma:", e)
         time.sleep(BEKLE)
     return cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]
+PLAN = os.path.join(BURA, "plan.json")
+def planla():
+    """herkese açık yayını önceden duyurur (izleyici hatırlatma kurabilir) → plan.json"""
+    import json
+    if os.environ.get("ONAY") != "yayinla": sys.exit("Levent'in onayı gerekir (ONAY=yayinla)")
+    if os.path.exists(PLAN) and json.load(open(PLAN)).get("id"): sys.exit("Plan zaten var: " + open(PLAN).read())
+    bas = dt.datetime.fromisoformat(os.environ["BASLANGIC"]); y = olustur("public", bas); json.dump({"id": y, "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Planlandı: https://youtube.com/live/" + y)
+    k, _, c = yt_ortak.istek("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + y, method="POST", ham=open(os.path.join(BURA, "yayin-kapak.jpg"), "rb").read(), headers={"Authorization": "Bearer " + yt_ortak.erisim_anahtari("ilturnuva"), "Content-Type": "image/jpeg"}); yaz("Kapak:", k, "" if k == 200 else str(c)[:200])
 BEKLE = float(os.environ.get("CANLI_BEKLE", "15"))
 
 
@@ -66,13 +77,22 @@ def maclar(deneme):
         L.append((a, y, yayin.sure(y)))
     return L
 def main():
+    if os.environ.get("MOD") == "planla": planla(); return
+    plan = None
+    if os.environ.get("MOD") == "planli":
+        import json; plan = json.load(open(PLAN)) if os.path.exists(PLAN) else None
+        if not plan: yaz("Planlı yayın yok"); return
+        kal = (dt.datetime.fromisoformat(plan["baslangic"]) - dt.datetime.now(dt.timezone.utc)).total_seconds(); z = cagir("liveBroadcasts?part=status&id=" + plan["id"]).get("items") or [{}]; z = z[0].get("status", {}).get("lifeCycleStatus")
+        if z not in ("created", "ready"): yaz("Yayın zaten yapılmış ya da silinmiş:", z); return
+        if kal > 3.7 * 3600 or kal < -2 * 3600: yaz("Yayın saati uygun değil, kalan sn:", int(kal)); return
     giz = os.environ.get("GIZLILIK") or "private"; deneme = os.environ.get("DENEME") == "1"
     if giz not in ("private", "unlisted", "public"): sys.exit("geçersiz gizlilik")
-    if giz == "public" and (os.environ.get("ONAY") != "yayinla" or deneme): sys.exit("Herkese açık yayın için Levent'in gün ve saat onayı gerekir (ONAY=yayinla, DENEME kapalı)")
+    if giz == "public" and not plan and (os.environ.get("ONAY") != "yayinla" or deneme): sys.exit("Herkese açık yayın için Levent'in gün ve saat onayı gerekir (ONAY=yayinla, DENEME kapalı)")
+    if plan: giz, deneme = "public", False
     L = maclar(deneme); top = sum(s for _, _, s in L); yaz(f"{len(L)} bölüm, {yayin.dk(top)}, {giz}")
-    simdi = dt.datetime.now(dt.timezone.utc); b = os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
-    if bas.tzinfo is None or bas < simdi or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
-    y, a, adres, key = ac(giz, bas); yaz("Yayın açıldı: https://youtube.com/live/" + y); yayin.ADRES = adres.rstrip("/") + "/"; g = os.environ.get("GITHUB_STEP_SUMMARY"); g and open(g, "a").write(f"https://youtube.com/live/{y} ({giz})\n")
+    simdi = dt.datetime.now(dt.timezone.utc); b = plan["baslangic"] if plan else os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
+    if bas.tzinfo is None or (bas < simdi and not plan) or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
+    y = plan["id"] if plan else olustur(giz, bas); a, adres, key = ac(y, not plan); yaz("Yayın açıldı: https://youtube.com/live/" + y); yayin.ADRES = adres.rstrip("/") + "/"; g = os.environ.get("GITHUB_STEP_SUMMARY"); g and open(g, "a").write(f"https://youtube.com/live/{y} ({giz})\n")
     if b: time.sleep(max(0, (bas - dt.datetime.now(dt.timezone.utc)).total_seconds()))
     dur = threading.Event(); gor = []
     def izle():

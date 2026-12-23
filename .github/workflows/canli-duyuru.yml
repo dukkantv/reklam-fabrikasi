@@ -1,0 +1,62 @@
+name: Canlı Yayın Duyurusu (kısa video)
+
+# 23 Ara 2026: 27 Aralık Pazar 20:00 ilk canlı yayının duyurusu. Önce üretilir (deneme), incelenince yayin=true ile kuyruğa girer.
+on:
+  workflow_dispatch:
+    inputs:
+      yayin:
+        description: "Boş = yalnız üret; doluysa hazır videoyu bu saate planla (2026-12-26T20:47:00+03:00)"
+        default: ""
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  duyuru:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        if: ${{ !inputs.yayin }}
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Üret ve şifreli sakla
+        if: ${{ !inputs.yayin }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+          mkdir -p canli/maclar && for a in turkiye marmara; do python3 kasa.py gh release download kuyruk -p "canli-$a.mp4" -D canli/maclar --clobber -R ${{ github.repository }}; done
+          python canli/duyuru.py
+          mkdir -p /tmp/s && cp canli/out/duyuru.mp4 /tmp/s/duyuru-canli.mp4 && cp canli/out/duyuru-kapak.jpg /tmp/s/duyuru-canli-kapak.jpg
+          python3 kasa.py gh release upload kuyruk /tmp/s/duyuru-canli.mp4 /tmp/s/duyuru-canli-kapak.jpg --clobber -R ${{ github.repository }}
+      - name: Kuyruğa ekle
+        if: ${{ inputs.yayin }}
+        env:
+          SABIT_YAYIN: ${{ inputs.yayin }}
+          KAPAK_SEO: "0"
+          KISA_KAPAK: canli/out/duyuru-canli-kapak.jpg
+        run: |
+          pip install -q requests; mkdir -p canli/out && python3 kasa.py gh release download kuyruk -p "duyuru-canli*" -D canli/out --clobber -R ${{ github.repository }}
+          python3 - <<'PY'
+          import json, os, subprocess
+          u = "\n\n🔔 Hatırlatma kur: https://youtube.com/live/" + json.load(open("canli/plan.json"))["id"]
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "ilturnuva", "canli/out/duyuru-canli.mp4", "İLK CANLI YAYIN! 81 İl Kapışıyor: Pazar 20:00 🔴 İller Savaşı #shorts",
+              "27 Aralık Pazar saat 20:00'de ilk canlı yayınımızdayız! 7 bölge ve 81 il finali, 8 maç, tek şampiyon. Hangi şehirdensin? Yoruma yaz 👇" + u + "\n\nMaçlar önceden hazırlanmış oyun simülasyonudur.\n\n#illersavasi #81il #canlıyayın #shorts",
+              "iller savaşı,81 il,canlı yayın,şehir savaşı,türkiye haritası,81 il kapışıyor", "", "", "24"], check=True)
+          PY
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk && git commit -qm "Canlı yayın duyurusu kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)

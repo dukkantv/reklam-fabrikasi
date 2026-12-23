@@ -35,6 +35,8 @@ ISLER = {
     # 15 Ara 2026: GitHub cron'u bu işi 8–15 saat geç başlatıyordu (8 Ara 20:10, 10 Ara 00:20) → buradan başlatılır.
     # 23 Ara 2026: Lezzet Savaşı (yemek turnuvası). Oylar 10:00'da kapanır, video 16:00'da yayında
     "lezzet.yml": (["10:05"], {}),
+    # 23 Ara 2026: ilk canlı yayın (Levent onayladı: 27 Aralık Pazar 20:00). İş 16:30'da başlar, 20:00'yi bekler.
+    "canli-yayin.yml": (["16:30"], {"mod": "planli"}),
     "dedektif-uzun.yml": (["08:40"], {}),      # Kasa Kurgu uzun Dedektif Dosyası (yalnız Salı + Perşembe, 20:43 yayın)
 }
 # Yalnız belirli günlerde çalışan işler (0 = Pazartesi)
@@ -44,7 +46,7 @@ GUNLER = {"dedektif-uzun.yml": (1, 3)}
 # 23 Ara 2026: 81 İl top turnuvası, Lezzet Savaşı bitene kadar ara verir (kanalda günde 1 kısa). Sezon 4'ün ilk maçı 3 Ocak'ta üretilir.
 LEZZET = {(dt.date(2026, 12, 24) + dt.timedelta(days=i)).isoformat() for i in range(11)}      # 24 Ara - 3 Oca
 ATLA = {"dedektif-uzun.yml": {"2026-12-24"}, "arena.yml": (LEZZET | {"2026-12-23"}) - {"2027-01-03"}}
-YALNIZ = {"lezzet.yml": LEZZET}
+YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}}
 
 
 def gunu_mu(is_dosyasi, gun):
