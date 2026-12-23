@@ -58,7 +58,7 @@ jobs:
       - run: python3 kasa.py ac
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
-          pip install -q faster-whisper requests pillow numpy cairocffi opencv-python-headless
+          pip install -q "av==12.3.0" faster-whisper requests pillow numpy cairocffi opencv-python-headless
           mkdir -p /tmp/sp && gh run download "${{ inputs.kosu || github.run_id }}" -R ${{ github.repository }} -D /tmp/sp
           python3 telefon/ses_paketi.py birlestir /tmp/sp
           python3 telefon/ses_paketi.py denetle /tmp/sp
