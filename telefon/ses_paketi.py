@@ -1,0 +1,27 @@
+# İller Savaşı telefon oyununun klon ses paketi (23 Ara 2026).  python telefon/ses_paketi.py uret <parça> <toplam> → telefon/out/*.ogg   |   birlestir <klasör> → ses.bin + ses.json
+import glob, json, os, re, subprocess, sys
+BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(BURA); OUT = f"{BURA}/out"
+sys.path[:0] = [f"{KOK}/savas", f"{KOK}/lezzet"]
+GENEL = {"basla": "Savaş başladı! Son kalan il şampiyon olacak!", "basla2": "Yeni maç başlıyor! Herkes hazır mı?", "yaz1": "Plakanı yoruma yaz, ilin güç kazansın!", "yaz2": "Hangi şehirdensin? Yoruma yaz!", "yaz3": "Sadece izleme, iline destek ol!", "yaz4": "Yeni gelenler hoş geldiniz! Plakanızı yazın!",
+ "son10": "Son on saniye!", "son10b": "Süre doluyor! En küçük olan elenecek!", "son3": "Üç il kaldı!", "son2": "Son iki il! Büyük final!", "son10il": "Son on il kaldı!", "yari": "Yarısı elendi, yarısı ayakta!", "coklu": "Birden fazla il elendi!", "cark": "Kader çarkı dönüyor!", "kiyasi": "Kıyasıya bir mücadele var!", "abone": "Beğenmeyi ve takip etmeyi unutma!",
+ "kucuk": "Küçük iller daha hırslı saldırıyor!", "sinir": "Sınırlar her an değişiyor!", "bekle": "Sıradaki maç birazdan başlıyor!", "tebrik": "Tebrikler! Bütün haritayı ele geçirdi!", "marmara": "Marmara Bölgesi kapışıyor!", "ege": "Ege Bölgesi kapışıyor!", "icanadolu": "İç Anadolu Bölgesi kapışıyor!", "akdeniz": "Akdeniz Bölgesi kapışıyor!", "karadeniz": "Karadeniz Bölgesi kapışıyor!", "guneydogu": "Güneydoğu Anadolu Bölgesi kapışıyor!", "doguanadolu": "Doğu Anadolu Bölgesi kapışıyor!", "turkiye": "Türkiye'nin seksen bir ili kapışıyor!"}
+def sozler():
+    from bilgi import guzel
+    L = dict(GENEL)
+    for p, ad in json.load(open(f"{KOK}/savas/veri/turkiye.json", encoding="utf-8"))["uye"]:
+        K = guzel(ad); L[f"g{p}"] = f"{K} güç kazandı!"; L[f"e{p}"] = f"{K} haritadan silindi!"; L[f"l{p}"] = f"{K} öne geçti!"; L[f"s{p}"] = f"Şampiyon {K}!"
+    return L
+if __name__ == "__main__":
+    if sys.argv[1] == "uret":
+        import numpy as np, lezzet_film as lf
+        i, n = int(sys.argv[2]), int(sys.argv[3]); L = list(sozler().items())[i::n]; os.makedirs(OUT, exist_ok=True); R = lf.ses_uret([m for _, m in L]); eksik = []
+        for k, m in L:
+            if m not in R: eksik.append(m); continue
+            x = R[m]; g = x[np.abs(x) > .01]; x = np.tanh(x * .16 / (np.sqrt((g ** 2).mean()) + 1e-6) * 1.1) / 1.1
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "44100", "-ac", "1", "-i", "-", "-ar", "48000", "-c:a", "libopus", "-b:a", "28k", "-application", "voip", f"{OUT}/{k}.ogg"], input=x.astype("<f4").tobytes(), check=True)
+        print("TAMAM", len(L) - len(eksik), "eksik:", eksik)
+    elif sys.argv[1] == "birlestir":
+        b = b""; J = {}
+        for f in sorted(glob.glob(f"{sys.argv[2]}/**/*.ogg", recursive=True)): v = open(f, "rb").read(); J[os.path.basename(f)[:-4]] = [len(b), len(v)]; b += v
+        open(f"{sys.argv[2]}/ses.bin", "wb").write(b); json.dump(J, open(f"{sys.argv[2]}/ses.json", "w")); print(len(J), "ses", len(b), "bayt; eksik:", sorted(set(sozler()) - set(J)))
+    else: L = sozler(); print(len(L), list(L.items())[-4:])

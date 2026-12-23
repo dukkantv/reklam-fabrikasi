@@ -1,0 +1,40 @@
+name: Telefon oyunu ses paketi (İller Savaşı)
+# 23 Ara 2026 (Levent: "Hazırla"): TikTok ekran paylaşımlı yayın için telefon oyununun klon ses cümleleri. Bir kez üretilir.
+on:
+  workflow_dispatch:
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - run: python telefon/ses_paketi.py uret ${{ matrix.p }} 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ses-${{ matrix.p }}
+          path: telefon/out/*.ogg
+          retention-days: 7
