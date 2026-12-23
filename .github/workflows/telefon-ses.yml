@@ -6,11 +6,14 @@ on:
       kosu:
         description: 'Doluysa üretim yapılmaz; bu koşunun sesleri denetlenip birleştirilir'
         default: ''
+      ek:
+        description: 'kosu ile birlikte: yeniden üretilecek anahtarlar, virgüllü (ör. s49,e13)'
+        default: ''
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
   ses:
-    if: inputs.kosu == ''
+    if: inputs.kosu == '' || inputs.ek != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -36,8 +39,9 @@ jobs:
           pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
           mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
-      - run: python telefon/ses_paketi.py uret ${{ matrix.p }} 10
+          pip install -q chatterbox-tts faster-whisper "av==12.3.0"
+      - run: |
+          if [ -n "${{ inputs.ek }}" ]; then python telefon/ses_paketi.py ek ${{ matrix.p }} 10 "${{ inputs.ek }}"; else python telefon/ses_paketi.py uret ${{ matrix.p }} 10; fi
       - uses: actions/upload-artifact@v4
         with:
           name: ses-${{ matrix.p }}
@@ -63,6 +67,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
           pip install -q "av==12.3.0" faster-whisper requests pillow numpy cairocffi opencv-python-headless
           mkdir -p /tmp/sp && gh run download "${{ inputs.kosu || github.run_id }}" -R ${{ github.repository }} -D /tmp/sp
+          if [ -n "${{ inputs.ek }}" ]; then gh run download "${{ github.run_id }}" -R ${{ github.repository }} -D /tmp/sp/zz-ek; fi
           python3 telefon/ses_paketi.py birlestir /tmp/sp
           python3 telefon/ses_paketi.py denetle /tmp/sp
           (cd /tmp/sp && zip -q -0 -r /tmp/telefon-ses.mp4 ses.bin ses.json denetim.json)

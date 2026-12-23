@@ -20,9 +20,24 @@ if __name__ == "__main__":
             x = R[m]; g = x[np.abs(x) > .01]; x = np.tanh(x * .16 / (np.sqrt((g ** 2).mean()) + 1e-6) * 1.1) / 1.1
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "44100", "-ac", "1", "-i", "-", "-ar", "48000", "-c:a", "libopus", "-b:a", "28k", "-application", "voip", f"{OUT}/{k}.ogg"], input=x.astype("<f4").tobytes(), check=True)
         print("TAMAM", len(L) - len(eksik), "eksik:", eksik)
+    elif sys.argv[1] == "ek":   # ek <parça> <toplam> <anahtarlar>: zor cümleleri 3 söyleyişle üret, dinleme sınavında en anlaşılır olanı sakla
+        import difflib, numpy as np, lezzet_film as lf; from faster_whisper import WhisperModel; from bilgi import guzel
+        KAL = {"s": ["Bu maçın şampiyonu {}!", "Şampiyonumuz {} oldu!", "Ve kazanan il, {}!"], "e": ["{} haritadan silindi, geçmiş olsun!", "{} elendi!", "{} artık haritada yok!"], "g": ["{} güç kazandı, saldırıyor!", "{} güçlendi!", "{} şimdi daha güçlü!"], "l": ["{} öne geçti, dikkat!", "{} liderliği aldı!", "Yeni lider {}!"]}
+        i, n = int(sys.argv[2]), int(sys.argv[3]); A = sys.argv[4].split(",")[i::n]; os.makedirs(OUT, exist_ok=True); UY = {p: guzel(ad) for p, ad in json.load(open(f"{KOK}/savas/veri/turkiye.json", encoding="utf-8"))["uye"]}
+        if A:
+            S = {k: [c.format(UY[k[1:]]) for c in KAL[k[0]]] for k in A}; R = lf.ses_uret([m for v in S.values() for m in v]); M = WhisperModel("medium", compute_type="int8"); t = lambda m: re.sub(r"[^a-zçğıöşü ]", "", m.replace("İ", "i").replace("I", "ı").lower())
+            for k, v in S.items():
+                en = (-1,)
+                for m in v:
+                    if m not in R: continue
+                    x = R[m]; g = x[np.abs(x) > .01]; x = np.tanh(x * .16 / (np.sqrt((g ** 2).mean()) + 1e-6) * 1.1) / 1.1; f = f"/tmp/{k}.ogg"
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "44100", "-ac", "1", "-i", "-", "-ar", "48000", "-c:a", "libopus", "-b:a", "28k", "-application", "voip", f], input=x.astype("<f4").tobytes(), check=True)
+                    y = " ".join(q.text.strip() for q in M.transcribe(f, language="tr")[0]); ad = t(UY[k[1:]]); p = difflib.SequenceMatcher(None, t(m), t(y)).ratio() + (.5 if ad in t(y) else 0)
+                    if p > en[0]: en = (p, m, y, open(f, "rb").read())
+                print("EK", k, [round(en[0], 2), *en[1:3]]); open(f"{OUT}/{k}.ogg", "wb").write(en[3])
     elif sys.argv[1] == "birlestir":
         b = b""; J = {}
-        for f in sorted(glob.glob(f"{sys.argv[2]}/**/*.ogg", recursive=True)): v = open(f, "rb").read(); J[os.path.basename(f)[:-4]] = [len(b), len(v)]; b += v
+        for f in sorted(glob.glob(f"{sys.argv[2]}/**/*.ogg", recursive=True)): v = open(f, "rb").read(); J[os.path.basename(f)[:-4]] = [len(b), len(v)]; b += v   # aynı ad iki kez varsa sıralamada sonra gelen (zz-ek) kazanır
         open(f"{sys.argv[2]}/ses.bin", "wb").write(b); json.dump(J, open(f"{sys.argv[2]}/ses.json", "w")); print(len(J), "ses", len(b), "bayt; eksik:", sorted(set(sozler()) - set(J)))
     elif sys.argv[1] == "denetle":   # her cümleyi dinle, yazılandan uzaklaşanları ve süresi bozuk olanları bildir
         import difflib; from faster_whisper import WhisperModel
