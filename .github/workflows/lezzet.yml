@@ -1,0 +1,130 @@
+name: Lezzet Savaşı (İller Savaşı yemek turnuvası)
+
+# 23 Ara 2026 (Levent: şehirlerin yemekleri yarışsın, yemeği izleyici oylasın, kurallar adil ve baştan belli olsun).
+# lezzet/ klasörü: sezon.py (kurallar, takvim, oy sayımı), dovus.py (düello), yemek.py (çizimler), film.py (video), yap.py (günlük iş).
+# Lansman 23 Ara 20:47 · seçimler 24-27 Ara · çeyrek 28-31 Ara · yarı 1-2 Oca · final 3 Oca, hepsi 16:00. Takvim bitince kendiliğinden durur.
+on:
+  schedule:
+    - cron: "17 7 * * *"      # 10:17 TR (asıl başlatan uretim_nobet.py 10:05; bunlar yedek)
+    - cron: "37 8 * * *"
+    - cron: "7 10 * * *"
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: "Gün (YYYY-AA-GG, boş = bugün)"
+        default: ""
+      deneme:
+        description: "Sadece üret, yayınlama (şifreli saklanır)"
+        type: boolean
+        default: false
+      hazir:
+        description: "Son denemeyi yayına al (yeniden üretme)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: lezzet-${{ inputs.deneme && inputs.gun || 'yayin' }}
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GUN: ${{ inputs.gun }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kasayı aç
+        run: python3 kasa.py ac
+      - name: Bugün iş var mı?
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, sys
+          sys.path.insert(0, "lezzet"); import sezon
+          g = os.environ["GUN"] or str(dt.datetime.now(sezon.TR).date()); t = sezon.TAKVIM.get(g); d = sezon.oku(); atla = not t or f"{t[0]}{t[1]}" in d["yapilan"]
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule" and t and t[0] == "lansman": atla = True      # lansman elle başlatılır
+          print(g, t, "atla:", atla); open(os.environ["GITHUB_ENV"], "a").write(f"GUN={g}\nATLA={'1' if atla else ''}\n")
+          PY
+      - uses: actions/setup-python@v5
+        if: ${{ !env.ATLA }}
+        with:
+          python-version: "3.11"
+      - name: Oyları say ve maçı kilitle (oylar bir kez sayılır, sonradan değişmez)
+        if: ${{ !env.ATLA && !inputs.deneme && !inputs.hazir }}
+        run: |
+          pip install -q requests
+          python lezzet/yap.py say "$GUN"
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          [ -f lezzet/durum.json ] && git add lezzet/durum.json
+          git diff --cached --quiet || (git commit -qm "Lezzet Savaşı: oylar sayıldı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
+      - name: Araçlar
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Önceki sesler
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/lezzet_ses
+          key: lezzet-ses-yok
+          restore-keys: lezzet-ses-
+      - name: Videoyu üret
+        if: ${{ !env.ATLA && !inputs.hazir }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python lezzet/yap.py gun "$GUN"
+      - name: Sesleri sakla
+        if: ${{ always() && !env.ATLA && !inputs.hazir }}
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/lezzet_ses
+          key: lezzet-ses-${{ github.run_id }}
+      - name: Şifreli sakla (inceleme için)
+        if: ${{ !env.ATLA && !inputs.hazir && hashFiles('lezzet/out/yayin.json') != '' }}
+        run: |
+          mkdir -p /tmp/s && cp lezzet/out/video.mp4 /tmp/s/lezzet-$GUN.mp4 && cp lezzet/out/kapak.jpg /tmp/s/lezzet-$GUN-kapak.jpg && cp lezzet/out/yayin.json /tmp/s/lezzet-$GUN.json
+          python3 kasa.py gh release upload kuyruk /tmp/s/lezzet-$GUN.mp4 /tmp/s/lezzet-$GUN-kapak.jpg /tmp/s/lezzet-$GUN.json --clobber -R ${{ github.repository }}
+      - name: Son denemeyi indir
+        if: ${{ !env.ATLA && inputs.hazir }}
+        run: |
+          mkdir -p lezzet/out && cd lezzet/out && python3 ../../kasa.py gh release download kuyruk -p "lezzet-$GUN*" --clobber -R ${{ github.repository }}
+          mv lezzet-$GUN.mp4 video.mp4 && mv lezzet-$GUN-kapak.jpg kapak.jpg && mv lezzet-$GUN.json yayin.json
+      - name: Yayın kuyruğuna ekle (kendi kanalımız, onaysız)
+        if: ${{ !env.ATLA && !inputs.deneme }}
+        env:
+          KAPAK_SEO: "0"
+          KISA_KAPAK: lezzet/out/kapak.jpg
+        run: |
+          [ -f lezzet/out/yayin.json ] || exit 0
+          pip install -q requests
+          export SABIT_YAYIN="$(python3 -c "import json;y=json.load(open('lezzet/out/yayin.json'));print(y['gun']+'T'+y['saat']+':00+03:00')")"
+          python3 - <<'PY'
+          import json, re, subprocess
+          y = json.load(open("lezzet/out/yayin.json", encoding="utf-8"))
+          r = subprocess.run(["python3", "yt_kuyruk.py", "ekle", "ilturnuva", "lezzet/out/video.mp4", y["baslik"], y["aciklama"], ",".join(y["etiketler"]), "", "", "24"], check=True, capture_output=True, text=True); print(r.stdout)
+          subprocess.run(["python3", "lezzet/yap.py", "kaydet", re.search(r"Kuyruğa eklendi: (\S+)", r.stdout).group(1)], check=True)
+          PY
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk lezzet/durum.json
+          git diff --cached --quiet || (git commit -qm "Lezzet Savaşı: $GUN kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" --data-urlencode text="⚠️ Lezzet Savaşı videosu üretilemedi, Claude'a söyle baksın." >/dev/null

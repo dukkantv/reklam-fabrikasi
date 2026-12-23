@@ -39,7 +39,9 @@ jobs:
           simdi = dt.datetime.now(dt.timezone.utc)
           ileri = [k for k in (json.load(open(p, encoding="utf-8")) for p in glob.glob("kuyruk/*.json"))
                    if k.get("kanal") == "ilturnuva" and (not k.get("yayin") or dt.datetime.fromisoformat(k["yayin"]) > simdi + dt.timedelta(hours=8))]
-          print("var=" + ("1" if ileri else "0"))
+          b = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
+          ara = dt.date(2026, 12, 23) <= b <= dt.date(2027, 1, 2)      # Lezzet Savaşı sürerken ara; Sezon 4 üretimi 3 Ocak'ta başlar
+          print("var=" + ("1" if ileri or ara else "0"))
           PY
       - name: Maçı oynat
         # Zamanlı çalışmada: YouTube izni gelene kadar ve yarına planlı maç beklerken yeni maç oynanmaz (fikstür kaymasın)
