@@ -1,7 +1,7 @@
 name: Lezzet Savaşı (İller Savaşı yemek turnuvası)
 
 # 23 Ara 2026 (Levent: şehirlerin yemekleri yarışsın, yemeği izleyici oylasın, kurallar adil ve baştan belli olsun).
-# lezzet/ klasörü: sezon.py (kurallar, takvim, oy sayımı), dovus.py (düello), yemek.py (çizimler), film.py (video), yap.py (günlük iş).
+# lezzet/ klasörü: sezon.py (kurallar, takvim, oy sayımı), dovus.py (düello), yemek.py (çizimler), lezzet_film.py (video), yap.py (günlük iş).
 # Lansman 23 Ara 20:47 · seçimler 24-27 Ara · çeyrek 28-31 Ara · yarı 1-2 Oca · final 3 Oca, hepsi 16:00. Takvim bitince kendiliğinden durur.
 on:
   schedule:

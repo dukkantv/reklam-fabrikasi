@@ -1,4 +1,4 @@
-# Lezzet Savaşı videoları (dikey 1080x1920, 30 fps).  python lezzet/film.py lansman|secim|ceyrek|yari|final <no> [kare sn sn ...]   SESSIZ_TEST=1: sessiz deneme
+# Lezzet Savaşı videoları (dikey 1080x1920, 30 fps).  python lezzet/lezzet_film.py lansman|secim|ceyrek|yari|final <no> [kare sn sn ...]   SESSIZ_TEST=1: sessiz deneme
 import json, math, os, subprocess, sys
 BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(BURA); sys.path[:0] = [BURA, os.path.join(KOK, "yeni_format"), KOK]
 import cairocffi as cairo, numpy as np
@@ -284,7 +284,7 @@ def kapak(V, yol):
 def ses_uret(metinler):
     """{metin: dalga}. Levent'in klon spiker sesi; bozuk çıkan cümle yeniden denenir."""
     if SESSIZ: return {}
-    import importlib.util; os.environ.setdefault("SAVAS_SES", "/tmp/lezzet_ses"); sys.path.insert(0, f"{KOK}/savas"); sys.path.insert(1, f"{KOK}/golge"); sp = sys.modules.pop("film", None); import uret, hashlib; from multiprocessing import get_context
+    import importlib.util; os.environ.setdefault("SAVAS_SES", "/tmp/lezzet_ses"); sys.path.insert(0, f"{KOK}/savas"); sys.path.insert(1, f"{KOK}/golge"); import uret, hashlib; from multiprocessing import get_context
     os.makedirs(uret.SES, exist_ok=True); R = {}; kalan = list(dict.fromkeys(metinler))
     for tur in range(3):
         with get_context("spawn").Pool(2 if (os.cpu_count() or 2) >= 4 else 1) as hv: Y = hv.map(uret.soz_uret, [(i, len(kalan), m) for i, m in enumerate(kalan)], chunksize=1)

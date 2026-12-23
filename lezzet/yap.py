@@ -36,6 +36,6 @@ def main():
     if tur not in ("lansman", "secim") and dt.datetime.now(sezon.TR) < sezon.kapanis(gun): sys.exit("Oylama daha kapanmadı")
     hazirla(gun, d)
     if sys.argv[1] == "say": sezon.yaz(d); print("Sayıldı:", d.get("mac", {}).get(f"{tur}{no}")); return
-    import film; V = film.uret(tur, no, d); b, a, e = metin(tur, no, d); assert len(b) <= 100, b
+    import lezzet_film as film; V = film.uret(tur, no, d); b, a, e = metin(tur, no, d); assert len(b) <= 100, b
     json.dump({"ad": f"{tur}{no}", "baslik": b, "aciklama": a, "etiketler": e, "kazanan": V.il[V.D.kazanan] if V.D else None, "durum": d, "sure": V.sure, "saat": "20:47" if tur == "lansman" else "16:00", "gun": gun}, open(f"{sezon.BURA}/out/yayin.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("Bitti:", b)
 if __name__ == "__main__": main()
