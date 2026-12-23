@@ -23,7 +23,7 @@ KURAL = f"""📜 KURALLAR (baştan belli, turnuva boyunca değişmez)
 2) Oyunu YouTube veya Instagram yorumuna yaz. Bir videoda kişi başı 1 oy: ilk geçerli yorumun sayılır. Kanalın kendi yorumu sayılmaz.
 3) İlinin en çok oy alan yemeği yarışır. Eşitlik olursa veya hiç oy gelmezse kura çekilir.
 4) Her yemek {CAN} canla başlar. İline gelen her oy +1 can, en çok +{EN_COK}. Hız ve güç herkeste aynı.
-   Sahaya rastgele acı biber (üç vuruş iki kat) ve ayran (can tazeler) çıkar, iki tabağa eşit uzaklıkta doğar. 24. saniyeden sonra bütün vuruşlar iki kat sayılır.
+   Sahaya rastgele acı biber (üç vuruş iki kat) ve ayran (can tazeler) çıkar, iki tabağa eşit uzaklıkta doğar. 24. saniyeden sonra bütün vuruşlar iki kat sayılır. 42 saniyede bitmezse canı çok olan kazanır, canlar eşitse tek vuruşluk uzatma oynanır.
 5) Sonraki turlarda ilinin adını yaz, her oy yine +1 can. Can her turda sıfırdan hesaplanır.
 6) Oylar maç günü saat 10:00'da kapanır.
 7) Her maç bir kez oynanır. Sonuç ne çıkarsa o yayınlanır.
