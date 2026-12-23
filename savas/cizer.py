@@ -41,7 +41,7 @@ class Cizer:
             for c, y in S.fark[s.f]: s.own[c] = y; s.par[c] = 1
             if s.f % 5 == 0: s.konum()
             T = s.f / 30; hed = [s.h.w / 2, s.h.h / 2, s.taban]
-            if s.h.w > 1400:       # büyük haritada kamera olayın olduğu yere yaklaşır
+            if s.h.w > 1400 and not (s.h.tur == "il" and (S.pay[min(s.f, S.kare - 1)] > 0).sum() > 30):       # 81 ilde ilk turlarda bütün Türkiye görünür kalır, kimsenin ili ekrandan çıkmaz; büyük haritada kamera olayın olduğu yere yaklaşır
                 for t, tip, x in S.olay:
                     if tip == "elendi" and t - .6 < T < t + 3.4: v = max(x[0], key=lambda i: S.alan0[i]); c = s.h.H[s.h.S0 == v].mean(0); hed = [c[0], c[1], s.taban * 1.55]
                     if tip == "dondu" and t - .3 < T < t + 3.5: c = s.h.H[s.h.S0 == x].mean(0); hed = [c[0], c[1], s.taban * 1.7]
@@ -99,19 +99,40 @@ class Cizer:
     def etiketler(s, T):
         z = s.kam[2]; p = s.V.S.pay[min(s.f, s.V.S.kare - 1)]; lid = int(np.argmax(p)) if T > s.V.S.giris + 6 else -1; il = s.h.tur == "il"; kapla = []
         s.c.rectangle(0, 0, PX, H); s.c.save(); s.c.clip()
-        for i, e in sorted(s.et.items(), key=lambda a: -a[1][2]):
-            if T < s.V.S.giris and T < .4 + 2.6 * i / s.h.M: continue
-            x, y = s.A[0, 0] * e[0] + s.A[0, 2], s.A[1, 1] * e[1] + s.A[1, 2]; al = e[2] * z * z; m = s.ad(i); b = cl(math.sqrt(al) / (4.2 if il else 5.2) * (6.5 / max(6.5, len(m))) ** .55, 0, 74)
-            if b < 11.5: b = 12.5 if (s.h.M < 30 and il) else b
-            if b < 11.5 or not (0 < x < PX and 60 < y < H):
-                if s.bay and al > 120: s.bayrak(i, x, y, 20)
-                continue
-            g = s.tw(m, b); K = (x - g / 2, y - b * .7, x + g / 2, y + b * .7)
-            if any(K[0] < q[2] and K[2] > q[0] and K[1] < q[3] and K[3] > q[1] for q in kapla): continue
+        # 23 Ara 2026 (Levent: "bakan kendi ilini görmezse hoş olmaz"): yaşayan HER ilin adı haritada yazar; sığmayan ad küçülür ya da yana kayar
+        if not hasattr(s, "kay"): s.kay = {}
+        ort = sorted(s.et.items(), key=lambda a: -a[1][2]); bek = []
+        def boy(i, e): m = s.ad(i); return cl(math.sqrt(e[2] * z * z) / (4.2 if il else 5.2) * (6.5 / max(6.5, len(m))) ** .55, 0, 74)
+        def kutu(i, x, y, b): g = s.tw(s.ad(i), b); return (x - g / 2 - 1, y - b * .5, x + g / 2 + 1, y + b * .5) if il else (x - g / 2, y - b * .7, x + g / 2, y + b * .7)
+        def bos(K): return not any(K[0] < q[2] and K[2] > q[0] and K[1] < q[3] and K[3] > q[1] for q in kapla)
+        def koy(i, x, y, b, K):
             kapla.append(K)
             if s.bay: s.bayrak(i, x, y - b * 1.0, b * 1.25)
-            s.yaz(m, x, y + (b * .12 if s.bay else 0), b, BEY, ol=max(4, b * .22))
+            s.yaz(s.ad(i), x, y + (b * .12 if s.bay else 0), b, BEY, ol=max(4 if b > 17 else 3.4, b * .22))
             if i == lid and b > 15: s.tac(x, y - b * (1.05 if not s.bay else 1.75), b * .8)
+        for i, e in ort:
+            if T < s.V.S.giris and T < .4 + 2.6 * i / s.h.M: continue
+            x, y = s.A[0, 0] * e[0] + s.A[0, 2], s.A[1, 1] * e[1] + s.A[1, 2]; al = e[2] * z * z; b = boy(i, e)
+            if not (0 < x < PX and 60 < y < H): continue
+            if b < (17 if il else 11.5):
+                if il: bek.append((i, x, y, max(b, 14.)))
+                elif s.bay and al > 120: s.bayrak(i, x, y, 20)
+                continue
+            K = kutu(i, x, y, b)
+            if bos(K): koy(i, x, y, b, K)
+            elif il: bek.append((i, x, y, min(b, 17.)))
+        for i, x, y, b in bek:      # küçük iller: önce son kullanılan yer, sonra merkezden dışa doğru ilk boş yer
+            yer = [(0, 0)] + [(r * math.cos(q * math.pi / 6), r * math.sin(q * math.pi / 6) * .8) for r in (8, 15, 23, 32, 42) for q in (3, 9, 0, 6, 2, 4, 8, 10, 1, 5, 7, 11)]; o = s.kay.get(i); secim = None
+            for bb in (b, 13., 11.5):
+                for d in ([o] if o else []) + yer:
+                    X, Y = cl(x + d[0], 34, PX - 34), y + d[1]; K = kutu(i, X, Y, bb)
+                    if bos(K): secim = (X, Y, bb, K, d); break
+                if secim: break
+            if not secim: s.kay.pop(i, None); secim = (x, y, 11.5, kutu(i, x, y, 11.5), None)
+            X, Y, bb, K, d = secim
+            if d: s.kay[i] = d
+            if d and math.hypot(*d) > 24: s.c.new_path(); s.c.move_to(x, y); s.c.line_to(X, Y); s.c.set_source_rgba(1, 1, 1, .8); s.c.set_line_width(2); s.c.stroke()
+            koy(i, X, Y, bb, K)
         s.c.restore()
     def tac(s, x, y, b):
         if b < 2: return

@@ -6,8 +6,8 @@ import cairocffi as cairo, cv2, numpy as np
 import lezzet_film as lf
 from lezzet_film import back, eo, ALT, BEY, SY, W, H
 OUT = f"{BURA}/out"; KIR = (.90, .08, .12); MAC = f"{BURA}/maclar"
-S = [("kanca", ["Türkiye'nin seksen bir ili, ilk kez canlı yayında kapışıyor!"], 4, .15, "turkiye", 60), ("tarih", ["Yirmi yedi Aralık Pazar akşamı, saat tam yirmide!"], 4, .15, "turkiye", 70),
-     ("mac", ["Önce yedi bölge, sonra seksen bir il. Tek şampiyon!"], 4, .15, "marmara", 20), ("cagri", ["Sen hangi şehirdensin? Abone ol, zili aç, sohbette ilini yalnız bırakma!"], 5, .8, "turkiye", 95)]
+S = [("kanca", ["Türkiye'nin seksen bir ili, ilk kez canlı yayında kapışıyor!"], 4, .15, "turkiye", 4.5), ("tarih", ["Yirmi yedi Aralık Pazar akşamı, saat tam yirmide!"], 4, .15, "turkiye", 9),
+     ("mac", ["Önce yedi bölge, sonra seksen bir il. Tek şampiyon!"], 4, .15, "marmara", 20), ("cagri", ["Sen hangi şehirdensin? Abone ol, zili aç, sohbette ilini yalnız bırakma!"], 5, .8, "turkiye", 14)]
 
 
 class V: pass
@@ -39,11 +39,11 @@ class C(lf.Cizer):
 def ham(ad, sn): k = cv2.VideoCapture(f"{MAC}/canli-{ad}.mp4"); k.set(cv2.CAP_PROP_POS_MSEC, sn * 1000); return k.read()[1]
 def kapaklar():
     """yatay yayın kapağı (tarihsiz: yayın bitince de geçerli) + dikey duyuru kapağı"""
-    os.makedirs(OUT, exist_ok=True); s = C(V()); h = ham("turkiye", 75)[175:570, 0:946]
-    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, 1280, 720); s.c = c = cairo.Context(sf); a, t1 = yuzey(cv2.resize(h, (1090, 455), interpolation=cv2.INTER_CUBIC)); z = h[8, 8] / 255.; c.set_source_rgb(z[2], z[1], z[0]); c.paint(); c.set_source_surface(a, 95, 148); c.paint()
+    os.makedirs(OUT, exist_ok=True); s = C(V()); y = f"{KOK}/savas/out/k_0004.3.jpg"; h = cv2.imread(y)[278:842, 0:1420] if os.path.exists(y) else ham("turkiye", 4.6)[185:561, 0:946]      # açılış haritası: 81 ilin hepsi adıyla görünür
+    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, 1280, 720); s.c = c = cairo.Context(sf); a, t1 = yuzey(cv2.resize(h, (1146, 455), interpolation=cv2.INTER_AREA)); z = h[8, 8] / 255.; c.set_source_rgb(z[2], z[1], z[0]); c.paint(); c.set_source_surface(a, 67, 142); c.paint()
     s.kut(30, 34, 360, 116, 28, KIR); c.new_path(); c.arc(78, 92, 20, 0, 7); c.set_source_rgb(1, 1, 1); c.fill(); s.yaz("CANLI", 238, 92, 78, BEY); s.yaz("81 İL KAPIŞIYOR", 832, 94, 114, ALT, ol=20, mx=820); s.kut(0, 590, 1280, 130, 0, KIR); s.yaz("SENİN İLİN KAZANIR MI?", 640, 655, 104, BEY, ol=14, mx=1210)
     sf.flush(); cv2.imwrite(f"{OUT}/yayin-kapak.jpg", np.frombuffer(sf.get_data(), np.uint8).reshape(720, 1280, 4)[..., :3], [1, 93])
-    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.c = c = cairo.Context(sf); c.set_source_surface(s.zem, 0, 0); c.paint(); a, t2 = yuzey(cv2.resize(h, (1080, 451), interpolation=cv2.INTER_CUBIC)); c.set_source_surface(a, 0, 790); c.paint(); s.canli(0, 420); s.yaz("81 İL", 540, 610, 230, ALT, ol=30); s.yaz("KAPIŞIYOR", 540, 1330, 150, BEY, ol=24, mx=1000); s.kut(90, 1430, 900, 150, 40, ALT); s.yaz("PAZAR 20:00", 540, 1505, 118, SY, mx=840)
+    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.c = c = cairo.Context(sf); c.set_source_surface(s.zem, 0, 0); c.paint(); a, t2 = yuzey(cv2.resize(h, (1080, 429), interpolation=cv2.INTER_AREA)); c.set_source_surface(a, 0, 790); c.paint(); s.canli(0, 420); s.yaz("81 İL", 540, 610, 230, ALT, ol=30); s.yaz("KAPIŞIYOR", 540, 1330, 150, BEY, ol=24, mx=1000); s.kut(90, 1430, 900, 150, 40, ALT); s.yaz("PAZAR 20:00", 540, 1505, 118, SY, mx=840)
     sf.flush(); cv2.imwrite(f"{OUT}/duyuru-kapak.jpg", np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4)[..., :3], [1, 92])
 def main():
     a = sys.argv[1] if len(sys.argv) > 1 else ""; kapaklar()
