@@ -80,6 +80,9 @@ def seslendir(L):
     if SESSIZ: return [(t, t + anlatim.sure(m), m, None) for t, m in L]
     from multiprocessing import get_context
     os.makedirs(SES, exist_ok=True); tek = list(dict.fromkeys(m for _, m in L)); C = []
+    for m in tek:      # SES_YENILE="baş1|baş2": bu sözler saklı sesten değil, yeniden üretilir
+        y = f"{SES}/{__import__('hashlib').md5(m.encode()).hexdigest()[:16]}.npy"
+        if os.environ.get("SES_YENILE") and any(b in m for b in os.environ["SES_YENILE"].split("|")) and os.path.exists(y): os.remove(y); print("yeniden:", m[:60], flush=True)
     with get_context("spawn").Pool(2 if (os.cpu_count() or 2) >= 4 else 1) as hv: R = dict(zip(tek, hv.map(soz_uret, [(i, len(tek), m) for i, m in enumerate(tek)], chunksize=1)))
     for t, m in L:
         x = np.load(R[m] + ".npy") if R[m] else np.zeros(0)

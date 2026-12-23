@@ -10,6 +10,9 @@ on:
       haritalar:
         description: "JSON liste"
         default: '["bekleme","marmara","ege","icanadolu","akdeniz","karadeniz","guneydogu","doguanadolu","turkiye"]'
+      yenile:
+        description: "Yeniden seslendirilecek sözler (parça1|parça2), diğerleri saklı sesten gelir"
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +33,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
       CANLI: "1"
       TOHUM: ${{ inputs.tohum }}
+      SES_YENILE: ${{ inputs.yenile }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
