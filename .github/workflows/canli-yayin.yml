@@ -1,0 +1,54 @@
+name: Canlı Yayın (İller Savaşı, buluttan)
+
+# 23 Ara 2026: hazır maçları (kuyruk sürümündeki canli-*.mp4) YouTube'a canlı gönderir. Kendiliğinden ASLA başlamaz, yalnız elle.
+# Varsayılan: gizli deneme. Herkese açık yayın için gün ve saati Levent onaylar.
+on:
+  workflow_dispatch:
+    inputs:
+      gizlilik:
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+      deneme:
+        description: "Her maçtan 40 saniye (yaklaşık 6 dakika)"
+        type: boolean
+        default: true
+      baslangic:
+        description: "Başlangıç (2026-12-27T20:00:00+03:00), boş = hemen"
+        default: ""
+      onay:
+        description: "Herkese açık yayın için: yayinla"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: canli-yayin
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      GIZLILIK: ${{ inputs.gizlilik }}
+      DENEME: ${{ inputs.deneme && '1' || '' }}
+      BASLANGIC: ${{ inputs.baslangic }}
+      ONAY: ${{ inputs.onay }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Araçlar ve maçlar
+        run: |
+          python3 kasa.py ac
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests cryptography
+          mkdir -p canli/maclar && python3 kasa.py gh release download kuyruk -p "canli-*.mp4" -D canli/maclar --clobber -R ${{ github.repository }}
+          ls -la canli/maclar
+      - name: Yayın
+        run: python3 canli/bulut.py
+      - name: Hata bildirimi
+        if: failure() && inputs.gizlilik != 'private'
+        run: |
+          curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode text="⚠️ Canlı yayın sorunsuz tamamlanmadı, Claude'a söyle baksın." >/dev/null

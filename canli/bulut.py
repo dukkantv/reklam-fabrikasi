@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+# İller Savaşı canlı yayını buluttan (23 Ara 2026, Levent: "Kur"). Yayını YouTube'da açar, hazır maçları gönderir, bitince kapatır.
+# Yayın anahtarını YouTube'dan kendisi alır; anahtar hiçbir yere yazılmaz ve ekrana basılmaz.
+# GIZLILIK=private (varsayılan) | unlisted | public. public yalnız ONAY=yayinla ile açılır (gün ve saati Levent onaylar).
+# DENEME=1: her maçtan 40 sn. BASLANGIC=2026-12-27T20:00:00+03:00: o saate kadar bekler (boşsa hemen).
+import datetime as dt, os, subprocess, sys, threading, time
+BURA = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [BURA, os.path.dirname(BURA)]
+import yayin, yt_ortak
+API = "https://www.googleapis.com/youtube/v3/"; yaz = yayin.yaz
+BASLIK = "CANLI 🔴 81 İl Kapışıyor! Senin İlin Kazanacak mı? | İller Savaşı"
+ACIKLAMA = """7 bölge ve 81 il finali, toplam 8 maç! Hangi şehirdensin? Sohbete yaz, iline destek ol! 🔥
+
+🗺️ Marmara, Ege, İç Anadolu, Akdeniz, Karadeniz, Güneydoğu, Doğu Anadolu ve büyük final: 81 il tek haritada.
+⏳ Kum saati bitince toprağı en küçük olan il elenir. Son kalan şampiyon olur.
+
+Maçlar önceden hazırlanmış oyun simülasyonudur, sonuçlar rastgeledir; sohbetteki yorumlar sonucu değiştirmez.
+
+#illersavasi #81il #canlıyayın"""
+
+
+def cagir(yol, govde=None, method=None):
+    k, _, c = yt_ortak.istek(API + yol, headers={"Authorization": "Bearer " + yt_ortak.erisim_anahtari("ilturnuva")}, json_govde=govde, method=method or ("POST" if govde is not None else "GET"))
+    if k >= 300 or (isinstance(c, dict) and "error" in c):
+        e = c.get("error", {}) if isinstance(c, dict) else {}; raise RuntimeError(f"YouTube {yol.split('?')[0]} {k}: {e.get('message')} {[x.get('reason') for x in e.get('errors', [])]}")
+    return c
+def ac(gizlilik, bas):
+    """yayın + akış oluşturur, bağlar → (yayın kimliği, akış kimliği, adres, anahtar)"""
+    y = cagir("liveBroadcasts?part=snippet,status,contentDetails", {"snippet": {"title": ("DENEME " if gizlilik == "private" else "") + BASLIK, "description": ACIKLAMA, "scheduledStartTime": bas.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+        "status": {"privacyStatus": gizlilik, "selfDeclaredMadeForKids": False}, "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}, "latencyPreference": "normal"}})["id"]
+    try:
+        a = cagir("liveStreams?part=snippet,cdn,contentDetails", {"snippet": {"title": "İller Savaşı bulut"}, "cdn": {"ingestionType": "rtmp", "resolution": "720p", "frameRate": "30fps"}, "contentDetails": {"isReusable": False}})
+        cagir(f"liveBroadcasts/bind?part=id&id={y}&streamId={a['id']}", {})
+    except Exception: sil(y); raise
+    i = a["cdn"]["ingestionInfo"]; return y, a["id"], i.get("rtmpsIngestionAddress") or i["ingestionAddress"], i["streamName"]
+def sil(y):
+    try: cagir("liveBroadcasts?id=" + y, method="DELETE")
+    except Exception as e: yaz("silinemedi:", e)
+def durum(y, a):
+    b = cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]; s = cagir("liveStreams?part=status&id=" + a)["items"][0]["status"]; h = s.get("healthStatus", {}); return b, s.get("streamStatus"), h.get("status"), [x.get("type") for x in h.get("configurationIssues", [])]
+def kapat(y):
+    for _ in range(3):
+        d = cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]
+        if d == "complete": return d
+        if d in ("live", "testing"):
+            try: cagir(f"liveBroadcasts/transition?part=status&broadcastStatus=complete&id={y}", {})
+            except Exception as e: yaz("kapatma:", e)
+        time.sleep(BEKLE)
+    return cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]
+BEKLE = float(os.environ.get("CANLI_BEKLE", "15"))
+
+
+def gonder(L, top, key):
+    bas = 0.; kop = 0
+    while True:
+        bitti, bas2, h = yayin.gonder(L, bas, key, top)
+        if bitti: return True
+        kop = kop + 1 if bas2 - bas < 20 else 1; bas = bas2
+        if kop >= 8: yaz("Bağlanamadı:", h); return False
+        yaz(f"  Bağlantı koptu, {4 * kop} sn sonra kaldığı yerden devam ({h})"); time.sleep(4 * kop)
+def maclar(deneme):
+    L = []
+    for a in yayin.SIRA:
+        y = os.path.join(BURA, "maclar", f"canli-{a}.mp4")
+        if not os.path.exists(y): sys.exit("Eksik maç: " + a)
+        if deneme: k = os.path.join(BURA, "maclar", f"kisa-{a}.mp4"); subprocess.run([yayin.FF, "-v", "error", "-y", "-i", y, "-t", "40", "-c", "copy", k], check=True); y = k
+        L.append((a, y, yayin.sure(y)))
+    return L
+def main():
+    giz = os.environ.get("GIZLILIK") or "private"; deneme = os.environ.get("DENEME") == "1"
+    if giz not in ("private", "unlisted", "public"): sys.exit("geçersiz gizlilik")
+    if giz == "public" and (os.environ.get("ONAY") != "yayinla" or deneme): sys.exit("Herkese açık yayın için Levent'in gün ve saat onayı gerekir (ONAY=yayinla, DENEME kapalı)")
+    L = maclar(deneme); top = sum(s for _, _, s in L); yaz(f"{len(L)} bölüm, {yayin.dk(top)}, {giz}")
+    simdi = dt.datetime.now(dt.timezone.utc); b = os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
+    if bas.tzinfo is None or bas < simdi or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
+    y, a, adres, key = ac(giz, bas); yaz("Yayın açıldı: https://youtube.com/live/" + y); yayin.ADRES = adres.rstrip("/") + "/"; g = os.environ.get("GITHUB_STEP_SUMMARY"); g and open(g, "a").write(f"https://youtube.com/live/{y} ({giz})\n")
+    if b: time.sleep(max(0, (bas - dt.datetime.now(dt.timezone.utc)).total_seconds()))
+    dur = threading.Event(); gor = []
+    def izle():
+        while not dur.wait(BEKLE * 2):
+            try: d = durum(y, a); gor.append(d); yaz("  YouTube:", *d)
+            except Exception as e: yaz("  durum okunamadı:", e)
+    threading.Thread(target=izle, daemon=True).start()
+    try: ok = gonder(L, top, key)
+    finally: dur.set(); time.sleep(min(20, BEKLE)); son = kapat(y); yaz("Son durum:", son)
+    canli = any(d[0] == "live" for d in gor); yaz("YouTube'da canlı göründü:", canli)
+    if not (ok and canli and son == "complete"): sys.exit("Yayın sorunsuz tamamlanmadı")
+    yaz("TAMAM")
+if __name__ == "__main__": main()
