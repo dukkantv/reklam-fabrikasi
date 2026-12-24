@@ -8,6 +8,14 @@ on:
         required: true
         type: choice
         options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva, historymaps, ringout]
+      yorum:
+        description: "Yorum yazma izni de istensin"
+        type: boolean
+        default: false
+      yalniz_dene:
+        description: "Google hangi kapsamı kabul ediyor, yalnız dene"
+        type: boolean
+        default: false
       sessiz:
         description: "İzni Claude bilgisayarda tamamlıyor (Telegram'a kod gitmez)"
         type: boolean
@@ -31,6 +39,8 @@ jobs:
         env:
           KANAL: ${{ inputs.kanal }}
           SESSIZ: ${{ inputs.sessiz }}
+          YORUM: ${{ inputs.yorum }}
+          YALNIZ_DENE: ${{ inputs.yalniz_dene }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -43,5 +53,6 @@ jobs:
           git config user.email "dukkan.tvstudio@gmail.com"
           git rm -q --ignore-unmatch rapor/izin_kodu.json.enc; rm -f rapor/izin_kodu.json
           python3 kasa.py kapat && git add tokens/
+          git diff --cached --quiet && exit 0
           git commit -m "YouTube izni: ${{ inputs.kanal }}"
           git pull --rebase origin main && git push

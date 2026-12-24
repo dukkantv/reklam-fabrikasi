@@ -43,7 +43,23 @@ def telegram(metin):
          {"chat_id": TG_CHAT, "text": metin, "disable_web_page_preview": "true"})
 
 
-kod = post("https://oauth2.googleapis.com/device/code", {"client_id": CID, "scope": SCOPE})
+# 24 Ara 2026: YORUM=true → yorum yazma izni (youtube.force-ssl) de istenir. Google cihaz akışında bu kapsamı kabul etmezse
+# aynı projede daha önce verilmiş izinlerin birleşmesi istenir (include_granted_scopes, Google'ın resmî özelliği).
+YORUM = os.environ.get("YORUM") == "true"
+YORUM_KAPSAM = "https://www.googleapis.com/auth/youtube.force-ssl"
+istekler = [{"scope": SCOPE}]
+if YORUM:
+    istekler = [{"scope": f"{SCOPE} {YORUM_KAPSAM} https://www.googleapis.com/auth/yt-analytics.readonly"},
+                {"scope": f"{SCOPE} {YORUM_KAPSAM}"}, {"scope": YORUM_KAPSAM},
+                {"scope": SCOPE, "include_granted_scopes": "true"}]
+for deneme in istekler:
+    kod = post("https://oauth2.googleapis.com/device/code", {"client_id": CID, **deneme})
+    if "user_code" in kod:
+        print("Google bu kapsamı kabul etti:", deneme, flush=True)
+        break
+    print("Kabul edilmedi:", deneme["scope"], "→", kod.get("error"), kod.get("error_description"), flush=True)
+if os.environ.get("YALNIZ_DENE") == "true":
+    sys.exit(0)
 if "user_code" not in kod:
     telegram(f"❌ YouTube izin kodu alınamadı: {kod}")
     sys.exit(f"device/code hatası: {kod}")
@@ -89,6 +105,11 @@ if not token:
     telegram("⌛ Kodun süresi doldu. 'YouTube İzin' işini tekrar çalıştır.")
     sys.exit("süre doldu")
 
+print("Verilen kapsamlar:", token.get("scope"), flush=True)
+if YORUM and YORUM_KAPSAM not in (token.get("scope") or ""):
+    print("Yorum izni gelmedi; eldeki izin değiştirilmedi.")      # eski anahtar olduğu gibi kalır
+    sys.exit(0)
+
 istek = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true",
                                headers={"Authorization": f"Bearer {token['access_token']}"})
 with urllib.request.urlopen(istek, timeout=60) as r:
@@ -110,7 +131,7 @@ subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-pass", "
                 "-out", f"tokens/{KANAL}.enc"], input=token["refresh_token"].encode(), check=True)
 k = kanallar[0]
 json.dump({**{x: y for x, y in onceki.items() if x != "istemci"}, "kanal": KANAL, "kanal_id": k["id"],
-           "ad": onceki.get("ad") or k["snippet"]["title"]},
+           "ad": onceki.get("ad") or k["snippet"]["title"], **({"yorum_izni": True} if YORUM else {})},
           open(f"tokens/{KANAL}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 telegram(f"✅ {k['snippet']['title']} kanalı bağlandı! "
          f"({k['statistics'].get('subscriberCount', '?')} abone). Artık bilgisayar kapalıyken de çalışabilirim.")
