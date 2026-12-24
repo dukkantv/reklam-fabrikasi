@@ -1,0 +1,71 @@
+"""Facebook sayfalarını okur (yalnız okuma): gönderiler, tekrarlar, izlenme. Çıktı: rapor/fb_durum.json
+
+24 Ara 2026: "Dukkan TV Yayin" Meta uygulaması Canlı moda alınınca eski paylaşımlar da herkese açıldı;
+bu komut sayfaların durumunu ve tekrar eden paylaşımları gösterir. Kullanım: python3 fb_durum.py
+"""
+import datetime as dt
+import json
+import os
+import re
+from collections import defaultdict
+
+from ig_ortak import API, ig_hesap
+from yt_ortak import KOK, istek
+
+KANALLAR = ["dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"]
+
+
+def hepsi(url, azami=6):
+    sonuc, sayfa = [], 0
+    while url and sayfa < azami:
+        kod, _, v = istek(url)
+        if kod != 200:
+            return sonuc, f"{kod} {str(v)[:200]}"
+        sonuc += v.get("data", [])
+        url = (v.get("paging") or {}).get("next")
+        sayfa += 1
+    return sonuc, None
+
+
+def anahtar(metin):
+    m = re.sub(r"[^\wçğıöşüâîû ]", " ", (metin or "").lower())
+    return " ".join(m.split())[:60]
+
+
+def main():
+    cikti = {"zaman": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "sayfalar": {}}
+    for kanal in KANALLAR:
+        try:
+            h = ig_hesap(kanal)
+        except Exception as e:
+            print(kanal, "anahtar okunamadı", str(e)[:80]); continue
+        pid = h and (h.get("sayfa_id") or h.get("page_id"))
+        if not pid:
+            print(kanal, "Facebook sayfası yok"); continue
+        tok = h["token"]
+        _, _, p = istek(f"{API}/{pid}?fields=name,followers_count,fan_count&access_token={tok}")
+        gonderi, hata = hepsi(f"{API}/{pid}/posts?fields=id,message,created_time,permalink_url,is_published,is_hidden,"
+                              f"status_type,application%7Bname%7D,privacy&limit=100&access_token={tok}")
+        reels, hata2 = hepsi(f"{API}/{pid}/video_reels?fields=id,description,created_time,permalink_url,views,post_id"
+                             f"&limit=100&access_token={tok}")
+        gruplar = defaultdict(list)
+        for g in gonderi:
+            if g.get("message"):
+                gruplar[anahtar(g["message"])].append(g)
+        tekrar = {k: [(x["id"], x["created_time"][:16], (x.get("application") or {}).get("name")) for x in v]
+                  for k, v in gruplar.items() if len(v) > 1 and k}
+        uygulama = defaultdict(int)
+        for g in gonderi:
+            uygulama[(g.get("application") or {}).get("name") or "elle"] += 1
+        cikti["sayfalar"][kanal] = {"ad": (p or {}).get("name"), "takipci": (p or {}).get("followers_count"),
+                                    "sayfa_id": pid, "gonderi": gonderi, "reels": reels, "tekrar": tekrar,
+                                    "uygulama": dict(uygulama), "hata": hata, "hata_reels": hata2}
+        izl = [r.get("views") or 0 for r in reels]
+        print(f"{kanal}: {(p or {}).get('name')} | takipçi {(p or {}).get('followers_count')} | gönderi {len(gonderi)} "
+              f"{dict(uygulama)} | reels {len(reels)} izlenme toplam {sum(izl)} | tekrar grubu {len(tekrar)} | {hata or ''} {hata2 or ''}")
+    os.makedirs(os.path.join(KOK, "rapor"), exist_ok=True)
+    json.dump(cikti, open(os.path.join(KOK, "rapor", "fb_durum.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
