@@ -17,7 +17,7 @@ on:
         description: "İzin sayfasındaki kod (ilk seferde boş bırak)"
         required: false
       durum:
-        description: "(Teknik) gönderim numarasının durumunu sorgula; "adlar" yazılırsa bağlı hesapların adını okur"
+        description: "(Teknik) gönderim numarasının durumunu sorgula; adlar yazılırsa bağlı hesapların adını okur"
         required: false
 
 permissions:
