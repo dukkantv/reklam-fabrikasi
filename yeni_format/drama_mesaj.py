@@ -77,7 +77,8 @@ def _oku(metin, kim, no):
         subprocess.run(["edge-tts", "--voice", ses, f"--rate={hiz}", f"--pitch={ton}", "--text", temiz,   # "=" şart: -8Hz gibi eksi değer bayrak sanılıyordu
                         "--write-media", mp3], check=True, capture_output=True, timeout=60)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100",
-                        "-af", "silenceremove=start_periods=1:start_silence=0.09:start_threshold=-52dB,areverse,"   # baştaki T/K sesi kesilmesin diye pay
+                        "-af", "silenceremove=start_periods=1:start_silence=0.09:start_threshold=-52dB"   # baştaki T/K sesi kesilmesin diye pay
+                               ":stop_periods=-1:stop_duration=0.2:stop_silence=0.2:stop_threshold=-46dB,areverse,"   # cümle arası boşluk en çok 0,4 sn
                                "silenceremove=start_periods=1:start_silence=0.12:start_threshold=-52dB,areverse", wv], check=True)
         with _wave.open(wv) as w:
             a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
