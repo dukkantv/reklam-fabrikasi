@@ -1,6 +1,11 @@
 # Drama Bite: "Mesajlaşma hikâyesi" formatı (26 Kas 2026). Hikâyeler mesaj_hikayeleri.json, sırayla.
 # 1 Ara 2026: Drama Bite'ın ana formatı (her gün); mesajlar iki farklı sesle okunur.
 # — WhatsApp benzeri sohbet akışıyla duygusal hikaye.
+# 24 Ara 2026: açılış artık siyah ekran değil; ilk karede hikâyenin kişisi (çizim) + okunan kanca + gelen mesaj bildirimi var.
+#   Hikâyedeki isteğe bağlı alanlar (tarifler İngilizce; depodaki hazır resmin yolu da yazılabilir):
+#   "cizim": açılış çizimi · "cizim_son": kapanış çizimi (yoksa açılıştaki) · "fotolar": {"3": tarif} → 3. mesaj fotoğraflı gelir
+#   "ara": {"10": "3 GÜN SONRA"} → 10. mesajdan önce tarih rozeti · "devam": kapanışın altındaki satır (ör. "3. bölüm sırada")
+#   "avatar": false → yabancı numara, resimsiz görünür. Çizim gelmezse sohbet ekranı aydınlık açılır, video yine çıkar.
 import sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -26,7 +31,7 @@ HK = HIKAYELER[IDX % len(HIKAYELER)]
 CONTACT = HK["kisi"]
 # (kim, metin, ekstra bekleme)  kim: "ben" / "o"
 MSGS = [(m[0], m[1], m[2] if len(m) > 2 else 0) for m in HK["mesajlar"]]
-HOOK = 3.0
+FOTO_G, FOTO_Y = 720, 540        # sohbetteki fotoğrafın boyu
 
 # ---------- seslendirme (1 Ara 2026) ----------
 # Sessiz sohbet videoları YouTube'un "özgün olmayan içerik" riskine giriyordu ve rakiplerin hepsi iki sesli.
@@ -84,12 +89,119 @@ def _oku(metin, kim, no):
 
 SESLI = os.environ.get("DRAMA_SES", "1") != "0" and not (len(sys.argv) > 1 and sys.argv[1] == "kare")
 SESLER = [(_oku(m[3] if len(m) > 3 else m[1], m[0], i) if SESLI else None) for i, m in enumerate(HK["mesajlar"])]
+KANCA_SES = [_oku(x, "ben", f"k{i}") if SESLI else None for i, x in enumerate(HK["kanca"])]      # kanca ve son söz de okunur
+SON_SES = [_oku(x, "ben", f"s{i}") if SESLI else None for i, x in enumerate(HK["son"])]
+_sn = lambda a, metin: len(a) / 44100 if a is not None else .55 + len(metin) / 17
+KANCA2 = .10 + _sn(KANCA_SES[0], HK["kanca"][0]) + .10          # kancanın ikinci cümlesi bu anda gelir
+HOOK = max(2.8, KANCA2 + _sn(KANCA_SES[1], HK["kanca"][1]) + .30)   # bu anda sohbet alttan yükselir
 SES_SURE = [len(x) / 44100 if x is not None else 0 for x in SESLER]
 print("Seslendirilen mesaj:", sum(1 for x in SESLER if x is not None), "/", len(SESLER))
 F_MSG = font("reg", 54)
 F_TIME = font("reg", 28)
 MAXW = 740
 TOP, BOTTOM = 250, 1760
+
+# ---------- çizimler (24 Ara 2026) ----------
+STIL = ("warm cinematic 3D animated film still, soft volumetric light, expressive faces, gentle emotion, modern Turkey, one clear main subject, "
+        "the main face large and in the upper half of the frame, simple darker lower part, absolutely no text, no letters, no writing, no signs, no watermark")
+STIL_FOTO = "warm cinematic 3D animated film still, soft natural light, modern Turkey, one clear main subject centered, no people unless described, absolutely no text, no letters, no writing, no watermark"
+KOK = os.path.dirname(BURA)
+
+
+def ciz(tarif, stil=STIL):
+    """tarif → kare çizim dosyası ya da None. Cloudflare'in ücretsiz günlük hakkı; olmazsa video çizimsiz çıkar."""
+    if not tarif:
+        return None
+    hazir = os.path.join(KOK, tarif)
+    if os.path.isfile(hazir):
+        return hazir
+    if os.environ.get("CIZIM_YEDEK"):      # yalnız deneme: internetsiz ortamda yer tutucu resim
+        return os.environ["CIZIM_YEDEK"]
+    import hashlib
+    a = hashlib.md5((tarif + stil).encode()).hexdigest()[:12]
+    os.makedirs(os.path.join(BURA, "out"), exist_ok=True)
+    y = os.path.join(BURA, "out", f"ciz_{a}.jpg"); k = y + ".kare.jpg"
+    if not os.path.exists(k):
+        try:
+            sys.path.insert(0, KOK)
+            import belgesel
+            for t in (int(a[:6], 16) % 90000, int(a[6:], 16) % 90000):
+                if belgesel.resim_cf(f"{tarif}. {stil}", y, t):
+                    break
+        except Exception as e:
+            print("çizim yapılamadı:", str(e)[:120])
+    print("çizim:", "tamam" if os.path.exists(k) else "YOK", "·", tarif[:60], flush=True)
+    return k if os.path.exists(k) else None
+
+
+class Cizim:
+    """Ekranı dolduran çizim: yumuşak yakınlaşma + yüze yakın plan."""
+    def __init__(self, yol):
+        import cv2
+        sys.path.insert(0, os.path.join(KOK, "neolur"))
+        from tablo import Video
+        im = cv2.imread(yol); k = H / im.shape[0]
+        im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
+        im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 2.4), -.45, 0)
+        self.yuz = Video._yuz(im); self.im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB); self.cv2 = cv2
+        g = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+        m = 1 - .82 * np.clip((g - .46) / .24, 0, 1) - .40 * np.clip((.13 - g) / .13, 0, 1)      # yazı için alt taraf koyu
+        self.perde = cv2.cvtColor((255 * np.repeat(m, W, 1)).astype(np.uint8), cv2.COLOR_GRAY2RGB)
+
+    def kare(self, z, x, y, ey, perde=True):
+        h, w = self.im.shape[:2]
+        tx = min(0, max(W - z * w, W / 2 - z * x * w)); ty = min(0, max(H - z * h, ey - z * y * h))
+        r = self.cv2.warpAffine(self.im, np.float32([[z, 0, tx], [0, z, ty]]), (W, H), flags=self.cv2.INTER_LINEAR)
+        return Image.fromarray(self.cv2.multiply(r, self.perde, scale=1 / 255) if perde else r).convert("RGBA")
+
+    def genis(self, u):
+        x, y, _ = self.yuz or (.5, .4, 0)
+        return self.kare(1.0 + .07 * u, x, y, 640)
+
+    def yakin(self, u):
+        if not self.yuz:
+            return self.kare(1.24 + .06 * u, .5, .42, 720)
+        x, y, b = self.yuz
+        return self.kare(min(1.85, max(1.22, .30 / b)) * (1 + .05 * u), x, y, 610)
+
+    def avatar(self, boy=90):
+        """kişinin yüzünden yuvarlak profil resmi (yüz yoksa None)"""
+        if not self.yuz:
+            return None
+        h, w = self.im.shape[:2]; x, y, b = self.yuz; r = max(40, int(b * h * .85)); cx, cy = int(x * w), int(y * h - b * h * .05)
+        x0, y0 = max(0, min(w - 2 * r, cx - r)), max(0, min(h - 2 * r, cy - r))
+        im = Image.fromarray(self.im[y0:y0 + 2 * r, x0:x0 + 2 * r]).resize((boy * 3, boy * 3), Image.LANCZOS)
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse((0, 0, boy * 3 - 1, boy * 3 - 1), fill=255)
+        im.putalpha(m)
+        return im.resize((boy, boy), Image.LANCZOS)
+
+
+def _cizim(tarif):
+    y = ciz(tarif)
+    try:
+        return Cizim(y) if y else None
+    except Exception as e:
+        print("çizim açılamadı:", str(e)[:120])
+        return None
+
+
+def _foto(tarif):
+    """sohbet balonuna giren, köşeleri yuvarlak fotoğraf"""
+    y = ciz(tarif, STIL_FOTO)
+    if not y:
+        return None
+    im = Image.open(y).convert("RGB"); k = max(FOTO_G / im.width, FOTO_Y / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y_ = (im.width - FOTO_G) // 2, (im.height - FOTO_Y) // 2
+    im = im.crop((x, y_, x + FOTO_G, y_ + FOTO_Y)).convert("RGBA")
+    m = Image.new("L", (FOTO_G, FOTO_Y), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, FOTO_G - 1, FOTO_Y - 1), radius=22, fill=255); im.putalpha(m)
+    return im
+
+
+ACILIS = _cizim(HK.get("cizim"))
+KAPANIS = (_cizim(HK.get("cizim_son")) if HK.get("cizim_son") else None) or ACILIS
+FOTO = {int(k) - 1: f for k, f in ((k, _foto(v)) for k, v in HK.get("fotolar", {}).items()) if f is not None}
+AVATAR = ACILIS.avatar() if ACILIS and HK.get("avatar", True) else None
+ARA = {int(k) - 1: v for k, v in HK.get("ara", {}).items()}
 
 # ---------- zamanlama ----------
 timeline = []  # (görünme zamanı, msg idx, yazıyor_başlangıcı veya None)
@@ -104,9 +216,11 @@ for i, (who, txt, extra) in enumerate(MSGS):
     else:
         timeline.append((t + 0.35, i, None))
         t += 0.35
-    t += max(0.7 + len(txt) / 21, SES_SURE[i] + 0.45)  # okuma süresi; ses varsa ses bitmeden sıradaki gelmez
-END_CHAT = t + 1.5
-DUR = END_CHAT + 5.0
+    t += max(0.7 + len(txt) / 21, SES_SURE[i] + 0.45) + (.8 if i in FOTO else 0)  # okuma süresi; ses varsa ses bitmeden sıradaki gelmez
+END_CHAT = t + 1.1
+SON2 = .35 + _sn(SON_SES[0], HK["son"][0]) + .25                  # kapanışın ikinci cümlesi
+CAGRI = max(2.4, SON2 + _sn(SON_SES[1], HK["son"][1]) + .15)      # soru düğmesi
+DUR = END_CHAT + CAGRI + 2.1
 
 
 # ---------- balon ölçüleri ----------
@@ -118,11 +232,15 @@ LAYOUT = []
 y = TOP + 40
 prev = None
 for i, (who, txt, _) in enumerate(MSGS):
-    lines = bubble_lines(txt)
+    lines = wrap(txt, F_MSG, FOTO_G - 40) if i in FOTO else bubble_lines(txt)
     tw = max(F_MSG.getlength(l) for l in lines)
     bw = max(tw + 60, 0) + 120  # saat için yer
     bh = 32 + len(lines) * 66 + 26
+    if i in FOTO:
+        bw = FOTO_G + 36; bh += FOTO_Y + 4 + (40 if F_MSG.getlength(lines[-1]) > FOTO_G - 170 else 0)   # saat son satıra binmesin
     gap = 10 if prev == who else 26
+    if i in ARA:
+        gap = 110
     y += gap
     LAYOUT.append((y, bw, bh, lines))
     y += bh
@@ -138,7 +256,7 @@ def msg_time(i):
     return f"{(hh + mm // 60) % 24:02d}:{mm % 60:02d}"
 
 
-def draw_bubble(d, i, ytop, alpha, scale=1.0):
+def draw_bubble(img, d, i, ytop, alpha, scale=1.0):
     who = MSGS[i][0]
     _, bw, bh, lines = LAYOUT[i]
     if who == "ben":
@@ -162,8 +280,12 @@ def draw_bubble(d, i, ytop, alpha, scale=1.0):
         d.polygon([(x0 + 30, ytop), (x0 - 18, ytop), (x0 + 4, ytop + 26)], fill=col + (a,))
     if scale < 0.85:
         return
+    ust_ = 0
+    if i in FOTO:
+        ust_ = FOTO_Y + 4
+        img.paste(FOTO[i], (int(x0 + 18), int(ytop + 18)), FOTO[i])
     for k, ln in enumerate(lines):
-        d.text((x0 + 30, ytop + 30 + k * 66), ln, font=F_MSG, fill=TXT + (a,), anchor="lt")
+        d.text((x0 + 30, ytop + ust_ + 30 + k * 66), ln, font=F_MSG, fill=TXT + (a,), anchor="lt")
     tx = x1 - 26
     if who == "ben":
         # çift tik (mavi = okundu)
@@ -201,15 +323,111 @@ for _ in range(260):
         _d.line((x - r, y, x + r, y), fill=c, width=3); _d.line((x, y - r, x, y + r), fill=c, width=3)
 
 
+def avatar(img, d, x, y):
+    if AVATAR is not None:
+        img.paste(AVATAR, (int(x), int(y)), AVATAR)
+        return
+    d.ellipse((x, y, x + 90, y + 90), fill=(96, 125, 139, 255))
+    d.ellipse((x + 28, y + 14, x + 62, y + 48), fill=(207, 216, 220, 255))
+    d.chord((x + 12, y + 48, x + 78, y + 108), 180, 360, fill=(207, 216, 220, 255))
+
+
+# ---------- açılış ve kapanış ----------
+_blok = {}
+
+
+def blok(satirlar, boy, renk):
+    """kalın, siyah konturlu yazı bloğu (bir kez çizilir)"""
+    a = (tuple(satirlar), boy, renk)
+    if a not in _blok:
+        f = font("black", boy); g = int(max(f.getlength(s) for s in satirlar)) + 80; h = int(boy * 1.16 * len(satirlar)) + 70
+        im = Image.new("RGBA", (g, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, s in enumerate(satirlar):
+            d.text((g / 2, 35 + boy * 1.16 * (i + .5)), s, font=f, fill=renk + (255,), anchor="mm", stroke_width=max(6, boy // 11), stroke_fill=(5, 4, 8, 255))
+        golge = Image.new("RGBA", im.size, (0, 0, 0, 0)); golge.paste((0, 0, 0, 210), (0, 6), im.getchannel("A"))
+        _blok[a] = Image.alpha_composite(golge.filter(ImageFilter.GaussianBlur(12)), im)
+    return _blok[a]
+
+
+def koy(img, b, cx, y, olcek=1.0, alfa=1.0):
+    if olcek != 1.0:
+        b = b.resize((max(1, round(b.width * olcek)), max(1, round(b.height * olcek))), Image.BICUBIC)
+    if alfa < 1:
+        b = b.copy(); b.putalpha(b.getchannel("A").point(lambda v: int(v * alfa)))
+    img.paste(b, (round(cx - b.width / 2), round(y)), b) if img.mode == "RGB" else img.alpha_composite(b, (max(0, round(cx - b.width / 2)), max(0, round(y))))
+
+
+def sigdir(metin, boy, en=930, en_cok=3):
+    while boy > 50 and (len(wrap(metin, font("black", boy), en)) > en_cok or max(font("black", boy).getlength(s) for s in wrap(metin, font("black", boy), en)) > en):
+        boy -= 4
+    return wrap(metin, font("black", boy), en), boy
+
+
+def bildirim(img, k):
+    """üstten inen gelen mesaj bildirimi"""
+    if k <= 0:
+        return
+    o = next((m[1] for m in MSGS if m[0] == "o"), ""); y = -190 + 330 * back_out(k, 1.2)
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((44, y, W - 44, y + 158), radius=44, fill=(24, 34, 41, 240)); avatar(L, d, 74, y + 34)
+    f1, f2 = font("semi", 42), font("reg", 38); ad = CONTACT
+    d.text((190, y + 54), ad, font=f1, fill=TXT + (255,), anchor="lm"); d.text((W - 84, y + 54), "şimdi", font=font("reg", 30), fill=SUB + (255,), anchor="rm")
+    if f2.getlength(o) > 760:
+        while f2.getlength(o + "…") > 760: o = o[:-1]
+        o = o.rstrip(" ,.") + "…"
+    d.text((190, y + 108), o, font=f2, fill=(198, 208, 213, 255), anchor="lm"); img.alpha_composite(L)
+
+
+def acilis(img, t, kapak=False):
+    """0..HOOK: çizim (iki plan) + kanca. Çizim yoksa aydınlık sohbet ekranının üstünde kanca."""
+    if ACILIS:
+        img = ACILIS.genis(clamp(t / KANCA2)) if t < KANCA2 else ACILIS.yakin(clamp((t - KANCA2) / max(.5, HOOK - KANCA2)))
+    else:                                            # çizimsiz yedek: sıcak renkli zemin, bildirim ilk karede hazır
+        if "zemin" not in _blok:
+            g = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]; a, b = np.float32([[[122, 52, 40]]]), np.float32([[[18, 30, 44]]])
+            _blok["zemin"] = Image.fromarray(np.repeat(a * (1 - g) + b * g, W, 1).astype(np.uint8)).convert("RGBA")
+        img = _blok["zemin"].copy(); kapak = kapak or t < .35
+    L1, b1 = sigdir(HK["kanca"][0], 94); L2, b2 = sigdir(HK["kanca"][1], 98); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
+    y = 1520 - A.height - B.height + 60
+    koy(img, A, 540, y)
+    k = 1.0 if kapak and (ACILIS or t >= .35) else prog(t, KANCA2 - .05, .2)
+    if k > 0:
+        koy(img, B, 540, y + A.height - 40 + B.height * (1 - (1.18 - .18 * ease_out(k))) / 2, 1.18 - .18 * ease_out(k), clamp(k * 3))
+    bildirim(img, 1.0 if kapak or not ACILIS else prog(t, .35, .35))
+    return img
+
+
+def kapanis(img, lt):
+    a = ease_out(prog(lt, 0, .45))
+    if KAPANIS:
+        z = KAPANIS.genis(clamp(lt / (DUR - END_CHAT)))
+        if a < 1: z.putalpha(int(255 * a))
+        img.alpha_composite(z)
+    else:
+        img.alpha_composite(Image.new("RGBA", (W, H), (5, 5, 6, int(248 * a))))
+    L1, b1 = sigdir(HK["son"][0], 88); L2, b2 = sigdir(HK["son"][1], 94); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
+    y = 1330 - A.height - B.height + 40
+    k = prog(lt, .3, .25)
+    if k > 0: koy(img, A, 540, y, 1, k)
+    k = prog(lt, SON2 - .05, .22)
+    if k > 0: koy(img, B, 540, y + A.height - 40 + B.height * (1 - (1.18 - .18 * ease_out(k))) / 2, 1.18 - .18 * ease_out(k), clamp(k * 3))
+    k = ease_out(prog(lt, CAGRI, .35))
+    if k > 0:
+        boy = 52
+        while font("bold", boy).getlength(HK["cagri"]) > 860: boy -= 2
+        f = font("bold", boy); g = f.getlength(HK["cagri"]) / 2 + 52; Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(Lc)
+        dc.rounded_rectangle((540 - g, 1350, 540 + g, 1466), radius=58, fill=(255, 205, 60, 255)); dc.text((540, 1408), HK["cagri"], font=f, fill=(24, 18, 10, 255), anchor="mm")
+        alt = HK.get("devam", ""); alt = (alt + "  ·  " if alt else "Drama Bite  ·  ") + "takip et"
+        dc.text((540, 1520), alt, font=font("bold", 42), fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(5, 4, 8, 255)); paste_alpha(img, Lc, k)
+    return img
+
+
 def header(img, t):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 210), fill=(31, 44, 51, 255))
     # geri ok
     d.line((60, 140, 36, 116, 60, 92), fill=TXT + (255,), width=6)
-    # avatar
-    d.ellipse((90, 70, 180, 160), fill=(96, 125, 139, 255))
-    d.ellipse((118, 84, 152, 118), fill=(207, 216, 220, 255))
-    d.chord((102, 118, 168, 178), 180, 360, fill=(207, 216, 220, 255))
+    avatar(img, d, 90, 70)
     d.text((210, 98), CONTACT, font=font("semi", 46), fill=TXT + (255,), anchor="lm")
     typing_now = any(ts is not None and ts <= t < ta for ta, i, ts in timeline)
     status = "yazıyor…" if typing_now else "çevrimiçi"
@@ -232,6 +450,8 @@ def input_bar(img):
 
 
 def frame(t):
+    if t < HOOK:
+        return acilis(None, t)
     img = _bg.copy()
     # içerik kaydırma: son görünen eleman alt sınırı geçmesin
     visible = [(ta, i, ts) for ta, i, ts in timeline if ta <= t]
@@ -262,51 +482,23 @@ def frame(t):
     for ta, i, ts in visible:
         k = prog(t, ta, 0.22)
         sc = 0.6 + 0.4 * back_out(k)
-        draw_bubble(d, i, LAYOUT[i][0] - scroll, clamp(k * 2), sc if k < 1 else 1.0)
+        if i in ARA:
+            f = font("semi", 30); g = f.getlength(ARA[i]) / 2 + 28; yy = LAYOUT[i][0] - 58 - scroll
+            d.rounded_rectangle((W / 2 - g, yy - 27, W / 2 + g, yy + 27), radius=16, fill=(24, 34, 41, 255))
+            d.text((W / 2, yy), ARA[i], font=f, fill=(222, 184, 92, 255), anchor="mm")
+        draw_bubble(L, d, i, LAYOUT[i][0] - scroll, clamp(k * 2), sc if k < 1 else 1.0)
     for ta, i, ts in typing:
         draw_typing(d, LAYOUT[i][0] - scroll, t)
     img.alpha_composite(L)
     header(img, t)
     input_bar(img)
-    # giriş kancası
-    if t < HOOK + 0.5:
-        a = 1 - prog(t, HOOK, 0.5)
-        S_ = Image.new("RGBA", (W, H), (0, 0, 0, int(200 * a)))
-        img.alpha_composite(S_)
-        k = ease_out(prog(t, 0.1, 0.6))
-        f1 = font("black", 78)
-        l1 = wrap(HK["kanca"][0], f1, 940)
-        y = 900 - len(l1) * 50
-        for j, ln in enumerate(l1):
-            glow_text(img, (540, y + j * 100), ln, f1, (255, 255, 255), glow=8, strength=0, alpha=a * k)
-        k2 = ease_out(prog(t, 1.2, 0.5))
-        f2 = font("black", 84)
-        for j, ln in enumerate(wrap(HK["kanca"][1], f2, 940)):
-            glow_text(img, (540, y + len(l1) * 100 + 50 + j * 100), ln, f2, GOLD, glow=16, strength=1, alpha=a * k2)
-        glow_text(img, (540, 1420), "DRAMA BITE", font("bold", 34), GOLD, glow=6, strength=0, alpha=a * k * 0.8)
-    # kapanış kartı
+    # açılış: çizim + kanca; HOOK anında sohbet alttan yükselir
+    if t < HOOK + .35:
+        k = ease_out(prog(t, HOOK, .35))
+        z = acilis(None, HOOK - .001); z.alpha_composite(img.crop((0, 0, W, max(1, int(H * k)))), (0, H - max(1, int(H * k))))
+        return z
     if t >= END_CHAT:
-        lt = t - END_CHAT
-        a = ease_out(prog(lt, 0, 0.6))
-        img.alpha_composite(Image.new("RGBA", (W, H), (5, 5, 6, int(248 * a))))
-        k1 = ease_out(prog(lt, 0.4, 0.7))
-        f1 = font("black", 76)
-        l1 = wrap(HK["son"][0], f1, 940)
-        for j, ln in enumerate(l1):
-            glow_text(img, (540, 720 + j * 95), ln, f1, (255, 255, 255), glow=6, strength=0, alpha=k1)
-        k2 = ease_out(prog(lt, 1.6, 0.7))
-        f2 = font("black", 84)
-        for j, ln in enumerate(wrap(HK["son"][1], f2, 940)):
-            glow_text(img, (540, 720 + len(l1) * 95 + 50 + j * 100), ln, f2, GOLD, glow=18, strength=1, alpha=k2)
-        k3 = ease_out(prog(lt, 2.6, 0.6))
-        if k3 > 0:
-            Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(Lc)
-            cw_ = font("bold", 48).getlength(HK["cagri"]) / 2 + 60
-            dc.rounded_rectangle((540 - cw_, 1180, 540 + cw_, 1290), radius=55, outline=GOLD + (255,), width=4)
-            fc = font("bold", 48)
-            dc.text((540, 1235), HK["cagri"], font=fc, fill=GOLD + (255,), anchor="mm")
-            paste_alpha(img, Lc, k3)
-            glow_text(img, (540, 1420), "DRAMA BITE · takip et", font("bold", 36), (200, 200, 205), glow=4, strength=0, alpha=k3)
+        kapanis(img, t - END_CHAT)
     return img
 
 
@@ -324,6 +516,13 @@ def audio(path):
             n = ch[[0, 1, 2, 3, 2, 1, 2, 3][k]] + 12
             m.add(note(hz(n), 1.4, "piano", 0.045 * pv, r=0.9), tt + k * beat)
         tt += 8 * beat; c += 1
+    m.add(sfx_ding(), .38, .8)
+    m.add(sfx_whoosh(.4), HOOK - .05, .9)
+    for x, an in zip(KANCA_SES + SON_SES, (.10, KANCA2, END_CHAT + .35, END_CHAT + SON2)):
+        if x is not None:
+            m.add(x, an, 0.95)
+    for i in FOTO:
+        m.add(sfx_shutter(), next(x[0] for x in timeline if x[1] == i) + .05, .6)
     for ta, i, ts in timeline:
         if MSGS[i][0] == "ben":
             m.add(sfx_pop(1250, 0.08), ta, 0.9)
@@ -340,8 +539,7 @@ def audio(path):
             for k, f in enumerate((659.3, 523.3)):
                 n = int(1.2 * SR); tq = np.arange(n) / SR
                 m.add((0.35 * np.sin(2 * np.pi * f * tq) * np.exp(-tq * 3)).astype(np.float32), ta + 0.9 + k * 0.45)
-    m.add(sfx_riser(1.0), END_CHAT - 0.6, 0.5)
-    m.add(sfx_thud(), END_CHAT + 1.6, 0.6)
+    m.add(sfx_thud(), END_CHAT + SON2, 0.5)
     m.save(path)
 
 
@@ -352,11 +550,14 @@ def main():
     render("out/_dr_v.mp4", DUR, frame)
     audio("out/_dr_a.wav")
     sikistir("out/_dr_v.mp4", "out/drama_mesaj.mp4", "out/_dr_a.wav")
-    print("Video:", round(DUR, 1), "sn ·", HK["baslik"])
+    print("Video:", round(DUR, 1), "sn ·", HK["baslik"], "· kanca", round(HOOK, 1), "sn · çizim", bool(ACILIS), "· fotoğraf", len(FOTO))
+    if ACILIS:
+        acilis(None, .2, kapak=True).convert("RGB").save("out/kapak.jpg", quality=93)
     tg_video("out/drama_mesaj.mp4", f"💬 Drama Bite · Mesaj hikâyesi #{IDX + 1}\n{HK['baslik']}")
     json.dump({"video": os.path.abspath("out/drama_mesaj.mp4"), "baslik": HK["baslik"][:100],
                "aciklama": HK["aciklama"] + "\n\nBu hikâye kurgudur. 💬 Sen olsan ne yazardın? Yorumlara yaz.\n\n#hikaye #duygusal #mesaj #shorts",
-               "etiketler": "duygusal hikaye,mesajlaşma,aile,hikaye,drama,kısa hikaye"},
+               "etiketler": "duygusal hikaye,mesajlaşma,aile,hikaye,drama,kısa hikaye",
+               "kapak": os.path.abspath("out/kapak.jpg") if ACILIS else ""},
               open("out/yayin.json", "w", encoding="utf-8"), ensure_ascii=False)
     if not _sec.isdigit():
         d = json.load(open(DURUM_YOL, encoding="utf-8")) if os.path.exists(DURUM_YOL) else {}

@@ -1,4 +1,5 @@
 name: Drama Bite Hikaye
+run-name: ${{ inputs.deneme && format('deneme · Drama Bite hikâyesi {0}', inputs.hikaye_no) || 'Drama Bite Hikaye' }}
 
 # Drama Bite kanalı için duygusal hikâye videosu üretir, Telegram'a gönderir ve
 # Yayın kuyruğuna ekler: Drama Bite onaysız otomatik yayınlanır (Telegram'da "Durdur" butonu gelir).
@@ -14,6 +15,13 @@ on:
       bicim:
         description: "Biçim: otomatik / mesaj / klasik"
         default: "otomatik"
+      hikaye_no:
+        description: "Mesaj hikâyesi sıra no (boş = sıradaki)"
+        default: ""
+      deneme:
+        description: "Dene, yayınlama (video şifreli saklanır)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -54,19 +62,29 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-liberation fonts-dejavu-core ffmpeg
-          pip install requests pillow numpy edge-tts
+          pip install requests pillow numpy edge-tts opencv-python-headless
       - name: Mesaj hikâyesi üret
         id: mesaj
         if: steps.k.outputs.atla != '1' && steps.b.outputs.bicim == 'mesaj'
         continue-on-error: true
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ !inputs.deneme && secrets.TELEGRAM_BOT_TOKEN || '' }}   # denemede Telegram'a video gitmez
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # açılış/kapanış çizimi (Cloudflare) bu anahtarla açılır
+          HIKAYE_NO: ${{ inputs.hikaye_no }}
+          PYTHONUNBUFFERED: "1"
         run: |
           cd yeni_format && python drama_mesaj.py
           mkdir -p ../cikti && python3 -c "import json;y=json.load(open('out/yayin.json'));json.dump(y,open('../cikti/yayin.json','w'),ensure_ascii=False)"
+      - name: Deneme videosunu şifreli sakla
+        if: ${{ inputs.deneme && steps.mesaj.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=/tmp/drama-deneme-${{ inputs.hikaye_no }}; cp yeni_format/out/drama_mesaj.mp4 $D.mp4; cp yeni_format/out/kapak.jpg $D.jpg || true
+          python3 kasa.py gh release upload kuyruk $D.* --clobber -R ${{ github.repository }}
       - name: Hikaye üret
-        if: steps.k.outputs.atla != '1' && (steps.b.outputs.bicim != 'mesaj' || steps.mesaj.outcome != 'success')
+        if: ${{ !inputs.deneme && steps.k.outputs.atla != '1' && (steps.b.outputs.bicim != 'mesaj' || steps.mesaj.outcome != 'success') }}
         env:
           KONU: ${{ github.event.inputs.konu || 'rastgele' }}
           DIL: tr
@@ -76,7 +94,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python hikaye_atolyesi.py
       - name: Yayın kuyruğuna ekle (otomatik yayın, Durdur butonu gelir)
-        if: success() && steps.k.outputs.atla != '1' && hashFiles('cikti/yayin.json') != ''
+        if: success() && !inputs.deneme && steps.k.outputs.atla != '1' && hashFiles('cikti/yayin.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -86,8 +104,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 - <<'PY'
-          import json, subprocess
+          import json, os, subprocess
           y = json.load(open("cikti/yayin.json", encoding="utf-8"))
+          if os.path.exists("yeni_format/out/yayin.json"):      # mesaj hikâyesi: başlık hikâyeyle birlikte elle yazıldı, yapay zekâ değiştirmesin
+              os.environ["KAPAK_SEO_BASLIK"] = "0"
+          if y.get("kapak") and os.path.exists(y["kapak"]):
+              os.environ["KISA_KAPAK"] = y["kapak"]             # videonun kendi açılış sahnesi
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", "dramabite", y["video"], y["baslik"], y["aciklama"], y["etiketler"]], check=True)
           PY
           git config user.name "dukkan-tv-bot"
