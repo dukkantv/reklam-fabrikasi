@@ -207,6 +207,16 @@ def _foto(tarif):
     return im
 
 
+# hikâyede "cizim" yazılmamışsa ilk karede yine bir yüz olsun: sohbetteki kişiden (yabancı numaraysa anlatandan) hazır tarif
+KISI_TARIF = [("anneanne|babaanne|nine|nene", "an elderly Turkish grandmother with a white headscarf"), ("dede", "an elderly Turkish grandfather with a white beard and a flat cap"),
+              ("öğretmen|hoca", "a kind Turkish teacher in her fifties with glasses"), ("anne", "a Turkish mother in her fifties with a flowered headscarf"), ("baba", "a Turkish father in his fifties with a grey moustache"),
+              ("teyze|hala|yenge|hanım", "an elderly Turkish woman with a white headscarf"), ("amca|dayı|usta|bey|şoför|abi|ağabey", "a Turkish man in his fifties with a moustache"),
+              ("abla|kızım|eşim|gelin", "a Turkish woman in her thirties with long dark hair"), ("oğlum|kardeşim|kanka", "a young Turkish man with short dark hair")]
+if not HK.get("cizim"):
+    _t = next((t for d_, t in KISI_TARIF if re.search(d_, CONTACT.lower())), None)
+    if not _t:
+        HK["avatar"] = False; _t = "a young Turkish woman with long dark hair" if BEN_CINS == "kadin" else "a young Turkish man with short dark hair and a light beard"
+    HK["cizim"] = f"close portrait of {_t} holding a phone, very emotional eyes looking at the viewer, warm cozy home interior at evening"
 ACILIS = _cizim(HK.get("cizim"))
 KAPANIS = (_cizim(HK.get("cizim_son")) if HK.get("cizim_son") else None) or ACILIS
 FOTO = {int(k) - 1: f for k, f in ((k, _foto(v)) for k, v in HK.get("fotolar", {}).items()) if f is not None}
