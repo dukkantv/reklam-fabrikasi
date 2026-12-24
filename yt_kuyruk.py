@@ -93,8 +93,14 @@ def tg_bekliyor(kayit):
         return False
     if kayit.get("tg_paket_iste"):
         return True
-    if tt_web_planli(kayit):
+    if tt_web_planli(kayit) or kayit.get("tt_taslak"):
         return False
+    if kayit.get("tg_gunu"):      # günler öncesinden hazırlanan seri: paket yayın gününde gelsin, telefonda karışmasın
+        try:
+            if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > dt.timedelta(hours=11):
+                return False
+        except Exception:
+            pass
     if kayit.get("kanal") in TT_WEB_KANALLAR and not kayit.get("uzun"):
         try:
             if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > TT_WEB_BEKLE:
@@ -102,6 +108,19 @@ def tg_bekliyor(kayit):
         except Exception:
             pass
     return kayit.get("eklendi", "") >= TG_PAKET_BASLANGIC
+
+
+def tt_taslak_bildir(kayit, ad):
+    """Video TikTok uygulamasına taslak olarak bırakıldı: ne yapılacağı + yazı tek başına ayrı mesajda."""
+    import html
+    no, renk, isim, _ = kanal_rozet(kayit.get("kanal"), ad)
+    telegram(f"🎵 <b>TİKTOK</b>\n{renk} {no} · {html.escape(isim)}\n🎬 {html.escape(kayit['baslik'])}\n"
+             f"Video TikTok uygulamanda hazır, indirmene gerek yok:\n1) TikTok'ta {html.escape(isim.title())} hesabına geç\n"
+             f"2) Gelen kutusu → gelen bildirime dokun\n3) Alttaki yazıyı yapıştır, Paylaş'a bas", parse_mode="HTML")
+    yazi = kayit.get("tiktok") or tt_kisa_aciklama(kayit.get("aciklama") or "", kayit["baslik"])
+    telegram(f"<code>{html.escape(yazi)}</code>", parse_mode="HTML")
+    kayit.update(tg_paket="taslak", tt_taslak_bildirildi=True)
+    kaydet(kayit)
 
 
 def tt_web_bildir(kayit, ad):
@@ -271,7 +290,7 @@ def tg_paket(kayit, ad):
         ek = " – Part {}/{}" if kayit.get("kanal") in INGILIZCE_KANALLAR else " – Bölüm {}/{}"
         metinler = [tiktok_metni(baslik + ek.format(i + 1, n)) for i in range(n)]
     else:
-        metinler = [tiktok_metni(baslik)]
+        metinler = [kayit.get("tiktok") or tiktok_metni(baslik)]
     yazi = f"{rozet}\n🕘 Paylaşma saati: {saat}\n👇 TikTok yazısı alttaki mesajda" + ("" if n == 1 else f" ({n} bölüm, sırayla)")
 
     ilk_id = None
@@ -334,6 +353,11 @@ def tg_paketler():
                 tt_web_bildir(k, kanal_bilgi(k["kanal"])["ad"])
             except Exception as e:
                 print("TikTok web notu gönderilemedi:", str(e)[:150])
+        if isinstance(k, dict) and k.get("tt_taslak") and k.get("durum") == "yuklendi" and not k.get("tt_taslak_bildirildi"):
+            try:
+                tt_taslak_bildir(k, kanal_bilgi(k["kanal"])["ad"])
+            except Exception as e:
+                print("TikTok taslak notu gönderilemedi:", str(e)[:150])
         if isinstance(k, dict) and "kanal" in k and tg_bekliyor(k):
             kayitlar.append(k)
     import time
@@ -768,6 +792,8 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
         kayit.update(derleme=True, sira="0" + kid)
     if os.environ.get("SABIT_YAYIN"):   # ör. lansman videoları: "2026-11-21T13:00:00+03:00"
         kayit["sabit_yayin"] = os.environ["SABIT_YAYIN"]
+    if os.environ.get("KAYIT_EK"):      # 24 Ara 2026: işin kendi alanları (ör. {"ilce": "diyarbakir", "tiktok": "...", "tg_gunu": true})
+        kayit.update(json.loads(os.environ["KAYIT_EK"]))
     if os.environ.get("YT_ATLA") == "1":
         # 1 Ara 2026 (Levent onayı): kanal konusu dışındaki videolar (ör. Gizli Tarih "Ne Olur?") YouTube'a
         # yüklenmez; yalnız TikTok taslağı + Instagram + Facebook'ta yayınlanır.
@@ -844,7 +870,7 @@ def dolu_zamanlar():
     for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
         try:
             k = json.load(open(p, encoding="utf-8"))
-            if k.get("yayin"):
+            if k.get("yayin") and not k.get("yt_atla"):      # yalnız IG/FB/TikTok'a giden video YouTube saatini kapatmaz
                 zamanlar.append((k["kanal"], dt.datetime.fromisoformat(k["yayin"])))
         except Exception:
             pass
@@ -870,7 +896,7 @@ def ayni_tur_gunler(kanal, uzun):
     for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
         try:
             k = json.load(open(p, encoding="utf-8"))
-            if k.get("kanal") == kanal and k.get("yayin") and bool(k.get("uzun")) == bool(uzun):
+            if k.get("kanal") == kanal and k.get("yayin") and not k.get("yt_atla") and bool(k.get("uzun")) == bool(uzun):
                 gunler.add(dt.datetime.fromisoformat(k["yayin"]).astimezone(TR).date())
         except Exception:
             pass

@@ -201,6 +201,16 @@ def yazi(V):
     tt = f"{bas} 👀 {ac} " + " ".join([et(x) for x in b] + ["#illersavaşı", "#ilçeler", "#harita"]); return dict(ad=V.ad, baslik=bas, aciklama=f"{ac}\n\nKural: Sınırlar canlı savaşır, kum saati bitince en küçük toprağı kalan ilçeler elenir. Maç bir bilgisayar simülasyonudur, gerçekle ilgisi yoktur.\nHarita verisi: © OpenStreetMap katkıcıları (ODbL)", tiktok=tt, etiketler=[x.lower() for x in b] + ["iller savaşı", "ilçeler savaşı", "ilçeler kapışıyor", "türkiye haritası"] + A[:6], sampiyon=A[V.S.sampiyon], tohum=V.tohum, sure=round(V.S.sure, 1))
 
 
+def kapak(V, yol):
+    """TikTok/Instagram kapağı: harita + il adı + soru. Yazılar 3:4 ızgara kırpmasında (y 240-1680) görünür kalır."""
+    c = Dikey(V); c.baslik = c.pano = c.olaylar = lambda T: None; DY = 235; im = cv2.warpAffine(c.kare(24), np.float32([[1, 0, 0], [0, 1, DY]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+    sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c.c = cairo.Context(sf); n = V.h.M; Z = MY + DY + V.h.h + 40; il = [ust_(x) for x in V.il]
+    if V.cift: c.yaz(il[0], 540, 330, 132, (1., .52, .36), ol=22, mx=940); c.yaz("VS", 540, 425, 60, BEY, ol=12); c.yaz(il[1], 540, 520, 132, (.45, .75, 1.), ol=22, mx=940)
+    else: c.yaz(il[0], 540, 370, 176, ALT, ol=26, mx=980); c.yaz(f"{n} İLÇE · 1 ŞAMPİYON", 540, 494, 62, BEY, ol=13, mx=960)
+    Z = min(Z, 1490); c.kut(90, Z, 900, 176, 30, (.85, .12, .18), .97, BEY, 6); c.yaz("SENİN İLÇEN", 540, Z + 52, 66, BEY, ol=0); c.yaz("KAÇINCI OLDU?", 540, Z + 122, 74, (1., .86, .25), ol=0)
+    sf.flush(); fg = np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4); im = cv2.add(cv2.multiply(im, cv2.cvtColor(255 - fg[..., 3], cv2.COLOR_GRAY2BGR), scale=1 / 255), fg[..., :3]); cv2.imwrite(yol, im, [1, 93]); return yol
+
+
 def main():
     ad = sys.argv[1]; os.makedirs(OUT, exist_ok=True); V = Video(ad, int(os.environ.get("TOHUM") or 0) or None); S = V.S; L = sozler(V); print(f"{ad}: {V.h.M} ilçe, {S.sure:.1f} sn, tohum {V.tohum}, final %{100 * S.yakin:.0f}", flush=True)
     if len(sys.argv) > 2 and sys.argv[2] == "metin": [print(f"{t:5.1f} {m}") for t, m in L]; print(json.dumps(yazi(V), ensure_ascii=False, indent=1)); return
@@ -208,9 +218,10 @@ def main():
         c = Dikey(V)
         for t in map(float, sys.argv[3:]): cv2.imwrite(f"{OUT}/ilce_{t:05.1f}.jpg", c.kare(min(S.kare - 1, int(t * 30))), [1, 88])
         return
+    if len(sys.argv) > 2 and sys.argv[2] == "kapak": print(kapak(V, f"{OUT}/ilce-{ad}.jpg")); return
     import uret; uret.SESSIZ = SESSIZ; Y = uret.seslendir(L) if not SESSIZ else []; karistir(V, Y, f"{OUT}/i.wav"); n = max(1, os.cpu_count() or 1); bl = [round(S.kare * i / n) for i in range(n + 1)]; D = f"{OUT}/p"; os.makedirs(D, exist_ok=True)
     from multiprocessing import get_context
     with get_context("spawn").Pool(n) as hv: yol = hv.map(parca, [(ad, V.tohum, bl[i], bl[i + 1], os.path.abspath(f"{D}/i{i}.mp4")) for i in range(n)], chunksize=1)
     open(f"{D}/il.txt", "w").writelines(f"file '{y}'\n" for y in yol); cik = f"{OUT}/ilce-{ad}.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{D}/il.txt", "-i", f"{OUT}/i.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", cik], check=True)
-    json.dump(yazi(V), open(cik[:-4] + ".json", "w"), ensure_ascii=False, indent=1); print("tamam", cik, os.path.getsize(cik) // 1000, "KB")
+    kapak(Video(ad, V.tohum), cik[:-4] + ".jpg"); json.dump(yazi(V), open(cik[:-4] + ".json", "w"), ensure_ascii=False, indent=1); print("tamam", cik, os.path.getsize(cik) // 1000, "KB")
 if __name__ == "__main__": main()

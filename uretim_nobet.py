@@ -26,6 +26,8 @@ ISLER = {
     "drama-bite.yml":  (["07:00", "11:30"], {}),   # Drama Bite hikâyesi
     "katil-kim.yml":   (["07:20", "10:30"], {}),   # Kasa Kurgu: günde 2 Katil Kim? vakası
     "arena.yml":       (["07:40"], {}),            # 81 İl Turnuvası maçı
+    # 24 Ara 2026: ilçe savaşı (savas/ilce/sira.json'daki günün maçı; yalnız TikTok paketi + Instagram + Facebook, YouTube'a gitmez)
+    "ilce-yayin.yml":  (["09:25"], {}),
     # 26 Kas 2026: Dükkan TV "Doğru Bilinen Yanlışlar" neon bilgi serisi (günde 1, klon sesli)
     "dukkan-bilgi.yml": (["08:10"], {}),
     # 26 Kas 2026: Dükkan TV her gün 1 uzun eğitim videosu (üretim ~1–2 saat sürer, akşam 20:17'de yayında)
@@ -46,7 +48,14 @@ GUNLER = {"dedektif-uzun.yml": (1, 3)}
 # 23 Ara 2026: 81 İl top turnuvası, Lezzet Savaşı bitene kadar ara verir (kanalda günde 1 kısa). Sezon 4'ün ilk maçı 3 Ocak'ta üretilir.
 LEZZET = {(dt.date(2026, 12, 24) + dt.timedelta(days=i)).isoformat() for i in range(11)}      # 24 Ara - 3 Oca
 ATLA = {"dedektif-uzun.yml": {"2026-12-24"}, "arena.yml": (LEZZET | {"2026-12-23"}) - {"2027-01-03"}}
-YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}}
+def _ilce_gunleri():
+    try:
+        return {x["gun"] for x in json.load(open(os.path.join(KOK, "savas", "ilce", "sira.json"), encoding="utf-8"))}
+    except Exception:
+        return set()
+
+
+YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}, "ilce-yayin.yml": _ilce_gunleri()}
 
 
 def gunu_mu(is_dosyasi, gun):
@@ -83,7 +92,7 @@ def arena_gerekli():
             k = json.load(open(p, encoding="utf-8"))
         except Exception:
             continue
-        if k.get("kanal") == "ilturnuva" and (not k.get("yayin") or
+        if k.get("kanal") == "ilturnuva" and not k.get("yt_atla") and (not k.get("yayin") or
                                              dt.datetime.fromisoformat(k["yayin"]) > simdi + dt.timedelta(hours=8)):
             return False
     return os.path.exists(os.path.join(KOK, "tokens", "ilturnuva.enc"))

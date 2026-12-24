@@ -1,0 +1,70 @@
+name: İlçe Savaşı - günün maçı
+
+# 24 Ara 2026: savas/ilce/sira.json'daki günün maçını (hazır değilse üretip) Instagram + Facebook + TikTok paketi için
+# kuyruğa koyar. YouTube'a gitmez. Zamanlama uretim_nobet.py'de (09:25).
+on:
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: "Gün (YYYY-AA-GG, boş = bugün)"
+        default: ""
+
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GUN: ${{ inputs.gun }}
+      PYTHONUNBUFFERED: "1"
+      SOZ_DENEME: "4"
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bugünün maçı
+        run: python savas/ilce_yayin.py sor
+      - name: Araçlar
+        if: ${{ !env.ATLA }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+      - name: Ses araçları (video hazır değilse)
+        if: ${{ !env.ATLA && !env.HAZIR }}
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        if: ${{ !env.ATLA && !env.HAZIR }}
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Videoyu üret (hazır değilse)
+        if: ${{ !env.ATLA && !env.HAZIR }}
+        run: |
+          python savas/ilce.py "$AD"
+          cd savas/out && python3 ../../kasa.py gh release upload kuyruk "ilce-$AD.mp4" "ilce-$AD.json" "ilce-$AD.jpg" --clobber -R ${{ github.repository }}
+      - name: Kuyruğa ekle
+        if: ${{ !env.ATLA }}
+        run: |
+          python savas/ilce_yayin.py ekle
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk
+          git diff --cached --quiet || (git commit -qm "İller Savaşı: günün ilçe maçı sıraya alındı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" \
+            --data-urlencode text="⚠️ Günün ilçe savaşı hazırlanamadı. Claude'a haber ver: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null
