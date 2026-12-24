@@ -7,6 +7,9 @@ KOK = os.path.dirname(os.path.abspath(__file__)); Y = os.path.join(KOK, "rapor",
 
 
 def indir(ad):
+    if ad.startswith("tanitim-"):      # 25 Ara 2026: uygulama tanıtımları şifreli hâlde "tanitim-dosyalari" dalında durur
+        import kasa, urllib.request
+        yol = f"/tmp/ekle/{ad}"; urllib.request.urlretrieve(f"https://raw.githubusercontent.com/{DEPO}/tanitim-dosyalari/{ad}", yol); kasa.dosya_coz(yol); return yol
     subprocess.run([sys.executable, "kasa.py", "gh", "release", "download", "kuyruk", "-p", ad, "-D", "/tmp/ekle", "--clobber", "-R", DEPO], check=True, cwd=KOK); return f"/tmp/ekle/{ad}"
 
 

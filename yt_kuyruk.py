@@ -663,6 +663,8 @@ GONDER = {"ilturnuva": "📩 Şehrini savunacak arkadaşına gönder!",
 
 
 def ig_aciklama(kayit):
+    if kayit.get("ig_metin"):      # 25 Ara 2026: uygulama tanıtımı gibi kendi yazısı olan videolar (kanalın "arkadaşına gönder" satırı uymuyor)
+        return kayit["ig_metin"]
     baslik = re.sub(r"\s*#shorts\b", "", kayit["baslik"], flags=re.I).strip(" |")
     # 3 Ara 2026: "#shorts" YouTube'a özel; Instagram açıklamasında işe yaramıyor, etiketlerden de çıkar
     etiket = " ".join("#" + e.replace(" ", "").lstrip("#") for e in kayit.get("etiketler", [])
@@ -914,7 +916,8 @@ def ayni_tur_gunler(kanal, uzun):
     for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
         try:
             k = json.load(open(p, encoding="utf-8"))
-            if k.get("kanal") == kanal and k.get("yayin") and not k.get("yt_atla") and bool(k.get("uzun")) == bool(uzun):
+            if k.get("kanal") == kanal and k.get("yayin") and not k.get("yt_atla") and bool(k.get("uzun")) == bool(uzun) \
+                    and not k.get("tanitim"):      # uygulama tanıtımı kanalın kendi günlük videosunun yerini kapatmaz
                 gunler.add(dt.datetime.fromisoformat(k["yayin"]).astimezone(TR).date())
         except Exception:
             pass
