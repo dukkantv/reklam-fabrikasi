@@ -115,7 +115,7 @@ def tt_taslak_bildir(kayit, ad):
     import html
     no, renk, isim, _ = kanal_rozet(kayit.get("kanal"), ad)
     telegram(f"🎵 <b>TİKTOK</b>\n{renk} {no} · {html.escape(isim)}\n🎬 {html.escape(kayit['baslik'])}\n"
-             f"Video TikTok uygulamanda hazır, indirmene gerek yok:\n1) TikTok'ta {html.escape(isim.title())} hesabına geç\n"
+             f"Video TikTok uygulamanda hazır, indirmene gerek yok:\n1) TikTok'ta {html.escape(isim)} hesabına geç\n"
              f"2) Gelen kutusu → gelen bildirime dokun\n3) Alttaki yazıyı yapıştır, Paylaş'a bas", parse_mode="HTML")
     yazi = kayit.get("tiktok") or tt_kisa_aciklama(kayit.get("aciklama") or "", kayit["baslik"])
     telegram(f"<code>{html.escape(yazi)}</code>", parse_mode="HTML")
