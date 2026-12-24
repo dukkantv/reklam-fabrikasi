@@ -116,6 +116,36 @@ def e_kerpeten(cv, c, t, u):
     circ(cv, 0, 0, 10, SY)
 def e_civi(cv, c, t, u):
     with tr(cv, 0, 0, .25): yol(cv, lambda k: (k.move_to(-7, -78), k.line_to(7, -78), k.line_to(6, 70), k.line_to(0, 98), k.line_to(-6, 70), k.close_path()), c); box(cv, -26, -92, 52, 16, 5, c, 1, koyult(c, .5), 3)
+def _testi(cv, c, t, u, catlak=0, hal="", goz=1):      # yüzü olan toprak testi; çatlak olan yandan damlatır (24 Ara 2026, Çatlak Testi kıssası)
+    KO = koyult(c, .55); [line(cv, [(q * 30, -66), (q * 84, -52), (q * 78, -4), (q * 60, 2)], 13, KO) for q in (-1, 1)]
+    yol(cv, lambda k: (k.move_to(-26, -86), k.line_to(26, -86), k.curve_to(24, -58, 84, -44, 80, 12), k.curve_to(76, 58, 48, 84, 40, 96), k.line_to(-40, 96), k.curve_to(-48, 84, -76, 58, -80, 12), k.curve_to(-84, -44, -24, -58, -26, -86), k.close_path()), c, 1, KO, 4)
+    box(cv, -37, -102, 74, 18, 7, c, 1, KO, 4); line(cv, [(-62, 62), (0, 70), (62, 62)], 5, KO, .7)
+    if goz:
+        gozler(cv, 0, -4, 25, t, math.sin(t * .9) * .5, .35 if hal == "uzgun" else 0, 1, {"uzgun": -.9, "ovun": .5}.get(hal, 0), r=13, acik=True)
+        g = -8 if hal == "uzgun" else 9; line(cv, [(-15, 40), (-8, 40 + g * .8), (0, 40 + g), (8, 40 + g * .8), (15, 40)], 6, SY)
+    if catlak:
+        line(cv, [(74, -20), (58, -2), (68, 14), (52, 32), (60, 50)], 6, SY); line(cv, [(58, -2), (44, -8)], 4, SY)
+        for i in range(3): q = (t * .8 + i / 3) % 1; ell(cv, 76 + 6 * q, 22 + 96 * q * q, 6, 9, (.55, .80, 1.), 1 - .7 * q)
+def e_testi(cv, c, t, u): _testi(cv, c, t, u)
+def e_testiovun(cv, c, t, u): _testi(cv, c, t, u, 0, "ovun")
+def e_catlak(cv, c, t, u): _testi(cv, c, t, u, 1, "uzgun")
+def e_catlakgul(cv, c, t, u): _testi(cv, c, t, u, 1, "")
+def e_cicekler(cv, c, t, u):      # yol kenarında sırayla açan çiçekler
+    R = (AMB, KIR, KAG)
+    for i in range(11):
+        g = back(pr(u, .10 * i, .45)); h = (34 + 20 * rnd(i + 5)) * g; x = -100 + 20 * i + 7 * (rnd(i) - .5); e = 3 * math.sin(t * 1.6 + i); k = R[i % 3]
+        if g <= 0: continue
+        line(cv, [(x, 40), (x + e * .5, 40 - h * .5), (x + e, 40 - h)], 2.2, (.30, .42, .30)); ell(cv, x + 5, 40 - h * .45, 5, 2.2, (.30, .42, .30))
+        [circ(cv, x + e + 4.6 * math.cos(q * 1.257 + i), 40 - h + 4.6 * math.sin(q * 1.257 + i), 3.7 * g, k, isik=.5) for q in range(5)]; circ(cv, x + e, 40 - h, 2.7 * g, SY if i % 3 == 2 else KAG)
+def e_kuru(cv, c, t, u):      # kupkuru toprak
+    [line(cv, [(-100 + 40 * i, 30), (-90 + 40 * i, 37), (-96 + 40 * i, 44)], 2, (.36, .33, .30)) for i in range(6)]; [ell(cv, -84 + 34 * i, 34 + 8 * rnd(i), 5 + 4 * rnd(i + 3), 3, (.27, .25, .23)) for i in range(6)]
+def e_omuzluk(cv, c, t, u):      # iki ucunda testi asılı omuzluk
+    a = .03 * math.sin(t * 4)
+    with tr(cv, 0, 0, a):
+        line(cv, [(-150, 0), (150, 0)], 11, (.34, .30, .27))
+        for q in (-1, 1):
+            line(cv, [(q * 142, 0), (q * 142, 46)], 4, GRI)
+            with tr(cv, q * 142, 92, -a * 2, .52): _testi(cv, (.72, .66, .60) if q < 0 else AMB, t, u, q > 0, "", goz=0)
 def e_sandalye(cv, c, t, u):      # boş sandalye + kasket (yokluk)
     box(cv, -52, -100, 12, 196, 4, SY, 1, KEN, 3); box(cv, 40, 4, 12, 92, 4, SY, 1, KEN, 3); box(cv, -56, -6, 112, 16, 5, SY, 1, KEN, 3); [box(cv, -46, y, 8, 8, 2, KEN) for y in (-70, -40)]; box(cv, -52, -92, 60, 12, 4, SY, 1, KEN, 2); ell(cv, 0, -20, 40, 15, c); yol(cv, lambda k: (k.move_to(20, -16), k.line_to(58, -10), k.line_to(24, -6), k.close_path()), koyult(c, .7))
 def tuy(cv, x, y, s, r, c=KAG, a=1.):
@@ -168,6 +198,8 @@ def siluet(cv, o, x, y, s, t, yur=0., yon=1, poz="", bas=0., el=None, goz=True, 
             if el:
                 line(cv, [(u[0], u[1]), (u[0], u[1] + 12)], 6, SY)
                 with tr(cv, u[0], u[1] + (70 if el == "fener" else -10), .05 * math.sin(t * 3), .62): ESYA[el](cv, AMB, t, 1.)
+        if o.get("omuzluk"):
+            with tr(cv, 0, ky - 198, 0, 1.12): e_omuzluk(cv, AMB, t, 1.)
         if o.get("baston") and not otur: a = .10 * math.sin(yur * .5); line(cv, [(118 + 60 * a, -210), (124 - 90 * a, 0)], 11, SY); circ(cv, 112 + 60 * a, -214, 12, SY)
 
 
