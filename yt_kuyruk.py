@@ -292,6 +292,8 @@ def tg_paket(kayit, ad):
     else:
         metinler = [kayit.get("tiktok") or tiktok_metni(baslik)]
     yazi = f"{rozet}\n🕘 Paylaşma saati: {saat}\n👇 TikTok yazısı alttaki mesajda" + ("" if n == 1 else f" ({n} bölüm, sırayla)")
+    if kayit.get("tg_not"):
+        yazi += "\n⚠️ " + html.escape(kayit["tg_not"])
 
     ilk_id = None
     if n == 1:

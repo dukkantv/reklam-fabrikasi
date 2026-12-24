@@ -105,7 +105,7 @@ class Video:
         if et: g = et[1].shape[1] - 80 + 56; q = eo(t / .18); xx, yy = int(W / 2 - g / 2), int(y0 - 112); cv2.rectangle(k, (xx, yy), (int(xx + g * q), yy + 74), (34, 24, 200), -1); bas_(k, et, W / 2, yy - 40 + 74 / 2 - et[2] * .62, q)
         n = len(s.sahneler); cv2.rectangle(k, (0, H - 12), (int(W * T / s.toplam), H), (0, 212, 255), -1); return k
     def render(s, klasor):
-        y = os.path.join(klasor, "tablo.mp4"); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", y], stdin=subprocess.PIPE)
+        y = os.path.join(klasor, "tablo.mp4"); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6.2M", "-bufsize", "12M", "-pix_fmt", "yuv420p", y], stdin=subprocess.PIPE)
         for f in range(int(round(s.toplam * FPS))): p.stdin.write(s.kare(f / FPS).tobytes())
         p.stdin.close(); assert p.wait() == 0; return [y]
     def kapak(s, y):

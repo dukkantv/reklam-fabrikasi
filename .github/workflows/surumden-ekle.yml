@@ -1,0 +1,32 @@
+name: Hazır videoyu sıraya ekle
+
+# 24 Ara 2026: rapor/ekle_istek.json'daki (şifreli) isteklere göre sürümde hazır duran videoları kuyruğa koyar (surumden_ekle.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 surumden_ekle.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add kuyruk rapor/ekle_istek.json.enc
+          git diff --cached --quiet || (git commit -qm "Hazır video sıraya eklendi" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1))
