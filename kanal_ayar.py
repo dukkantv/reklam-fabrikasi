@@ -547,8 +547,6 @@ def kasakurgu_gecis():
     import datetime as dt
     import glob
     from yt_kuyruk import KUYRUK, TR, kaydet
-    if json.load(open(os.path.join(KOK, "tokens", "kasakurgu.json"), encoding="utf-8")).get("istemci") != "masaustu":
-        sys.exit("yeni kanalın izni yok")
     ben = yt_get("kasakurgu", "channels?part=snippet&mine=true")["items"][0]
     beklenen = json.load(open(os.path.join(KOK, "tokens", "kasakurgu.json"), encoding="utf-8"))["kanal_id"]
     if ben["id"] != beklenen:

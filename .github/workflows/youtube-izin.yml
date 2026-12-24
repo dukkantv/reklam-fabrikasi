@@ -7,7 +7,11 @@ on:
         description: "Hangi kanal?"
         required: true
         type: choice
-        options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva]
+        options: [dukkantv, kasakurgu, dramabite, gizlitarih, ilturnuva, historymaps, ringout]
+      sessiz:
+        description: "İzni Claude bilgisayarda tamamlıyor (Telegram'a kod gitmez)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ jobs:
       - name: İzin al (Telegram'a kod gelir)
         env:
           KANAL: ${{ inputs.kanal }}
+          SESSIZ: ${{ inputs.sessiz }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -36,6 +41,7 @@ jobs:
         run: |
           git config user.name "Dükkan TV Bot"
           git config user.email "dukkan.tvstudio@gmail.com"
+          git rm -q --ignore-unmatch rapor/izin_kodu.json.enc; rm -f rapor/izin_kodu.json
           python3 kasa.py kapat && git add tokens/
           git commit -m "YouTube izni: ${{ inputs.kanal }}"
           git pull --rebase origin main && git push

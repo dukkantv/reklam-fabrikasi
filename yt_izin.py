@@ -25,7 +25,7 @@ SCOPE = "https://www.googleapis.com/auth/youtube"
 HESAP = {"ilturnuva": "dukkan.tvstudio@gmail.com hesabı → kanal listesinden 81 İl Turnuvası'nı seç",
          "gizlitarih": "Gizli Tarih kanalını açtığın hesap (kanal listesinden Gizli Tarih'i seç)",
          "dukkantv": "dukkan.tvstudio@gmail.com",
-         "kasakurgu": "kasakurgu.tr@gmail.com",
+         "kasakurgu": "dukkan.tvstudio@gmail.com hesabı → kanal listesinden Kasa Kurgu | Dedektif Gölge'yi seç",
          "dramabite": "dramabitetr@gmail.com"}
 
 
@@ -48,8 +48,19 @@ if "user_code" not in kod:
     telegram(f"❌ YouTube izin kodu alınamadı: {kod}")
     sys.exit(f"device/code hatası: {kod}")
 
-print("ONAY KODU:", kod["user_code"], flush=True)
-telegram(
+# 24 Ara 2026: SESSIZ=1 → izni Claude, Levent'in onayıyla bilgisayardaki tarayıcıda tamamlıyor. Eşleştirme kodu Telegram'a
+# ve herkese açık günlüğe yazılmaz; kasayla şifrelenip depoya konur, iş bitince silinir.
+SESSIZ = os.environ.get("SESSIZ") == "true"
+if SESSIZ:
+    json.dump({"kod": kod["user_code"], "adres": kod["verification_url"], "kanal": KANAL,
+               "bitis": time.time() + int(kod["expires_in"])}, open("rapor/izin_kodu.json", "w", encoding="utf-8"))
+    subprocess.run('git config user.name "Dükkan TV Bot" && git config user.email "dukkan.tvstudio@gmail.com" && '
+                   'python3 kasa.py kapat >/dev/null && git add rapor/izin_kodu.json.enc && git commit -qm "İzin adımı" && '
+                   'git pull --rebase -q && git push -q', shell=True, check=True)
+    print("Eşleştirme kodu şifreli olarak bırakıldı; onay bekleniyor.", flush=True)
+else:
+    print("Onay kodu Telegram'a gönderildi.", flush=True)
+if not SESSIZ: telegram(
     f"📺 YouTube izni — {KANAL}\n\n"
     f"1) Telefonda şu adresi aç: {kod['verification_url']}\n"
     f"2) Bu kodu yaz: {kod['user_code']}\n"
@@ -86,11 +97,20 @@ if not kanallar:
     telegram("⚠️ İzin verildi ama bu Google hesabında YouTube kanalı bulunamadı. Doğru hesabı seçtiğinden emin ol.")
     sys.exit("kanal yok")
 
+# Yanlış kanal seçilirse izin kaydedilmez (kayıtta kanal kimliği varsa onunla karşılaştırılır)
+onceki = {}
+if os.path.exists(f"tokens/{KANAL}.json"):
+    onceki = json.load(open(f"tokens/{KANAL}.json", encoding="utf-8"))
+if onceki.get("kanal_id") and kanallar[0]["id"] != onceki["kanal_id"]:
+    telegram(f"⚠️ {onceki.get('ad', KANAL)} için yanlış kanal seçildi ({kanallar[0]['snippet']['title']}). İzin kaydedilmedi.")
+    sys.exit("yanlış kanal: " + kanallar[0]["snippet"]["title"])
+
 os.makedirs("tokens", exist_ok=True)
 subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-pass", "env:YT_CLIENT_SECRET",
                 "-out", f"tokens/{KANAL}.enc"], input=token["refresh_token"].encode(), check=True)
 k = kanallar[0]
-json.dump({"kanal": KANAL, "kanal_id": k["id"], "ad": k["snippet"]["title"]},
+json.dump({**{x: y for x, y in onceki.items() if x != "istemci"}, "kanal": KANAL, "kanal_id": k["id"],
+           "ad": onceki.get("ad") or k["snippet"]["title"]},
           open(f"tokens/{KANAL}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 telegram(f"✅ {k['snippet']['title']} kanalı bağlandı! "
          f"({k['statistics'].get('subscriberCount', '?')} abone). Artık bilgisayar kapalıyken de çalışabilirim.")
