@@ -2,6 +2,10 @@ name: Facebook durum (sadece okur)
 on:
   workflow_dispatch:
     inputs:
+      yaz_dene:
+        description: "Paylaşım izinlerini dene (gizli gönderi açıp siler, bir şey yayınlamaz)"
+        type: boolean
+        default: false
       temizle:
         description: "Eski paylaşımlardaki satış linki satırını sil"
         type: boolean
@@ -20,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
+      - if: inputs.yaz_dene
+        run: python3 fb_durum.py yaz_dene || true
       - if: inputs.temizle
         run: python3 fb_durum.py temizle || true
       - run: python3 fb_durum.py

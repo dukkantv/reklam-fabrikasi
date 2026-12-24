@@ -92,9 +92,34 @@ def satis_linki_temizle():
     sys.exit(1 if kalan else 0)
 
 
+def yazma_dene():
+    """Paylaşım izinleri çalışıyor mu? Facebook'ta yayınlanmamış (gizli) bir gönderi açıp hemen siler; Instagram'da
+    yayınlanmayan bir resim taslağı (container) açar, yayınlamaz (24 saatte kendiliğinden silinir)."""
+    import sys
+    resim = "https://raw.githubusercontent.com/dukkantv/reklam-fabrikasi/main/canli/yayin-kapak.jpg"
+    hatali = 0
+    for kanal in KANALLAR:
+        h = ig_hesap(kanal)
+        if not h:
+            continue
+        tok, pid = h["token"], h.get("sayfa_id") or h.get("page_id")
+        kod, _, v = istek(f"{API}/{pid}/feed", veri={"message": "deneme", "published": "false", "access_token": tok})
+        fb = "tamam" if kod == 200 else f"HATA {kod} {str(v)[:160]}"
+        if kod == 200:
+            k2, _, v2 = istek(f"{API}/{v['id']}?access_token={tok}", method="DELETE")
+            fb += "" if k2 == 200 else f" (silinemedi {k2} {str(v2)[:100]})"
+        kod2, _, v = istek(f"{API}/{h['ig_id']}/media", veri={"image_url": resim, "caption": "deneme", "access_token": tok})
+        ig = "tamam" if kod2 == 200 and "id" in v else f"HATA {kod2} {str(v)[:160]}"
+        hatali += (kod != 200) + (kod2 != 200)
+        print(f"{kanal}: Facebook yazma {fb} | Instagram yazma {ig}")
+    sys.exit(1 if hatali else 0)
+
+
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] == ["temizle"]:
+    if sys.argv[1:] == ["yaz_dene"]:
+        yazma_dene()
+    elif sys.argv[1:] == ["temizle"]:
         satis_linki_temizle()
     else:
         main()
