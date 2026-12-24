@@ -80,7 +80,9 @@ def tt_bekliyor(kayit):
 # 24 Ara 2026 (Levent: "bana yap dediğin işleri sen yap"): Kanal Deneyi kısalarını TikTok'a Claude, Levent'in bilgisayarındaki
 # Chrome'dan planlayarak yükler; kayda "tt_web": "<plan zamanı>" yazar. O zaman Telegram'a paket gitmez (iki kez paylaşılmasın),
 # yalnız "ben yükledim" notu gider. Bilgisayar kapalıysa yayına 2 saat kala paket yine Levent'e düşer: video boşta kalmaz.
-TT_WEB_KANALLAR = {"dukkantv"}
+# 24 Ara 2026 (aynı gün): İller Savaşı, Drama Bite ve Gizli Tarih Dosyası Buffer'a bağlandı; bu üçünün kısalarını da Claude
+# planlar (tt_buffer.py). Kayda yine "tt_web" yazılır, "tt_buffer" gönderi numarasıdır. "tt_atla": TikTok'a hiç gitmeyecek video.
+TT_WEB_KANALLAR = {"dukkantv", "ilturnuva", "dramabite", "gizlitarih"}
 TT_WEB_BEKLE = dt.timedelta(hours=2)
 
 
@@ -93,8 +95,10 @@ def tg_bekliyor(kayit):
         return False
     if kayit.get("tg_paket_iste"):
         return True
-    if tt_web_planli(kayit) or kayit.get("tt_taslak"):
+    if tt_web_planli(kayit) or kayit.get("tt_taslak") or kayit.get("tt_atla"):
         return False
+    if "YouTube veya Instagram yorumuna yaz" in (kayit.get("aciklama") or ""):
+        return False      # Lezzet Savaşı oylaması: oylar TikTok'ta sayılmıyor, izleyici yanıltılmasın
     if kayit.get("tg_gunu"):      # günler öncesinden hazırlanan seri: paket yayın gününde gelsin, telefonda karışmasın
         try:
             if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > dt.timedelta(hours=11):
@@ -123,19 +127,22 @@ def tt_taslak_bildir(kayit, ad):
     kaydet(kayit)
 
 
-def tt_web_bildir(kayit, ad):
-    """Claude'un TikTok'a planladığı video: tek satır haber, paket yok."""
+def tt_web_bildir(kayitlar):
+    """Claude'un TikTok'a planladığı videolar: hepsi tek mesajda, paket yok."""
     import html
-    no, renk, isim, _ = kanal_rozet(kayit.get("kanal"), ad)
-    try:
-        saat = f"{dt.datetime.fromisoformat(kayit['tt_web']).astimezone(TR):%d.%m %H:%M}"
-    except Exception:
-        saat = str(kayit["tt_web"])
-    telegram(f"🎵 <b>TİKTOK</b>\n{renk} {no} · {html.escape(isim)} → {saat}\n🎬 {html.escape(kayit['baslik'])}\n"
-             f"✅ Bunu TikTok'a Claude yükledi, sen yükleme.", parse_mode="HTML")
-    kayit["tg_paket"] = "web" if kayit.get("tg_paket") != "gonderildi" else "gonderildi"
-    kayit["tt_web_bildirildi"] = True
-    kaydet(kayit)
+    satir = []
+    for k in sorted(kayitlar, key=lambda x: str(x["tt_web"])):
+        no, renk, isim, _ = kanal_rozet(k.get("kanal"))
+        try:
+            saat = f"{dt.datetime.fromisoformat(k['tt_web']).astimezone(TR):%d.%m %H:%M}"
+        except Exception:
+            saat = str(k["tt_web"])
+        satir.append(f"{renk} {no} · {html.escape(isim)} → {saat}\n🎬 {html.escape(k['baslik'].replace('#shorts', '').strip(' |'))}")
+    telegram("🎵 <b>TİKTOK</b>\n✅ Bunları TikTok'a Claude yükledi, sen yükleme:\n\n" + "\n".join(satir), parse_mode="HTML")
+    for k in kayitlar:
+        k["tg_paket"] = "web" if k.get("tg_paket") != "gonderildi" else "gonderildi"
+        k["tt_web_bildirildi"] = True
+        kaydet(k)
 
 
 def _ffmpeg_hazir():
@@ -206,6 +213,9 @@ def tt_kisa_aciklama(aciklama, baslik=""):
         if st:
             satirlar.append(st)
     metin = " ".join(satirlar)
+    # 24 Ara 2026: "II. Bayezid", "21. gün", "Hz. ..." içindeki nokta cümle sonu sanılıyor, TikTok yazısı "…ve III." diye
+    # yarıda kesiliyordu. Bu noktalar bölmeden önce saklanır, sonra geri konur.
+    metin = re.sub(r"\b([IVX]+|\d+|Hz|Dr|Prof|vb|vs|yy)\.(?=\s)", "\\1\u2024", metin)
     cumleler = re.findall(r"[^.!?…]+[.!?…]+|[^.!?…]+$", metin)
     kisa = ""
     for c in cumleler:
@@ -213,7 +223,10 @@ def tt_kisa_aciklama(aciklama, baslik=""):
             break
         kisa += c
     kisa = kisa.strip()
-    return kisa if len(kisa) <= 220 else kisa[:200].rsplit(" ", 1)[0] + "…"
+    if len(kisa) > 220:      # uzun tek cümle: önce iki noktada, olmazsa kelime sonunda kes
+        iki = max(kisa[:200].rfind(":"), kisa[:200].rfind(";"))
+        kisa = kisa[:iki] + "." if iki >= 60 else kisa[:200].rsplit(" ", 1)[0].rstrip(",") + "…"
+    return kisa.replace("\u2024", ".")
 
 
 def _gorunen(metin):
@@ -344,17 +357,15 @@ def tg_paket(kayit, ad):
 def tg_paketler():
     """Yayına alınmış (YouTube'a planlı yüklenmiş ya da YouTube'a gitmeyen) videoların TikTok paketlerini gönderir.
     En eski önce; bir çalışmada en fazla TG_TUR_SINIRI paket."""
-    kayitlar = []
+    kayitlar, web = [], []
     for p in sorted(glob.glob(os.path.join(KUYRUK, "*.json"))):
         try:
             k = json.load(open(p, encoding="utf-8"))
         except Exception:
             continue
         if isinstance(k, dict) and "kanal" in k and tt_web_planli(k) and not k.get("tt_web_bildirildi"):
-            try:
-                tt_web_bildir(k, kanal_bilgi(k["kanal"])["ad"])
-            except Exception as e:
-                print("TikTok web notu gönderilemedi:", str(e)[:150])
+            web.append(k)
+            continue
         if isinstance(k, dict) and k.get("tt_taslak") and k.get("durum") == "yuklendi" and not k.get("tt_taslak_bildirildi"):
             try:
                 tt_taslak_bildir(k, kanal_bilgi(k["kanal"])["ad"])
@@ -362,6 +373,11 @@ def tg_paketler():
                 print("TikTok taslak notu gönderilemedi:", str(e)[:150])
         if isinstance(k, dict) and "kanal" in k and tg_bekliyor(k):
             kayitlar.append(k)
+    if web:
+        try:
+            tt_web_bildir(web)
+        except Exception as e:
+            print("TikTok notu gönderilemedi:", str(e)[:150])
     import time
     bas = time.time()
     for k in kayitlar[:TG_TUR_SINIRI]:

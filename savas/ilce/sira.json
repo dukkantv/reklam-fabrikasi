@@ -1,9 +1,9 @@
 [
  {"gun": "2026-12-24", "ad": "diyarbakir", "saat": "19:37", "taslak": true},
- {"gun": "2026-12-25", "ad": "erzurum", "saat": "19:37"},
- {"gun": "2026-12-26", "ad": "elazig", "saat": "19:37"},
- {"gun": "2026-12-27", "ad": "erzincan", "saat": "17:37"},
- {"gun": "2026-12-28", "ad": "edirne", "saat": "19:37"},
+ {"gun": "2026-12-25", "ad": "erzurum", "saat": "19:37", "tt": "2026-12-25T19:30:00+03:00", "tt_buffer": "6b2d05c2f4651c6202f4c3c5"},
+ {"gun": "2026-12-26", "ad": "elazig", "saat": "19:37", "tt": "2026-12-26T19:30:00+03:00", "tt_buffer": "6b2d05c2cf4001168b741632"},
+ {"gun": "2026-12-27", "ad": "erzincan", "saat": "17:37", "tt": "2026-12-27T17:30:00+03:00", "tt_buffer": "6b2d05c319ced2050ab09023"},
+ {"gun": "2026-12-28", "ad": "edirne", "saat": "19:37", "tt": "2026-12-28T19:30:00+03:00", "tt_buffer": "6b2d05c3b187c1e57cba19c1"},
  {"gun": "2026-12-29", "ad": "diyarbakir-kahramanmaras", "saat": "19:37"},
  {"gun": "2026-12-30", "ad": "konya-sivas", "saat": "19:37"},
  {"gun": "2026-12-31", "ad": "hatay-erzurum", "saat": "19:37"},

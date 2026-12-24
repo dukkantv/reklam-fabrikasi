@@ -39,7 +39,8 @@ def ekle():
     y = json.load(open(v[:-4] + ".json", encoding="utf-8")); kap = v[:-4] + ".jpg"
     if not os.path.exists(kap): subprocess.run([sys.executable, f"{BURA}/ilce.py", ad, "kapak"], check=True, env=dict(os.environ, TOHUM=str(y["tohum"]))); kap = f"{BURA}/out/ilce-{ad}.jpg"
     z = dt.datetime.fromisoformat(f"{gun}T{x.get('saat', '19:37')}:00+03:00"); z = max(z, dt.datetime.now(TR) + dt.timedelta(minutes=45)); ek = {"ilce": ad, "tiktok": y["tiktok"], "tg_gunu": True}
-    if x.get("taslak"): ek["tt_taslak"] = True      # video TikTok gelen kutusuna önceden bırakıldı (tiktok-taslak.yml)
+    if x.get("tt"): ek.update(tt_web=x["tt"], tt_buffer=x.get("tt_buffer", ""))      # TikTok'a Buffer ile önceden planlandı (tt_buffer.py)
+    elif x.get("taslak"): ek["tt_taslak"] = True      # video TikTok gelen kutusuna önceden bırakıldı (tiktok-taslak.yml)
     env = dict(os.environ, YT_ATLA="1", KAPAK_SEO="0", KISA_KAPAK=kap, SABIT_YAYIN=z.isoformat(), KAYIT_EK=json.dumps(ek, ensure_ascii=False))
     subprocess.run([sys.executable, "yt_kuyruk.py", "ekle", "ilturnuva", v, y["baslik"], y["aciklama"], ",".join(y["etiketler"]), "", "", "24"], check=True, env=env, cwd=KOK); print("sırada:", ad, z.isoformat())
 
