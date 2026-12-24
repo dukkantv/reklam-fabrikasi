@@ -3,6 +3,7 @@
 Kullanım:
   python3 tt_ortak.py link <kanal>          # izin bağlantısını Telegram'a gönderir
   python3 tt_ortak.py kurulum <kanal> <kod> # tiktok.html sayfasındaki kodla bağlantıyı kurar
+  python3 tt_ortak.py adlar                 # bağlı hesapların görünen adlarını okur
 
 Notlar:
 - Uygulama TikTok denetiminden geçmeden herkese açık doğrudan paylaşım yapılamaz. Bu yüzden video
@@ -152,8 +153,28 @@ def durum(kanal, pid):
     print("HESAP:", k)
 
 
+def adlar():
+    """Bağlı bütün TikTok hesaplarının görünen adını okur ve tokens/tt_<kanal>.json içine yazar (hiçbir şey paylaşmaz)."""
+    for ad in sorted(os.listdir(os.path.join(KOK, "tokens"))):
+        if not (ad.startswith("tt_") and ad.endswith(".json")):
+            continue
+        kanal = ad[3:-5]
+        try:
+            tok = erisim_anahtari(kanal)
+            _, _, k = istek(f"{API}/user/info/?fields=display_name", headers={"Authorization": f"Bearer {tok}"})
+            isim = (((k or {}).get("data") or {}).get("user") or {}).get("display_name") or ""
+            bilgi = tt_hesap(kanal)
+            bilgi["kullanici"] = isim or bilgi.get("kullanici", "")
+            json.dump(bilgi, open(_yol(kanal, "json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"{kanal}: {isim or '(okunamadı)'}")
+        except Exception as e:
+            print(f"{kanal}: okunamadı ({str(e)[:160]})")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) >= 4 and sys.argv[1] == "durum":
+    if len(sys.argv) >= 2 and sys.argv[1] == "adlar":
+        adlar()
+    elif len(sys.argv) >= 4 and sys.argv[1] == "durum":
         durum(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 3 and sys.argv[1] == "link":
         link(sys.argv[2])

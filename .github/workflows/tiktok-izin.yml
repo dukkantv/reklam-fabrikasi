@@ -17,7 +17,7 @@ on:
         description: "İzin sayfasındaki kod (ilk seferde boş bırak)"
         required: false
       durum:
-        description: "(Teknik) gönderim numarasının durumunu sorgula"
+        description: "(Teknik) gönderim numarasının durumunu sorgula; "adlar" yazılırsa bağlı hesapların adını okur"
         required: false
 
 permissions:
@@ -47,7 +47,8 @@ jobs:
       - name: İzin bağlantısı ya da kurulum
         run: |
           if [ -z "$KANAL" ]; then KANAL=$(tr -d '[:space:]' < tokens/tt_izin_iste.txt); fi
-          if [ -n "$DURUM" ]; then python3 tt_ortak.py durum "$KANAL" "$DURUM"
+          if [ "$DURUM" = "adlar" ]; then python3 tt_ortak.py adlar
+          elif [ -n "$DURUM" ]; then python3 tt_ortak.py durum "$KANAL" "$DURUM"
           elif [ -z "$KOD" ]; then python3 tt_ortak.py link "$KANAL"
           else python3 tt_ortak.py kurulum "$KANAL" "$KOD"; fi
       - name: Kaydet
