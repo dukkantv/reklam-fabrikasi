@@ -1,7 +1,8 @@
-name: Dükkan TV - Doğru Bilinen Yanlışlar
+name: Kanal Deneyi - Doğru Bilinen Yanlışlar (Joje)
 
 # 26 Kas 2026: Dükkan TV'nin neon bilgi serisi (Kürşat/Youtube Kampı videosunun tarzı). Konular
 # yeni_format/dukkan_konular.json'dan sırayla; anlatım Levent'in ücretsiz klon sesi ("samimi").
+# 24 Ara 2026: anlatan artık Joje (joje/uret.py): ilk Joje kısası 28 günün en iyisiydi. Hata olursa eski neon şablon yedek.
 # Zamanlama uretim_nobet.py'de. Video Telegram'a gelir ve yayın kuyruğuna girer (Durdur butonu ile).
 on:
   workflow_dispatch:
@@ -10,6 +11,10 @@ on:
         description: "Konu numarası (boş = sıradaki)"
         required: false
         default: ""
+      deneme:
+        description: "Sadece üret ve şifreli sakla (yayınlama)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,27 +41,43 @@ jobs:
           python-version: "3.11"
       - name: Araçlar
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q requests pillow numpy edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
       - name: Klon ses kurulumu
         continue-on-error: true
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
+          pip install -q chatterbox-tts faster-whisper
       - name: Model önbelleği
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
-      - name: Videoyu üret
+      - name: Videoyu üret (Joje anlatıyor)
+        id: joje
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          KONU_NO: ${{ inputs.konu_no }}
+        run: python joje/uret.py
+      - name: Deneme videosunu şifreli sakla
+        if: ${{ inputs.deneme && steps.joje.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp joje/out/video.mp4 /tmp/joje-deneme.mp4 && cp joje/out/kapak.jpg /tmp/joje-deneme.jpg
+          python3 kasa.py gh release upload kuyruk /tmp/joje-deneme.mp4 /tmp/joje-deneme.jpg --clobber -R ${{ github.repository }}
+      - name: "Yedek: eski neon şablon"
         id: uret
+        if: ${{ steps.joje.outcome != 'success' && !inputs.deneme }}
         working-directory: yeni_format
         env:
           PYTHONUNBUFFERED: "1"
           KONU_NO: ${{ inputs.konu_no }}
         run: python dukkan_bilgi.py
       - name: Yayın kuyruğuna ekle
-        if: success() && hashFiles('yeni_format/out/yayin.json') != ''
+        if: ${{ success() && !inputs.deneme && (hashFiles('joje/out/yayin.json') != '' || hashFiles('yeni_format/out/yayin.json') != '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -64,8 +85,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, subprocess
-          y = json.load(open("yeni_format/out/yayin.json", encoding="utf-8"))
+          import json, os, subprocess
+          j = "joje/out/yayin.json"; y = json.load(open(j if os.path.exists(j) else "yeni_format/out/yayin.json", encoding="utf-8"))
+          if y.get("kapak"): os.environ["KISA_KAPAK"] = y["kapak"]      # videonun kendi kapağı: soru + telefon + Joje
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", "dukkantv", y["video"], y["baslik"], y["aciklama"], y["etiketler"]], check=True)
           PY
       - name: Kaydet
