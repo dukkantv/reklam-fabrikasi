@@ -67,5 +67,34 @@ def main():
     json.dump(cikti, open(os.path.join(KOK, "rapor", "fb_durum.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def satis_linki_temizle():
+    """Levent (14 Kas 2026): satış linkleri her yerden kalksın. 13 Kasım'daki 6 eski Facebook paylaşımında kalmıştı;
+    yalnız "🛒 Dijital ürünlerimiz" satırını siler, metnin gerisine dokunmaz."""
+    import sys
+    d = json.load(open(os.path.join(KOK, "rapor", "fb_durum.json"), encoding="utf-8"))
+    kalan = 0
+    for kanal, s in d["sayfalar"].items():
+        tok = ig_hesap(kanal)["token"]
+        for g in s["gonderi"]:
+            m = g.get("message") or ""
+            if "🛒" not in m:
+                continue
+            yeni = re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in m.split("\n") if "🛒" not in x)).strip()
+            kod, _, v = istek(f"{API}/{g['id']}", veri={"message": yeni, "access_token": tok})
+            print(kanal, g["id"], "tamam" if kod == 200 else f"HATA {kod} {str(v)[:200]}")
+            if kod != 200:   # Reels gönderisi: açıklama video nesnesinde
+                r = next((x for x in s["reels"] if x.get("post_id") and str(x["post_id"]) in g["id"]
+                          or anahtar(x.get("description")) == anahtar(m)), None)
+                if r:
+                    kod, _, v = istek(f"{API}/{r['id']}", veri={"description": yeni, "access_token": tok})
+                    print("   reels", r["id"], "tamam" if kod == 200 else f"HATA {kod} {str(v)[:200]}")
+            kalan += kod != 200
+    sys.exit(1 if kalan else 0)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["temizle"]:
+        satis_linki_temizle()
+    else:
+        main()

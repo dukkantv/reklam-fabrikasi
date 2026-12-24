@@ -1,6 +1,11 @@
 name: Facebook durum (sadece okur)
 on:
   workflow_dispatch:
+    inputs:
+      temizle:
+        description: "Eski paylaşımlardaki satış linki satırını sil"
+        type: boolean
+        default: false
 permissions:
   contents: write
 env:
@@ -15,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
+      - if: inputs.temizle
+        run: python3 fb_durum.py temizle || true
       - run: python3 fb_durum.py
       - name: Kaydet
         run: |
