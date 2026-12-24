@@ -1,0 +1,33 @@
+name: Kapak yenile (yayındaki videolar)
+
+# kapaklar/<kanal>/<videoId>.jpg dosyalarını YouTube'daki videoya kapak yapar; eskisini kapaklar/eski/ altında saklar.
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: "Kanal kısa adı (gizlitarih, dukkantv, ...)"
+        required: true
+        default: "gizlitarih"
+      videolar:
+        description: "Sadece bu videolar (boşlukla ayır). Boş = klasördeki hepsi"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      KANAL: ${{ inputs.kanal }}
+      VIDEOLAR: ${{ inputs.videolar }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python3 kapak_yukle.py "$KANAL" $VIDEOLAR
+      - if: always()
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add kapaklar/eski 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "Eski kapaklar saklandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 4)); done; exit 1))
