@@ -356,7 +356,7 @@ def uret(b, tarih):
     if os.environ.get("TABLO", "1") != "0" and sum(1 for s in b["sahneler"] if s.get("cizim")) >= 5:
         try:
             import tablo
-            resim = tablo.cizimler(b, klasor)
+            resim = tablo.cizimler(b)
         except Exception as e:
             print("Tablo çizilemedi, eski biçim kullanılıyor:", str(e)[:200], flush=True)
     if resim:
@@ -419,6 +419,13 @@ def main():
         telegram("⚠️ Gizli Tarih \"Ne Olur?\" serisinde yeni bölüm kalmadı. Claude'a yeni senaryolar yazdır.")
         return
     b = banka[d["sira"]]
+    # 24 Ara 2026: Cloudflare'in günlük ücretsiz çizim hakkı bitmişse (03.00'te yenilenir) ve yayına en az bir gün varsa bölüm
+    # çizimsiz çıkmasın; sıra ilerlemeden bırakılır, ertesi sabahki çalışma üretir.
+    if komut == "otomatik" and (hedef - bugun).days >= 1 and sum(1 for s in b["sahneler"] if s.get("cizim")) >= 5:
+        import tablo
+        if not tablo.cizimler(b, yedek=False):
+            print(f"Çizim hakkı bitti: {b['id']} sonraki çalışmaya kaldı")
+            return
     mp4, sorunlar = uret(b, hedef)
     zaman = yayin_saati(hedef)
     kuyruga_koy(b, mp4, zaman)

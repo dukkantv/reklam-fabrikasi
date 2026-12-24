@@ -88,7 +88,7 @@ def _oku(metin, kim, no):
         return None
 
 
-SESLI = os.environ.get("DRAMA_SES", "1") != "0" and not (len(sys.argv) > 1 and sys.argv[1] == "kare")
+SESLI = os.environ.get("DRAMA_SES", "1") != "0" and not (len(sys.argv) > 1 and sys.argv[1] in ("kare", "ciz"))
 SESLER = [(_oku(m[3] if len(m) > 3 else m[1], m[0], i) if SESLI else None) for i, m in enumerate(HK["mesajlar"])]
 KANCA_SES = [_oku(x, "ben", f"k{i}") if SESLI else None for i, x in enumerate(HK["kanca"])]      # kanca ve son söz de okunur
 SON_SES = [_oku(x, "ben", f"s{i}") if SESLI else None for i, x in enumerate(HK["son"])]
@@ -120,8 +120,8 @@ def ciz(tarif, stil=STIL):
         return os.environ["CIZIM_YEDEK"]
     import hashlib
     a = hashlib.md5((tarif + stil + "3b").encode()).hexdigest()[:12]
-    os.makedirs(os.path.join(BURA, "out"), exist_ok=True)
-    y = os.path.join(BURA, "out", f"ciz_{a}.jpg"); k = y + ".kare.jpg"
+    KARE = os.path.join(KOK, "cikti", "kare"); os.makedirs(KARE, exist_ok=True)      # iş akışında önbelleğe alınır: aynı tarif ikinci kez kota yemez
+    y = os.path.join(KARE, f"ciz_{a}.jpg"); k = y + ".kare.jpg"
     if not os.path.exists(k):
         try:
             sys.path.insert(0, KOK)
@@ -585,7 +585,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "kare":
+    if len(sys.argv) > 1 and sys.argv[1] == "ciz":      # cizim_gece.py: yalnız çizimleri hazırla
+        print("çizimler:", IDX + 1, bool(ACILIS), bool(KAPANIS), len(FOTO))
+    elif len(sys.argv) > 1 and sys.argv[1] == "kare":
         os.makedirs("out", exist_ok=True)
         print("süre", round(DUR, 1))
         for tt in map(float, sys.argv[2:]):

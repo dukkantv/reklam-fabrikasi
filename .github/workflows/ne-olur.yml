@@ -77,6 +77,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
+      - name: Çizim önbelleği (aynı tarif yeniden çizilmez)
+        uses: actions/cache/restore@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
+          restore-keys: kare-cizim-
       - name: Bölümü üret ve sıraya koy
         if: steps.is.outputs.uret == 'evet' && steps.is.outputs.hazir != 'evet' && !inputs.prova
         run: python neolur/uret.py ${{ inputs.zorla && 'zorla' || 'otomatik' }}
@@ -86,7 +92,13 @@ jobs:
           PROVA: ${{ inputs.prova }}
         run: |
           python neolur/uret.py prova "$PROVA"
-          cd /tmp && python3 "$GITHUB_WORKSPACE/kasa.py" gh release upload kuyruk neolur-prova.mp4 neolur-prova.jpg --clobber -R ${{ github.repository }}
+          cd /tmp && python3 "$GITHUB_WORKSPACE/kasa.py" gh release upload kuyruk neolur-prova.* --clobber -R ${{ github.repository }}
+      - name: Çizim önbelleğini kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
       - name: Kaydet
         if: always()
         run: |
@@ -96,7 +108,7 @@ jobs:
           git commit -qm "Ne Olur? serisi güncellendi"
           git push || (git pull --rebase -X theirs -q origin main && git push)
       - name: Hata bildirimi
-        if: failure()
+        if: failure() && !inputs.prova
         run: |
           curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" \
             --data-urlencode text="⚠️ Gizli Tarih 'Ne Olur?' bölümü üretilemedi. Claude'a haber ver: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null

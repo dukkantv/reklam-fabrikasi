@@ -15,6 +15,7 @@ HORDE_MODELLER = ["AlbedoBase XL (SDXL)", "Juggernaut XL", "ICBINP XL", "Flux.1-
 KAPALI = {"horde": False, "yerel": False}
 HORDE_ASIM = [0]   # üst üste zaman aşımı sayısı: 2 olunca bu çalıştırmada Horde kapanır (beklemekle vakit kaybolmasın)
 _model_sec = None
+OLCU = [(1024, 576, 20), (832, 448, 16), (704, 384, 14)]   # (en, boy, adım): 403 gelirse sıradakine iner
 
 
 def _modeller():
@@ -39,9 +40,10 @@ def resim_horde(prompt, hedef, tohum, bekle_dk=int(os.environ.get("HORDE_BEKLE_D
     if not modeller:
         return False
     flux = any("Flux" in m for m in modeller[:1])
+    w_, h_, adim = OLCU[0]
     govde = {"prompt": prompt[:1000] + " ### text, letters, watermark, signature, blurry, deformed",
-             "params": {"width": 1024, "height": 576, "steps": 6 if flux else 28, "n": 1,
-                        "cfg_scale": 1 if flux else 6, "sampler_name": "k_euler" if flux else "k_dpmpp_2m",
+             "params": {"width": w_, "height": h_, "steps": 6 if flux else adim, "n": 1,
+                        "cfg_scale": 1 if flux else 6, "sampler_name": "k_euler" if flux else "k_euler_a",
                         "karras": not flux, "seed": str(tohum)},
              "models": modeller, "nsfw": False, "censor_nsfw": True, "r2": True, "slow_workers": True,
              "shared": False}
@@ -50,6 +52,10 @@ def resim_horde(prompt, hedef, tohum, bekle_dk=int(os.environ.get("HORDE_BEKLE_D
                           headers={"apikey": HORDE_KEY, "Client-Agent": AJAN})
         if r.status_code not in (200, 202):
             print("AI Horde", r.status_code, r.text[:200])
+            # 24 Ara 2026: yoğun saatte üyeliksiz istekte iş büyüklüğü sınırlı → bir kez daha küçük boyla dene
+            if r.status_code == 403 and "kudos" in r.text.lower() and len(OLCU) > 1:
+                OLCU.pop(0)
+                return resim_horde(prompt, hedef, tohum, bekle_dk)
             if r.status_code in (401, 403) or "kudos" in r.text.lower():
                 KAPALI["horde"] = True
                 print("AI Horde bu çalıştırmada kapatıldı")

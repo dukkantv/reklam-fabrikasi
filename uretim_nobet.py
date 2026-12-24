@@ -20,6 +20,7 @@ DEPO = os.environ.get("GITHUB_REPOSITORY", "dukkantv/reklam-fabrikasi")
 # iş dosyası: (günlük hedef saatler (TR), dispatch girdileri)
 # Saat sayısı = o iş için günde kaç çalışma isteniyor.
 ISLER = {
+    "cizim-gece.yml": (["03:20"], {}),          # sıradaki kısa videoların çizimleri (ücretsiz hak 03.00'te yenilenir)
     "youtube-rapor.yml": (["08:00"], {}),       # sabah raporu + konu analizi (09:47 Claude raporundan önce hazır olsun)
     "ne-olur.yml":     (["06:30", "13:00"], {}),   # Gizli Tarih: günde 2 (12:30 ve 20:00)            # Gizli Tarih "Ne Olur?" (her gün; gerek yoksa iş kendisi atlar)
     # 23 Kas 2026 (Levent): odak kanallar Dükkan TV, Drama Bite, Gizli Tarih → Drama Bite günde 2 hikâye
@@ -47,7 +48,8 @@ GUNLER = {"dedektif-uzun.yml": (1, 3)}
 # bölümü var; o günkü normal Dedektif Dosyası kendiliğinden sıradaki güne (29 Ara Salı) kayar. Elle başlatma!
 # 23 Ara 2026: 81 İl top turnuvası, Lezzet Savaşı bitene kadar ara verir (kanalda günde 1 kısa). Sezon 4'ün ilk maçı 3 Ocak'ta üretilir.
 LEZZET = {(dt.date(2026, 12, 24) + dt.timedelta(days=i)).isoformat() for i in range(11)}      # 24 Ara - 3 Oca
-ATLA = {"dedektif-uzun.yml": {"2026-12-24"}, "arena.yml": (LEZZET | {"2026-12-23"}) - {"2027-01-03"}}
+# 24 Ara 2026: Drama Bite'ın öğle hikâyesi (çorba 2. bölüm) sabah denemede üretildi ve sıraya kondu → 11:30 çalışması atlanır
+ATLA = {"dedektif-uzun.yml": {"2026-12-24"}, "drama-bite.yml": {"2026-12-24"}, "arena.yml": (LEZZET | {"2026-12-23"}) - {"2027-01-03"}}
 def _ilce_gunleri():
     try:
         return {x["gun"] for x in json.load(open(os.path.join(KOK, "savas", "ilce", "sira.json"), encoding="utf-8"))}

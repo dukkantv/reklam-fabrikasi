@@ -12,8 +12,12 @@ ust = lambda s: s.replace("i", "İ").replace("ı", "I").upper()
 eo = lambda x: 1 - (1 - min(1, max(0, x))) ** 3
 
 
-def cizimler(b, klasor):
-    """her sahne için kare tablo (1024x1024). Döner: {sahne no: dosya}; aynı "cizim" ikinci kez istenirse tek dosya. Önce Cloudflare, olmazsa Horde/yerel"""
+KARE = os.path.join(KOK, "cikti", "kare")      # çizilen kareler burada birikir (iş akışında önbelleğe alınır): aynı tarif ikinci kez kota yemez
+
+
+def cizimler(b, klasor=KARE, yedek=True):
+    """her sahne için kare tablo (1024x1024). Döner: {sahne no: dosya}; aynı "cizim" ikinci kez istenirse tek dosya. Önce Cloudflare, olmazsa (yedek) Horde/yerel"""
+    os.makedirs(klasor, exist_ok=True)
     sys.path.insert(0, KOK); import belgesel; out, son = {}, None; belgesel.CIZIM_KAPALI["pollinations"] = belgesel.CIZIM_KAPALI["gemini"] = True
     for i, s in enumerate(b["sahneler"]):
         c = s.get("cizim")
@@ -21,7 +25,7 @@ def cizimler(b, klasor):
         a = hashlib.md5(c.encode()).hexdigest()[:12]; y = os.path.join(klasor, f"tablo_{a}.jpg"); k = y + ".kare.jpg"
         if not os.path.exists(k):
             t = f"{c}. {STIL}"; ok = belgesel.resim_cf(t, y, int(a[:6], 16) % 90000) or belgesel.resim_cf(t, y, int(a[6:], 16) % 90000)
-            if not ok:
+            if not ok and yedek:
                 import cizim_servis as cs
                 for f in (cs.resim_horde, cs.resim_yerel):
                     if f(t, y, int(a[:6], 16) % 90000): os.replace(y, k); break

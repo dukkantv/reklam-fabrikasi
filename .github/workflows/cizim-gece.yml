@@ -1,0 +1,38 @@
+name: Çizimleri gece hazırla
+
+# 24 Ara 2026: ücretsiz çizim hakkı 03.00'te yenilenir; sıradaki Gizli Tarih kısaları ve Drama Bite mesaj hikâyelerinin çizimleri
+# o saatte hazırlanıp önbelleğe konur (cizim_gece.py). Yayın yapmaz, mesaj göndermez.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "24 0 * * *"
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  ciz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests pillow numpy opencv-python-headless
+      - name: Çizim önbelleği (aynı tarif yeniden çizilmez)
+        uses: actions/cache/restore@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
+          restore-keys: kare-cizim-
+      - run: python3 cizim_gece.py
+      - name: Çizim önbelleğini kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
