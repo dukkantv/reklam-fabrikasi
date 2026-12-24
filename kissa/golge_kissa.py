@@ -93,6 +93,31 @@ def e_saksi(cv, c, t, u):
 def e_tohum(cv, c, t, u): yol(cv, lambda k: (k.move_to(0, -90), k.curve_to(70, -40, 66, 70, 0, 84), k.curve_to(-66, 70, -70, -40, 0, -90), k.close_path()), c); line(cv, [(-14, -40), (-22, 34)], 9, (1, .95, .8), .7)
 def e_kese(cv, c, t, u):
     yol(cv, lambda k: (k.move_to(-24, -52), k.curve_to(-110, 10, -96, 92, 0, 92), k.curve_to(96, 92, 110, 10, 24, -52), k.close_path()), c, 1, koyult(c, .5), 5); yol(cv, lambda k: (k.move_to(-24, -56), k.line_to(-44, -92), k.line_to(-14, -78), k.line_to(0, -98), k.line_to(14, -78), k.line_to(44, -92), k.line_to(24, -56), k.close_path()), koyult(c, .85)); line(cv, [(-28, -54), (28, -54)], 11, SY); [circ(cv, x, y, 15, koyult(c, .62)) for x, y in ((-26, 24), (24, 40), (4, -4))]
+CIVI = [(x + 9 * (rnd(i) - .5), y + 12 * (rnd(i + 40) - .5)) for i, (x, y) in enumerate((bx + dx, by) for by in (-52, -18, 12, 50, 66) for bx in (-84, -42, 0, 42, 84) for dx in (-7, 8))][:37]
+def _cit(cv, c, n=0, delik=0):      # tahta çit: n çivi, delik = çivi izi sayısı
+    KO, AC = (.27, .27, .30), (.40, .40, .44)
+    for i, x in enumerate((-84, -42, 0, 42, 84)): yol(cv, lambda k: (k.move_to(x - 19, 84), k.line_to(x - 19, -64), k.line_to(x, -86), k.line_to(x + 19, -64), k.line_to(x + 19, 84), k.close_path()), (.33 + .02 * (i % 2), .33 + .02 * (i % 2), .37), 1, (.10, .10, .13), 2.4); line(cv, [(x - 8, -56), (x - 7, 76)], 1.2, KO, .8); line(cv, [(x + 7, -50), (x + 8, 70)], 1., KO, .6)
+    for y in (-36, 32): box(cv, -108, y - 6, 216, 12, 2, KO, 1, (.10, .10, .13), 2)
+    for x, y in CIVI[:delik]: circ(cv, x, y, 3.1, (.02, .02, .03)); circ(cv, x, y, 4.2, c, .95, 1.3, isik=.5); line(cv, [(x, y + 3), (x + 1.5, y + 11)], 1., (.05, .05, .07)); line(cv, [(x, y - 3), (x - 1.5, y - 9)], .8, (.05, .05, .07))
+    for x, y in CIVI[:n]: circ(cv, x, y, 3.6, SY); circ(cv, x - .5, y - .7, 2.7, c, isik=.6)
+def e_citbos(cv, c, t, u): _cit(cv, c)
+def e_citbir(cv, c, t, u): _cit(cv, c, 1 if u > .3 else 0)
+def e_citdolu(cv, c, t, u): _cit(cv, c, int(37 * pr(u, .15, 2.3)))
+def e_cityari(cv, c, t, u): _cit(cv, c, 24)
+def e_cittam(cv, c, t, u): _cit(cv, c, 37)
+def e_citsok(cv, c, t, u): n = int(37 * (1 - pr(u, .3, 3.2))); _cit(cv, c, n)
+def e_citdelik(cv, c, t, u): _cit(cv, c, 0, int(37 * pr(u, 0, .7)))
+def e_cekic(cv, c, t, u):
+    with tr(cv, 0, 0, .35): box(cv, -8, -20, 17, 122, 6, koyult(c, .62)); box(cv, -44, -52, 88, 36, 6, c, 1, koyult(c, .5), 3); yol(cv, lambda k: (k.move_to(-44, -50), k.line_to(-74, -34), k.line_to(-44, -20), k.close_path()), c)
+def e_kerpeten(cv, c, t, u):
+    a = .12 + .10 * abs(math.sin(t * 3))
+    for q in (-1, 1):
+        with tr(cv, 0, 0, q * a): yol(cv, lambda k: (k.move_to(-7, 0), k.line_to(q * 26 - 8, 98), k.line_to(q * 26 + 10, 98), k.line_to(9, -4), k.close_path()), koyult(c, .62)); yol(cv, lambda k: (k.move_to(0, 4), k.curve_to(q * 48, -18, q * 46, -66, q * 5, -78), k.curve_to(q * 20, -50, q * 20, -30, 0, -14), k.close_path()), c)
+    circ(cv, 0, 0, 10, SY)
+def e_civi(cv, c, t, u):
+    with tr(cv, 0, 0, .25): yol(cv, lambda k: (k.move_to(-7, -78), k.line_to(7, -78), k.line_to(6, 70), k.line_to(0, 98), k.line_to(-6, 70), k.close_path()), c); box(cv, -26, -92, 52, 16, 5, c, 1, koyult(c, .5), 3)
+def e_sandalye(cv, c, t, u):      # boş sandalye + kasket (yokluk)
+    box(cv, -52, -100, 12, 196, 4, SY, 1, KEN, 3); box(cv, 40, 4, 12, 92, 4, SY, 1, KEN, 3); box(cv, -56, -6, 112, 16, 5, SY, 1, KEN, 3); [box(cv, -46, y, 8, 8, 2, KEN) for y in (-70, -40)]; box(cv, -52, -92, 60, 12, 4, SY, 1, KEN, 2); ell(cv, 0, -20, 40, 15, c); yol(cv, lambda k: (k.move_to(20, -16), k.line_to(58, -10), k.line_to(24, -6), k.close_path()), koyult(c, .7))
 def tuy(cv, x, y, s, r, c=KAG, a=1.):
     with tr(cv, x, y, r, s): yol(cv, lambda k: (k.move_to(-46, 6), k.curve_to(-20, -26, 34, -24, 54, -2), k.curve_to(30, 18, -16, 20, -46, 6), k.close_path()), c, a); line(cv, [(-64, 12), (44, -2)], 3.5, GRI, a)
 ESYA = {k[2:]: f for k, f in list(globals().items()) if k.startswith("e_")}
@@ -138,7 +163,7 @@ def siluet(cv, o, x, y, s, t, yur=0., yon=1, poz="", bas=0., el=None, goz=True, 
                 if o.get("yuz") == "uzunsakal": yol(cv, lambda c: (c.move_to(-34, 20), c.curve_to(-10, 110, 30, 110, 46, 14), c.curve_to(24, 26, -10, 28, -34, 20), c.close_path()), (.60, .60, .62))
                 if goz and not o.get("kor"): gozler(cv, 14, -10, 16, t, .5, .1, .62, 0, tohum=o["to"], r=11, acik=False)
                 elif o.get("kor"): [line(cv, [(14 + q * 16 - 8, -10), (14 + q * 16 + 8, -10)], 6, GRI) for q in (-1, 1)]
-            u = {"isaret": (128, -196), "uzat": (152, -138), "dusun": (34, -196), "egil": (96, -60), "otur": (92, -84)}.get(poz, (62 + adim * .5, -34) if not el else (112, -112))
+            u = {"isaret": (128, -196), "uzat": (152, -138), "dusun": (34, -196), "egil": (96, -60), "otur": (92, -84), "cak": (112, -176 + 74 * abs(math.sin(t * 5.2)))}.get(poz, (62 + adim * .5, -34) if not el else (112, -112))
             kol(cv, (46, -196), u, 30, 1, 88, koyult(G, .8) if o.get('govde') else SY, YUZ)
             if el:
                 line(cv, [(u[0], u[1]), (u[0], u[1] + 12)], 6, SY)
@@ -254,6 +279,12 @@ def karistir(SL, DUR, yol_, k):
         for i in range(16): a = int(rg.uniform(0, .28) * SR); f = rg.uniform(2300, 7200); w = np.arange(n - a) / SR; x[a:] += np.sin(2 * np.pi * f * w) * np.exp(-w * rg.uniform(14, 34)) * .28
         return (x / np.abs(x).max()).astype(np.float32)
     def ruzgar(d=2.6): x = rg.standard_normal(int(d * SR)); x = np.convolve(x, np.ones(60) / 60, "same"); q = np.linspace(0, 1, len(x)); return (x / np.abs(x).max() * np.sin(np.pi * q) * (.6 + .4 * np.sin(q * 19))).astype(np.float32)
+    def _tak(x): import kissa; w = {"c": kissa.cekic_sesi, "s": kissa.sokme_sesi}[x](); return np.interp(np.arange(0, len(w), kissa.SR / SR), np.arange(len(w)), w).astype(np.float32)
+    def _cekicler(n):
+        w = _tak("c"); x = np.zeros(int((.42 * n + .4) * SR), np.float32)
+        for i in range(n): b = int(.42 * i * SR); x[b:b + len(w)] += w * (.8 + .2 * (i % 2))
+        return x
+    def _sok(): return _tak("s")
     def adim(): x = np.zeros(int(1.5 * SR), np.float32); [x.__setitem__(slice(int(a * SR), int(a * SR) + len(z)), z) for z in [sfx_thud(.12) * .8] for a in (0, .37, .74, 1.11)]; return x
     # ağır, duygulu piyano + yaylı; hisse/cta kısmında majöre döner
     ac = [(45, 52, 57, 60), (41, 48, 53, 57), (43, 50, 55, 59), (40, 47, 52, 56)]; mj = [(41, 48, 53, 57), (43, 50, 55, 59), (45, 52, 57, 60), (48, 52, 55, 60)]; son = next(S["bas"] for S in SL if S["s"] == "hisse"); tt = 0.; n = 0
@@ -261,7 +292,7 @@ def karistir(SL, DUR, yol_, k):
         A = (mj if tt > son - 2 else ac)[n % 4]; [mz.add(note(hz(q), 4.4, "pad", .065, a=.7, r=1.4), tt) for q in A]; mz.add(note(hz(A[0] - 12), 4., "pad", .06, a=.3, r=1.), tt)
         for j, q in enumerate((A[1], A[2], A[3], A[2] + 12, A[3], A[2])): mz.add(note(hz(q + 12), 1.1, "piano", .085 if j else .11, a=.004, r=.9), tt + j * .66)
         tt += 4.; n += 1
-    F = {"gok": gok, "cam": cam, "ruzgar": ruzgar, "vur": lambda: sfx_thud(.6), "pop": lambda: sfx_pop(560, .1), "zil": sfx_ding, "adim": adim, "hus": lambda: sfx_whoosh(.5)}; guc = {"gok": .55, "cam": .5, "ruzgar": .55, "vur": .6, "pop": .3, "zil": .3, "adim": .30, "hus": .35}
+    F = {"gok": gok, "cam": cam, "ruzgar": ruzgar, "vur": lambda: sfx_thud(.6), "pop": lambda: sfx_pop(560, .1), "zil": sfx_ding, "adim": adim, "hus": lambda: sfx_whoosh(.5), "cekic": lambda: _cekicler(1), "cekicler": lambda: _cekicler(6), "sok": _sok}; guc = {"gok": .55, "cam": .5, "ruzgar": .55, "vur": .6, "pop": .3, "zil": .3, "adim": .30, "hus": .35, "cekic": .8, "cekicler": .7, "sok": .9}
     for i, S in enumerate(SL):
         if i: m.add(sfx_whoosh(.3) * .14, max(0, S["bas"] - .1))
         for ad, z in S.get("ses", []): m.add(F[ad]() * guc[ad], S["bas"] + (an(S, z) if z else 0))
