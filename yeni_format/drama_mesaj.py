@@ -118,7 +118,7 @@ def ciz(tarif, stil=STIL):
     if os.environ.get("CIZIM_YEDEK"):      # yalnız deneme: internetsiz ortamda yer tutucu resim
         return os.environ["CIZIM_YEDEK"]
     import hashlib
-    a = hashlib.md5((tarif + stil).encode()).hexdigest()[:12]
+    a = hashlib.md5((tarif + stil + "3b").encode()).hexdigest()[:12]
     os.makedirs(os.path.join(BURA, "out"), exist_ok=True)
     y = os.path.join(BURA, "out", f"ciz_{a}.jpg"); k = y + ".kare.jpg"
     if not os.path.exists(k):
@@ -126,7 +126,7 @@ def ciz(tarif, stil=STIL):
             sys.path.insert(0, KOK)
             import belgesel
             for t in (int(a[:6], 16) % 90000, int(a[6:], 16) % 90000):
-                if belgesel.resim_cf(f"{tarif}. {stil}", y, t):
+                if belgesel.resim_cf(f"3D animated family film still, stylized cartoon character: {tarif}. {stil}", y, t):
                     break
         except Exception as e:
             print("çizim yapılamadı:", str(e)[:120])
@@ -138,15 +138,25 @@ class Cizim:
     """Ekranı dolduran çizim: yumuşak yakınlaşma + yüze yakın plan."""
     def __init__(self, yol):
         import cv2
-        sys.path.insert(0, os.path.join(KOK, "neolur"))
-        from tablo import Video
         im = cv2.imread(yol); k = H / im.shape[0]
         im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
         im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 2.4), -.45, 0)
-        self.yuz = Video._yuz(im); self.im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB); self.cv2 = cv2
+        self.cv2 = cv2; self.yuz, self.guven = self.yuz_bul(im); self.im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
         g = np.linspace(0, 1, H, dtype=np.float32)[:, None]
         m = 1 - .82 * np.clip((g - .46) / .24, 0, 1) - .40 * np.clip((.13 - g) / .13, 0, 1)      # yazı için alt taraf koyu
         self.perde = cv2.cvtColor((255 * np.repeat(m, W, 1)).astype(np.uint8), cv2.COLOR_GRAY2RGB)
+
+    def yuz_bul(self, im):
+        """en belirgin yüz: ((merkez x, merkez y, boy) oranları, güven). OpenCV YuNet (MIT), yeni_format/model/yuz.onnx"""
+        try:
+            cv2 = self.cv2; k = cv2.resize(im, (640, round(640 * im.shape[0] / im.shape[1]))); h, w = k.shape[:2]
+            _, L = cv2.FaceDetectorYN.create(os.path.join(BURA, "model", "yuz.onnx"), "", (w, h), .72).detect(k)
+            if L is not None:
+                r = max(L, key=lambda r: r[2] * r[3] * r[14] ** 2)
+                return (float(r[0] + r[2] / 2) / w, float(r[1] + r[3] / 2) / h, float(r[3]) / h), float(r[14])
+        except Exception as e:
+            print("yüz aranamadı:", str(e)[:80])
+        return None, 0.
 
     def kare(self, z, x, y, ey, perde=True):
         h, w = self.im.shape[:2]
@@ -154,19 +164,19 @@ class Cizim:
         r = self.cv2.warpAffine(self.im, np.float32([[z, 0, tx], [0, z, ty]]), (W, H), flags=self.cv2.INTER_LINEAR)
         return Image.fromarray(self.cv2.multiply(r, self.perde, scale=1 / 255) if perde else r).convert("RGBA")
 
-    def genis(self, u):
+    def genis(self, u, ey=590):
         x, y, _ = self.yuz or (.5, .4, 0)
-        return self.kare(1.0 + .07 * u, x, y, 640)
+        return self.kare(1.0 + .07 * u, x, y, ey)
 
     def yakin(self, u):
         if not self.yuz:
             return self.kare(1.24 + .06 * u, .5, .42, 720)
         x, y, b = self.yuz
-        return self.kare(min(1.85, max(1.22, .30 / b)) * (1 + .05 * u), x, y, 610)
+        return self.kare(min(1.85, max(1.22, .30 / b)) * (1 + .05 * u), x, y, 570)
 
     def avatar(self, boy=90):
         """kişinin yüzünden yuvarlak profil resmi (yüz yoksa None)"""
-        if not self.yuz:
+        if not self.yuz or self.guven < .86:
             return None
         h, w = self.im.shape[:2]; x, y, b = self.yuz; r = max(40, int(b * h * .85)); cx, cy = int(x * w), int(y * h - b * h * .05)
         x0, y0 = max(0, min(w - 2 * r, cx - r)), max(0, min(h - 2 * r, cy - r))
@@ -200,23 +210,21 @@ def _foto(tarif):
 ACILIS = _cizim(HK.get("cizim"))
 KAPANIS = (_cizim(HK.get("cizim_son")) if HK.get("cizim_son") else None) or ACILIS
 FOTO = {int(k) - 1: f for k, f in ((k, _foto(v)) for k, v in HK.get("fotolar", {}).items()) if f is not None}
-AVATAR = ACILIS.avatar() if ACILIS and HK.get("avatar", True) else None
+AVATAR = next((a for a in (c.avatar() for c in (ACILIS, KAPANIS) if c) if a is not None), None) if HK.get("avatar", True) else None
 ARA = {int(k) - 1: v for k, v in HK.get("ara", {}).items()}
 
 # ---------- zamanlama ----------
 timeline = []  # (görünme zamanı, msg idx, yazıyor_başlangıcı veya None)
-t = HOOK + 0.4
+t = HOOK + 0.2
 for i, (who, txt, extra) in enumerate(MSGS):
     if who == "o":
-        typing = 0.9 + len(txt) / 32 + extra
-        if extra >= 1.0:
-            typing += 0.0
-        timeline.append((t + typing, i, t))
+        typing = min(1.5, .45 + len(txt) / 70) + extra * .55 if i else 0     # 24 Ara 2026: ölü bekleme kısaldı; ilk mesaj sohbetle birlikte gelir
+        timeline.append((t + typing, i, t if i else None))
         t += typing
     else:
-        timeline.append((t + 0.35, i, None))
-        t += 0.35
-    t += max(0.7 + len(txt) / 21, SES_SURE[i] + 0.45) + (.8 if i in FOTO else 0)  # okuma süresi; ses varsa ses bitmeden sıradaki gelmez
+        t += (.30 + extra * .35) if i else 0
+        timeline.append((t, i, None))
+    t += max(.55 + len(txt) / 26, SES_SURE[i] + .30) + (.6 if i in FOTO else 0)  # okuma süresi; ses varsa ses bitmeden sıradaki gelmez
 END_CHAT = t + 1.1
 SON2 = .35 + _sn(SON_SES[0], HK["son"][0]) + .25                  # kapanışın ikinci cümlesi
 CAGRI = max(2.4, SON2 + _sn(SON_SES[1], HK["son"][1]) + .15)      # soru düğmesi
@@ -387,8 +395,8 @@ def acilis(img, t, kapak=False):
             g = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]; a, b = np.float32([[[122, 52, 40]]]), np.float32([[[18, 30, 44]]])
             _blok["zemin"] = Image.fromarray(np.repeat(a * (1 - g) + b * g, W, 1).astype(np.uint8)).convert("RGBA")
         img = _blok["zemin"].copy(); kapak = kapak or t < .35
-    L1, b1 = sigdir(HK["kanca"][0], 94); L2, b2 = sigdir(HK["kanca"][1], 98); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
-    y = 1520 - A.height - B.height + 60
+    L1, b1 = sigdir(HK["kanca"][0], 86); L2, b2 = sigdir(HK["kanca"][1], 90); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
+    y = 1590 - A.height - B.height
     koy(img, A, 540, y)
     k = 1.0 if kapak and (ACILIS or t >= .35) else prog(t, KANCA2 - .05, .2)
     if k > 0:
@@ -400,13 +408,13 @@ def acilis(img, t, kapak=False):
 def kapanis(img, lt):
     a = ease_out(prog(lt, 0, .45))
     if KAPANIS:
-        z = KAPANIS.genis(clamp(lt / (DUR - END_CHAT)))
+        z = KAPANIS.genis(clamp(lt / (DUR - END_CHAT)), 540)
         if a < 1: z.putalpha(int(255 * a))
         img.alpha_composite(z)
     else:
         img.alpha_composite(Image.new("RGBA", (W, H), (5, 5, 6, int(248 * a))))
-    L1, b1 = sigdir(HK["son"][0], 88); L2, b2 = sigdir(HK["son"][1], 94); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
-    y = 1330 - A.height - B.height + 40
+    L1, b1 = sigdir(HK["son"][0], 80); L2, b2 = sigdir(HK["son"][1], 86); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
+    y = 1430 - A.height - B.height
     k = prog(lt, .3, .25)
     if k > 0: koy(img, A, 540, y, 1, k)
     k = prog(lt, SON2 - .05, .22)
@@ -416,9 +424,9 @@ def kapanis(img, lt):
         boy = 52
         while font("bold", boy).getlength(HK["cagri"]) > 860: boy -= 2
         f = font("bold", boy); g = f.getlength(HK["cagri"]) / 2 + 52; Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(Lc)
-        dc.rounded_rectangle((540 - g, 1350, 540 + g, 1466), radius=58, fill=(255, 205, 60, 255)); dc.text((540, 1408), HK["cagri"], font=f, fill=(24, 18, 10, 255), anchor="mm")
+        dc.rounded_rectangle((540 - g, 1400, 540 + g, 1512), radius=56, fill=(255, 205, 60, 255)); dc.text((540, 1456), HK["cagri"], font=f, fill=(24, 18, 10, 255), anchor="mm")
         alt = HK.get("devam", ""); alt = (alt + "  ·  " if alt else "Drama Bite  ·  ") + "takip et"
-        dc.text((540, 1520), alt, font=font("bold", 42), fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(5, 4, 8, 255)); paste_alpha(img, Lc, k)
+        dc.text((540, 1562), alt, font=font("bold", 42), fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(5, 4, 8, 255)); paste_alpha(img, Lc, k)
     return img
 
 
