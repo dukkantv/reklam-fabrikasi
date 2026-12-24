@@ -1,0 +1,77 @@
+{
+ "baslik_tr": "Babür İmparatorluğu",
+ "baslik_en": "Mughal Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Mughal Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Mughal Empire"
+ ],
+ "renk": [
+  24,
+  140,
+  92
+ ],
+ "vasal_renk": [
+  90,
+  180,
+  130
+ ],
+ "bolge": [
+  60,
+  98,
+  6,
+  38
+ ],
+ "yil_bas": 1505,
+ "yil_son": 1800,
+ "yillar": [
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800
+ ],
+ "olaylar": [
+  {
+   "yil": 1526,
+   "tr": "Panipat Savaşı",
+   "en": "First Battle of Panipat",
+   "lon": 76.97,
+   "lat": 29.39
+  },
+  {
+   "yil": 1556,
+   "tr": "Ekber tahtta",
+   "en": "Akbar becomes emperor",
+   "lon": 77.21,
+   "lat": 28.65
+  },
+  {
+   "yil": 1632,
+   "tr": "Tac Mahal'in yapımı başladı",
+   "en": "Taj Mahal begun",
+   "lon": 78.04,
+   "lat": 27.17
+  },
+  {
+   "yil": 1707,
+   "tr": "Evrengzib öldü",
+   "en": "Death of Aurangzeb",
+   "lon": 74.74,
+   "lat": 19.09
+  },
+  {
+   "yil": 1739,
+   "tr": "Nadir Şah Delhi'de",
+   "en": "Nader Shah sacks Delhi",
+   "lon": 77.21,
+   "lat": 28.65
+  }
+ ],
+ "vasallar": true,
+ "sure_sn": 28,
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}

@@ -1,0 +1,79 @@
+{
+ "baslik_tr": "Çing İmparatorluğu",
+ "baslik_en": "Qing Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Qing Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Manchu Empire",
+  "Qing Empire"
+ ],
+ "renk": [
+  214,
+  160,
+  30
+ ],
+ "vasal_renk": [
+  232,
+  196,
+  110
+ ],
+ "bolge": [
+  70,
+  142,
+  16,
+  56
+ ],
+ "yil_bas": 1625,
+ "yil_son": 1920,
+ "yillar": [
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1815,
+  1880,
+  1900,
+  1920
+ ],
+ "olaylar": [
+  {
+   "yil": 1644,
+   "tr": "Pekin alındı",
+   "en": "Manchus take Beijing",
+   "lon": 116.4,
+   "lat": 39.9
+  },
+  {
+   "yil": 1661,
+   "tr": "Kangxi tahta çıktı",
+   "en": "Kangxi becomes emperor",
+   "lon": 116.4,
+   "lat": 39.9
+  },
+  {
+   "yil": 1759,
+   "tr": "Tarım Havzası ele geçirildi",
+   "en": "Tarim Basin conquered",
+   "lon": 75.99,
+   "lat": 39.47
+  },
+  {
+   "yil": 1842,
+   "tr": "Nanking Antlaşması",
+   "en": "Treaty of Nanjing",
+   "lon": 118.8,
+   "lat": 32.06
+  },
+  {
+   "yil": 1912,
+   "tr": "Son imparator tahttan çekildi",
+   "en": "Last emperor abdicates",
+   "lon": 116.4,
+   "lat": 39.9
+  }
+ ],
+ "vasallar": true,
+ "sure_sn": 28,
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}

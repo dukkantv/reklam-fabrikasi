@@ -1,0 +1,82 @@
+{
+ "baslik_tr": "İsveç İmparatorluğu",
+ "baslik_en": "Swedish Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Swedish Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Sweden",
+  "Sweden–Norway"
+ ],
+ "renk": [
+  40,
+  110,
+  190
+ ],
+ "vasal_renk": [
+  110,
+  165,
+  225
+ ],
+ "bolge": [
+  3,
+  36,
+  52,
+  71
+ ],
+ "yil_bas": 1520,
+ "yil_son": 1920,
+ "yillar": [
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800,
+  1815,
+  1880,
+  1900,
+  1914
+ ],
+ "olaylar": [
+  {
+   "yil": 1523,
+   "tr": "Gustav Vasa kral",
+   "en": "Gustav Vasa becomes king",
+   "lon": 18.07,
+   "lat": 59.33
+  },
+  {
+   "yil": 1648,
+   "tr": "Vestfalya Barışı",
+   "en": "Peace of Westphalia",
+   "lon": 8.05,
+   "lat": 52.28
+  },
+  {
+   "yil": 1721,
+   "tr": "Nystad Antlaşması: Baltık toprakları kaybedildi",
+   "en": "Treaty of Nystad: Baltic lands lost",
+   "lon": 21.4,
+   "lat": 60.8
+  },
+  {
+   "yil": 1809,
+   "tr": "Finlandiya kaybedildi",
+   "en": "Finland lost to Russia",
+   "lon": 24.94,
+   "lat": 60.17
+  },
+  {
+   "yil": 1905,
+   "tr": "Norveç ayrıldı",
+   "en": "Union with Norway ends",
+   "lon": 10.75,
+   "lat": 59.91
+  }
+ ],
+ "vasallar": true,
+ "sure_sn": 28,
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)"
+}

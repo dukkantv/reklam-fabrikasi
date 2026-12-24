@@ -48,9 +48,12 @@ BOLGE = {
 # (Rakip veri: 20–27 sn tek imparatorluk videoları kendi ortalamasının 17–31 katı; bizim 58 sn'lik videolarda
 #  izleyici ortalama 24–30 sn kalıyordu.) Uzun ve orta videolar şimdilik üretilmez.
 # 19 Ara 2026 haftalık görev: bekleyen imparatorluk kalmadı → fransa + pers, durum'daki sıranın hemen ilerisine (8, 9) eklendi.
+# 24 Ara 2026: tek imparatorluk videoları 2.100–2.700 izleniyor → babur + isvec + qing sıradaki yere (12, 13, 14) eklendi. Denenip bırakılanlar:
+#   Emevi/Abbasi (veri setinin 700 haritası İran'ı hâlâ Sasani gösteriyor), Hollanda (sömürgeler dikey ekranda çok küçük kalıyor).
 SIRA = {
     "kisa": ["imp:mogol", "imp:bizans", "imp:rusya", "imp:ispanya", "imp:ingiliz", "imp:osmanli", "imp:roma",
-             "bolge:balkanlar", "imp:fransa", "imp:pers", "bolge:anadolu", "bolge:kafkasya", "bolge:ortaasya", "bolge:iber", "bolge:italya",
+             "bolge:balkanlar", "imp:fransa", "imp:pers", "bolge:anadolu", "bolge:kafkasya",
+             "imp:babur", "imp:isvec", "imp:qing", "bolge:ortaasya", "bolge:iber", "bolge:italya",
              "bolge:kuzeyafrika", "bolge:cin", "bolge:hindistan", "bolge:ortadogu"],
     "orta": ["imp:osmanli_uzun", "bolge:avrupa", "bolge:ortadogu", "imp:roma_uzun", "bolge:asya",
              "bolge:akdeniz", "bolge:afrika", "bolge:amerika"],
