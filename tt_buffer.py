@@ -101,8 +101,10 @@ def yazi(kayit):
     from yt_kuyruk import tg_etiketler, tt_kisa_aciklama
     baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
     kisa = tt_kisa_aciklama(kayit.get("aciklama") or "", baslik)
-    if kayit.get("kanal") == "dukkantv" and "Tamamı kanal" in kisa:      # TikTok'ta "kanal" YouTube'u anlatmıyor
-        kisa = (re.sub(r"\s*Tamamı kanal[^.!?]*[.!?]?", "", kisa).strip() + " Tamamı YouTube'da: Kanal Deneyi.").strip()
+    if kayit.get("kanal") == "dukkantv":      # TikTok'ta "kanal" YouTube'u anlatmıyor
+        temiz = re.sub(r"\s*Tamamı kanalda\b[^.!?]*[.!?]?", "", kisa).strip()
+        yeni = temiz.replace("kanaldaki uzun videoda", "YouTube'da, Kanal Deneyi'nde")
+        kisa = (yeni + " Tamamı YouTube'da: Kanal Deneyi.").strip() if yeni == temiz != kisa else yeni
     return "\n\n".join(x for x in (baslik, kisa, tg_etiketler(kayit, adet=5)) if x)
 
 
