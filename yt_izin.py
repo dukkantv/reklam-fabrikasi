@@ -43,8 +43,8 @@ def telegram(metin):
          {"chat_id": TG_CHAT, "text": metin, "disable_web_page_preview": "true"})
 
 
-# 24 Ara 2026: YORUM=true → yorum yazma izni (youtube.force-ssl) de istenir. Google cihaz akışında bu kapsamı kabul etmezse
-# aynı projede daha önce verilmiş izinlerin birleşmesi istenir (include_granted_scopes, Google'ın resmî özelliği).
+# 24 Ara 2026: YORUM=true → yorum yazma izni (youtube.force-ssl) de istenir. O gün denendi: Google cihaz akışında bu kapsamı
+# "invalid_scope" ile reddediyor, include_granted_scopes da işe yaramıyor. Kural değişirse YALNIZ_DENE ile yeniden bakılır.
 YORUM = os.environ.get("YORUM") == "true"
 YORUM_KAPSAM = "https://www.googleapis.com/auth/youtube.force-ssl"
 istekler = [{"scope": SCOPE}]
