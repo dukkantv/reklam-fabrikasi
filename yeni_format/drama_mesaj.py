@@ -58,9 +58,9 @@ def _ses_ayar(kim):
     cins = O_CINS if kim == "o" else BEN_CINS
     ses = "tr-TR-EmelNeural" if cins == "kadin" else "tr-TR-AhmetNeural"
     if kim == "o":
-        hiz, ton = ("-8%", "-8Hz") if O_YASLI else ("+0%", "-2Hz")
+        hiz, ton = ("-3%", "-8Hz") if O_YASLI else ("+4%", "-2Hz")
     else:
-        hiz, ton = "+6%", "+6Hz"
+        hiz, ton = "+10%", "+6Hz"
     if O_CINS == BEN_CINS and kim == "ben":
         ton = "+14Hz"   # aynı cinsiyette iki karakter: ben daha genç/ince
     return ses, hiz, ton
@@ -77,8 +77,8 @@ def _oku(metin, kim, no):
         subprocess.run(["edge-tts", "--voice", ses, f"--rate={hiz}", f"--pitch={ton}", "--text", temiz,   # "=" şart: -8Hz gibi eksi değer bayrak sanılıyordu
                         "--write-media", mp3], check=True, capture_output=True, timeout=60)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100",
-                        "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                               "silenceremove=start_periods=1:start_threshold=-45dB,areverse", wv], check=True)
+                        "-af", "silenceremove=start_periods=1:start_silence=0.09:start_threshold=-52dB,areverse,"   # baştaki T/K sesi kesilmesin diye pay
+                               "silenceremove=start_periods=1:start_silence=0.12:start_threshold=-52dB,areverse", wv], check=True)
         with _wave.open(wv) as w:
             a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
         return a / (np.abs(a).max() + 1e-6)
@@ -103,7 +103,7 @@ TOP, BOTTOM = 250, 1760
 
 # ---------- çizimler (24 Ara 2026) ----------
 STIL = ("warm cinematic 3D animated film still, soft volumetric light, expressive faces, gentle emotion, modern Turkey, one clear main subject, "
-        "the main face large and in the upper half of the frame, simple darker lower part, absolutely no text, no letters, no writing, no signs, no watermark")
+        "front view, the main face large, centered and in the upper half of the frame, simple darker lower part, absolutely no text, no letters, no writing, no signs, no watermark")
 STIL_FOTO = "warm cinematic 3D animated film still, soft natural light, modern Turkey, one clear main subject centered, no people unless described, absolutely no text, no letters, no writing, no watermark"
 KOK = os.path.dirname(BURA)
 
@@ -172,7 +172,7 @@ class Cizim:
         if not self.yuz:
             return self.kare(1.24 + .06 * u, .5, .42, 720)
         x, y, b = self.yuz
-        return self.kare(min(1.85, max(1.22, .30 / b)) * (1 + .05 * u), x, y, 570)
+        return self.kare(min(1.7, max(1.13, .27 / b)) * (1 + .05 * u), x, y, 570)
 
     def avatar(self, boy=90):
         """kişinin yüzünden yuvarlak profil resmi (yüz yoksa None)"""
@@ -414,17 +414,17 @@ def kapanis(img, lt):
     else:
         img.alpha_composite(Image.new("RGBA", (W, H), (5, 5, 6, int(248 * a))))
     L1, b1 = sigdir(HK["son"][0], 80); L2, b2 = sigdir(HK["son"][1], 86); A, B = blok(L1, b1, (255, 255, 255)), blok(L2, b2, (255, 205, 60))
-    y = 1430 - A.height - B.height
+    y = 1430 - A.height - B.height - (62 if font("bold", 52).getlength(HK["cagri"]) > 860 else 0)      # soru iki satırsa yazı yukarı kayar
     k = prog(lt, .3, .25)
     if k > 0: koy(img, A, 540, y, 1, k)
     k = prog(lt, SON2 - .05, .22)
     if k > 0: koy(img, B, 540, y + A.height - 40 + B.height * (1 - (1.18 - .18 * ease_out(k))) / 2, 1.18 - .18 * ease_out(k), clamp(k * 3))
     k = ease_out(prog(lt, CAGRI, .35))
     if k > 0:
-        boy = 52
-        while font("bold", boy).getlength(HK["cagri"]) > 860: boy -= 2
-        f = font("bold", boy); g = f.getlength(HK["cagri"]) / 2 + 52; Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(Lc)
-        dc.rounded_rectangle((540 - g, 1400, 540 + g, 1512), radius=56, fill=(255, 205, 60, 255)); dc.text((540, 1456), HK["cagri"], font=f, fill=(24, 18, 10, 255), anchor="mm")
+        f = font("bold", 52); S = [HK["cagri"]] if f.getlength(HK["cagri"]) <= 860 else wrap(HK["cagri"], f, max(520, f.getlength(HK["cagri"]) * .62))[:2]
+        while f.size > 40 and max(f.getlength(x) for x in S) > 880: f = font("bold", f.size - 2)
+        g = max(f.getlength(x) for x in S) / 2 + 52; yk = 62 * (len(S) - 1); Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(Lc)
+        dc.rounded_rectangle((540 - g, 1400 - yk, 540 + g, 1512), radius=56, fill=(255, 205, 60, 255)); [dc.text((540, 1456 - yk + 62 * q), x, font=f, fill=(24, 18, 10, 255), anchor="mm") for q, x in enumerate(S)]
         alt = HK.get("devam", ""); alt = (alt + "  ·  " if alt else "Drama Bite  ·  ") + "takip et"
         dc.text((540, 1562), alt, font=font("bold", 42), fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(5, 4, 8, 255)); paste_alpha(img, Lc, k)
     return img
