@@ -1144,8 +1144,11 @@ def kontrol():
                     print("Oynatma listesine eklenemedi:", str(e)[:200])
                 link = f"https://youtube.com/{'watch?v=' if kayit.get('uzun') else 'shorts/'}{vid}"
                 mesaj_guncelle(kayit, f"✅ {ad}: \"{kayit['baslik']}\" YouTube'a yüklendi.")
-                telegram(f"📺 YOUTUBE\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}\n{link}")
-                meta_bildir(kayit, ad, zaman)
+                if kayit.get("tasindi"):   # 24 Ara 2026: Kasa Kurgu yeni kanala geçti; Instagram/Facebook bilgisi zaten gönderilmişti
+                    telegram(f"📺 YOUTUBE\n{ad} (yeni kanal: Dedektif Gölge) → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}\n{link}")
+                else:
+                    telegram(f"📺 YOUTUBE\n{ad} → yayın: {zaman:%d.%m %H:%M}\n🎬 {kayit['baslik']}\n{link}")
+                    meta_bildir(kayit, ad, zaman)
                 if tt_bekliyor(kayit):  # TikTok taslağı aynı turda, beklemeden
                     tt_gonder(kayit, ad)
             except Exception as e:

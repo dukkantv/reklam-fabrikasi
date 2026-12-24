@@ -138,6 +138,14 @@ def youtube():
                         "en_kotu_7gun": [r for r in enler if r.get("views", 0) > 0][-1:] if len(enler) > 1 else [],
                         "son24": {"izlenme": fark(izl, e.get("toplam_izlenme")),
                                   "abone": fark(abone, e.get("abone"))}}
+            # 24 Ara 2026: Kasa Kurgu yeni YouTube kanalına geçti; eski kanalın sayısıyla kıyaslama yapılmasın
+            sonuc[k]["kanal_id"] = bilgi.get("kanal_id")
+            if k == "kasakurgu" and e and e.get("kanal_id", "UCbJVI_RAeuCZqBDBMMKXM6g") != bilgi.get("kanal_id"):
+                sonuc[k]["son24"] = {"izlenme": "yeni kanal", "abone": "yeni kanal"}
+                sonuc[k]["onceki7_izlenme"] = None
+                sonuc[k]["not"] = ("Kasa Kurgu 24 Aralık 2026'da yeni YouTube kanalına geçti (Kasa Kurgu | Dedektif Gölge, "
+                                   "@dedektifgolge). Dünkü takipçi eski kanalındır: 'Dün' hücresine '—', 'Değişim' "
+                                   "hücresine 'yeni kanal' yaz, yüzde hesaplama ve düşüş uyarısı verme.")
 
             satirlar.append(f"\n▶️ {etiket}")
             satirlar.append(f"   24 saat: {sonuc[k]['son24']['izlenme']} izlenme, {sonuc[k]['son24']['abone']} abone"

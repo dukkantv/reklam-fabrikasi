@@ -197,7 +197,7 @@ def banner():
 
 FB_WEB = {"dukkantv": "https://www.youtube.com/@kanaldeneyi",
           "dramabite": "https://www.youtube.com/@dramabitetr",
-          "kasakurgu": "https://www.youtube.com/@kasakurgu",
+          "kasakurgu": "https://www.youtube.com/@dedektifgolge",   # 24 Ara 2026: yeni kanal
           "ilturnuva": "https://www.youtube.com/@illersavasi",
           "gizlitarih": "https://www.youtube.com/@gizlitarihdosyasi",
           "historymaps": "https://www.youtube.com/@gizlitarihhistorymaps",
@@ -540,7 +540,49 @@ def canli_durum():
         for i in c.get("items", []) or [{}]: print(ad, k, i.get("snippet", {}).get("title"), i.get("status"), i.get("statistics", ""))
 
 
+def kasakurgu_gecis():
+    """24 Ara 2026: Kasa Kurgu'nun YouTube'u yeni kanala (Kasa Kurgu | Dedektif Gölge) geçti. Eski kanalda henüz yayına
+    girmemiş planlı videoların planını iptal eder (gizli kalır, silinmez) ve kayıtları yeni kanala yüklenmek üzere
+    aynı yayın saatiyle sıraya geri koyar. Yayınlanmış eski kayıtlara dokunmaz, yalnız kanalını işaretler."""
+    import datetime as dt
+    import glob
+    from yt_kuyruk import KUYRUK, TR, kaydet
+    if json.load(open(os.path.join(KOK, "tokens", "kasakurgu.json"), encoding="utf-8")).get("istemci") != "masaustu":
+        sys.exit("yeni kanalın izni yok")
+    ben = yt_get("kasakurgu", "channels?part=snippet&mine=true")["items"][0]
+    beklenen = json.load(open(os.path.join(KOK, "tokens", "kasakurgu.json"), encoding="utf-8"))["kanal_id"]
+    if ben["id"] != beklenen:
+        sys.exit("izin hâlâ eski kanalın: " + ben["snippet"]["title"])
+    print("Yeni kanal bağlı:", ben["snippet"]["title"])
+    eski = erisim_anahtari("eski/kasakurgu")
+    simdi = dt.datetime.now(TR)
+    for yol in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        k = json.load(open(yol, encoding="utf-8"))
+        if not (isinstance(k, dict) and k.get("kanal") == "kasakurgu" and k.get("video_id")) or k.get("yt_kanal"):
+            continue
+        ileri = k.get("yayin") and dt.datetime.fromisoformat(k["yayin"]) > simdi + dt.timedelta(minutes=35)
+        if ileri and k.get("durum") == "yuklendi" and not k.get("yt_gizlendi"):
+            kod, _, v = istek(f"{YT}/videos?part=status", method="PUT", headers={"Authorization": f"Bearer {eski}"},
+                              json_govde={"id": k["video_id"], "status": {"privacyStatus": "private",
+                                                                         "selfDeclaredMadeForKids": False}})
+            print("eski kanalda plan iptal:", k["id"], kod, "" if kod == 200 else str(v)[:200])
+            if kod != 200:
+                continue
+            k.update(durum="onaylandi", sabit_yayin=k["yayin"], eski_video_id=k.pop("video_id"), tasindi=True,
+                     yt_kanal="yeni")
+            for a in ("kapak_tamam", "kapak_deneme", "kapak_vazgec", "kapak_mola", "yayin"):
+                k.pop(a, None)
+            kaydet(k)
+        else:
+            k["yt_kanal"] = "eski"
+            k.setdefault("yorum", "eski_kanal")          # yeni kanal adına eski kanalın videosuna yorum yazılmasın
+            if not k.get("kapak_tamam"):
+                k["kapak_vazgec"] = True
+            json.dump(k, open(yol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
-     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum}[sys.argv[1]]()
+     "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
+     "kasakurgu_gecis": kasakurgu_gecis}[sys.argv[1]]()

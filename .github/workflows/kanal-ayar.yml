@@ -11,7 +11,10 @@ on:
         description: "denetle ya da guncelle"
         type: choice
         default: denetle
-        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik, canli_durum]
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik, canli_durum, kasakurgu_gecis]
+
+permissions:
+  contents: write
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
@@ -34,3 +37,13 @@ jobs:
       - run: python3 kanal_ayar.py ${{ inputs.komut }}
         env:
           YENI_BASLIK: ${{ inputs.yeni_baslik }}
+      - if: inputs.komut == 'kasakurgu_gecis'
+        name: Kuyruk kayıtlarını kaydet
+        run: |
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add -A kuyruk
+          git diff --cached --quiet && exit 0
+          git commit -qm "Kasa Kurgu: planlı videolar yeni kanala alındı"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1
