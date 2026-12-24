@@ -170,8 +170,8 @@ def _gorunen(metin):
 
 def tg_paket(kayit, ad):
     """TikTok'ta Levent'in elle paylaşması için TEK PAKET (12 Ara 2026):
-    üstte video, yanında kapak (tek albüm), hemen altında renkli kanal numarası + başlık + açıklama + etiketler.
-    Uzun (bölümlü) videolarda bölümler sırayla gelir, en sonda kapak + yazılar."""
+    üstte video, yanında kapak (tek albüm), altında renkli kanal numarası + saat; TikTok'a yapışacak yazı hemen
+    ardından TEK BAŞINA ayrı mesaj olarak gelir (24 Ara 2026). Uzun videolarda bölümler sırayla, en sonda kapak + yazılar."""
     import html
     _ffmpeg_hazir()
     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
@@ -229,18 +229,14 @@ def tg_paket(kayit, ad):
     etiket = tg_etiketler(kayit, adet=5)
     def tiktok_metni(b):
         return "\n\n".join(x for x in (b, kisa, etiket) if x)
+    # 24 Ara 2026: 12 TikTok videosuna "Paylaşma saati", "TikTok yazısı (dokun, kopyalanır)" gibi iç notlar da yapışmıştı;
+    # çünkü video altındaki yazı bütünüyle kopyalanıyordu. Artık not videonun altında, TikTok yazısı TEK BAŞINA ayrı mesajda.
     if n > 1:
         ek = " – Part {}/{}" if kayit.get("kanal") in INGILIZCE_KANALLAR else " – Bölüm {}/{}"
-        bloklar = "\n\n".join(f"<b>Bölüm {i + 1}/{n}</b>\n<code>{html.escape(tiktok_metni(baslik + ek.format(i + 1, n)))}</code>"
-                              for i in range(n))
-        govde = f"📋 <b>TikTok yazıları</b> (dokun, kopyalanır; sırayla paylaş)\n\n{bloklar}"
+        metinler = [tiktok_metni(baslik + ek.format(i + 1, n)) for i in range(n)]
     else:
-        govde = f"📋 <b>TikTok yazısı</b> (dokun, kopyalanır)\n<code>{html.escape(tiktok_metni(baslik))}</code>"
-    tam = f"{rozet}\n🕘 Paylaşma saati: {saat}\n\n{govde}"
-    if _gorunen(tam) <= 1024:
-        yazi, ayri_aciklama = tam, ""
-    else:   # çok bölümlü uzun videoda sığmazsa: yazılar hemen altına, aynı renkli numarayla
-        yazi, ayri_aciklama = f"{rozet}\n🕘 Paylaşma saati: {saat}", govde
+        metinler = [tiktok_metni(baslik)]
+    yazi = f"{rozet}\n🕘 Paylaşma saati: {saat}\n👇 TikTok yazısı alttaki mesajda" + ("" if n == 1 else f" ({n} bölüm, sırayla)")
 
     ilk_id = None
     if n == 1:
@@ -279,9 +275,8 @@ def tg_paket(kayit, ad):
         if not c.get("ok"):
             raise RuntimeError(f"kapak gönderilemedi: {str(c)[:200]}")
         ilk_id = c["result"]["message_id"]
-    if ayri_aciklama:
-        ek = {"reply_to_message_id": ilk_id} if ilk_id else {}
-        telegram((f"{rozet}\n" + ayri_aciklama)[:4000], parse_mode="HTML", **ek)
+    for m in metinler:      # yalnız TikTok'a yapışacak metin: dokununca kopyalanır, içinde başka hiçbir şey yok
+        telegram(f"<code>{html.escape(m)[:3900]}</code>", parse_mode="HTML", **({"reply_to_message_id": ilk_id} if ilk_id else {}))
     kayit["tg_paket"] = "gonderildi"
     kaydet(kayit)
     for y in (video, video + ".kapak.jpg"):
@@ -789,7 +784,8 @@ TERCIH = {"dukkantv": ["12:47", "18:13", "17:07", "16:33"],
           "dramabite": ["19:00", "15:00", "20:00", "16:30"],   # günde 2 hikâye (odak kanal)
           # 81 İl Turnuvası: genç kitle, okul çıkışı
           "ilturnuva": ["16:00", "16:30", "17:00", "15:00"],
-          "gizlitarih": ["12:30", "20:00", "15:00", "13:30"],
+          # 24 Ara 2026: aynı kısa biçimin ortanca izlenmesi 22:15'te 665, 13:30'da 330, 15:00'te 112 → 15:00 çıktı
+          "gizlitarih": ["22:15", "13:30", "12:30", "20:00"],
           # Küresel kanallar: ABD öğleden sonra/akşamı + Avrupa akşamı (TR 21:00–00:00), yuvarlak saatlerden kaçarak
           "historymaps": ["21:43", "22:37", "23:19", "20:51"],
           "ringout": ["22:13", "23:07", "21:17", "23:49"]}
@@ -855,8 +851,9 @@ def yayin_zamani(kanal="dukkantv", gunluk=False, uzun=False):
             aday = dt.datetime(tarih.year, tarih.month, tarih.day, hh, mm, tzinfo=TR)
             if aday < simdi + dt.timedelta(minutes=30):
                 continue
+            # Türkçe ve İngilizce kanalların izleyicisi ayrı: birbirlerinin saatini kapatmazlar (24 Ara 2026)
             cakisma = any(abs((aday - z).total_seconds()) < (AYNI_KANAL_ARALIK.get(kanal, 3600) if k == kanal else 1800)
-                          for k, z in dolu)
+                          for k, z in dolu if (k in INGILIZCE_KANALLAR) == (kanal in INGILIZCE_KANALLAR))
             if not cakisma:
                 return aday
     return simdi.replace(hour=18, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)

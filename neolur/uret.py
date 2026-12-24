@@ -17,7 +17,8 @@ ARALIK_GUN = 1
 GUNLUK = 2   # 23 Kas 2026 (Levent): odak kanal, sabah ve akşam → günde 2 bölüm (12:30 ve 20:00)
 # Shorts saati: belgeseller 17:30–18:30 arası çıkıyor; kısa videolar akşam en yoğun saatte, diğer kanallardan 30 dk uzak
 # 23 Kas 2026: öğle kuşağına alındı (Levent: yayınlar daha erken olsun)
-SAAT_TERCIH = ["12:30", "20:00", "15:00", "13:30", "20:30", "21:15"]
+# 24 Ara 2026: ölçüm (ortanca izlenme) 22:15 → 665, 13:30 → 330, 15:00 → 112. 15:00 çıktı, 22:15 geri geldi.
+SAAT_TERCIH = ["13:30", "22:15", "12:30", "20:00", "21:15"]
 VO, ARA = 0.3, 0.18
 TIKTOK_ETIKET = "#neolur #bilgi #merak #senaryo #keşfet #fyp"
 # 11 Ara 2026 (Levent): Gizli Tarih sadece tarih; kısa videolar artık Osmanlı'nın gizli/entrikalı olayları ("tur": "tarih").
@@ -265,7 +266,7 @@ def birlestir(v, konum, ses_klasor, klasor, cikti):
 # ---------------- yayın ----------------
 def yayin_saati(tarih):
     from yt_kuyruk import dolu_zamanlar
-    dolu = dolu_zamanlar()
+    dolu = [(k, z) for k, z in dolu_zamanlar() if k not in ("historymaps", "ringout")]   # İngilizce kanallar ayrı kitle
     simdi = dt.datetime.now(TR)
     for saat in SAAT_TERCIH:
         hh, mm = map(int, saat.split(":"))
@@ -303,8 +304,7 @@ def kuyruga_koy(b, mp4, zaman):
     tt_baslik = b["baslik"].replace(" #shorts", "")
     soru, etiket = (("Sence gerçekte ne oldu? 👇", TIKTOK_ETIKET_TARIH) if tarih_mi(b)
                     else ("Sen olsan ne yapardın? 👇", TIKTOK_ETIKET))
-    metin = (f"📱 TikTok'a yüklenecek · Gizli Tarih kısa video\n🕘 Önerilen saat: {zaman:%d.%m %H:%M} "
-             f"(YouTube ile aynı)\n\nAçıklama (kopyala):\n{tt_baslik} {soru} {etiket}")
+    metin = f"{tt_baslik} {soru} {etiket}"      # yalnız TikTok'a yapışacak yazı (iç not karışmasın, 24 Ara 2026)
     from tt_ortak import tt_hesap
     if tt_hesap("gizlitarih"):
         return  # TikTok bağlı: video yayın saatinde TikTok taslaklarına kendiliğinden gider
