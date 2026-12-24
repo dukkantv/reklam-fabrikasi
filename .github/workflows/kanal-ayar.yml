@@ -14,7 +14,7 @@ on:
         description: "denetle ya da guncelle"
         type: choice
         default: denetle
-        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik, canli_durum, kasakurgu_gecis]
+        options: [denetle, guncelle, listeler, banner, facebook, profil, esnaf_gizle, videolar, turnuva_profil, kasa_profil, kasa_foto_link, fikstur_paylas, yorum_dene, tanitim, eksikleri_tamamla, bakim, fb_bakim, bozuk_baslik, canli_durum, kasakurgu_gecis, kasakurgu_fb_web]
 
 permissions:
   contents: write

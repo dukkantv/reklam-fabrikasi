@@ -543,6 +543,23 @@ def canli_durum():
         for i in c.get("items", []) or [{}]: print(ad, k, i.get("snippet", {}).get("title"), i.get("status"), i.get("statistics", ""))
 
 
+def kasakurgu_fb_web():
+    """24 Ara 2026 (Levent onayladı): yalnız Kasa Kurgu Facebook sayfasının web adresi yeni YouTube kanalına çevrilir."""
+    from ig_ortak import API, ig_hesap
+    h = ig_hesap("kasakurgu")
+    pid, tok = h.get("sayfa_id") or h.get("page_id"), h["token"]
+    alan = "?fields=name,website&access_token=" + tok
+    _, _, eski = istek(f"{API}/{pid}{alan}")
+    print("önce:", eski.get("name"), "|", eski.get("website"))
+    web = (eski.get("website") or "").replace("https://www.youtube.com/@kasakurgu", FB_WEB["kasakurgu"])
+    if FB_WEB["kasakurgu"] not in web:
+        web = FB_WEB["kasakurgu"]
+    kod, _, v = istek(f"{API}/{pid}", veri={"website": web, "access_token": tok})
+    print("değiştirildi" if kod == 200 else f"HATA {kod} {str(v)[:300]}")
+    _, _, yeni = istek(f"{API}/{pid}{alan}")
+    print("sonra:", yeni.get("name"), "|", yeni.get("website"))
+
+
 def kasakurgu_gecis():
     """24 Ara 2026: Kasa Kurgu'nun YouTube'u yeni kanala (Kasa Kurgu | Dedektif Gölge) geçti. Eski kanalda henüz yayına
     girmemiş planlı videoların planını iptal eder (gizli kalır, silinmez) ve kayıtları yeni kanala yüklenmek üzere
@@ -586,4 +603,4 @@ if __name__ == "__main__":
     {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
-     "kasakurgu_gecis": kasakurgu_gecis}[sys.argv[1]]()
+     "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web}[sys.argv[1]]()
