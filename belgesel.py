@@ -50,6 +50,7 @@ Tekrar eden karakterleri her seferinde aynı kıyafet ve görünüşle tarif et.
 SADECE şu JSON:
 {{"baslik": "en fazla 60 karakter, aranan kelime başta, merak uyandıran Türkçe YouTube başlığı",
   "kapak_yazi": "kapak için en fazla 3 kelimelik çarpıcı Türkçe yazı, BÜYÜK HARF",
+  "kapak_cizim": "English cover drawing: ONE person (age, clothes, strong facial expression, looking at the viewer) with the ONE object that tells the story, close-up",
   "aciklama": "ilk 2 cümlesi kanca olan 4-5 cümlelik YouTube açıklaması",
   "etiketler": ["8-12 Türkçe etiket"],
   "bolumler": [{{"sahne": 1, "ad": "Giriş"}}, {{"sahne": 9, "ad": "..."}}],
@@ -396,6 +397,24 @@ def altyazi_parcala(metin, bas, son):
     return satirlar
 
 
+def resimli_kapak(s, tur, hedef):
+    """24 Ara 2026: kapak konuya özel çizilir (tek büyük yüz ya da nesne + 2-3 kelime). Senaryoda:
+    "kapak_cizim": kapağın İngilizce çizim tarifi (yüz ifadesi + elindeki nesne), "kapak_satirlar": [["48 GÜN","beyaz"],["SAKLANDI","sari"]],
+    "kapak_etiket": küçük kırmızı şerit (isteğe bağlı). Tarif yoksa ilk sahnenin nesnesinden üretilir. Olmazsa False → eski kapak."""
+    if tur != "tarih" or os.environ.get("RESIMLI_KAPAK", "1") == "0":
+        return False
+    try:
+        import kapak_resimli as kr
+        n = s["sahneler"][max(0, int(s.get("kapak_sahne") or 1) - 1)]["nesne"]
+        tarif = s.get("kapak_cizim") or f"{n}, dramatic close-up, intense emotion on the face, looking at the viewer"
+        satir = s.get("kapak_satirlar") or re.sub(r"\s+", " ", s.get("kapak_yazi", s["baslik"][:20])).strip()
+        return kr.otomatik(lambda t, h, n_: ciz({"nesne": tarif.split(",")[0][:90], "gorsel": t}, tur, h, n_), tarif, satir, hedef,
+                           etiket=s.get("kapak_etiket", ""), gecici=CIKTI)
+    except Exception as e:
+        print("Resimli kapak çizilemedi, eski kapak:", str(e)[:200])
+        return False
+
+
 def kapak(img, yazi, hedef, tur):
     # 27 Kas 2026: rakip araştırmasına göre yeni kapak (dev yazı, kontur, kırmızı kutu vurgusu, sembol) → kapak_seo.py
     try:
@@ -655,7 +674,11 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
     # Kapak: ilk sahnenin resmi + 3 kelime
     kapak_yol = os.path.join(CIKTI, "kapak.jpg")
     ilk = s.get("kapak_sahne") if s.get("kapak_sahne") in baslangic else next(iter(baslangic))
-    kapak(os.path.join(CIKTI, f"k_{ilk:03d}.jpg"), s.get("kapak_yazi", s["baslik"][:20]), kapak_yol, tur)
+    if not resimli_kapak(s, tur, kapak_yol):
+        kapak(os.path.join(CIKTI, f"k_{ilk:03d}.jpg"), s.get("kapak_yazi", s["baslik"][:20]), kapak_yol, tur)
+        kapak_hazir = False
+    else:
+        kapak_hazir = True
 
     # Açıklama: kanca + bölümler + kaynaklar
     bolum = []
@@ -671,7 +694,7 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
     if KAYNAKCA:
         aciklama += "\n\n🖼 Görseller (Wikimedia Commons, özgür lisans):\n" + "\n".join(KAYNAKCA[:40])
     aciklama += "\n\nAnlatım yapay zekâ seslendirmesidir; senaryo ve kurgu kanal ekibimize aittir."
-    json.dump({"video": son, "kapak": kapak_yol, "baslik": s["baslik"], "aciklama": aciklama,
+    json.dump({"video": son, "kapak": kapak_yol, "kapak_hazir": kapak_hazir, "baslik": s["baslik"], "aciklama": aciklama,
                "etiketler": s.get("etiketler", []), "tur": tur, "sure_dk": round(toplam / 60, 1)},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

@@ -58,7 +58,7 @@ jobs:
       - name: Araçlar
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
-          pip install -q edge-tts requests numpy
+          pip install -q edge-tts requests numpy pillow opencv-python-headless
       - name: Ücretsiz klon sesi kurulumu (ElevenLabs bitince kullanılır)
         if: env.BELGESEL_SES_MOTOR == 'klon'
         run: |
@@ -108,6 +108,7 @@ jobs:
           import json, os, subprocess
           y = json.load(open("cikti/belgesel/yayin.json", encoding="utf-8"))
           kat = {"tarih": "27", "dedektif": "24", "hikaye": "24"}[os.environ["TUR"]]
+          if y.get("kapak_hazir"): os.environ["KAPAK_HAZIR"] = "1"      # konuya özel çizilmiş kapak: SEO aracı değiştirmesin
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", os.environ["KANAL"], y["video"], y["baslik"], y["aciklama"],
                           ",".join(y.get("etiketler", [])), "", y["kapak"], kat], check=True)
           PY

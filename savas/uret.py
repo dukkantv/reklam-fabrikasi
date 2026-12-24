@@ -62,13 +62,18 @@ def soz_uret(a):
     if os.path.exists(yol + ".npy"): return yol
     try:
         os.cpu_count = lambda: 2; import kit, film; iyi = None
-        for dn in range(2):
+        for dn in range(int(os.environ.get("SOZ_DENEME", 2))):
             w = f"{yol}.{os.getpid()}.wav"; x, kay = kit.seslendir("spiker", m, w, 1.04 if len(m) > 60 else 1.0)
             for _ in range(3):      # klon model yüklenemezse (iki süreç aynı anda açılınca oluyor) başka sesle devam etme, yeniden dene (23 Ara 2026)
                 if kay != "edge": break
                 import time; time.sleep(6); x, kay = kit.seslendir("spiker", m, w, 1.04 if len(m) > 60 else 1.0)
             if kay == "edge": raise RuntimeError("klon ses açılamadı")
-            d = film._duy(w); k, r = film.zamanla(m.split(), d, .05, len(x) / kit.SR - .05); p0, p1 = max(0, k[0][1] - .05), min(len(x) / kit.SR, k[-1][2] + .16); uz = (p1 - p0) / len(m); p = r - (.4 if uz > .13 or uz < .03 else 0)
+            d = film._duy(w); k, r = film.zamanla(m.split(), d, .05, len(x) / kit.SR - .05)
+            if d:      # "Köprüköy" yazıya "Köprü köy" diye dökülür: boşluksuz harf benzerliği de geçerli (24 Ara 2026)
+                r2 = __import__("difflib").SequenceMatcher(None, "".join(film.sade(z[0]) for z in d), "".join(film.sade(z) for z in m.split()), autojunk=False).ratio()
+                if r2 > r + .08: k = [["", d[0][1], 0], ["", 0, d[-1][2]]]
+                r = max(r, r2)
+            p0, p1 = max(0, k[0][1] - .05), min(len(x) / kit.SR, k[-1][2] + .16); uz = (p1 - p0) / len(m); p = r - (.4 if uz > .13 or uz < .03 else 0)
             if iyi is None or p > iyi[0]: iyi = (p, x[int(p0 * kit.SR):int(p1 * kit.SR)].copy(), r)
             if os.path.exists(w): os.remove(w)
             if p > .75: break

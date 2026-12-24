@@ -183,7 +183,7 @@ def karistir(V, Y, yol):
     hiz = np.array([len(d) for d in S.fark], float); hiz = np.convolve(hiz, np.ones(5) / 5, "same"); g = np.random.default_rng(6)      # sınır kaydıkça hafif "pıt" sesleri: harita canlı duyulur
     for f in range(0, int(S.bit * 30), 5): fx(sfx_pop(300 + 260 * g.random(), .05), f / 30 + g.random() * .1, .05 + .05 * min(1, hiz[f] / 40))
     zf = cv2.blur(np.abs(m.buf).reshape(-1, 1), (1, 6001)).ravel(); sozlu = any(x is not None for *_, x in Y); m.buf[:len(mz.buf)] += mz.buf * (np.where(zf[:len(mz.buf)] > .02, .34, .66).astype(np.float32) if sozlu else .62); m.save(yol + ".ham.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol + ".ham.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={D - .5:.2f}:d=.5", "-ar", "48000", "-ac", "2", yol], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", yol + ".ham.wav", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,afade=t=out:st={D - .5:.2f}:d=0.5", "-ar", "48000", "-ac", "2", yol], check=True)
 
 
 _c = {}

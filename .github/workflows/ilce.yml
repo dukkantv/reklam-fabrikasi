@@ -14,8 +14,6 @@ on:
 
 permissions:
   contents: write
-concurrency:
-  group: ilce
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 
@@ -28,6 +26,7 @@ jobs:
       HARITALAR: ${{ inputs.haritalar }}
       TOHUM: ${{ inputs.tohum }}
       PYTHONUNBUFFERED: "1"
+      SOZ_DENEME: "4"      # ilçe adları kısa ve zor: temiz söylenene kadar en çok 4 deneme
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac

@@ -90,4 +90,57 @@ def _bitir(im, kat, cikti):
     return cikti
 
 
+KAPAK_TARIF = ("the subject stands on the right half of the frame, dark empty background on the left half, cinematic close "
+               "composition, face sharp and clearly visible, strong rim light")
+
+
+def _yuzler(yol):
+    """[(x, y, en, boy, güven)] 0-1 arası oranlarla, büyükten küçüğe"""
+    try:
+        import cv2
+        im = cv2.imread(yol); h, w = im.shape[:2]; o = 640 / max(h, w); k = cv2.resize(im, (round(w * o), round(h * o)))
+        d = cv2.FaceDetectorYN.create(os.path.join(KOK, "yeni_format", "model", "yuz.onnx"), "", (k.shape[1], k.shape[0]), .6, .3, 50); _, f = d.detect(k)
+        return sorted([(float(x[0]) / k.shape[1], float(x[1]) / k.shape[0], float(x[2]) / k.shape[1], float(x[3]) / k.shape[0], float(x[-1])) for x in (f if f is not None else [])], key=lambda r: -r[2] * r[3])
+    except Exception as e: print("yüz aranamadı:", str(e)[:90]); return []
+
+
+def satir_bol(yazi):
+    """'48 GÜN SAKLADILAR' → iki/üç satır; son satır sarı"""
+    k = ust(yazi).split(); L = []
+    for w in k:
+        if L and len(L[-1]) + 1 + len(w) <= 8: L[-1] += " " + w
+        else: L.append(w)
+    for i in range(len(L) - 2, -1, -1):      # "6" gibi tek başına kalan kısa parça sonraki satıra katılır
+        if len(L[i]) <= 2: L[i:i + 2] = [L[i] + " " + L[i + 1]]
+    while len(L) > 3: i = min(range(len(L) - 1), key=lambda j: len(L[j]) + len(L[j + 1])); L[i:i + 2] = [L[i] + " " + L[i + 1]]
+    return [[x, "sari" if i == len(L) - 1 else "beyaz"] for i, x in enumerate(L)]
+
+
+def yer_bul(resim):
+    """yüz neredeyse yazı karşısına; yüz yoksa daha koyu ve boş yarıya → plan parçası, puan"""
+    y = _yuzler(resim)
+    if y:
+        x, _, en, boy, g = y[0]; c = x + en / 2; alan = en * boy; puan = g + min(alan, .12) * 6 - (1 if alan > .45 else 0) - .25 * (len(y) > 2) + min(abs(c - .5), .2) * 2
+        yan = "sol" if c >= .5 else "sag"; pay = (.68 - c) if yan == "sol" else (.32 - c)      # yüz ortadaysa resmi it: yazıya yer açılır
+        return dict(yan=yan, it=[int(max(-1, min(1, pay / .26)) * 300), 0] if (pay > .06 if yan == "sol" else pay < -.06) else [0, 0]), puan
+    import numpy as np
+    a = np.asarray(ImageOps.exif_transpose(Image.open(resim)).convert("L").resize((64, 36)), dtype=float); f = lambda b: b.mean() + b.std() * 1.5
+    return dict(yan="sol" if f(a[:, :32]) <= f(a[:, 32:]) else "sag"), 0.0
+
+
+def otomatik(cizici, tarif, satirlar, hedef, etiket="", adet=3, gecici=None):
+    """24 Ara 2026: uzun videonun kapağı konuya özel çizilir. cizici(tarif, dosya, tohum) → True/False.
+    Birkaç taslak çizilir; yüzü en net ve yazıya yer bırakan seçilir. Olmazsa False (çağıran eski kapağa döner)."""
+    import tempfile
+    g = gecici or tempfile.mkdtemp(); A = []
+    for i in range(adet):
+        y = os.path.join(g, f"kapak_taslak_{i}.jpg")
+        try:
+            if cizici(f"{tarif}, {KAPAK_TARIF}" if "half of the frame" not in tarif else tarif, y, 4100 + 37 * i) and os.path.getsize(y) > 15000: A.append((y,) + yer_bul(y))
+        except Exception as e: print("kapak taslağı çizilemedi:", str(e)[:120])
+    if not A: return False
+    y, p, puan = max(A, key=lambda r: r[2]); print(f"Kapak: {len(A)} taslaktan {os.path.basename(y)} seçildi (puan {puan:.2f}, yazı {p['yan']})")
+    ciz(dict(p, resim=os.path.abspath(y), satirlar=satirlar if isinstance(satirlar, list) else satir_bol(satirlar), etiket=etiket), hedef); return True
+
+
 if __name__ == "__main__": print(ciz(json.load(open(sys.argv[1], encoding="utf-8")), sys.argv[2]))

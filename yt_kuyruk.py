@@ -690,6 +690,8 @@ def ekle(kanal, video, baslik, aciklama="", etiketler="", gunluk="", kapak="", k
             yeni_baslik, yeni_etiket, kisa_kapak, kp_ = kapak_seo.hazirla(kanal, video, baslik, aciklama, etiket_listesi,
                                                                        kisa=not uzun_mu)
             kapak_plan = kp_.get("plan")
+            if uzun_mu and os.environ.get("KAPAK_HAZIR") == "1":   # 24 Ara 2026: konuya özel çizilmiş kapak hazır (kapak_resimli.py)
+                kisa_kapak = kapak_plan = None
             if uzun_mu and kisa_kapak:   # 16 Ara 2026: uzun videonun kapağı da konuyu göstersin (kapak_ciz.py, yatay)
                 kapak, kisa_kapak = kisa_kapak, None
             if os.environ.get("KAPAK_SEO_BASLIK", "1") == "0":
