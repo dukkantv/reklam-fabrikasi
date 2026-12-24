@@ -26,6 +26,9 @@ TIKTOK_ETIKET = "#neolur #bilgi #merak #senaryo #keşfet #fyp"
 TIKTOK_ETIKET_TARIH = "#osmanlı #tarih #osmanlıtarihi #gizlitarih #keşfet #fyp"
 
 
+KISA_KAPAK = {}   # bölüm id → videonun kendi ilk tablosundan kapak
+
+
 def tarih_mi(b):
     return b.get("tur") == "tarih"
 
@@ -299,6 +302,8 @@ def kuyruga_koy(b, mp4, zaman):
         os.environ.pop("YT_ATLA", None)   # 11 Ara 2026: Osmanlı tarihi kısa videosu → YouTube'a da gider
     else:
         os.environ["YT_ATLA"] = "1"   # 1 Ara 2026: Ne Olur? YouTube Gizli Tarih Dosyası'na gitmez (kanal sadece tarih)
+    if KISA_KAPAK.get(b.get("id")):
+        os.environ["KISA_KAPAK"] = KISA_KAPAK[b["id"]]
     yt_kuyruk.ekle("gizlitarih", mp4, b["baslik"], aciklama(b), ",".join(b["etiketler"]))
     # TikTok: Gizli Tarih'in TikTok bağlantısı yok → Levent elle yükler, video + hazır açıklama Telegram'a
     tt_baslik = b["baslik"].replace(" #shorts", "")
@@ -344,7 +349,19 @@ def uret(b, tarih):
         sureler = yeni
         zaman, konum = zamanla(b, sureler)
         print("Süre sınırı için liste sahnesi çıkarıldı:", eski)
-    v = Video(b, zaman)
+    # 24 Ara 2026: sahnelerde "cizim" tarifi varsa her sahne çizilmiş bir tablo olur (tablo.py); çizim yetişmezse eski siluet biçimi
+    resim = None
+    if os.environ.get("TABLO", "1") != "0" and sum(1 for s in b["sahneler"] if s.get("cizim")) >= 5:
+        try:
+            import tablo
+            resim = tablo.cizimler(b, klasor)
+        except Exception as e:
+            print("Tablo çizilemedi, eski biçim kullanılıyor:", str(e)[:200], flush=True)
+    if resim:
+        v = tablo.Video(b, zaman, resim)
+        KISA_KAPAK[b["id"]] = v.kapak(os.path.join(klasor, "kapak.jpg"))
+    else:
+        v = Video(b, zaman)
     mp4 = os.path.join(klasor, f"neolur_{b['id']}.mp4")
     birlestir(v, konum, klasor, klasor, mp4)
     print("Video:", mp4, f"{sure_olc(mp4):.1f} sn")
@@ -374,6 +391,15 @@ def main():
              "etiketler": ["ne olur", "elektrik kesilirse", "elektriksiz dünya", "hayatta kalma", "senaryo", "merak",
                            "Gizli Tarih", "shorts"]}
         kuyruga_koy(b, sys.argv[2], yayin_saati(tarih))
+        return
+    if komut == "prova":   # python neolur/uret.py prova <id> → tam üretim, yayına girmez: /tmp/neolur-prova.mp4 + kapak
+        b = next((x for x in banka if x["id"] == sys.argv[2]), None) or banka[d["sira"]]
+        mp4, sorunlar = uret(b, None)
+        import shutil
+        shutil.copy(mp4, "/tmp/neolur-prova.mp4")
+        if KISA_KAPAK.get(b["id"]):
+            shutil.copy(KISA_KAPAK[b["id"]], "/tmp/neolur-prova.jpg")
+        print("Prova:", b["id"], "sorun:", sorunlar)
         return
     bugun = dt.datetime.now(TR).date()
     son = dt.date.fromisoformat(d["son_tarih"])

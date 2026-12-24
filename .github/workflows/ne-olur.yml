@@ -11,6 +11,9 @@ on:
         description: "Sıradaki bölümü hemen üret"
         type: boolean
         default: false
+      prova:
+        description: "Bu bölümü dene, yayınlama (bölüm id; 'siradaki' = sıradaki)"
+        default: ""
   push:
     branches: [main]
     paths: ["neolur/hazir/**"]
@@ -37,6 +40,7 @@ jobs:
       TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # tablo çizimi (Cloudflare) bu anahtarla açılır
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -48,9 +52,9 @@ jobs:
       - name: Ne yapılacak?
         id: is
         run: |
-          pip install -q requests numpy pillow
+          pip install -q requests numpy pillow opencv-python-headless
           if ls neolur/hazir/*.mp4 >/dev/null 2>&1; then echo "hazir=evet" >> $GITHUB_OUTPUT; fi
-          if [ "${{ inputs.zorla }}" = "true" ]; then echo "uret=evet" >> $GITHUB_OUTPUT;
+          if [ "${{ inputs.zorla }}" = "true" ] || [ -n "${{ inputs.prova }}" ]; then echo "uret=evet" >> $GITHUB_OUTPUT;
           else echo "uret=$(python neolur/uret.py gerek)" >> $GITHUB_OUTPUT; fi
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
         if: steps.is.outputs.hazir == 'evet' || steps.is.outputs.uret == 'evet'
@@ -73,8 +77,15 @@ jobs:
           path: ~/.cache/huggingface
           key: chatterbox-mtl-v1
       - name: Bölümü üret ve sıraya koy
-        if: steps.is.outputs.uret == 'evet' && steps.is.outputs.hazir != 'evet'
+        if: steps.is.outputs.uret == 'evet' && steps.is.outputs.hazir != 'evet' && !inputs.prova
         run: python neolur/uret.py ${{ inputs.zorla && 'zorla' || 'otomatik' }}
+      - name: Prova (yayınlanmaz, şifreli saklanır)
+        if: inputs.prova
+        env:
+          PROVA: ${{ inputs.prova }}
+        run: |
+          python neolur/uret.py prova "$PROVA"
+          cd /tmp && python3 "$GITHUB_WORKSPACE/kasa.py" gh release upload kuyruk neolur-prova.mp4 neolur-prova.jpg --clobber -R ${{ github.repository }}
       - name: Kaydet
         if: always()
         run: |
