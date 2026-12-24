@@ -1,0 +1,55 @@
+name: TikTok Taslak
+
+# 24 Ara 2026: "kuyruk" sürümündeki bir videoyu TikTok'un resmî yolundan (Content Posting API, video.upload) kanalın
+# TikTok gelen kutusuna taslak olarak bırakır. Paylaşma dokunuşu TikTok uygulamasında yapılır.
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: "Kanal"
+        type: choice
+        default: ilturnuva
+        options: [dukkantv, kasakurgu, dramabite, ilturnuva, gizlitarih]
+      dosya:
+        description: "kuyruk sürümündeki dosya (ör. ilce-diyarbakir.mp4)"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  taslak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+      TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      KANAL: ${{ inputs.kanal }}
+      DOSYA: ${{ inputs.dosya }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - name: Taslağı bırak
+        run: |
+          python3 kasa.py gh release download kuyruk -p "$DOSYA" -D /tmp --clobber -R ${{ github.repository }}
+          python3 - <<'PY'
+          import os
+          from tt_ortak import taslak_yukle
+          print("TikTok taslağı bırakıldı:", os.environ["KANAL"], os.environ["DOSYA"], "| gönderim:", taslak_yukle(os.environ["KANAL"], "/tmp/" + os.environ["DOSYA"])[:12] + "…")
+          PY
+      - name: Yenilenen anahtarı kaydet
+        if: always()
+        run: |
+          git config user.name "Dükkan TV Bot"
+          git config user.email "dukkan.tvstudio@gmail.com"
+          python3 kasa.py kapat && git add tokens/
+          git diff --cached --quiet && exit 0
+          git commit -qm "TikTok anahtarı yenilendi"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep $((i * 5)); done
+          exit 1
