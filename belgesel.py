@@ -180,6 +180,22 @@ CIZIM_KAPALI = {"pollinations": False, "gemini": False, "cf": False}
 CF_URL = "https://dukkantv-onay.dukkan-tvstudio.workers.dev/resim"
 
 
+def yuze_gore_ust(yol):
+    """24 Ara 2026: kare çizim 16:9'a kırpılırken baş kesilmesin. Dönen: kırpmanın üst kenarı (yükseklik oranı); yüz yoksa orta."""
+    orta, en_alt = (1 - 9 / 16) / 2, 1 - 9 / 16
+    try:
+        import cv2
+        im = cv2.imread(yol); im = cv2.resize(im, (640, round(640 * im.shape[0] / im.shape[1]))); h, w = im.shape[:2]
+        _, L = cv2.FaceDetectorYN.create(os.path.join(KOK, "yeni_format", "model", "yuz.onnx"), "", (w, h), .7).detect(im)
+        if L is None:
+            return round(orta, 4)
+        r = max(L, key=lambda r: r[2] * r[3] * r[14])
+        return round(min(en_alt, max(0, (r[1] + r[3] * .5) / h - .42 * 9 / 16)), 4)
+    except Exception as e:
+        print("yüz aranamadı:", str(e)[:80])
+        return round(orta, 4)
+
+
 def resim_cf(prompt, hedef, tohum):
     """Cloudflare Workers AI (FLUX schnell) — hesabın günlük ücretsiz kotası. Kare çizer, 16:9'a ortadan kırpılır."""
     if CIZIM_KAPALI["cf"] or not TOKEN:
@@ -191,7 +207,7 @@ def resim_cf(prompt, hedef, tohum):
                           json={"prompt": prompt, "seed": tohum, "steps": 4})
         if r.status_code == 200 and r.json().get("image"):
             open(hedef + ".kare.jpg", "wb").write(base64.b64decode(r.json()["image"]))
-            calistir("-i", hedef + ".kare.jpg", "-vf", "crop=iw:iw*9/16", "-q:v", "2", "-f", "image2", hedef)
+            calistir("-i", hedef + ".kare.jpg", "-vf", f"crop=iw:iw*9/16:0:{yuze_gore_ust(hedef + '.kare.jpg')}*ih", "-q:v", "2", "-f", "image2", hedef)
             return True
         print("Cloudflare resim", r.status_code, r.text[:160])
         if r.status_code in (403, 429) or "limit" in r.text.lower() or "neuron" in r.text.lower():
