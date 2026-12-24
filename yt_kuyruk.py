@@ -77,10 +77,46 @@ def tt_bekliyor(kayit):
         return False
 
 
+# 24 Ara 2026 (Levent: "bana yap dediğin işleri sen yap"): Kanal Deneyi kısalarını TikTok'a Claude, Levent'in bilgisayarındaki
+# Chrome'dan planlayarak yükler; kayda "tt_web": "<plan zamanı>" yazar. O zaman Telegram'a paket gitmez (iki kez paylaşılmasın),
+# yalnız "ben yükledim" notu gider. Bilgisayar kapalıysa yayına 2 saat kala paket yine Levent'e düşer: video boşta kalmaz.
+TT_WEB_KANALLAR = {"dukkantv"}
+TT_WEB_BEKLE = dt.timedelta(hours=2)
+
+
+def tt_web_planli(kayit):
+    return bool(kayit.get("tt_web")) and not kayit.get("tg_paket_iste")
+
+
 def tg_bekliyor(kayit):
-    if kayit.get("durum") != "yuklendi" or kayit.get("tg_paket") in ("gonderildi", "hata"):
+    if kayit.get("durum") != "yuklendi" or kayit.get("tg_paket") in ("gonderildi", "hata", "web"):
         return False
-    return bool(kayit.get("tg_paket_iste")) or kayit.get("eklendi", "") >= TG_PAKET_BASLANGIC
+    if kayit.get("tg_paket_iste"):
+        return True
+    if tt_web_planli(kayit):
+        return False
+    if kayit.get("kanal") in TT_WEB_KANALLAR and not kayit.get("uzun"):
+        try:
+            if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > TT_WEB_BEKLE:
+                return False      # önce Claude yüklemeyi dener
+        except Exception:
+            pass
+    return kayit.get("eklendi", "") >= TG_PAKET_BASLANGIC
+
+
+def tt_web_bildir(kayit, ad):
+    """Claude'un TikTok'a planladığı video: tek satır haber, paket yok."""
+    import html
+    no, renk, isim, _ = kanal_rozet(kayit.get("kanal"), ad)
+    try:
+        saat = f"{dt.datetime.fromisoformat(kayit['tt_web']).astimezone(TR):%d.%m %H:%M}"
+    except Exception:
+        saat = str(kayit["tt_web"])
+    telegram(f"🎵 <b>TİKTOK</b>\n{renk} {no} · {html.escape(isim)} → {saat}\n🎬 {html.escape(kayit['baslik'])}\n"
+             f"✅ Bunu TikTok'a Claude yükledi, sen yükleme.", parse_mode="HTML")
+    kayit["tg_paket"] = "web" if kayit.get("tg_paket") != "gonderildi" else "gonderildi"
+    kayit["tt_web_bildirildi"] = True
+    kaydet(kayit)
 
 
 def _ffmpeg_hazir():
@@ -293,6 +329,11 @@ def tg_paketler():
             k = json.load(open(p, encoding="utf-8"))
         except Exception:
             continue
+        if isinstance(k, dict) and "kanal" in k and tt_web_planli(k) and not k.get("tt_web_bildirildi"):
+            try:
+                tt_web_bildir(k, kanal_bilgi(k["kanal"])["ad"])
+            except Exception as e:
+                print("TikTok web notu gönderilemedi:", str(e)[:150])
         if isinstance(k, dict) and "kanal" in k and tg_bekliyor(k):
             kayitlar.append(k)
     import time
