@@ -42,10 +42,10 @@ KANAL = {
                   "konu": "'Katil Kim?' dedektif bulmaca vakaları ve '500 TL ile 50.000 TL' birikim dizisi"},
     "dramabite": {"ad": "Drama Bite", "vurgu": (255, 205, 60), "kutu": (190, 20, 60),
                   "konu": "kısa duygusal aile/hayat hikâyeleri, mesajlaşma hikâyeleri, ders veren hikâyeler"},
-    "dukkantv": {"ad": "Dükkan TV", "vurgu": (0, 230, 255), "kutu": (255, 60, 120),
-                 "konu": "Levent & Cemo mizah skeçleri ve yapay zekâ, YouTube, internetten para kazanma, telefon eğitim videoları"},
-    "ilturnuva": {"ad": "81 İl Turnuvası", "vurgu": (255, 214, 0), "kutu": (227, 10, 23),
-                  "konu": "Türkiye'nin 81 ili toplar hâlinde fizik oyununda yarışıyor (şehirler turnuvası)"},
+    "dukkantv": {"ad": "Kanal Deneyi", "vurgu": (0, 230, 255), "kutu": (255, 60, 120),
+                 "konu": "telefon ipuçları, dolandırıcılıktan korunma, dijital güvenlik ve doğru bilinen yanlışlar"},
+    "ilturnuva": {"ad": "İller Savaşı", "vurgu": (255, 214, 0), "kutu": (227, 10, 23),
+                  "konu": "Türkiye'nin illeri ve ilçeleri haritada, oyun gibi kapışıyor (simülasyon)"},
 }
 
 # Neon kapak (Shorts) renkleri: Dükkan TV neon tarzı (27 Kas 2026, Levent: "kısa videolarda neon tarzı olsun")
@@ -74,13 +74,13 @@ HAVUZ = {
         "ağlatan hikayeler", "ağlatan hayat hikayeleri", "dramatik hikayeler", "dramatik hayat hikayeleri", "aile hikayeleri",
         "anne hikayesi", "fedakar anne hikayesi", "baba hikayesi", "pişmanlık", "mesajlaşma hikayeleri", "sesli hikaye dinle",
         "duygusal hikayeler dinle", "itiraflar"],
-    "dukkantv": [
-        "yapay zeka", "yapay zeka ile para kazanma", "yapay zeka ile para kazanma 2026", "yapay zeka video oluşturma",
-        "yapay zeka videoları", "chatgpt nasıl kullanılır", "claude nasıl kullanılır", "claude kullanımı",
-        "youtube kanalı nasıl açılır", "youtube kanalı nasıl açılır 2026", "youtube para kazanma", "youtube para kazanma şartları",
-        "youtube shorts para kazanma", "youtube shorts izlenme arttırma", "internetten para kazanma", "evden para kazanma",
-        "tiktok para kazanma", "telefon hızlandırma", "telefon ipuçları", "dolandırıcılık", "komik videolar",
-        "komik videolar shorts", "komedi", "skeç", "kısa skeç", "levent ve cemo", "çizgi film", "esnaf"],
+    "dukkantv": [   # 24 Ara 2026: kanal telefon/güvenlik anlatıyor; konuyla ilgisiz "para kazanma", "komik videolar" etiketleri çıktı
+        "telefon ipuçları", "doğru bilinen yanlışlar", "teknoloji", "dijital güvenlik", "telefon güvenliği", "dolandırıcılık",
+        "dolandırıcılıktan korunma", "sahte mesaj", "telefon hızlandırma", "telefon şarjı", "telefon pili", "telefon ısınması",
+        "android ipuçları", "iphone ipuçları", "whatsapp ipuçları", "whatsapp güvenliği", "e devlet", "e devlet şifresi",
+        "wifi şifresi", "internet güvenliği", "gmail güvenliği", "şifre güvenliği", "banka dolandırıcılığı", "kargo dolandırıcılığı",
+        "yapay zeka", "yapay zeka videoları", "chatgpt nasıl kullanılır", "claude nasıl kullanılır", "internetten para kazanma",
+        "youtube para kazanma", "çocuk telefonu", "play store uygulamaları"],
     "ilturnuva": [
         "81 il", "81 il turnuvası", "şehirler savaşıyor", "türkiye şehirler savaşı", "şehirler savaşı", "türkiye illeri",
         "türkiye illeri savaşıyor", "top yarışı", "top yarışı ülkeler", "top yarışı videoları", "marble race",
@@ -91,8 +91,8 @@ SABIT = {  # her videoda olan marka/ana etiketler
     "gizlitarih": ["gizli tarih", "ilginç bilgiler"],
     "kasakurgu": ["kasa kurgu", "katil kim"],
     "dramabite": ["drama bite", "duygusal hikayeler"],
-    "dukkantv": ["dükkan tv"],
-    "ilturnuva": ["81 il turnuvası", "81 il"],
+    "dukkantv": ["kanal deneyi"],
+    "ilturnuva": ["iller savaşı", "81 il"],
 }
 # Başlıkta geçiyorsa yeni başlıkta da AYNEN kalmalı (oynatma listesi kuralları ve seriler buna bakıyor)
 KORU = ["Katil Kim", "500 TL", "Ne Olur", "Levent", "Cemo", "81 İl", "Drama Bite", "Gizli Tarih", "Dükkan TV",
@@ -121,7 +121,8 @@ def etiket_sec(kanal, baslik, aciklama="", mevcut=(), ek=(), sinir=450):
     for i, e in enumerate(HAVUZ.get(kanal, [])):
         ek_kok = _kokler(e)
         ortak = len(ek_kok & kok)
-        if ortak:
+        # 24 Ara 2026: yalnız gerçekten ilgili arama girsin (ilgisiz etiket YouTube'un yanıltıcı bilgi kuralına takılır)
+        if ortak and (ortak == len(ek_kok) or (len(ek_kok) >= 3 and ortak / len(ek_kok) >= .6)):
             puanli.append((-ortak / len(ek_kok), i, e))
     puanli.sort()
     aday = list(mevcut) + list(ek) + [e for _, _, e in puanli[:8]] + SABIT.get(kanal, [])
