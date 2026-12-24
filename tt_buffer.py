@@ -7,7 +7,11 @@ Hesap ve kuruluş numaraları şifreli rapor/buffer.json dosyasında durur.
   python3 tt_buffer.py liste                              TikTok'a planlanmamış kısa videolar (saat önerisi ve yazısıyla)
   python3 tt_buffer.py hazirla <kayıt> [klasör]           videoyu indirir, sonuna kapak karesini ekler; yol, kapak anı, yazı
   python3 tt_buffer.py dosya <sürüm dosyası> <kapak|-> [klasör]   kuyruk kaydı olmayan dosya için aynı hazırlık
-  python3 tt_buffer.py isaretle <kayıt> <buffer_id> <zaman>       kayda "TikTok'a planlandı" yazar (Telegram paketi gitmez)
+  python3 tt_buffer.py isaretle <kayıt> <buffer_id|web> <zaman>   kayda "TikTok'a planlandı" yazar (Telegram paketi gitmez)
+
+Kanal Deneyi (dukkantv) Buffer'da değil; Levent'in Chrome'undan yüklenir (docs/tiktok-yukleme.md):
+  python3 tt_buffer.py liste dukkantv                     TikTok'a planlanmamış Kanal Deneyi kısaları
+  python3 tt_buffer.py kucuk <kayıt> <klasör>             3,7 MB altı video + kapak + yazı + plan saati
 
 Kapak: Buffer'ın ücretsiz planı TikTok'a ayrı kapak resmi yükletmiyor. Kapak, videonun en sonuna 0,2 sn'lik kare olarak
 eklenir ve gönderide "thumbnailOffset" ile o kare seçilir; videonun açılışı (kanca) bozulmaz.
@@ -96,27 +100,64 @@ def yazi(kayit):
         return kayit["tiktok"]
     from yt_kuyruk import tg_etiketler, tt_kisa_aciklama
     baslik = kayit["baslik"].replace("#shorts", "").replace("#Shorts", "").strip(" |")
-    return "\n\n".join(x for x in (baslik, tt_kisa_aciklama(kayit.get("aciklama") or "", baslik), tg_etiketler(kayit, adet=5)) if x)
+    kisa = tt_kisa_aciklama(kayit.get("aciklama") or "", baslik)
+    if kayit.get("kanal") == "dukkantv" and "Tamamı kanal" in kisa:      # TikTok'ta "kanal" YouTube'u anlatmıyor
+        kisa = (re.sub(r"\s*Tamamı kanal[^.!?]*[.!?]?", "", kisa).strip() + " Tamamı YouTube'da: Kanal Deneyi.").strip()
+    return "\n\n".join(x for x in (baslik, kisa, tg_etiketler(kayit, adet=5)) if x)
 
 
 def kayit_oku(kid):
     return json.load(open(os.path.join(KUYRUK, f"{kid}.json"), encoding="utf-8"))
 
 
-def bekleyenler():
+def bekleyenler(kanallar=None):
     simdi = dt.datetime.now(TR)
+    kanallar = kanallar or list(SAATLER)
+    gecmis = dt.timedelta(minutes=-25) if kanallar == ["dukkantv"] else dt.timedelta(hours=26)   # web planı en az 20 dk ister
     sonuc = []
     for p in sorted(glob.glob(os.path.join(KUYRUK, "*.json"))):
         k = json.load(open(p, encoding="utf-8"))
-        if not isinstance(k, dict) or k.get("kanal") not in SAATLER or k.get("uzun") or k.get("tt_web") or k.get("tt_atla"):
+        if not isinstance(k, dict) or k.get("kanal") not in kanallar or k.get("uzun") or k.get("tt_web") or k.get("tt_atla"):
             continue
         if k.get("durum") not in ("yuklendi", "onaylandi"):
             continue
         yayin = k.get("yayin") or k.get("sabit_yayin")
-        if not yayin or dt.datetime.fromisoformat(yayin) < simdi - dt.timedelta(hours=26):
+        if not yayin or dt.datetime.fromisoformat(yayin) < simdi - gecmis:
             continue
         sonuc.append(k)
     return sorted(sonuc, key=lambda k: (k["kanal"], k.get("yayin") or k.get("sabit_yayin")))
+
+
+def web_saati(yayin):
+    """TikTok web planı 5 dakikalık adım ister: 12:47 → 12:45, 18:13 → 18:15."""
+    z = dt.datetime.fromisoformat(yayin).astimezone(TR)
+    return (z.replace(minute=0, second=0, microsecond=0) + dt.timedelta(minutes=5 * round((z.minute + z.second / 60) / 5)))
+
+
+def kucuk(kayit, klasor, sinir=3_700_000):
+    """Chrome eklentisi tek dosyada 3,8 MB kabul ediyor: video iki geçişle bu boyuta sığdırılır, kapak ayrı .jpg olur."""
+    os.makedirs(klasor, exist_ok=True)
+    video, kapak = indir(kayit["dosya"], "/tmp/tt_buffer"), indir(kayit["kapak"], "/tmp/tt_buffer")
+    sure = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                                capture_output=True, text=True, check=True).stdout)
+    cikti, jpg = os.path.join(klasor, f"{kayit['id']}.mp4"), os.path.join(klasor, f"{kayit['id']}-kapak.jpg")
+    if os.path.getsize(video) <= sinir:
+        subprocess.run(["cp", video, cikti], check=True)
+    else:
+        ses = 96_000
+        for oran in (0.94, 0.86, 0.78):
+            hiz = int(sinir * 8 * oran / sure) - ses
+            olcek = "scale=1080:-2" if hiz >= 900_000 else "scale=720:-2"
+            ort = ["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", olcek, "-c:v", "libx264", "-preset", "slow",
+                   "-b:v", str(hiz), "-maxrate", str(int(hiz * 1.6)), "-bufsize", str(hiz * 2), "-pix_fmt", "yuv420p"]
+            gecis = os.path.join("/tmp/tt_buffer", kayit["id"])
+            subprocess.run(ort + ["-pass", "1", "-passlogfile", gecis, "-an", "-f", "null", "/dev/null"], check=True)
+            subprocess.run(ort + ["-pass", "2", "-passlogfile", gecis, "-c:a", "aac", "-b:a", str(ses), "-movflags",
+                                  "+faststart", cikti], check=True)
+            if os.path.getsize(cikti) <= sinir:
+                break
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", kapak, "-vf", "scale=1080:-2", "-q:v", "4", jpg], check=True)
+    return cikti, jpg
 
 
 def hazirla(ad, kapak_adi, klasor):
@@ -137,9 +178,15 @@ def hazirla(ad, kapak_adi, klasor):
 if __name__ == "__main__":
     k = sys.argv[1] if len(sys.argv) > 1 else ""
     if k == "liste":
-        for x in bekleyenler():
-            print(f"{x['id']} | {x['kanal']} | YouTube {(x.get('yayin') or x.get('sabit_yayin'))[:16]} | "
-                  f"öneri {SAATLER[x['kanal']]} | {x['baslik']}")
+        for x in bekleyenler(sys.argv[2:] or None):
+            y = x.get("yayin") or x.get("sabit_yayin")
+            oneri = SAATLER.get(x["kanal"]) or web_saati(y).isoformat()
+            print(f"{x['id']} | {x['kanal']} | YouTube {y[:16]} | öneri {oneri} | {x['baslik']}")
+    elif k == "kucuk":
+        x = kayit_oku(sys.argv[2])
+        yol, jpg = kucuk(x, sys.argv[3])
+        print(json.dumps({"video": yol, "bayt": os.path.getsize(yol), "kapak": jpg, "kapak_bayt": os.path.getsize(jpg),
+                          "plan": web_saati(x["yayin"]).isoformat(), "yazi": yazi(x)}, ensure_ascii=False, indent=1))
     elif k == "hazirla":
         x = kayit_oku(sys.argv[2])
         yol, an = hazirla(x["dosya"], x.get("kapak"), sys.argv[3] if len(sys.argv) > 3 else "/mnt/user-data/outputs")
