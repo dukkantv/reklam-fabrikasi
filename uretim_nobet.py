@@ -60,6 +60,13 @@ def _ilce_gunleri():
 YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}, "ilce-yayin.yml": _ilce_gunleri()}
 
 
+# Bir kerelik işler: iş → (gün, saat, girdiler). O gün, o saatten sonra iş hiç çalışmadıysa bir kez başlatılır; sonra satır silinebilir.
+# 24 Ara 2026: "Kafes Usulü" uzun videosu Cloudflare hakkı bittiği için yerel (zayıf) çizimlerle üretildi → hak yenilenince (03.00) yeniden.
+TEK_SEFER = {"belgesel.yml": ("2026-12-25", "03:40", {
+    "konu": "Kafes Usulü", "dakika": "10", "tur": "tarih", "kanal": "gizlitarih", "senaryo": "senaryolar/osmanli-kafes.json",
+    "yayin": "2026-12-25T20:00:00+03:00", "ses": "klon", "taze": "true", "yerine": "20261224-125619-gizlitarih"})}
+
+
 # run-name eklenmeden önce yapılan denemeler (o günün sayımından düşülür)
 DENEME_SAYISI = {"2026-12-24": {"ne-olur.yml": 1, "dukkan-bilgi.yml": 1}}
 
@@ -136,6 +143,17 @@ def calistir():
         ek = [x for k, v in girdi.items() for x in ("-f", f"{k}={v}")]
         r = gh("workflow", "run", is_dosyasi, "--ref", "main", "-R", DEPO, *ek)
         print(f"{is_dosyasi}: başlatıldı ({n}/{gecen})" if r.returncode == 0 else f"{is_dosyasi}: başlatılamadı {r.stderr[:200]}")
+    for is_dosyasi, (gun, s, girdi) in TEK_SEFER.items():
+        if gun != bugun.isoformat() or simdi < saat(bugun, s):
+            continue
+        try:
+            if bugun_calisan(is_dosyasi, bugun):
+                continue
+        except Exception as e:
+            print(f"{is_dosyasi}: çalışmalar okunamadı ({e})")
+            continue
+        r = gh("workflow", "run", is_dosyasi, "--ref", "main", "-R", DEPO, *[x for k, v in girdi.items() for x in ("-f", f"{k}={v}")])
+        print(f"{is_dosyasi}: bir kerelik iş " + ("başlatıldı" if r.returncode == 0 else f"başlatılamadı {r.stderr[:200]}"))
 
 
 def kalan_saatler():
@@ -151,6 +169,9 @@ def kalan_saatler():
                 z = saat(g, s) + dt.timedelta(minutes=2)
                 if z > simdi:
                     sonuc.append(z)
+        for gun_, s, _ in TEK_SEFER.values():
+            if gun_ == g.isoformat() and saat(g, s) + dt.timedelta(minutes=2) > simdi:
+                sonuc.append(saat(g, s) + dt.timedelta(minutes=2))
     return sorted(sonuc)
 
 

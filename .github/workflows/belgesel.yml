@@ -28,6 +28,13 @@ on:
       ses:
         description: "Anlatım sesi: klon (Levent: ElevenLabs kredisi bitene kadar, sonra ücretsiz Chatterbox klonu) / ahmet"
         default: "ahmet"
+      taze:
+        description: "Saklanmış çizimleri kullanma, hepsini yeniden çiz (kota bitince yerel çizilenleri yenilemek için)"
+        type: boolean
+        default: false
+      yerine:
+        description: "Bu videonun yerine geçeceği kuyruk kaydı (ör. 20261224-125619-gizlitarih); eskisi YouTube'da gizlenir"
+        default: ""
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
@@ -48,6 +55,7 @@ jobs:
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       HORDE_BEKLE_DK: "18"
       YEREL_PY: /tmp/cizim/bin/python
+      TAZE_CIZIM: ${{ inputs.taze && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
@@ -103,14 +111,21 @@ jobs:
           KANAL: ${{ inputs.kanal }}
           TUR: ${{ inputs.tur }}
           SABIT_YAYIN: ${{ inputs.yayin }}
+          YERINE: ${{ inputs.yerine }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess
           y = json.load(open("cikti/belgesel/yayin.json", encoding="utf-8"))
           kat = {"tarih": "27", "dedektif": "24", "hikaye": "24"}[os.environ["TUR"]]
           if y.get("kapak_hazir"): os.environ["KAPAK_HAZIR"] = "1"      # konuya özel çizilmiş kapak: SEO aracı değiştirmesin
+          eski = f"kuyruk/{os.environ['YERINE']}.json" if os.environ.get("YERINE") else ""
+          if eski and os.path.exists(eski):
+              os.environ["KAYIT_EK"] = json.dumps({"tg_not": "Bu, aynı videonun çizimleri yenilenmiş hâli. TikTok'a öncekini değil bunu yükle."}, ensure_ascii=False)
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", os.environ["KANAL"], y["video"], y["baslik"], y["aciklama"],
                           ",".join(y.get("etiketler", [])), "", y["kapak"], kat], check=True)
+          if eski and os.path.exists(eski):                       # yenisi sırada: eskisi yayınlanmasın (YouTube'da gizli kalır)
+              k = json.load(open(eski, encoding="utf-8")); k["yt_atla"] = True; k["yerine_gecti"] = "çizimler yenilendi"
+              json.dump(k, open(eski, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PY
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add kuyruk; git commit -qm "Uzun video kuyruğa: $KANAL" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)

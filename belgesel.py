@@ -244,6 +244,7 @@ def resim_gemini(prompt, hedef):
     return False
 
 
+BASLADI = time.time()
 ONBELLEK = os.path.join(KOK, "cikti", "onbellek")   # 26 Kas 2026: çizilen resimler saklanır (actions/cache)
 
 
@@ -254,14 +255,26 @@ def ciz(sc, tur, hedef, tohum):
     # diğer sahneler kotayı yemesin (Derinkuyu'da 3 yeniden üretim Cloudflare günlük kotasını bitirdi).
     import hashlib, shutil
     anahtar = hashlib.sha1(f"{prompt}|{tohum}".encode()).hexdigest()[:20]
-    kayitli = os.path.join(ONBELLEK, anahtar + ".jpg")
-    if os.path.exists(kayitli) and os.path.getsize(kayitli) > 15000:
+    kayitli, yedek = (os.path.join(ONBELLEK, anahtar + x) for x in (".jpg", ".yedek.jpg"))
+    var = lambda y: os.path.exists(y) and os.path.getsize(y) > 15000
+    # 24 Ara 2026: TAZE_CIZIM=1 → bu çalışmadan önce saklanmış çizimler (kota bitince yerel çizilenler) yenilenir
+    if var(kayitli) and not (os.environ.get("TAZE_CIZIM") == "1" and os.path.getmtime(kayitli) < BASLADI):
         shutil.copy(kayitli, hedef)
         print("   önbellekten:", anahtar)
         return True
-    if _ciz_servis(prompt, hedef, tohum):
+    eski = next((y for y in (yedek, kayitli) if var(y)), None)      # daha önce yerel/Horde ile çizilmiş hâli
+    if eski:
+        import cizim_servis as cs
+        if cs.sira()[0] == "cf" and resim_cf(prompt, hedef, tohum):
+            shutil.copy(hedef, kayitli)
+            return True
+        shutil.copy(eski, hedef)
+        print("   önbellekten (yedek çizim):", anahtar)
+        return True
+    servis = _ciz_servis(prompt, hedef, tohum)
+    if servis:
         os.makedirs(ONBELLEK, exist_ok=True)
-        shutil.copy(hedef, kayitli)
+        shutil.copy(hedef, kayitli if servis == "cf" else yedek)    # yedek çizim, kota yenilenince kendiliğinden iyileşir
         return True
     return False
 
@@ -272,11 +285,11 @@ def _ciz_servis(prompt, hedef, tohum):
     import cizim_servis as cs
     for ad in cs.sira():
         if ad == "cf" and resim_cf(prompt, hedef, tohum):
-            return True
+            return "cf"
         if ad == "horde" and cs.resim_horde(prompt, hedef, tohum):
-            return True
+            return "horde"
         if ad == "yerel" and cs.resim_yerel(prompt, hedef, tohum):
-            return True
+            return "yerel"
     for d in range(2):
         if CIZIM_KAPALI["pollinations"]:
             break
