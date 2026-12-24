@@ -1,0 +1,54 @@
+name: İlçe Savaşı (İller Savaşı kısa, TikTok)
+
+# 24 Ara 2026: bir ilin ilçeleri canlı sınır savaşı yapar (savas/ilce.py). TikTok'ta en çok izlenen illerden başlar.
+# Üretilen video şifreli olarak "kuyruk" sürümünde ilce-<ad>.mp4 adıyla durur; yayına Claude alır.
+on:
+  workflow_dispatch:
+    inputs:
+      haritalar:
+        description: "Haritalar (boşlukla): diyarbakir erzurum ... (savas/ilce/*.json)"
+        required: true
+      tohum:
+        description: "Maç tohumu (boş = en heyecanlı maç)"
+        default: ""
+
+permissions:
+  contents: write
+concurrency:
+  group: ilce
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARITALAR: ${{ inputs.haritalar }}
+      TOHUM: ${{ inputs.tohum }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Videoları üret
+        run: for h in $HARITALAR; do python savas/ilce.py "$h" || echo "::warning::$h üretilemedi"; done; ls -la savas/out/*.mp4
+      - name: Şifreli sakla
+        if: always()
+        run: |
+          cd savas/out && ls ilce-*.mp4 ilce-*.json
+          python3 ../../kasa.py gh release upload kuyruk ilce-*.mp4 ilce-*.json --clobber -R ${{ github.repository }}
