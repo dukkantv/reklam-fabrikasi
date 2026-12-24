@@ -123,11 +123,45 @@ def bekleyenler(kanallar=None):
             continue
         if k.get("durum") not in ("yuklendi", "onaylandi"):
             continue
+        if k.get("tg_paket") == "gonderildi":      # paketi Telegram'dan Levent'e gitmiş: kendisi paylaşmış olabilir
+            continue
         yayin = k.get("yayin") or k.get("sabit_yayin")
         if not yayin or dt.datetime.fromisoformat(yayin) < simdi - gecmis:
             continue
         sonuc.append(k)
     return sorted(sonuc, key=lambda k: (k["kanal"], k.get("yayin") or k.get("sabit_yayin")))
+
+
+def dolu_saatler():
+    """TikTok'a planlanmış bütün anlar: kuyruk kayıtları + il kapışması sırası. {(kanal, "2026-12-25T19:20")}"""
+    dolu = set()
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        k = json.load(open(p, encoding="utf-8"))
+        if isinstance(k, dict) and k.get("tt_web"):
+            dolu.add((k["kanal"], str(k["tt_web"])[:16]))
+    yol = os.path.join(KOK, "savas", "ilce", "sira.json")
+    if os.path.exists(yol):
+        for x in json.load(open(yol, encoding="utf-8")):
+            if x.get("tt"):
+                dolu.add(("ilturnuva", str(x["tt"])[:16]))
+    return dolu
+
+
+def bos_saat(kayit, dolu):
+    """YouTube gününde kanalın ilk boş TikTok saati (en az 25 dk sonrası); o gün doluysa ertesi gün."""
+    gun = dt.datetime.fromisoformat(kayit.get("yayin") or kayit.get("sabit_yayin")).astimezone(TR).date()
+    en_erken = dt.datetime.now(TR) + dt.timedelta(minutes=25)
+    gun = max(gun, en_erken.date())
+    for _ in range(8):
+        saatler = SAATLER[kayit["kanal"]]
+        if kayit["kanal"] == "ilturnuva" and gun.weekday() == 6:      # Pazar 20:00'de canlı yayın var
+            saatler = ["17:30", "21:20"]
+        for s in saatler:
+            z = dt.datetime.combine(gun, dt.time.fromisoformat(s), TR)
+            if z >= en_erken and (kayit["kanal"], z.isoformat()[:16]) not in dolu:
+                return z.isoformat()
+        gun += dt.timedelta(days=1)
+    return None
 
 
 def web_saati(yayin):
@@ -180,10 +214,14 @@ def hazirla(ad, kapak_adi, klasor):
 if __name__ == "__main__":
     k = sys.argv[1] if len(sys.argv) > 1 else ""
     if k == "liste":
-        for x in bekleyenler(sys.argv[2:] or None):
+        dolu, bekleyen = dolu_saatler(), bekleyenler(sys.argv[2:] or None)
+        for x in bekleyen:
             y = x.get("yayin") or x.get("sabit_yayin")
-            oneri = SAATLER.get(x["kanal"]) or web_saati(y).isoformat()
-            print(f"{x['id']} | {x['kanal']} | YouTube {y[:16]} | öneri {oneri} | {x['baslik']}")
+            plan = bos_saat(x, dolu) if x["kanal"] in SAATLER else web_saati(y).isoformat()
+            dolu.add((x["kanal"], str(plan)[:16]))
+            print(f"{x['id']} | {x['kanal']} | YouTube {y[:16]} | TikTok {plan} | {x['baslik']}")
+        if not bekleyen:
+            print("Planlanacak video yok.")
     elif k == "kucuk":
         x = kayit_oku(sys.argv[2])
         yol, jpg = kucuk(x, sys.argv[3])
