@@ -1344,6 +1344,8 @@ def yorumlar(gun=14):
         zaman = dt.datetime.fromisoformat(k["yayin"])
         if zaman > simdi or simdi - zaman > dt.timedelta(days=gun) or k.get("yorum_deneme", 0) >= 3:
             continue
+        if k.get("yt_kanal") == "eski" or kanal_bilgi(k["kanal"]).get("istemci") != "masaustu":
+            continue   # eski Kasa Kurgu kanalının videosu ya da yorum izni henüz alınmamış kanal: deneme hakkı harcanmasın
         try:
             if k["kanal"] not in listeler:
                 listeler[k["kanal"]] = kanal_listeleri(k["kanal"])

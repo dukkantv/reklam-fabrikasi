@@ -7,6 +7,9 @@ on:
       yeni_baslik:
         description: "bozuk_baslik için yeni başlık (boşsa sadece gösterir)"
         default: ""
+      kanal:
+        description: "Tek kanal (boşsa hepsi), denetle guncelle listeler için"
+        default: ""
       komut:
         description: "denetle ya da guncelle"
         type: choice
@@ -37,6 +40,7 @@ jobs:
       - run: python3 kanal_ayar.py ${{ inputs.komut }}
         env:
           YENI_BASLIK: ${{ inputs.yeni_baslik }}
+          TEK_KANAL: ${{ inputs.kanal }}
       - if: inputs.komut == 'kasakurgu_gecis'
         name: Kuyruk kayıtlarını kaydet
         run: |

@@ -13,6 +13,9 @@ import sys
 from yt_ortak import KOK, erisim_anahtari, istek
 
 KANALLAR = ["dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuva", "historymaps", "ringout"]  # 13 Ara: İngilizce kanallar eklendi
+TEK_KANAL = os.environ.get("TEK_KANAL", "").strip()   # denetle / guncelle / listeler yalnız bu kanal için çalışsın (24 Ara 2026)
+if TEK_KANAL in KANALLAR:
+    KANALLAR = [TEK_KANAL]
 YT = "https://www.googleapis.com/youtube/v3"
 
 
@@ -77,7 +80,7 @@ def ig_denetle(kanal):
 def guncelle():
     ayar = json.load(open(os.path.join(KOK, "kanal_ayarlari.json"), encoding="utf-8"))
     for kanal, a in ayar.items():
-        if kanal.startswith("_"):
+        if kanal.startswith("_") or (TEK_KANAL and kanal != TEK_KANAL):
             continue
         c = yt_get(kanal, "channels?part=snippet,brandingSettings&mine=true")["items"][0]
         br = c.get("brandingSettings", {})

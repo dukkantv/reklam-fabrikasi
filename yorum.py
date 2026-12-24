@@ -57,6 +57,9 @@ def yt_topla(islenen):
             continue
         try:
             bilgi = kanal_bilgi(k)
+            if bilgi.get("istemci") != "masaustu":   # yorum izni henüz alınmamış kanal (24 Ara 2026: yeni Dedektif Gölge kanalı)
+                print(f"YouTube {k}: yorum izni yok, atlandı (yt_izin2.py)")
+                continue
             token = erisim_anahtari(k)
             kid = bilgi["kanal_id"]
             veri = yt(token, "commentThreads", part="snippet,replies", allThreadsRelatedToChannelId=kid,
