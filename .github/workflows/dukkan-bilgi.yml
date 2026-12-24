@@ -1,4 +1,5 @@
 name: Kanal Deneyi - Doğru Bilinen Yanlışlar (Joje)
+run-name: ${{ inputs.deneme && 'deneme · Kanal Deneyi kısası' || 'Kanal Deneyi günlük kısa' }}
 
 # 26 Kas 2026: Dükkan TV'nin neon bilgi serisi (Kürşat/Youtube Kampı videosunun tarzı). Konular
 # yeni_format/dukkan_konular.json'dan sırayla; anlatım Levent'in ücretsiz klon sesi ("samimi").

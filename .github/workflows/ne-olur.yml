@@ -1,4 +1,5 @@
 name: Gizli Tarih - Ne Olur? Shorts
+run-name: ${{ inputs.prova && format('prova · {0}', inputs.prova) || 'Gizli Tarih günlük kısa' }}
 
 # İki günde bir "Ne Olur?" senaryo Shorts'u: Levent'in klon sesi (ElevenLabs bitene kadar, sonra ücretsiz) + kodla çizilen video.
 # 1 Ara 2026: YouTube'a GİTMEZ (Gizli Tarih Dosyası YouTube'u sadece tarih). TikTok taslağı + Instagram + Facebook.

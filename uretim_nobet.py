@@ -58,6 +58,10 @@ def _ilce_gunleri():
 YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}, "ilce-yayin.yml": _ilce_gunleri()}
 
 
+# run-name eklenmeden önce yapılan denemeler (o günün sayımından düşülür)
+DENEME_SAYISI = {"2026-12-24": {"ne-olur.yml": 1, "dukkan-bilgi.yml": 1}}
+
+
 def gunu_mu(is_dosyasi, gun):
     return gun.weekday() in GUNLER.get(is_dosyasi, range(7)) and gun.isoformat() not in ATLA.get(is_dosyasi, ()) and (
         is_dosyasi not in YALNIZ or gun.isoformat() in YALNIZ[is_dosyasi])
@@ -81,7 +85,11 @@ def bugun_calisan(is_dosyasi, bugun):
             return False
         z = [dt.datetime.fromisoformat(k[a].replace("Z", "+00:00")) for a in ("run_started_at", "updated_at")]
         return (z[1] - z[0]).total_seconds() < 60
-    return sum(1 for k in kosular if k.get("conclusion") not in ("cancelled", "skipped") and not bos(k))
+    # 24 Ara 2026: deneme/prova çalışmaları günün üretimi sayılmaz (iş akışında run-name "deneme …" ile başlar)
+    def deneme(k):
+        return str(k.get("display_title") or "").lower().startswith(("deneme", "prova"))
+    say = sum(1 for k in kosular if k.get("conclusion") not in ("cancelled", "skipped") and not bos(k) and not deneme(k))
+    return max(0, say - DENEME_SAYISI.get(bugun.isoformat(), {}).get(is_dosyasi, 0))
 
 
 def arena_gerekli():
