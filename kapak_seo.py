@@ -191,6 +191,12 @@ SADECE JSON: {{"baslik": "...", "konu": "...", "nesneler": ["...", "..."], "kapa
 "rozet_yazi": "", "etiketler": ["insanların aradığı 6-10 Türkçe ifade, küçük harf"]}}"""
 
 
+def ozel_ad(b):
+    """24 Ara 2026: "Rüstem paşa'yı" → "Rüstem Paşa'yı"; büyük harfle başlayan addan sonra gelen unvan büyük yazılır"""
+    return re.sub(r"\b(?!(?:Bir|Bu|O|Her|Hangi|Osmanlı|Son|İlk|Genç|Eski|Yeni)\b)([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşüâî]+) (paşa|kalfa|sultan|hatun|efendi|ağa|şah)\b",
+                  lambda m: m.group(1) + " " + m.group(2).capitalize(), b)
+
+
 def baslik_gecerli(yeni, eski, kisa):
     if not yeni or not (20 <= len(yeni) <= 100):
         return False
@@ -397,6 +403,7 @@ def paket(kanal, baslik, aciklama="", kisa=True, mevcut_etiketler=()):
         yeni = re.sub(r"\s*#shorts\b", "", str(g.get("baslik", "")), flags=re.I).strip().strip('"')
         if kisa and yeni:
             yeni = (yeni[:90] + " #shorts") if "#shorts" in baslik.lower() else yeni[:100]
+        yeni = ozel_ad(yeni)
         if baslik_gecerli(yeni, baslik, kisa):
             sonuc["baslik"] = yeni
         else:

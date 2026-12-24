@@ -304,6 +304,8 @@ def kuyruga_koy(b, mp4, zaman):
         os.environ["YT_ATLA"] = "1"   # 1 Ara 2026: Ne Olur? YouTube Gizli Tarih Dosyası'na gitmez (kanal sadece tarih)
     if KISA_KAPAK.get(b.get("id")):
         os.environ["KISA_KAPAK"] = KISA_KAPAK[b["id"]]
+    if any(x.get("cizim") for x in b.get("sahneler", [])):
+        os.environ["KAPAK_SEO_BASLIK"] = "0"   # 24 Ara 2026: başlık hikâyenin ilk cümlesi olarak elle yazıldı, yapay zekâ değiştirmesin
     yt_kuyruk.ekle("gizlitarih", mp4, b["baslik"], aciklama(b), ",".join(b["etiketler"]))
     # TikTok: Gizli Tarih'in TikTok bağlantısı yok → Levent elle yükler, video + hazır açıklama Telegram'a
     tt_baslik = b["baslik"].replace(" #shorts", "")
