@@ -95,7 +95,9 @@ def alakali_mi(img, metin, nesne):
                 {"text": f'Bir belgesel videosunda bu resim şu anlatımın üstünde gösterilecek: "{metin}". '
                          f'Görünmesi gereken ana şey: "{nesne}". Resim bu anlatımla ne kadar alakalı? '
                          'Resimde anlamsız/uydurma yazı, filigran, modern alakasız öğe, bozuk yüz/el varsa puanı düşür; tarihi eser üzerindeki gerçek yazı (tuğra, kitabe) sorun değildir. '
-                         'SADECE JSON: {"puan": 0-10, "neden": "kısa"}'}],
+                         'Önce kusur ara: bedeni olmayan baş, fazladan el, anlatılan yüzyıla uymayan kıyafet/başlık/yapı (ör. Osmanlı sahnesinde Avrupa tacı, Roma miğferi, silindir şapka, '
+                         'kepli asker, düğmeli üniforma, modern saç ve gömlek, asma köprü, gözlük). Varsa "kusur" alanına yaz ve puanı en çok 4 ver. '
+                         'SADECE JSON: {"kusur": "yok ya da kısa", "puan": 0-10, "neden": "kısa"}'}],
                modeller=("gemini-flash-lite-latest", "gemini-flash-latest"), deneme=2, zaman=60)
     if c is None:
         print("Görsel kontrolü kota/hata nedeniyle kapatıldı — bundan sonra internet fotoğrafı kullanılmaz, sahneler çizilir")
@@ -106,7 +108,7 @@ def alakali_mi(img, metin, nesne):
         c = next((x for x in c if isinstance(x, dict)), {})
     if not isinstance(c, dict):
         return 0
-    print(f"   kontrol {c.get('puan')}/10 — {c.get('neden', '')[:70]}")
+    kusur = str(c.get("kusur") or "yok"); print(f"   kontrol {c.get('puan')}/10 — {str(c.get('neden', ''))[:70]}" + (f" · KUSUR: {kusur[:80]}" if len(kusur) > 6 else ""))
     try:
         return float(c.get("puan", 0))
     except Exception:
@@ -281,6 +283,8 @@ def ciz(sc, tur, hedef, tohum):
     # diğer sahneler kotayı yemesin (Derinkuyu'da 3 yeniden üretim Cloudflare günlük kotasını bitirdi).
     import hashlib, shutil
     anahtar = hashlib.sha1(f"{prompt}|{tohum}".encode()).hexdigest()[:20]
+    from cizim_servis import donem
+    not_ = donem(f"{sc['nesne']} {sc['gorsel']}") if tur == "tarih" else ""      # önbellek anahtarına girmez: eski çizimler geçerli kalır
     kayitli, yedek = (os.path.join(ONBELLEK, anahtar + x) for x in (".jpg", ".yedek.jpg"))
     var = lambda y: os.path.exists(y) and os.path.getsize(y) > 15000
     # 25 Ara 2026: uyku belgeseli yayınlanmış belgesellerin sahnelerinden derlenir → aynı tarifin iyi çizimi varsa o kullanılır (hak harcanmaz)
@@ -300,7 +304,7 @@ def ciz(sc, tur, hedef, tohum):
     eski = next((y for y in (yedek, kayitli) if var(y)), None)      # daha önce yerel/Horde ile çizilmiş hâli
     if eski:
         import cizim_servis as cs
-        if cs.sira()[0] == "cf" and resim_cf(prompt, hedef, tohum):
+        if cs.sira()[0] == "cf" and resim_cf(prompt + not_, hedef, tohum):
             shutil.copy(hedef, kayitli); open(iyi, "w").close()
             return True
         if "yerel" not in cs.sira():      # 25 Ara 2026: zayıf yerel çizime izin yoksa eskisi de kullanılmaz (sahte filigranlı kareler çıktı)
@@ -308,7 +312,7 @@ def ciz(sc, tur, hedef, tohum):
         shutil.copy(eski, hedef)
         print("   önbellekten (yedek çizim):", anahtar)
         return True
-    servis = _ciz_servis(prompt, hedef, tohum)
+    servis = _ciz_servis(prompt + not_, hedef, tohum)
     if servis:
         os.makedirs(ONBELLEK, exist_ok=True)
         shutil.copy(hedef, kayitli if servis == "cf" else yedek)    # yedek çizim, kota yenilenince kendiliğinden iyileşir

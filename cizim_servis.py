@@ -2,7 +2,7 @@
 # belgesel.py bunları Cloudflare'in yedeği olarak kullanır; sıra CIZIM_SIRA ile iş/kanal başına ayarlanır.
 #   CIZIM_SIRA="cf,horde,yerel"   (varsayılan)  → günlük kısa/belgesel: önce kaliteli FLUX (Cloudflare)
 #   CIZIM_SIRA="horde,yerel,cf"                 → uyku belgeseli: Cloudflare kotası günlük işlere kalsın
-import os, subprocess, time
+import os, re, subprocess, time
 
 import requests
 
@@ -16,6 +16,18 @@ KAPALI = {"horde": False, "yerel": False}
 HORDE_ASIM = [0]   # üst üste zaman aşımı sayısı: 2 olunca bu çalıştırmada Horde kapanır (beklemekle vakit kaybolmasın)
 _model_sec = None
 OLCU = [(1024, 576, 20), (832, 448, 16), (704, 384, 14)]   # (en, boy, adım): 403 gelirse sıradakine iner
+
+
+def donem(c):
+    """25 Ara 2026: tarifte başlık yazmayınca çizim servisi Osmanlı askerine Roma miğferi ya da silindir şapka, padişaha Avrupa tacı
+    giydiriyordu (Kafes videosu). Yalnız olumlu tarif eklenir; "no crown" gibi yasaklar o şeyi çağırabiliyor."""
+    c = c.lower()
+    if not re.search(r"ottoman|sultan|pasha|vizier|janissar", c): return ""
+    if re.search(r"\bfez|nineteenth|19th|twentieth|20th", c): return " Men wear flat-topped cylindrical red fez hats with a black tassel and dark buttoned coats."
+    n = ""
+    if re.search(r"janissar|soldier|guard|army|troop|officer|commander", c) and "felt" not in c: n += " Ottoman soldiers and guards wear long red kaftans and tall white felt janissary caps."
+    if not re.search(r"turban|\bcaps?\b|\bhats?\b|hood|headdress", c) and re.search(r"\bm[ae]n\b|prince|sultan|pasha|vizier|soldier|guard|official|father|brother|\bboy", c): n += " Men wear large round wrapped turbans and long kaftans."
+    return n
 
 
 def _modeller():
