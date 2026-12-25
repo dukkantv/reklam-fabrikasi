@@ -95,11 +95,12 @@ def topla():
         k = x["dosya"].endswith(".kare.jpg"); shutil.copy(f"{C}/{x['dosya']}", KARE if k else ONBELLEK)
         if not k: open(os.path.join(ONBELLEK, x["dosya"][:-4] + ".cf"), "w").close()      # "iyi çizim" işareti: belgesel.py yeniden çizmez
     O = "/tmp/makine/onizleme"; shutil.rmtree(O, ignore_errors=True); os.makedirs(O)
-    for n in range(0, len(L), 20):
-        P = L[n:n + 20]; b = 320; h = round(b * P[0]["h"] / P[0]["w"]); s = Image.new("RGB", (5 * b, ((len(P) + 4) // 5) * h))
+    buyuk = len(L) <= 18; kac, sat = (9, 3) if buyuk else (20, 5)      # az çizimde büyük önizleme: yüz ve kıyafet seçilsin
+    for n in range(0, len(L), kac):
+        P = L[n:n + kac]; b = 640 if buyuk else 320; h = round(b * P[0]["h"] / P[0]["w"]); s = Image.new("RGB", (sat * b, -(-len(P) // sat) * h))
         for j, x in enumerate(P):
-            im = Image.open(f"{C}/{x['dosya']}").convert("RGB").resize((b, h)); d = ImageDraw.Draw(im); y = x.get("etiket") or x["dosya"][:18]; d.rectangle((0, 0, 7 * len(y) + 6, 14), fill=(0, 0, 0)); d.text((3, 2), y, fill=(255, 255, 0)); s.paste(im, ((j % 5) * b, (j // 5) * h))
-        s.save(f"{O}/sayfa_{n // 20 + 1:02d}.jpg", quality=86)
+            im = Image.open(f"{C}/{x['dosya']}").convert("RGB").resize((b, h)); d = ImageDraw.Draw(im); y = x.get("etiket") or x["dosya"][:18]; d.rectangle((0, 0, 7 * len(y) + 6, 14), fill=(0, 0, 0)); d.text((3, 2), y, fill=(255, 255, 0)); s.paste(im, ((j % sat) * b, (j // sat) * h))
+        s.save(f"{O}/sayfa_{n // kac + 1:02d}.jpg", quality=86)
     print(len(L), "çizim önbelleğe eklendi")
 
 
