@@ -79,6 +79,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Ek bellek (model 16 GB'a kıl payı sığıyor; 13 makineden biri bellek bitince düştü)
+        run: |
+          d=/mnt; [ "$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -ge 14 ] 2>/dev/null || d=/
+          sudo fallocate -l 10G "$d/ek_bellek" && sudo chmod 600 "$d/ek_bellek" && sudo mkswap "$d/ek_bellek" >/dev/null && sudo swapon "$d/ek_bellek" || true
+          free -g | head -3
       - run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate safetensors requests pillow
