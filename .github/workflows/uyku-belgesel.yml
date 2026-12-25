@@ -31,6 +31,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
+      # 25 Ara 2026: günlük çizim hakkı önce o günün belgeseline kalsın (Kafes Usulü bu yüzden iki kez zayıf çizimle çıktı)
+      - name: Günlük belgesel bitsin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/belgesel.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length' || echo 0)
+            [ "$n" = "0" ] && break; echo "belgesel sürüyor, bekleniyor"; sleep 180
+          done
       - id: p
         run: python3 uyku_derle.py plan
       - name: Planı şifrele (sonraki işler aynı planı kullansın)
@@ -63,7 +72,7 @@ jobs:
       TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Cloudflare çizim anahtarı bundan türetilir (uyku bölümleri Telegram'a tek tek gitmez)
       CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
       BELGESEL_UYKU: "1"
-      CIZIM_SIRA: "cf,horde,yerel"     # 1 Ara 2026: AI Horde kayıtlı hesapla bile resim başı 12-18 dk sürdü → yedek
+      CIZIM_SIRA: "cf"     # 25 Ara 2026: önce önbellekteki iyi çizimler, eksikse Cloudflare; hak bittiyse önceki resim sürer (zayıf yerel çizim yok)
       HORDE_BEKLE_DK: "6"
       YEREL_PY: /tmp/cizim/bin/python
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
@@ -82,10 +91,6 @@ jobs:
           pip install -q edge-tts requests numpy pillow
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
-          # yerel çizim (son çare) ayrı sanal ortamda: chatterbox'ın transformers sürümüyle çakışmasın
-          python -m venv /tmp/cizim
-          /tmp/cizim/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/cizim/bin/pip install -q diffusers transformers accelerate peft
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface

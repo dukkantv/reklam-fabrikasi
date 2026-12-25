@@ -264,6 +264,16 @@ BASLADI = time.time()
 ONBELLEK = os.path.join(KOK, "cikti", "onbellek")   # 26 Kas 2026: çizilen resimler saklanır (actions/cache)
 
 
+def iyi_cizim(yol):
+    """Önbellekteki dosya Cloudflare çizimi mi? Onlar 1024 genişliğinde durur; Horde/yerel çizimler 1920'ye büyütülmüştür."""
+    try:
+        from PIL import Image
+        with Image.open(yol) as im:
+            return im.width < 1900
+    except Exception:
+        return False
+
+
 def ciz(sc, tur, hedef, tohum):
     # Nesne EN BAŞTA: model önce anlatılan şeyi çizsin, stil sonra gelsin
     prompt = f"{sc['nesne']} clearly visible as the main subject. {sc['gorsel']}. {STILLER[tur]}. {ORTAK}"
@@ -273,6 +283,14 @@ def ciz(sc, tur, hedef, tohum):
     anahtar = hashlib.sha1(f"{prompt}|{tohum}".encode()).hexdigest()[:20]
     kayitli, yedek = (os.path.join(ONBELLEK, anahtar + x) for x in (".jpg", ".yedek.jpg"))
     var = lambda y: os.path.exists(y) and os.path.getsize(y) > 15000
+    # 25 Ara 2026: uyku belgeseli yayınlanmış belgesellerin sahnelerinden derlenir → aynı tarifin iyi çizimi varsa o kullanılır (hak harcanmaz)
+    if os.environ.get("BELGESEL_UYKU") == "1":
+        for t in range(1001, 1160):
+            y = os.path.join(ONBELLEK, hashlib.sha1(f"{prompt}|{t}".encode()).hexdigest()[:20] + ".jpg")
+            if var(y) and iyi_cizim(y):
+                shutil.copy(y, hedef)
+                print("   önbellekten (aynı tarif)")
+                return True
     iyi = os.path.join(ONBELLEK, anahtar + ".cf")      # bu işaret varsa çizim Cloudflare'dendir (kaliteli); TAZE onu yeniden çizmez
     # 24 Ara 2026: TAZE_CIZIM=1 → bu çalışmadan önce saklanmış çizimler (kota bitince yerel çizilenler) yenilenir
     if var(kayitli) and (os.path.exists(iyi) or not (os.environ.get("TAZE_CIZIM") == "1" and os.path.getmtime(kayitli) < BASLADI)):
@@ -644,6 +662,11 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
             # 25 Ara 2026: hak yarıda biterse video zayıf çizimle tamamlanmaz. Çizilenler önbellekte kalır, iş ertesi sabah sürer.
             open(os.path.join(CIKTI, "kota_bitti"), "w").close()
             raise SystemExit(f"KOTA: Cloudflare günlük hakkı {i}. sahnede bitti; çizilenler saklandı, yarın 07.05'ten sonra kaldığı yerden sürer")
+        if not src and not onceki_src and UYKU:      # ilk sahnenin çizimi yoksa anlatım kaybolmasın: sakin, koyu bir zemin
+            src = os.path.join(CIKTI, "zemin.jpg")
+            calistir("-f", "lavfi", "-i", "color=c=0x1b1410:s=1920x1080", "-vf", "noise=alls=6:allf=t,vignette=PI/3.2",
+                     "-frames:v", "1", "-q:v", "3", src)
+            print(f"Sahne {i}: resim yok, sade zemin")
         if not src and onceki_src:  # resim bulunamazsa sahneyi atlama (anlatım kopar): önceki resimle devam et
             print(f"Sahne {i}: resim yok, önceki resim kullanılıyor")
             src = onceki_src
