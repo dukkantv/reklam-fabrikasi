@@ -121,6 +121,8 @@ def bekleyenler(kanallar=None):
         k = json.load(open(p, encoding="utf-8"))
         if not isinstance(k, dict) or k.get("kanal") not in kanallar or k.get("uzun") or k.get("tt_web") or k.get("tt_atla"):
             continue
+        if k.get("yerine_gecen") or k.get("yerine_gecti"):      # 25 Ara 2026: yenisi yapıldı, eskisi paylaşılmaz
+            continue
         if k.get("durum") not in ("yuklendi", "onaylandi"):
             continue
         if k.get("tg_paket") == "gonderildi":      # paketi Telegram'dan Levent'e gitmiş: kendisi paylaşmış olabilir

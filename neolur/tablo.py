@@ -1,7 +1,7 @@
 # Gizli Tarih kısa video, "tablo" biçimi (24 Ara 2026): her sahne çizilmiş bir tablo, ilk karede bir insan yüzü, 2-3 sn'de bir plan değişimi.
 # Neden: izlenen rakip kısalarda dakikada 15-45 görüntü değişiyor, bizde 1-7 idi (siluet + yazı). Yazı, saat ve ses düzeni aynı kalır.
 # Sahnede "cizim" (İngilizce tarif) yoksa eski biçim (render.py) kullanılır. render.Video ile aynı arayüz: toplam, an, asama_bas, vurgu_bas, sahneler, render()
-import hashlib, math, os, subprocess, sys
+import hashlib, math, os, re, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30; KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(KOK, "yeni_format", "fontlar", "InterDisplay-Black.otf"); F2 = os.path.join(KOK, "yeni_format", "fontlar", "InterDisplay-ExtraBold.otf")
@@ -15,6 +15,12 @@ eo = lambda x: 1 - (1 - min(1, max(0, x))) ** 3
 KARE = os.path.join(KOK, "cikti", "kare")      # çizilen kareler burada birikir (iş akışında önbelleğe alınır): aynı tarif ikinci kez kota yemez
 
 
+def donem(c):
+    """25 Ara 2026: tarifte başlık yazmıyorsa çizim servisi Osmanlı paşasına 19. yüzyıl üniforması, padişaha taç giydiriyordu (Kara Mustafa denemesi)."""
+    if re.search(r"turban|fez|\bcaps?\b|nineteenth|19th|hood|queen|woman|girl|mother|headdress", c, re.I) or not re.search(r"ottoman|sultan|pasha|vizier|janissar", c, re.I): return ""
+    return " Ottoman men wear large round wrapped turbans and long kaftans; no crowns, no shakos, no European military uniforms."
+
+
 def cizimler(b, klasor=KARE, yedek=True):
     """her sahne için kare tablo (1024x1024). Döner: {sahne no: dosya}; aynı "cizim" ikinci kez istenirse tek dosya. Önce Cloudflare, olmazsa (yedek) Horde/yerel"""
     os.makedirs(klasor, exist_ok=True)
@@ -24,7 +30,7 @@ def cizimler(b, klasor=KARE, yedek=True):
         if not c: out[i] = son; continue
         a = hashlib.md5(c.encode()).hexdigest()[:12]; y = os.path.join(klasor, f"tablo_{a}.jpg"); k = y + ".kare.jpg"
         if not os.path.exists(k):
-            t = f"{c}. {STIL}"; ok = belgesel.resim_cf(t, y, int(a[:6], 16) % 90000) or belgesel.resim_cf(t, y, int(a[6:], 16) % 90000)
+            t = f"{c}.{donem(c)} {STIL}"; ok = belgesel.resim_cf(t, y, int(a[:6], 16) % 90000) or belgesel.resim_cf(t, y, int(a[6:], 16) % 90000)
             if not ok and yedek:
                 import cizim_servis as cs
                 for f in (cs.resim_horde, cs.resim_yerel):

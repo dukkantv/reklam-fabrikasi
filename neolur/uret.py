@@ -419,7 +419,7 @@ def main():
         telegram("⚠️ Gizli Tarih \"Ne Olur?\" serisinde yeni bölüm kalmadı. Claude'a yeni senaryolar yazdır.")
         return
     b = banka[d["sira"]]
-    # 24 Ara 2026: Cloudflare'in günlük ücretsiz çizim hakkı bitmişse (03.00'te yenilenir) ve yayına en az bir gün varsa bölüm
+    # 24 Ara 2026: Cloudflare'in günlük ücretsiz çizim hakkı bitmişse (07.00'de yenilenir) ve yayına en az bir gün varsa bölüm
     # çizimsiz çıkmasın; sıra ilerlemeden bırakılır, ertesi sabahki çalışma üretir.
     if komut == "otomatik" and (hedef - bugun).days >= 1 and sum(1 for s in b["sahneler"] if s.get("cizim")) >= 5:
         import tablo
