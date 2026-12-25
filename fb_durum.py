@@ -115,11 +115,43 @@ def yazma_dene():
     sys.exit(1 if hatali else 0)
 
 
+def gizle(idler):
+    """25 Ara 2026: düzeltilmiş kopyası yayınlanan eski videoyu sayfada gizler (SİLMEZ; Meta Business Suite'ten geri açılır).
+    Yalnız kuyruk kaydında "yerine_gecti"/"yerine_gecen" olan videolara dokunur. Kullanım: fb_durum.py gizle <fb_id,fb_id>"""
+    import glob
+    import sys
+    K = {}
+    for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")) + glob.glob(os.path.join(KOK, "kuyruk", "arsiv", "*.json")):
+        k = json.load(open(f, encoding="utf-8"))
+        if isinstance(k, dict) and k.get("fb_id"):
+            K[str(k["fb_id"])] = k
+    kalan = 0
+    for i in idler:
+        k = K.get(i)
+        if not k or not (k.get("yerine_gecti") or k.get("yerine_gecen")):
+            print(i, "kuyrukta yerine yenisi konmuş bir video değil, dokunulmadı"); kalan += 1; continue
+        h = ig_hesap(k["kanal"]); tok, pid = h["token"], h.get("sayfa_id") or h.get("page_id")
+        _, _, v = istek(f"{API}/{i}?fields=id,post_id,permalink_url,published,created_time,length&access_token={tok}")
+        print(k["id"], json.dumps(v, ensure_ascii=False)[:400])
+        kod, _, c = istek(f"{API}/{i}", veri={"expire_now": "true", "expiration": json.dumps({"type": "hide"}), "access_token": tok})
+        print("   süresini bitir:", kod, str(c)[:200])
+        post = str((v or {}).get("post_id") or ""); g = post if "_" in post else f"{pid}_{post or i}"
+        kod2, _, c = istek(f"{API}/{g}", veri={"is_hidden": "true", "access_token": tok})
+        print("   zaman tünelinde gizle:", kod2, str(c)[:200])
+        _, _, v = istek(f"{API}/{i}?fields=id,published,status,permalink_url&access_token={tok}")
+        _, _, w = istek(f"{API}/{g}?fields=id,is_hidden,is_published,is_expired&access_token={tok}")
+        print("   son durum:", json.dumps(v, ensure_ascii=False)[:300], json.dumps(w, ensure_ascii=False)[:300])
+        kalan += kod != 200 and kod2 != 200
+    sys.exit(1 if kalan else 0)
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["yaz_dene"]:
         yazma_dene()
     elif sys.argv[1:] == ["temizle"]:
         satis_linki_temizle()
+    elif sys.argv[1:2] == ["gizle"]:
+        gizle([x for x in sys.argv[2].replace(" ", ",").split(",") if x])
     else:
         main()

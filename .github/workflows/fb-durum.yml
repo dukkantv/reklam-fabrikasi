@@ -10,6 +10,9 @@ on:
         description: "Eski paylaşımlardaki satış linki satırını sil"
         type: boolean
         default: false
+      gizle:
+        description: "Yerine düzeltilmişi yayınlanan eski videoları sayfada gizle: Facebook video numaraları, virgülle (silmez)"
+        default: ""
 permissions:
   contents: write
 env:
@@ -28,6 +31,10 @@ jobs:
         run: python3 fb_durum.py yaz_dene || true
       - if: inputs.temizle
         run: python3 fb_durum.py temizle || true
+      - if: inputs.gizle != ''
+        env:
+          IDLER: ${{ inputs.gizle }}
+        run: python3 fb_durum.py gizle "$IDLER"
       - run: python3 fb_durum.py
       - name: Kaydet
         run: |
