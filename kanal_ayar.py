@@ -599,8 +599,22 @@ def kasakurgu_gecis():
             json.dump(k, open(yol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def yt_gizle():
+    """25 Ara 2026: kuyrukta "yt_atla" işaretli, henüz yayına girmemiş planlı videoları hemen gizler (yayın işinin sırasını beklemeden).
+    Kaydı yayın işi sonra kendisi günceller."""
+    import datetime as dt
+    import glob
+    import yt_kuyruk as q
+    K = {}
+    for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")):
+        k = json.load(open(f, encoding="utf-8"))
+        if isinstance(k, dict) and "kanal" in k:
+            K[k["id"]] = k
+    q.yt_atlananlari_gizle(K, dt.datetime.now(q.TR))
+
+
 if __name__ == "__main__":
-    {"denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
+    {"yt_gizle": yt_gizle, "denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
      "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web}[sys.argv[1]]()
