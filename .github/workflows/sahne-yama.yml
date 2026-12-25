@@ -12,7 +12,7 @@ env:
 jobs:
   yama:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -23,4 +23,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -q requests numpy pillow opencv-python-headless edge-tts
+      - uses: actions/cache/restore@v4      # "cizim:<anahtar>" resimleri: cizim-makine.yml'nin önbelleği
+        with:
+          path: cikti/onbellek
+          key: belgesel-cizim-${{ github.run_id }}-y
+          restore-keys: belgesel-cizim-
       - run: python sahne_yama.py yukle
