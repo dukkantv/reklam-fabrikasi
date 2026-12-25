@@ -12,6 +12,9 @@
 - **Uzun Video (Belgesel)** — Gizli Tarih ve uzun dedektif videoları.
 - **Çizimleri makinede hazırla** (`cizim-makine.yml`, `makine_ciz.py`) — sahneleri GitHub makinelerinde çizer (ücretsiz, sınırsız; Osmanlı kıyafetleri Cloudflare'dekinden doğru). Uzun video ve uyku belgeseli bunu kendisi çağırır. Kısa videolar için `ne=kare`; beğenilmeyen sahne için `ne=senaryolar/x.json`, `yeniden=5,7`. Önizleme: `belgesel_deneme/makine-kare` ve `makine-uzun`.
 - **Uzun videoda sahne değiştir** (`sahne-yama.yml`, `sahne_yama.py`) — bitmiş belgeselde kusurlu sahnelerin resmini değiştirir; ses ve altyazı aynı kalır. Sonra `surumden-ekle.yml` ile sıraya konur.
+- **Kulak kontrolü** (`ucretsiz_ses.py`, `KULAK_KONTROL=1`; belgesel.yml ve uyku-belgesel.yml'de açık): ücretsiz klon bazen cümleyi tekrarlıyor ya da uyduruyor. Her parça Whisper'a dinletilir; metne %90'dan az uyuyorsa yeniden okunur (3 deneme, sonra cümle cümle). Günlükte "kulak: SORUN" kalırsa o sahne elle dinlenir.
+- **Uyku belgeselini yeniden üretmek:** uyku-belgesel.yml, `senaryolar` = aynı hikâyeler, `kapak` = depodaki hazır kapak (boşsa videodan yapılır). Önce eski kaydı `durum: "iptal"` + `yerine_gecen` yap, yoksa "zaten kuyrukta" der. Çıkan kayıtta `inceleme_bekle` vardır: video izlenip alan silinince yüklenir; silinmezse yayına 4 saat kala kendiliğinden yüklenir.
+- **Yerine düzeltilmişi konan video:** eski kayda `yerine_gecti` yazılınca hiçbir yerde paylaşılmaz. Facebook'a çoktan gittiyse fb-durum.yml `gizle` = Facebook video numarası (silmez, yayından kaldırır).
 - **Kanal Ayar** — kanal açıklamaları, oynatma listeleri, bannerlar (`kanal_ayarlari.json`, `bannerlar/`).
 
 ## Büyüme kuralları (23 Kasım 2026 · Onur Naci Öztürkler "YouTube'a başlamadan önce bilmek istediğim 10 şey" incelemesi)

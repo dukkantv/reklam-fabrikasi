@@ -15,6 +15,12 @@ on:
       hazir_is:
         description: "Bölümleri hazır olan eski çalışmanın numarası (yalnız birleştirir; bölümler 2 gün saklanır)"
         default: ""
+      senaryolar:
+        description: "Belirli hikâyelerle yeniden üret (ör. ikinci-selim.json,osmanli-kafes.json); boş = sıradakiler"
+        default: ""
+      kapak:
+        description: "Depodaki hazır kapak (ör. gorseller/uyku/x.jpg); boş = videodan yapılır"
+        default: ""
 
 permissions:
   contents: write
@@ -47,6 +53,8 @@ jobs:
             [ "$n" = "0" ] && break; echo "belgesel sürüyor, bekleniyor"; sleep 180
           done
       - id: p
+        env:
+          UYKU_SENARYO: ${{ inputs.senaryolar }}
         run: python3 uyku_derle.py plan
       - name: Planı şifrele (sonraki işler aynı planı kullansın)
         if: steps.p.outputs.bolumler != '[]'
@@ -94,6 +102,7 @@ jobs:
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       BELGESEL_SES_MOTOR: klon        # ElevenLabs anahtarı verilmez → tüm bölümler aynı ücretsiz klon sesiyle
       KLON_TARZ: belgesel
+      KULAK_KONTROL: "1"              # 25 Ara 2026: her cümle dinletilir, tekrar/uydurma varsa yeniden okunur (ucretsiz_ses.py)
       SENARYO_DOSYA: senaryolar/_uyku_bolum.json
     steps:
       - uses: actions/checkout@v4
@@ -106,7 +115,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
           pip install -q edge-tts requests numpy pillow opencv-python-headless
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
+          pip install -q chatterbox-tts faster-whisper
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -155,7 +164,7 @@ jobs:
           python-version: "3.12"
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
-          pip install -q requests numpy pillow
+          pip install -q requests numpy pillow opencv-python-headless
       - uses: actions/download-artifact@v4
         with:
           name: uyku-plan
@@ -173,6 +182,8 @@ jobs:
           run-id: ${{ inputs.hazir_is || github.run_id }}
           github-token: ${{ github.token }}
       - name: Birleştir
+        env:
+          UYKU_KAPAK: ${{ inputs.kapak }}
         run: |
           python3 - <<'PY'
           import glob, os, shutil, kasa
@@ -190,6 +201,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KAYIT_EK: '{"inceleme_bekle": true}'   # Claude bakana kadar yüklenmez; bakılmazsa yayına 4 saat kala yüklenir (yt_kuyruk.py)
           KAPAK_SEO: "0"   # uyku başlığı/etiketleri bilinçli seçildi; SEO aracı değiştirmesin
         run: |
           export SABIT_YAYIN="${{ inputs.yayin }}"

@@ -570,6 +570,8 @@ def ucretsiz_seslendir(sahneler, yollar, tarz):
             calistir("-i", ham, "-af", ("atempo=0.92," if UYKU else "") + "loudnorm=I=-18:TP=-2", "-ar", "44100",
                      "-b:a", "160k", y)
             os.remove(ham)
+        if os.environ.get("KULAK_KONTROL") == "1":
+            print("Kulak kontrolü:", "bütün okumalar metne uyuyor" if not ucretsiz_ses.SORUN else f"{len(ucretsiz_ses.SORUN)} parça tam uymuyor")
         return True
     except Exception as e:
         print("Chatterbox seslendirme hatası:", str(e)[:300])

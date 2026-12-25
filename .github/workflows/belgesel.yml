@@ -73,6 +73,7 @@ jobs:
       HORDE_BEKLE_DK: "18"
       YEREL_PY: /tmp/cizim/bin/python
       TAZE_CIZIM: ${{ inputs.taze && '1' || '' }}
+      KULAK_KONTROL: "1"      # 25 Ara 2026: klon sesi cümle cümle dinletilir, tekrar/uydurma varsa yeniden okunur (ucretsiz_ses.py)
     steps:
       - uses: actions/checkout@v4
       - name: Kasayı aç (şifreli bilgiler)
@@ -88,7 +89,7 @@ jobs:
         if: env.BELGESEL_SES_MOTOR == 'klon'
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
+          pip install -q chatterbox-tts faster-whisper
       - name: Yedek yerel çizim ortamı (Cloudflare kotası biterse)
         if: contains(inputs.cizim, 'yerel')
         continue-on-error: true

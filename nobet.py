@@ -26,7 +26,7 @@ def bekleme():
         if not isinstance(k, dict) or not k.get("yayin") or k.get("uzun"):
             continue
         z = dt.datetime.fromisoformat(k["yayin"])
-        paylasilmadi = k.get("kanal") in SOSYAL and k.get("ig") not in ("paylasildi", "hata")
+        paylasilmadi = k.get("kanal") in SOSYAL and k.get("ig") not in ("paylasildi", "hata") and not (k.get("yerine_gecti") or k.get("yerine_gecen"))
         if z > simdi:
             adaylar.append((z + dt.timedelta(minutes=2), k["id"], "yayın saati"))
         elif paylasilmadi and simdi - z < dt.timedelta(hours=72):

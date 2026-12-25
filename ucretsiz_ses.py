@@ -4,7 +4,7 @@
 # Kullanım:
 #   python ucretsiz_ses.py deneme                 -> her tarz için örnek cümleleri okur, Telegram'a yollar
 #   python ucretsiz_ses.py oku <tarz> "<metin>" cikti.wav
-import os, re, sys, time, glob, subprocess
+import difflib, os, re, sys, time, glob, subprocess
 
 import torch
 
@@ -80,6 +80,55 @@ def cumleler(metin, sinir=220):
     return parca + ([son] if son else [])
 
 
+# 25 Ara 2026: klon bazen cümleyi tekrarlıyor ya da uyduruyordu (uyku belgeselinde üç sahne). KULAK_KONTROL=1 iken her parça
+# Whisper'a dinletilir; metne uymuyorsa yeniden okunur, olmazsa cümle cümle okunur, en iyi okuma kalır. Yine de uymayanlar SORUN'da.
+KULAK_ESIK, SORUN, _kulak = 0.90, [], None      # ölçüm: temiz sahneler 0,93–1,00, bozuk üç sahne 0,49 / 0,72 / 0,79
+
+
+def _sade(t):
+    from turkce_sayi import duzelt
+    t = duzelt(t).replace("İ", "i").replace("I", "ı").lower().replace("â", "a").replace("î", "i").replace("û", "u")
+    return re.sub(r"[^a-zçğıöşü]", "", t)
+
+
+def _dinle(dalga, sr):
+    global _kulak
+    import torchaudio as ta
+    if _kulak is None:
+        from faster_whisper import WhisperModel
+        _kulak = WhisperModel(os.environ.get("KULAK_MODEL", "medium"), device="cpu", compute_type="int8")
+    x = ta.functional.resample(dalga.cpu().float(), sr, 16000).squeeze(0).numpy()
+    return " ".join(s.text.strip() for s in _kulak.transcribe(x, language="tr", condition_on_previous_text=False)[0])
+
+
+def _puan(metin, duyulan, sure):
+    """0–1: duyulan yazı metne ne kadar benziyor. Whisper tekrarları yutabildiği için çok uzun süren okuma da düşük sayılır."""
+    a, b = _sade(metin), _sade(duyulan)
+    p = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    return p * 0.85 if sure > 0.13 * len(a) + 1.5 else p
+
+
+def _denetimli(uret, sr, c, ic=False):
+    en_iyi = (-1.0, None, "")
+    for dn in range(3):
+        w = uret(c); duyulan = _dinle(w, sr); p = _puan(c, duyulan, w.shape[-1] / sr)
+        if p > en_iyi[0]:
+            en_iyi = (p, w, duyulan)
+        if p >= KULAK_ESIK:
+            break
+        print(f"kulak: deneme {dn + 1} %{p * 100:.0f}, {w.shape[-1] / sr:.1f} sn | {c[:70]} → {duyulan[:200]}", flush=True)
+    alt = cumleler(c, 1)
+    if en_iyi[0] < KULAK_ESIK and not ic and len(alt) > 1:      # cümle cümle okut
+        L = [_denetimli(uret, sr, x, True) for x in alt]
+        p = sum(x[0] * len(y) for x, y in zip(L, alt)) / sum(map(len, alt))
+        if p > en_iyi[0]:
+            bos = torch.zeros(1, int(sr * 0.25)); T = [t for x in L for t in (x[1], bos)][:-1]
+            en_iyi = (p, torch.cat(T, dim=1), " ".join(x[2] for x in L))
+    if not ic and en_iyi[0] < KULAK_ESIK:
+        SORUN.append((round(en_iyi[0], 2), c, en_iyi[2])); print(f"kulak: SORUN %{en_iyi[0] * 100:.0f} | {c} → {en_iyi[2]}", flush=True)
+    return en_iyi
+
+
 def oku(tarz, metin, cikti):
     import torchaudio as ta
     tarz = tarz if tarz in TARZLAR else "belgesel"
@@ -89,8 +138,9 @@ def oku(tarz, metin, cikti):
     from turkce_sayi import duzelt  # klon rakam okuyamaz: "1453" -> "bin dört yüz elli üç" (28 Kas 2026)
     metin = duzelt(metin)
     parcalar = []
+    uret = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
     for c in cumleler(metin):
-        w = m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
+        w = _denetimli(uret, m.sr, c)[1] if os.environ.get("KULAK_KONTROL") == "1" else uret(c)
         parcalar += [w, torch.zeros(1, int(m.sr * 0.25))]
     ta.save(cikti, torch.cat(parcalar[:-1], dim=1), m.sr)
     return cikti

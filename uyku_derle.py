@@ -20,7 +20,8 @@ KULLANILAN = os.path.join(SEN, "uyku_kullanilan.json")
 HEDEF_KELIME, EN_AZ_KELIME, EN_COK_BOLUM = 3300, 2400, 6
 OSMANLI = ("osmanlı", "padişah", "sultan", "kanuni", "fatih", "patrona", "topkapı", "kaşıkçı", "piri reis", "sadrazam",
            "saray", "yeniçeri", "lale devri")
-CAGRI = re.compile(r"(abone|yorumlara|yorumda|beğen|bu videoda|videonun sonunda|kanalımız)", re.I)
+CAGRI = re.compile(r"(abone|yorumlara|yorumda|beğen|bu videoda|videonun sonunda|kanalımız|takipte kal|takip et|görüşmek üzere|dosyası'nda buluş|"
+                   r"sonraki dosya|sonraki video|başka bir video|ayrı bir video)", re.I)
 
 
 def _cumleler(metin):
@@ -45,12 +46,16 @@ def ad(baslik):
     return b
 
 
-def adaylar():
-    kullanilan = set(json.load(open(KULLANILAN, encoding="utf-8"))) if os.path.exists(KULLANILAN) else set()
+def kullanilanlar(haric=()):
+    return [x for x in (json.load(open(KULLANILAN, encoding="utf-8")) if os.path.exists(KULLANILAN) else []) if x not in haric]
+
+
+def adaylar(elle=()):
+    kullanilan = set(kullanilanlar(elle))
     out = []
     for f in sorted(glob.glob(os.path.join(SEN, "*.json"))):
         isim = os.path.basename(f)
-        if isim.startswith("_") or isim.startswith("uyku") or isim in kullanilan:
+        if isim.startswith("_") or isim.startswith("uyku") or isim in kullanilan or (elle and isim not in elle):
             continue
         try:
             s = json.load(open(f, encoding="utf-8"))
@@ -92,7 +97,8 @@ def plan():
         print("Bu hafta için uyku belgeseli zaten kuyrukta:", var, "— atlandı")
         open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\nzaten=1\n")
         return
-    hepsi = adaylar()
+    elle = [x.strip() for x in os.environ.get("UYKU_SENARYO", "").split(",") if x.strip()]      # aynı seçimi yeniden üretmek için
+    hepsi = adaylar(elle)
     gruplar = {}
     for a in hepsi:
         gruplar.setdefault(a["grup"], []).append(a)
@@ -112,7 +118,7 @@ def plan():
         open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\n")
         return
     secim.sort(key=lambda a: a["yil"])
-    sayi = len(json.load(open(KULLANILAN, encoding="utf-8"))) // 4 + 1 if os.path.exists(KULLANILAN) else 1
+    sayi = len(kullanilanlar(elle)) // 4 + 1
     osmanli = all(a["grup"] == "osmanli" for a in secim)
     basliklar = (["Osmanlı'nın Saklanan Sırları", "Osmanlı Sarayının Gizli Hikâyeleri", "Padişahların Bilinmeyen Anları"]
                  if osmanli else ["Tarihin Çözülemeyen Gizemleri", "Tarihin Saklanan Sayfaları", "Kayıp Medeniyetler ve Sırlar"])
@@ -176,6 +182,34 @@ def _kisa(ad_, sinir=30):
     return k
 
 
+def kapak_yap(p, parcalar, dk, kapak):
+    """25 Ara 2026: kapak videodan bir sahneyle yapılır (yüzü en net kare + o hikâyenin kapak yazısı); eskisi siyah üstüne yazıydı.
+    UYKU_KAPAK doluysa depodaki o resim kullanılır."""
+    elle = os.environ.get("UYKU_KAPAK", "").strip()
+    if elle and os.path.exists(os.path.join(KOK, elle)):
+        subprocess.run(["cp", os.path.join(KOK, elle), kapak], check=True)
+        return
+    try:
+        sys.path.insert(0, KOK)
+        import kapak_resimli as kr
+        A = []
+        for n, (b, v) in enumerate(zip(p["bolumler"], parcalar)):
+            s = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8"))
+            satir = s.get("kapak_satirlar") or kr.satir_bol(s.get("kapak_yazi") or b["ad"])
+            T, adet = sure(v), 24
+            for k in range(adet):
+                y = os.path.join(CIKTI, f"aday_{n}_{k:02d}.jpg")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{T * (k + .5) / adet:.1f}", "-i", v, "-frames:v", "1",
+                                "-vf", "eq=brightness=0.05:saturation=1.2", "-q:v", "2", y], check=True)
+                plan_, puan = kr.yer_bul(y)
+                A.append((puan, y, plan_, satir))
+        puan, y, plan_, satir = max(A, key=lambda a: a[0])
+        print(f"Kapak: {os.path.basename(y)} (puan {puan:.2f}) · {' '.join(a for a, _ in satir)}")
+        kr.ciz(dict(plan_, resim=os.path.abspath(y), satirlar=satir, etiket=f"UYKU İÇİN TARİH · {dk}"), kapak)
+    except Exception as e:
+        print("Resimli kapak yapılamadı:", str(e)[:150])
+
+
 def birlestir():
     var = _bu_hafta_var()
     if var and os.environ.get("ZORLA") != "1":
@@ -211,27 +245,13 @@ def birlestir():
     etiket = ["uyku için tarih", "uyku belgeseli", "tarih belgeseli", "sakin anlatım", "uyurken dinle",
               "sesli tarih", "osmanlı tarihi" if p["osmanli"] else "tarihin gizemleri", "gizli tarih dosyası",
               "uzun belgesel", "tarih dinle"] + [_kisa(b["ad"]) for b in p["bolumler"]][:5]
-    # kapak: ilk bölümün kapağı varsa onun resmi üzerine "UYKU İÇİN TARİH"
     kapak = os.path.join(CIKTI, "kapak.jpg")
-    kaynak = os.path.join(CIKTI, "bolum_1_kapak.jpg")
-    try:
-        sys.path.insert(0, KOK)
-        import kapak_seo
-        kare = os.path.join(CIKTI, "kare.jpg")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(40.0, sure(parcalar[0]) * 0.3):.1f}", "-i", parcalar[0], "-frames:v", "1", "-q:v", "2",
-                        kare], check=True)
-        kapak_seo.ciz(kare, "UYKU İÇİN TARİH", kapak, "gizlitarih", dikey=False, vurgu="UYKU",
-                      sembol="rozet", rozet_yazi=f"{round(dk / 5) * 5} DK")
-    except Exception as e:
-        print("Kapak çizilemedi, bölüm kapağı kullanılıyor:", str(e)[:150])
-        if os.path.exists(kaynak):
-            subprocess.run(["cp", kaynak, kapak])
+    kapak_yap(p, parcalar, f"{round(dk / 5) * 5} DK", kapak)
     json.dump({"video": son, "kapak": kapak if os.path.exists(kapak) else "", "baslik": baslik[:100],
                "aciklama": aciklama, "etiketler": etiket, "sure_dk": round(dk, 1)},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    kul = json.load(open(KULLANILAN, encoding="utf-8")) if os.path.exists(KULLANILAN) else []
-    json.dump(kul + [b["dosya"] for b in p["bolumler"]], open(KULLANILAN, "w", encoding="utf-8"), ensure_ascii=False,
-              indent=1)
+    yeni = [b["dosya"] for b in p["bolumler"]]; kul = kullanilanlar(yeni)
+    json.dump(kul + yeni, open(KULLANILAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def yayin_zamani():

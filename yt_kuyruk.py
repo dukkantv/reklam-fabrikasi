@@ -1182,6 +1182,11 @@ def kontrol():
             continue
         if kayit["durum"] == "onaylandi" and kayit.get("gunluk") and kayit["id"] != sradaki:
             continue  # sırası gelmedi
+        if kayit["durum"] == "onaylandi" and kayit.get("inceleme_bekle") and kayit.get("sabit_yayin") and \
+                simdi < dt.datetime.fromisoformat(kayit["sabit_yayin"]) - dt.timedelta(hours=4):
+            # 25 Ara 2026: uyku belgeseli yüklenmeden önce Claude izler; onaylanınca alan silinir. Bakılmazsa yayına 4 saat kala yine yüklenir.
+            print("İnceleme bekliyor:", kayit["id"])
+            continue
         if kayit["durum"] == "onaylandi" and kayit.get("yt_atla"):
             zaman = zaman_sec(kayit)
             kayit.update(durum="yuklendi", yayin=zaman.isoformat())
@@ -1218,7 +1223,8 @@ def kontrol():
         elif kayit["durum"] == "iptal" or (kayit["durum"] == "bekliyor" and
                                             simdi - dt.datetime.fromisoformat(kayit["eklendi"])
                                             > dt.timedelta(days=14 if kayit.get("gunluk") else 3)):
-            mesaj_guncelle(kayit, f"🗑️ {ad}: \"{kayit['baslik']}\" yayınlanmadı.")
+            mesaj_guncelle(kayit, f"♻️ {ad}: \"{kayit['baslik']}\" düzeltiliyor; düzgün kopyası ayrıca gelecek." if yerine_yenisi_var(kayit)
+                           else f"🗑️ {ad}: \"{kayit['baslik']}\" yayınlanmadı.")
             try:
                 gh("release", "delete-asset", "kuyruk", kayit["dosya"], "-y")
             except subprocess.CalledProcessError:
