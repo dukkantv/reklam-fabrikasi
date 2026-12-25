@@ -2,9 +2,22 @@ name: Çizimleri makinede hazırla
 
 # 25 Ara 2026: sıradaki kısa videoların (Drama Bite, Gizli Tarih) eksik çizimlerini GitHub makinelerinde çizer ve ortak önbelleğe koyar
 # (makine_ciz.py). Cloudflare'in günlük hakkını harcamaz. Yayın yapmaz, mesaj göndermez.
+# "ne" alanına senaryo yazılırsa uzun belgeselin eksik sahnelerini çizer; belgesel.yml ve uyku-belgesel.yml bunu kendisi çağırır.
 on:
+  workflow_call:
+    inputs:
+      ne: {type: string, default: "kare"}
+      en_cok: {type: string, default: "80"}
+      makine: {type: string, default: "13"}
+      yeniden: {type: string, default: ""}
   workflow_dispatch:
     inputs:
+      ne:
+        description: "kare (kısa videolar) ya da senaryo yolu, virgülle birden çok (senaryolar/x.json)"
+        default: "kare"
+      yeniden:
+        description: "Senaryo için: yalnız bu sahneleri yeniden çiz (ör. 5,7)"
+        default: ""
       en_cok:
         description: "En çok kaç çizim"
         default: "26"
@@ -13,7 +26,7 @@ on:
         default: "13"
 
 permissions:
-  contents: read
+  contents: write
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 
@@ -28,16 +41,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
       - uses: actions/cache/restore@v4
+        if: inputs.ne == 'kare'
         with:
           path: cikti/kare
           key: kare-cizim-${{ github.run_id }}
           restore-keys: kare-cizim-
-      - run: pip install -q --break-system-packages requests || pip install -q requests
+      - uses: actions/cache/restore@v4
+        if: inputs.ne != 'kare'
+        with:
+          path: cikti/onbellek
+          key: belgesel-cizim-${{ github.run_id }}-m
+          restore-keys: belgesel-cizim-
+      - run: pip install -q --break-system-packages requests pillow || pip install -q requests pillow
       - id: p
         env:
           EN_COK: ${{ inputs.en_cok }}
           MAKINE: ${{ inputs.makine }}
-        run: python3 makine_ciz.py plan kare
+          YENIDEN: ${{ inputs.yeniden }}
+          NE: ${{ inputs.ne }}
+        run: python3 makine_ciz.py plan "$NE"
       - uses: actions/upload-artifact@v4
         with:
           name: liste
@@ -65,6 +87,8 @@ jobs:
           name: liste
           path: /tmp/makine
       - run: python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
+        env:
+          TOHUM_EK: ${{ inputs.yeniden != '' && github.run_number || '0' }}      # yeniden çizimde başka bir resim çıksın
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -80,17 +104,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
+        if: inputs.ne == 'kare'
         with:
           path: cikti/kare
           key: kare-cizim-${{ github.run_id }}
           restore-keys: kare-cizim-
+      - uses: actions/cache/restore@v4
+        if: inputs.ne != 'kare'
+        with:
+          path: cikti/onbellek
+          key: belgesel-cizim-${{ github.run_id }}-m
+          restore-keys: belgesel-cizim-
       - uses: actions/download-artifact@v4
         with:
           pattern: cizim-*
           merge-multiple: true
           path: /tmp/makine/cikti
+      - uses: actions/download-artifact@v4
+        with:
+          name: liste
+          path: /tmp/makine
+      - run: pip install -q --break-system-packages requests pillow || pip install -q requests pillow
       - run: python3 makine_ciz.py topla
       - uses: actions/cache/save@v4
+        if: inputs.ne == 'kare'
         with:
           path: cikti/kare
           key: kare-cizim-${{ github.run_id }}
+      - uses: actions/cache/save@v4
+        if: inputs.ne != 'kare'
+        with:
+          path: cikti/onbellek
+          key: belgesel-cizim-${{ github.run_id }}-m
+      - name: Önizleme sayfalarını koy (Claude baksın)
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add belgesel_deneme/makine; git diff --cached --quiet && exit 0
+          git commit -qm "Makine çizimleri: önizleme"; for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 4)); done; exit 1

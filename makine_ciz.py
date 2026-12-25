@@ -2,17 +2,17 @@
 kısa videolar çizimsiz kalıyordu. DreamShaper XL Turbo (SDXL, OpenRAIL++) makine başına ~8 dk'da bir görsel çizer: ücretsiz, sınırsız,
 Osmanlı kıyafetlerini Cloudflare'dekinden doğru çiziyor. İş akışı: cizim-makine.yml
   plan kare                → sıradaki Drama Bite hikâyeleri + Gizli Tarih kısaları için önbellekte olmayan çizimler
-  plan senaryolar/x.json   → uzun belgeselin bütün sahneleri (hazır "resim"i olanlar hariç)
+  plan senaryolar/x.json   → uzun belgeselin eksik sahneleri (virgülle birden çok; YENIDEN="5,7" yalnız o sahneler)
   ciz <no> <kaç>           → listenin bu makineye düşen kısmı → /tmp/makine/cikti
-  topla                    → çizimleri cikti/kare klasörüne koyar (önbelleğe iş akışı kaydeder)"""
+  topla                    → çizimleri cikti/kare ya da cikti/onbellek klasörüne koyar (önbelleğe iş akışı kaydeder)"""
 import ast, hashlib, json, os, re, sys, time
-KOK = os.path.dirname(os.path.abspath(__file__)); D = "/tmp/makine"; C = D + "/cikti"; KARE = os.path.join(KOK, "cikti", "kare"); LISTE = D + "/liste.enc"
+KOK = os.path.dirname(os.path.abspath(__file__)); D = "/tmp/makine"; C = D + "/cikti"; KARE = os.path.join(KOK, "cikti", "kare"); ONBELLEK = os.path.join(KOK, "cikti", "onbellek"); LISTE = D + "/liste.enc"
 os.makedirs(C, exist_ok=True); oku = lambda y: json.load(open(os.path.join(KOK, y), encoding="utf-8")); md = lambda s: hashlib.md5(s.encode()).hexdigest()[:12]
 YOK = "text, letters, watermark, signature, deformed hands, extra fingers, floating head, blurry, low quality"
 YOK_TARIH = "modern clothes, crown, military cap, european uniform, " + YOK
 YOK_CIZGI = "photograph, realistic photo, " + YOK
 # senaryolardaki bu kalıplar kısa tarif sınırını (77 birim) boşa harcar
-BOS = re.compile(r",?\s*\b(historically accurate|main figures? centered|head fully visible|no (modern|electric|text|faces?|fighting|people)[^,.]*|blank pages without readable text)\b", re.I)
+BOS = re.compile(r",?\s*\b(historically accurate|main figures? centered|head fully visible|blank pages without readable text|oil painting still life)\b|,\s*(absolutely )?no\s+[^,.]*", re.I)
 
 
 def drama():
@@ -35,10 +35,22 @@ def tarih_kisa():
                   olumsuz=YOK_TARIH, w=1024, h=1024) for s in b["sahneler"] if s.get("cizim")] for b in B[d:d + 3]]
 
 
-def belgesel(yol):
+def belgesel(yollar):
+    """uzun belgesel sahneleri; dosya adı belgesel.py ciz() önbellek anahtarıyla aynı, bu yüzden hem günlük belgesel hem uyku belgeseli hazır bulur"""
+    import belgesel as B
     from cizim_servis import donem
-    return [dict(dosya=f"r_{i:03d}.jpg", tarif=f"historical oil painting of {BOS.sub('', s.get('gorsel') or s['nesne'])}.{donem(s['nesne'] + ' ' + (s.get('gorsel') or ''))} Dramatic chiaroscuro light, rich colors, museum quality",
-                 olumsuz=YOK_TARIH, w=1344, h=768) for i, s in enumerate(oku(yol)["sahneler"], 1) if not s.get("resim")]
+    anahtar = lambda s, t: hashlib.sha1(f"{s['nesne']} clearly visible as the main subject. {s['gorsel']}. {B.STILLER['tarih']}. {B.ORTAK}|{t}".encode()).hexdigest()[:20]; L = []
+    for yol in yollar.split(","):
+        ad = os.path.splitext(os.path.basename(yol.strip()))[0]; S = oku(yol.strip())["sahneler"]; yeni = set(int(x) for x in re.findall(r"\d+", os.environ.get("YENIDEN", ""))); n = 0
+        for i, s in enumerate(S, 1):
+            s.setdefault("nesne", (s.get("gorsel") or s.get("arama") or "cinematic scene")[:60]); s.setdefault("gorsel", s["nesne"])
+            if s.get("resim") or (yeni and i not in yeni): continue
+            hazir = [os.path.join(ONBELLEK, anahtar(s, t) + ".jpg") for t in range(1001, 1160)]
+            if not yeni and any(os.path.exists(y) and os.path.getsize(y) > 15000 and B.iyi_cizim(y) for y in hazir): continue
+            n += 1; L.append(dict(dosya=anahtar(s, 1000 + i) + ".jpg", etiket=f"{ad} {i}", olumsuz=YOK_TARIH, w=1344, h=768,
+                                  tarif=f"historical oil painting of {BOS.sub('', s['gorsel'])}.{donem(s['nesne'] + ' ' + s['gorsel'])} Dramatic chiaroscuro light, rich colors, museum quality"))
+        print(ad, len(S), "sahne,", n, "eksik")
+    return L
 
 
 def plan(ne):
@@ -47,6 +59,7 @@ def plan(ne):
         a, b = drama(), tarih_kisa(); L = [x for i in range(max(len(a), len(b))) for g in (a, b) if i < len(g) for x in g[i]]; gor = set()
         L = [x for x in L if not (x["dosya"] in gor or gor.add(x["dosya"])) and not os.path.exists(os.path.join(KARE, x["dosya"]))][:int(os.environ.get("EN_COK") or 26)]
     else: L = belgesel(ne)
+    L = L[:int(os.environ.get("EN_COK") or 26)]
     n = min(len(L), int(os.environ.get("MAKINE") or 13)); json.dump(L, open(D + "/liste.json", "w", encoding="utf-8"), ensure_ascii=False); kasa.dosya_sifrele(D + "/liste.json", LISTE)
     print(len(L), "eksik çizim,", n, "makine"); open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(f"isler={json.dumps(list(range(n)))}\nkac={n}\n")
 
@@ -69,11 +82,20 @@ def ciz(no, kac):
 
 
 def topla():
-    import shutil
-    os.makedirs(KARE, exist_ok=True); n = 0
-    for f in os.listdir(C):
-        if f.endswith(".kare.jpg") and os.path.getsize(f"{C}/{f}") > 15000: shutil.copy(f"{C}/{f}", KARE); n += 1
-    print(n, "çizim önbelleğe eklendi; toplam", len([f for f in os.listdir(KARE) if f.endswith(".kare.jpg")]))
+    """çizimleri önbellek klasörlerine koyar; Claude baksın diye küçük önizleme sayfaları yapar (belgesel_deneme/makine)"""
+    import kasa, shutil
+    from PIL import Image, ImageDraw
+    os.makedirs(KARE, exist_ok=True); os.makedirs(ONBELLEK, exist_ok=True); kasa.dosya_coz(LISTE); L = [x for x in json.load(open(LISTE, encoding="utf-8")) if os.path.exists(f"{C}/{x['dosya']}") and os.path.getsize(f"{C}/{x['dosya']}") > 15000]
+    for x in L:
+        k = x["dosya"].endswith(".kare.jpg"); shutil.copy(f"{C}/{x['dosya']}", KARE if k else ONBELLEK)
+        if not k: open(os.path.join(ONBELLEK, x["dosya"][:-4] + ".cf"), "w").close()      # "iyi çizim" işareti: belgesel.py yeniden çizmez
+    O = os.path.join(KOK, "belgesel_deneme", "makine"); shutil.rmtree(O, ignore_errors=True); os.makedirs(O)
+    for n in range(0, len(L), 20):
+        P = L[n:n + 20]; b = 320; h = round(b * P[0]["h"] / P[0]["w"]); s = Image.new("RGB", (5 * b, ((len(P) + 4) // 5) * h))
+        for j, x in enumerate(P):
+            im = Image.open(f"{C}/{x['dosya']}").convert("RGB").resize((b, h)); d = ImageDraw.Draw(im); y = x.get("etiket") or x["dosya"][:18]; d.rectangle((0, 0, 7 * len(y) + 6, 14), fill=(0, 0, 0)); d.text((3, 2), y, fill=(255, 255, 0)); s.paste(im, ((j % 5) * b, (j // 5) * h))
+        s.save(f"{O}/sayfa_{n // 20 + 1:02d}.jpg", quality=86)
+    print(len(L), "çizim önbelleğe eklendi")
 
 
 if __name__ == "__main__":
