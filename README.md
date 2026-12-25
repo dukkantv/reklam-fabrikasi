@@ -10,6 +10,8 @@
 - **Drama Bite Hikaye** — günlük duygusal hikâye, onaysız yayın.
 - **Katil Kim Vakası / Kasa Kurgu Günlük** — Kasa Kurgu dizileri, onaysız yayın.
 - **Uzun Video (Belgesel)** — Gizli Tarih ve uzun dedektif videoları.
+- **Çizimleri makinede hazırla** (`cizim-makine.yml`, `makine_ciz.py`) — sahneleri GitHub makinelerinde çizer (ücretsiz, sınırsız; Osmanlı kıyafetleri Cloudflare'dekinden doğru). Uzun video ve uyku belgeseli bunu kendisi çağırır. Kısa videolar için `ne=kare`; beğenilmeyen sahne için `ne=senaryolar/x.json`, `yeniden=5,7`. Önizleme: `belgesel_deneme/makine-kare` ve `makine-uzun`.
+- **Uzun videoda sahne değiştir** (`sahne-yama.yml`, `sahne_yama.py`) — bitmiş belgeselde kusurlu sahnelerin resmini değiştirir; ses ve altyazı aynı kalır. Sonra `surumden-ekle.yml` ile sıraya konur.
 - **Kanal Ayar** — kanal açıklamaları, oynatma listeleri, bannerlar (`kanal_ayarlari.json`, `bannerlar/`).
 
 ## Büyüme kuralları (23 Kasım 2026 · Onur Naci Öztürkler "YouTube'a başlamadan önce bilmek istediğim 10 şey" incelemesi)

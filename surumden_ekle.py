@@ -29,6 +29,11 @@ def main():
                 p = os.path.join(KOK, "kuyruk", x["kapat"] + ".json"); k = json.load(open(p, encoding="utf-8")); k.update(yt_atla=True, ig="hata", fb="hata", tg_paket=k.get("tg_paket") or "hata", yerine_gecen=x["video"]); json.dump(k, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             subprocess.run([sys.executable, "yt_kuyruk.py", "ekle", x["kanal"], v, x["baslik"], x.get("aciklama", ""), ",".join(x.get("etiketler", [])), "", uzun_kapak, str(x.get("kategori", "24"))], check=True, cwd=KOK, env=env)
         except Exception as e: print("eklenemedi:", str(e)[:200]); kalan.append(x)
+    # 25 Ara 2026: sıraya giren hazır dosyalar ve sahne denemeleri (yama-*) sürümde birikmesin; kuyruktaki asıl kopya ayrı adla durur
+    biten = {x[k] for x in L if x not in kalan for k in ("video", "kapak") if x.get(k) and "/" not in x[k] and not x[k].startswith("tanitim-")}
+    r = subprocess.run(["gh", "release", "view", "kuyruk", "-R", DEPO, "--json", "assets", "--jq", ".assets[].name"], capture_output=True, text=True)
+    for ad in [n for n in r.stdout.split() if n in biten or n.startswith("yama-")]:
+        subprocess.run(["gh", "release", "delete-asset", "kuyruk", ad, "-y", "-R", DEPO], capture_output=True)
     json.dump(kalan, open(Y, "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(f"{len(L) - len(kalan)} video eklendi, {len(kalan)} kaldı")
     if kalan: raise SystemExit(1)
 
