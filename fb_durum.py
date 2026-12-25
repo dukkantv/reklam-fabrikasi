@@ -133,15 +133,24 @@ def gizle(idler):
         h = ig_hesap(k["kanal"]); tok, pid = h["token"], h.get("sayfa_id") or h.get("page_id")
         _, _, v = istek(f"{API}/{i}?fields=id,post_id,permalink_url,published,created_time,length&access_token={tok}")
         print(k["id"], json.dumps(v, ensure_ascii=False)[:400])
-        kod, _, c = istek(f"{API}/{i}", veri={"expire_now": "true", "expiration": json.dumps({"type": "hide"}), "access_token": tok})
-        print("   süresini bitir:", kod, str(c)[:200])
-        post = str((v or {}).get("post_id") or ""); g = post if "_" in post else f"{pid}_{post or i}"
-        kod2, _, c = istek(f"{API}/{g}", veri={"is_hidden": "true", "access_token": tok})
-        print("   zaman tünelinde gizle:", kod2, str(c)[:200])
+        import time
+        post = str((v or {}).get("post_id") or ""); g = post if "_" in post else f"{pid}_{post or i}"; son = int(time.time()) + 660
+        oldu = False      # Sayfanın kendi gönderisi "is_hidden" ile gizlenemiyor (hata 100); süresi doldurulur, olmazsa yayından kaldırılır
+        for ad_, veri in (("süresini şimdi bitir", {"expire_now": "true"}),
+                          ("süre koy", {"expiration": json.dumps({"time": son, "type": "expire_only"})}),
+                          ("süre koy (büyük harf)", {"expiration": json.dumps({"time": son, "type": "EXPIRE_ONLY"})}),
+                          ("yayından kaldır", {"published": "false"})):
+            kod, _, c = istek(f"{API}/{i}", veri=dict(veri, access_token=tok))
+            print(f"   {ad_}:", kod, str(c)[:200])
+            if kod == 200:
+                oldu = True; break
+        if not oldu:
+            kod, _, c = istek(f"{API}/{g}", veri={"is_published": "false", "access_token": tok})
+            print("   gönderiyi yayından kaldır:", kod, str(c)[:200]); oldu = kod == 200
         _, _, v = istek(f"{API}/{i}?fields=id,published,status,permalink_url&access_token={tok}")
         _, _, w = istek(f"{API}/{g}?fields=id,is_hidden,is_published,is_expired&access_token={tok}")
         print("   son durum:", json.dumps(v, ensure_ascii=False)[:300], json.dumps(w, ensure_ascii=False)[:300])
-        kalan += kod != 200 and kod2 != 200
+        kalan += not oldu
     sys.exit(1 if kalan else 0)
 
 
