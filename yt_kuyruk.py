@@ -960,7 +960,8 @@ def zaman_sec(kayit):
 
 def _yt_onceki(token, baslik, gun=7):
     """Kanalın son yüklemelerinde aynı başlıklı video varsa (video_id, yayın zamanı) döndürür.
-    24 Kas 2026: iş yükleyip kaydetmeden çöktüğünde aynı video 5-10 kez yüklenmişti; bu kontrol tekrarı engeller."""
+    24 Kas 2026: iş yükleyip kaydetmeden çöktüğünde aynı video 5-10 kez yüklenmişti; bu kontrol tekrarı engeller.
+    25 Ara 2026: yenisi yapılıp gizlenen eski videolar (kayıtta yt_atla) sayılmaz; yoksa aynı başlıklı yeni video hiç yüklenmezdi."""
     from yt_ortak import yt
     up = yt(token, "channels", part="contentDetails", mine="true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [x["contentDetails"]["videoId"] for x in yt(token, "playlistItems", part="contentDetails",
@@ -968,9 +969,17 @@ def _yt_onceki(token, baslik, gun=7):
     if not ids:
         return None
     sinir = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=gun)
+    eskiler = set()
+    for p in glob.glob(os.path.join(KUYRUK, "*.json")) + glob.glob(os.path.join(KUYRUK, "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        if k.get("yt_atla") and k.get("video_id"):
+            eskiler.add(k["video_id"])
     for v in yt(token, "videos", part="snippet,status", id=",".join(ids))["items"]:
         yuklendi = dt.datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
-        if v["snippet"]["title"].strip() == baslik.strip()[:100].strip() and yuklendi >= sinir:
+        if v["snippet"]["title"].strip() == baslik.strip()[:100].strip() and yuklendi >= sinir and v["id"] not in eskiler:
             plan = v["status"].get("publishAt") or v["snippet"]["publishedAt"]
             return v["id"], dt.datetime.fromisoformat(plan.replace("Z", "+00:00")).astimezone(TR)
     return None
