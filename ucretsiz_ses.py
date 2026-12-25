@@ -92,13 +92,21 @@ def _sade(t):
 
 
 def _dinle(dalga, sr):
+    """Duyulan yazı; Whisper çalışmazsa None (okuma olduğu gibi kabul edilir, ses üretimi bu yüzden durmaz)."""
     global _kulak
-    import torchaudio as ta
-    if _kulak is None:
-        from faster_whisper import WhisperModel
-        _kulak = WhisperModel(os.environ.get("KULAK_MODEL", "medium"), device="cpu", compute_type="int8")
-    x = ta.functional.resample(dalga.cpu().float(), sr, 16000).squeeze(0).numpy()
-    return " ".join(s.text.strip() for s in _kulak.transcribe(x, language="tr", condition_on_previous_text=False)[0])
+    if _kulak is False:
+        return None
+    try:
+        import torchaudio as ta
+        if _kulak is None:
+            from faster_whisper import WhisperModel
+            _kulak = WhisperModel(os.environ.get("KULAK_MODEL", "medium"), device="cpu", compute_type="int8")
+        x = ta.functional.resample(dalga.cpu().float(), sr, 16000).squeeze(0).numpy()
+        return " ".join(s.text.strip() for s in _kulak.transcribe(x, language="tr", condition_on_previous_text=False)[0])
+    except Exception as e:
+        print("Kulak kontrolü çalışmadı, okumalar denetimsiz sürüyor:", str(e)[:200], flush=True)
+        _kulak = False
+        return None
 
 
 def _puan(metin, duyulan, sure):
@@ -109,14 +117,20 @@ def _puan(metin, duyulan, sure):
 
 
 def _denetimli(uret, sr, c, ic=False):
-    en_iyi = (-1.0, None, "")
+    en_iyi, onceki, kisa = (-1.0, None, ""), None, len(_sade(c)) < 12      # çok kısa sözü Whisper şaşırıyor: yalnız süresine bakılır
     for dn in range(3):
-        w = uret(c); duyulan = _dinle(w, sr); p = _puan(c, duyulan, w.shape[-1] / sr)
+        w = uret(c); duyulan = c if kisa else _dinle(w, sr)
+        if duyulan is None:
+            return 1.0, w, ""
+        p = _puan(c, duyulan, w.shape[-1] / sr)
         if p > en_iyi[0]:
             en_iyi = (p, w, duyulan)
         if p >= KULAK_ESIK:
             break
         print(f"kulak: deneme {dn + 1} %{p * 100:.0f}, {w.shape[-1] / sr:.1f} sn | {c[:70]} → {duyulan[:200]}", flush=True)
+        if onceki is not None and min(p, onceki) >= 0.78 and abs(p - onceki) < 0.03:      # iki okuma da aynı uyuyor: okuma değil, yabancı ad/kısaltma farkı
+            return en_iyi
+        onceki = p
     alt = cumleler(c, 1)
     if en_iyi[0] < KULAK_ESIK and not ic and len(alt) > 1:      # cümle cümle okut
         L = [_denetimli(uret, sr, x, True) for x in alt]
