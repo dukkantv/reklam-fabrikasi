@@ -170,7 +170,7 @@ def sure(f):
 
 def _kisa(ad_, sinir=30):
     """Etiket: soru/alt başlık olmadan, kelime ortasından kesmeden en fazla 30 harf."""
-    k = re.split(r"[?:(]", ad_)[0].strip().lower()
+    k = re.split(r"[?:(]", ad_)[0].strip().replace("İ", "i").replace("I", "ı").lower().replace("ıı.", "ikinci").replace("ııı.", "üçüncü")
     while len(k) > sinir and " " in k:
         k = k.rsplit(" ", 1)[0]
     return k
