@@ -90,6 +90,28 @@ def _bu_hafta_var():
     return None
 
 
+BASLIKLAR = {True: ["Osmanlı'nın Saklanan Sırları", "Osmanlı Sarayının Gizli Hikâyeleri", "Padişahların Bilinmeyen Anları", "Topkapı'da Sessiz Bir Gece",
+                    "Osmanlı Sarayının Fısıltıları", "Padişahların Son Günleri", "Osmanlı'nın Unutulan Geceleri", "Saraydan Sakin Hikâyeler"],
+             False: ["Tarihin Çözülemeyen Gizemleri", "Tarihin Saklanan Sayfaları", "Kayıp Medeniyetler ve Sırlar", "Tarihin Sessiz Tanıkları",
+                     "Unutulan Şehirlerin Sırları", "Eski Dünyanın Gizemleri", "Zamanın Unuttuğu Hikâyeler", "Tarihten Sakin Hikâyeler"]}
+
+
+def bos_baslik(osmanli, sayi):
+    """Daha önce kullanılmamış ana başlık. 25 Ara 2026: 19 Aralık'taki belgeselle birebir aynı başlık çıkmıştı; yayın işi "bu zaten yüklendi"
+    sanıp yeni videoyu hiç yüklemeyecekti."""
+    eski = []
+    for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")) + glob.glob(os.path.join(KOK, "kuyruk", "arsiv", "*.json")):
+        try:
+            k = json.load(open(f, encoding="utf-8"))
+            eski.append(k.get("baslik", "") if k.get("durum") != "iptal" else "")
+        except Exception:
+            continue
+    for x in BASLIKLAR[bool(osmanli)]:
+        if not any(e.startswith(x) for e in eski):
+            return x
+    return f"{BASLIKLAR[bool(osmanli)][sayi % 8]} {sayi}"
+
+
 def plan():
     os.makedirs(CIKTI, exist_ok=True)
     var = _bu_hafta_var()
@@ -120,9 +142,7 @@ def plan():
     secim.sort(key=lambda a: a["yil"])
     sayi = len(kullanilanlar(elle)) // 4 + 1
     osmanli = all(a["grup"] == "osmanli" for a in secim)
-    basliklar = (["Osmanlı'nın Saklanan Sırları", "Osmanlı Sarayının Gizli Hikâyeleri", "Padişahların Bilinmeyen Anları"]
-                 if osmanli else ["Tarihin Çözülemeyen Gizemleri", "Tarihin Saklanan Sayfaları", "Kayıp Medeniyetler ve Sırlar"])
-    ana = basliklar[(sayi - 1) % len(basliklar)]
+    ana = os.environ.get("UYKU_BASLIK", "").strip() or bos_baslik(osmanli, sayi)
     p = {"no": sayi, "ana": ana, "osmanli": osmanli, "bolumler": secim, "kelime": toplam,
          "tarih": dt.date.today().isoformat()}
     json.dump(p, open(os.path.join(CIKTI, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -244,7 +264,10 @@ def birlestir():
                 "#uykuiçintarih #tarihbelgeseli #gizlitarihdosyasi")
     etiket = ["uyku için tarih", "uyku belgeseli", "tarih belgeseli", "sakin anlatım", "uyurken dinle",
               "sesli tarih", "osmanlı tarihi" if p["osmanli"] else "tarihin gizemleri", "gizli tarih dosyası",
-              "uzun belgesel", "tarih dinle"] + [_kisa(b["ad"]) for b in p["bolumler"]][:5]
+              "uzun belgesel", "tarih dinle"]
+    for b in p["bolumler"][:5]:      # her hikâyenin kendi senaryosundaki ilk etiketi (aranan ad); yoksa kısaltılmış başlığı
+        e = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8")).get("etiketler") or [_kisa(b["ad"])]
+        etiket.append(e[0])
     kapak = os.path.join(CIKTI, "kapak.jpg")
     kapak_yap(p, parcalar, f"{round(dk / 5) * 5} DK", kapak)
     json.dump({"video": son, "kapak": kapak if os.path.exists(kapak) else "", "baslik": baslik[:100],

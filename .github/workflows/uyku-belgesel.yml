@@ -18,6 +18,9 @@ on:
       senaryolar:
         description: "Belirli hikâyelerle yeniden üret (ör. ikinci-selim.json,osmanli-kafes.json); boş = sıradakiler"
         default: ""
+      baslik:
+        description: "Ana başlık (boş = daha önce kullanılmamış hazır başlık); sonuna '| Uyku İçin Sakin Tarih Belgeseli (.. dk)' eklenir"
+        default: ""
       zorla:
         description: "Bu haftanın belgeseli kuyrukta olsa da üret (yenisi sıraya girince eskisi kapanır)"
         type: boolean
@@ -59,6 +62,7 @@ jobs:
       - id: p
         env:
           UYKU_SENARYO: ${{ inputs.senaryolar }}
+          UYKU_BASLIK: ${{ inputs.baslik }}
           ZORLA: ${{ inputs.zorla && '1' || '' }}
         run: python3 uyku_derle.py plan
       - name: Planı şifrele (sonraki işler aynı planı kullansın)
