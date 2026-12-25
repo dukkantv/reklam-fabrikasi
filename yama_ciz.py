@@ -45,7 +45,7 @@ def sdxl(isler):
             if ad not in E: E[ad] = p.encode_prompt(tarif, prompt_2=tarif, device="cpu", num_images_per_prompt=1, do_classifier_free_guidance=True, negative_prompt=I.get("olumsuz", ""))
     del p; gc.collect()
     p = StableDiffusionXLPipeline.from_pretrained(model, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32, variant="fp16")
-    p.scheduler = DPMSolverSinglestepScheduler.from_config(p.scheduler.config, use_karras_sigmas=True); p.enable_vae_tiling()
+    p.scheduler = DPMSolverSinglestepScheduler.from_config(p.scheduler.config, use_karras_sigmas=True); p.vae.enable_tiling()
     for ad, tarif, t in isler:
         t0 = time.time(); a, b, c, d = E[ad]
         im = p(prompt_embeds=a, negative_prompt_embeds=b, pooled_prompt_embeds=c, negative_pooled_prompt_embeds=d, num_inference_steps=7, guidance_scale=2.0, width=W, height=H, generator=torch.Generator("cpu").manual_seed(t)).images[0]
