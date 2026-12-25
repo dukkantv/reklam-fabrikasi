@@ -1066,7 +1066,7 @@ def yt_saat_duzelt(kayitlar, simdi):
             kod, _, v = istek("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT",
                               headers={"Authorization": f"Bearer {erisim_anahtari(k['kanal'])}"},
                               json_govde={"id": k["video_id"], "status": {
-                                  "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                                  "privacyStatus": "private", "selfDeclaredMadeForKids": False,
                                   "publishAt": yeni.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")}})
             print("YouTube saati değişti:" if kod == 200 else "YouTube saati değişmedi:", k["id"], k["yayin"], "→", k["yayin_duzelt"], kod, str(v)[:120])
             if kod == 200:
