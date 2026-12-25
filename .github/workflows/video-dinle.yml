@@ -7,6 +7,9 @@ on:
       dosyalar:
         description: "kuyruk sürümündeki video adları (boşlukla)"
         required: true
+      aralik:
+        description: "Yalnız bu aralıkları kelime kelime dinle: video no:bas-son, virgülle (ör. 1:98-121,2:455-475; no dosya sırası)"
+        default: ""
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
@@ -16,16 +19,23 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       DOSYALAR: ${{ inputs.dosyalar }}
+      ARALIK: ${{ inputs.aralik }}
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper requests; mkdir -p v
           for f in $DOSYALAR; do python3 kasa.py gh release download kuyruk -p "$f" -D v --clobber -R ${{ github.repository }}; done
           python3 - <<'PY'
-          import glob, subprocess, numpy as np
+          import os, subprocess, numpy as np
           from faster_whisper import WhisperModel
           w = WhisperModel("medium", device="cpu", compute_type="int8")
-          for f in sorted(glob.glob("v/*.mp4")):
+          D = ["v/" + a for a in os.environ["DOSYALAR"].split()]
+          for r in [r for r in os.environ["ARALIK"].replace(" ", "").split(",") if r]:
+              n, ab = r.split(":"); a, b = map(float, ab.split("-")); f = D[int(n) - 1]
+              x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-to", str(b), "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy(); print("DUYULAN ==", f, ab)
+              for s in w.transcribe(x, language="tr", vad_filter=False, word_timestamps=True, condition_on_previous_text=False)[0]:
+                  print("DUYULAN", " ".join(f"{a + k.start:.2f}-{a + k.end:.2f}[{k.word.strip()}]({k.probability:.2f})" for k in s.words))
+          for f in ([] if os.environ["ARALIK"] else D):
               x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy(); print("DUYULAN ==", f)
               for s in w.transcribe(x, language="tr", vad_filter=False)[0]: print(f"DUYULAN {s.start:6.1f} {s.text.strip()}")
           PY
