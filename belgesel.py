@@ -273,8 +273,9 @@ def ciz(sc, tur, hedef, tohum):
     anahtar = hashlib.sha1(f"{prompt}|{tohum}".encode()).hexdigest()[:20]
     kayitli, yedek = (os.path.join(ONBELLEK, anahtar + x) for x in (".jpg", ".yedek.jpg"))
     var = lambda y: os.path.exists(y) and os.path.getsize(y) > 15000
+    iyi = os.path.join(ONBELLEK, anahtar + ".cf")      # bu işaret varsa çizim Cloudflare'dendir (kaliteli); TAZE onu yeniden çizmez
     # 24 Ara 2026: TAZE_CIZIM=1 → bu çalışmadan önce saklanmış çizimler (kota bitince yerel çizilenler) yenilenir
-    if var(kayitli) and not (os.environ.get("TAZE_CIZIM") == "1" and os.path.getmtime(kayitli) < BASLADI):
+    if var(kayitli) and (os.path.exists(iyi) or not (os.environ.get("TAZE_CIZIM") == "1" and os.path.getmtime(kayitli) < BASLADI)):
         shutil.copy(kayitli, hedef)
         print("   önbellekten:", anahtar)
         return True
@@ -282,8 +283,10 @@ def ciz(sc, tur, hedef, tohum):
     if eski:
         import cizim_servis as cs
         if cs.sira()[0] == "cf" and resim_cf(prompt, hedef, tohum):
-            shutil.copy(hedef, kayitli)
+            shutil.copy(hedef, kayitli); open(iyi, "w").close()
             return True
+        if "yerel" not in cs.sira():      # 25 Ara 2026: zayıf yerel çizime izin yoksa eskisi de kullanılmaz (sahte filigranlı kareler çıktı)
+            return False
         shutil.copy(eski, hedef)
         print("   önbellekten (yedek çizim):", anahtar)
         return True
@@ -291,6 +294,8 @@ def ciz(sc, tur, hedef, tohum):
     if servis:
         os.makedirs(ONBELLEK, exist_ok=True)
         shutil.copy(hedef, kayitli if servis == "cf" else yedek)    # yedek çizim, kota yenilenince kendiliğinden iyileşir
+        if servis == "cf":
+            open(iyi, "w").close()
         return True
     return False
 
@@ -635,6 +640,10 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
     for i, sc in enumerate(s["sahneler"], 1):
         print(f"Sahne {i}: {sc['nesne']}")
         src = sahne_resmi(sc, tur, i)
+        if not src and CIZIM_KAPALI["cf"] and os.environ.get("KOTA_DUR") == "1":
+            # 25 Ara 2026: hak yarıda biterse video zayıf çizimle tamamlanmaz. Çizilenler önbellekte kalır, iş ertesi sabah sürer.
+            open(os.path.join(CIKTI, "kota_bitti"), "w").close()
+            raise SystemExit(f"KOTA: Cloudflare günlük hakkı {i}. sahnede bitti; çizilenler saklandı, yarın 07.05'ten sonra kaldığı yerden sürer")
         if not src and onceki_src:  # resim bulunamazsa sahneyi atlama (anlatım kopar): önceki resimle devam et
             print(f"Sahne {i}: resim yok, önceki resim kullanılıyor")
             src = onceki_src

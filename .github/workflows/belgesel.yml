@@ -32,6 +32,9 @@ on:
         description: "Saklanmış çizimleri kullanma, hepsini yeniden çiz (kota bitince yerel çizilenleri yenilemek için)"
         type: boolean
         default: false
+      cizim:
+        description: "Çizim sırası. cf,horde = yalnız iyi çizim (hak biterse iş durur, ertesi sabah sürer); sona yerel eklenirse zayıf çizimle de biter"
+        default: "cf,horde"
       yerine:
         description: "Bu videonun yerine geçeceği kuyruk kaydı (ör. 20261224-125619-gizlitarih); eskisi YouTube'da gizlenir"
         default: ""
@@ -50,8 +53,10 @@ jobs:
       SENARYO_DOSYA: ${{ inputs.senaryo }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       BELGESEL_SES_MOTOR: ${{ inputs.kanal == 'gizlitarih' && 'klon' || inputs.ses }}   # Gizli Tarih: ElevenLabs bitene kadar klon
-      # 18 Ara 2026: Cloudflare kotası sahnelerin ortasında bitince video durmasın → kayıtlı AI Horde + makinede yerel çizim yedek
-      CIZIM_SIRA: "cf,horde,yerel"
+      # 18 Ara 2026: Cloudflare kotası sahnelerin ortasında bitince kayıtlı AI Horde yedek.
+      # 25 Ara 2026: makinedeki yerel çizim varsayılandan çıktı (Kafes Usulü'nde sahte "gettyimages" filigranı, bozuk yüz çizdi).
+      CIZIM_SIRA: ${{ inputs.cizim || 'cf,horde' }}
+      KOTA_DUR: ${{ contains(inputs.cizim || 'cf,horde', 'yerel') && '' || '1' }}
       HORDE_KEY: ${{ secrets.HORDE_KEY }}
       HORDE_BEKLE_DK: "18"
       YEREL_PY: /tmp/cizim/bin/python
@@ -73,6 +78,7 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
       - name: Yedek yerel çizim ortamı (Cloudflare kotası biterse)
+        if: contains(inputs.cizim, 'yerel')
         continue-on-error: true
         run: |
           python -m venv /tmp/cizim
