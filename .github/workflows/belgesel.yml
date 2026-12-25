@@ -43,7 +43,19 @@ env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}   # kasa.py anahtarı (Levent ayrıca saklıyor)
 
 jobs:
+  # 25 Ara 2026: tarih belgeselinin sahneleri önce GitHub makinelerinde çizilir (~45 dk). Cloudflare'in günlük hakkı kısa videolara kalır;
+  # Osmanlı kıyafetleri de daha doğru çiziliyor. Burada çizilemeyen sahne olursa "uret" işi Cloudflare'le tamamlar.
+  cizim:
+    if: inputs.tur == 'tarih' && inputs.senaryo != ''
+    uses: ./.github/workflows/cizim-makine.yml
+    with:
+      ne: ${{ inputs.senaryo }}
+      en_cok: "90"
+    secrets: inherit
+
   uret:
+    needs: cizim
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

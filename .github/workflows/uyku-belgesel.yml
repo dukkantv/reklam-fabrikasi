@@ -28,6 +28,7 @@ jobs:
     outputs:
       bolumler: ${{ steps.p.outputs.bolumler }}
       zaten: ${{ steps.p.outputs.zaten }}
+      senaryolar: ${{ steps.p.outputs.senaryolar }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
@@ -57,9 +58,19 @@ jobs:
           curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
             --data-urlencode text="🌙 Bu hafta uyku belgeseli için yeterli yeni Gizli Tarih senaryosu yok; atlandı. (Claude yeni belgeseller ekledikçe sonraki hafta yapılır.)" >/dev/null
 
-  bolum:
+  # 25 Ara 2026: eksik sahneler GitHub makinelerinde çizilir (Cloudflare'in günlük hakkı harcanmaz, zayıf yerel çizim yok)
+  cizim:
     needs: plan
     if: needs.plan.outputs.bolumler != '[]'
+    uses: ./.github/workflows/cizim-makine.yml
+    with:
+      ne: ${{ needs.plan.outputs.senaryolar }}
+      en_cok: "200"
+    secrets: inherit
+
+  bolum:
+    needs: [plan, cizim]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.bolumler != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -99,9 +110,7 @@ jobs:
         with:
           path: cikti/onbellek
           key: belgesel-cizim-uyku-${{ matrix.no }}-${{ github.run_id }}
-          restore-keys: |
-            belgesel-cizim-uyku-${{ matrix.no }}-
-            belgesel-cizim-
+          restore-keys: belgesel-cizim-      # en yeni önbellek: "cizim" işinin az önce kaydettiği
       - uses: actions/download-artifact@v4
         with:
           name: uyku-plan

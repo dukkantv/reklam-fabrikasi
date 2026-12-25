@@ -124,7 +124,7 @@ def plan():
     for a in secim:
         print("  -", a["dosya"], a["kelime"], "kelime")
     open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(
-        f"bolumler={json.dumps(list(range(1, len(secim) + 1)))}\n")
+        f"bolumler={json.dumps(list(range(1, len(secim) + 1)))}\nsenaryolar={','.join('senaryolar/' + a['dosya'] for a in secim)}\n")
 
 
 GECIS = [
