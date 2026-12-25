@@ -1,0 +1,26 @@
+name: Uzun videoda sahne değiştir
+
+# 25 Ara 2026: bitmiş belgeselde kusurlu sahnelerin resmini değiştirir (sahne_yama.py; istek rapor/yama.json). Yayına koymaz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  yama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests numpy pillow opencv-python-headless edge-tts
+      - run: python sahne_yama.py yukle
