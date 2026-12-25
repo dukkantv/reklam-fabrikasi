@@ -103,6 +103,12 @@ def analiz(token, baslangic, bitis, metrikler, **ek):
               ids="channel==MINE", startDate=baslangic, endDate=bitis, metrics=metrikler, **ek)
 
 
+def bilgi(metin):
+    """25 Ara 2026 (Levent: "paylaşmayacağım içerikleri Telegram'a gönderme"): bilgi notları yalnız iş kaydına yazılır.
+    Telegram'a yalnız Levent'in paylaşacağı videolar, onun yapması gereken işler ve hatalar gider (telegram)."""
+    print("[bilgi]", metin)
+
+
 def telegram(metin, **ek):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:

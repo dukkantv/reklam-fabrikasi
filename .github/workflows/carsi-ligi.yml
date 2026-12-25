@@ -93,20 +93,6 @@ jobs:
             lansman*) python3 carsi_sezon.py lansman "${KOMUT#lansman}" $EK ;;
             *) python3 carsi_sezon.py bolum $EK ;;
           esac
-      - name: Telegram'a gönder
-        if: hashFiles('cikti/carsi/yayin.json') != ''
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess
-          y = json.load(open("cikti/carsi/yayin.json", encoding="utf-8"))
-          ek = "🧪 DENEME (yayınlanmayacak)\n" if os.environ.get("DENEME") == "true" else ""
-          if y.get("sabit_yayin"):
-              ek += f"🕐 Yayın: {y['sabit_yayin'][:16].replace('T', ' ')}\n"
-          subprocess.run(["curl", "-s", "-F", f"chat_id={os.environ['TELEGRAM_CHAT_ID']}", "-F", f"video=@{y['video']}",
-                          "-F", f"caption={ek}🏪 Çarşı Ligi — {y['baslik']}"[:1000],
-                          f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendVideo"],
-                         check=False, capture_output=True)
-          PY
       - name: Deneme videosunu incelemeye koy
         if: env.DENEME == 'true' && hashFiles('cikti/carsi/yayin.json') != ''
         env:

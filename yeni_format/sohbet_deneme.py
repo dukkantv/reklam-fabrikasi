@@ -2,6 +2,7 @@
 # Kullanım: ANLATIM=duz python sohbet_deneme.py eski   /   ANLATIM=sohbet python sohbet_deneme.py yeni
 import json, os, sys
 import uzun, kit
+os.environ["TG_ONIZLEME"] = "1"      # bu işin tek çıktısı Telegram'daki ses denemesi
 ad = sys.argv[1]
 sen = json.load(open("uzun_senaryolar/01-internetten-para-kazanma.json", encoding="utf-8"))
 kes = next(i for i, s in enumerate(sen["sahneler"]) if s.get("bolum") == "Altın kural")

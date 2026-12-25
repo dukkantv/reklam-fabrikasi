@@ -103,22 +103,10 @@ def oyna():
             "atlayan": atlayan, "sure": round(sure, 1), "mac": m["id"], "sezon": s["sezon"]}
     json.dump(meta, open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{m['baslik']}: tur atlayan {adlar} · {sure:.0f} sn")
-    # fikstür görselini güncelle; sezonun ilk maçında ve her tur bitince Telegram'a da yolla
+    # fikstür görselini güncelle (25 Ara 2026: Telegram'a gönderilmez)
     from fikstur import ciz
     import datetime as dt
-    fk = ciz(s, os.path.join(KOK, "fikstur.jpg"), dt.date.fromisoformat(s["baslangic"]) if s.get("baslangic") else None)
-    tur_bitti = all(x.get("atlayan") for x in s["maclar"] if x["tur"] == m["tur"])
-    if TOKEN and (i == 0 or tur_bitti):
-        with open(fk, "rb") as f:
-            requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto", timeout=120,
-                          data={"chat_id": CHAT, "caption": "🗓 İller Savaşı · güncel fikstür (sabitlenmiş gönderi için)"},
-                          files={"photo": f})
-    if TOKEN:
-        with open(cikti, "rb") as f:
-            requests.post(f"https://api.telegram.org/bot{TOKEN}/sendVideo", timeout=300,
-                          data={"chat_id": CHAT, "supports_streaming": "true",
-                                "caption": f"🏆 İller Savaşı · {m['baslik']}\nTur atlayan: {adlar}"},
-                          files={"video": f})
+    ciz(s, os.path.join(KOK, "fikstur.jpg"), dt.date.fromisoformat(s["baslangic"]) if s.get("baslangic") else None)
 
 
 def durum():

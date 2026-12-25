@@ -65,10 +65,6 @@ jobs:
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", sys.argv[1], y["video"], y["baslik"], y["aciklama"],
                           ",".join(y["etiketler"]), "", y["kapak"], y["kategori"]], check=True)
           PY
-            else
-              curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F photo=@cikti/haftalik/kapak.jpg \
-                --form-string caption="🎬 Haftalık uzun video hazır ($k): $(python3 -c 'import json;print(json.load(open("cikti/haftalik/yayin.json"))["baslik"])')" \
-                "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" >/dev/null
             fi
           done
       - name: Kaydet

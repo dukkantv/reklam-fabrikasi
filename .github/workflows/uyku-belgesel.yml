@@ -65,11 +65,6 @@ jobs:
           name: uyku-plan
           path: plan.enc
           retention-days: 2
-      - name: Plan yoksa haber ver
-        if: steps.p.outputs.bolumler == '[]' && steps.p.outputs.zaten != '1'
-        run: |
-          curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
-            --data-urlencode text="🌙 Bu hafta uyku belgeseli için yeterli yeni Gizli Tarih senaryosu yok; atlandı. (Claude yeni belgeseller ekledikçe sonraki hafta yapılır.)" >/dev/null
 
   # 25 Ara 2026: eksik sahneler GitHub makinelerinde çizilir (Cloudflare'in günlük hakkı harcanmaz, zayıf yerel çizim yok)
   cizim:
@@ -212,8 +207,6 @@ jobs:
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", "gizlitarih", y["video"], y["baslik"], y["aciklama"],
                           ",".join(y["etiketler"]), "", y["kapak"], "27"], check=True)
           PY
-          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -d chat_id="${TELEGRAM_CHAT_ID}" \
-            --data-urlencode text="🌙 Uyku modu belgeseli hazır: $(python3 -c 'import json;y=json.load(open("cikti/uyku/yayin.json"));print(y["baslik"], "·", y["sure_dk"], "dk")') — Gizli Tarih Dosyası, $SABIT_YAYIN" >/dev/null
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add -A kuyruk senaryolar
           git diff --cached --quiet || (git commit -qm "Uyku belgeseli kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -X theirs -q origin main; sleep $((i * 5)); done; exit 1))

@@ -263,18 +263,6 @@ def temiz_ad(c):
     s = c.strip()
     return s
 
-def telegram(video, baslik, no, cozum):
-    tok = os.environ.get("TELEGRAM_BOT_TOKEN"); chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not (tok and chat):
-        print("Telegram bilgisi yok, gönderilmedi"); return
-    ac = (f"Dosya #{no:02d}: {baslik}\n\n"
-          f"Yarınki videoda söyleyeceğin cevap:\n{cozum}\n\n"
-          "#dedektif #gizem #vaka #kurgusalhikaye")
-    with open(video, "rb") as f:
-        r = requests.post(f"https://api.telegram.org/bot{tok}/sendVideo",
-                          data={"chat_id": chat, "caption": ac[:1000]}, files={"video": f})
-    print("Telegram:", r.status_code, r.text[:200])
-
 def main():
     vakalar = json.load(open("vakalar_v2.json", encoding="utf-8"))
     durum = json.load(open("state.json", encoding="utf-8")) if os.path.exists("state.json") else {}
@@ -301,7 +289,6 @@ def main():
         p.stdin.write(kare(no, sah, top, n / FPS).tobytes())
     p.stdin.close(); p.wait()
     print("Video hazır:", round(top, 1), "sn")
-    telegram("gunun_vakasi.mp4", v["baslik"], no, v["cozum"])
     # YouTube (Kasa kurgu) onay kuyruğu için bilgi — onaysız yayın olmaz
     json.dump({"video": os.path.abspath("gunun_vakasi.mp4"),
                # Başlık kalıbı Dedektif Gözü kanalından (24 Kas 2026): önce olay adı, sonra meydan okuma + "%1".

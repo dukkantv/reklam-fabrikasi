@@ -74,7 +74,7 @@ jobs:
           else:
               mid, link = reels_yukle(kanal, dosyalar[-1], os.environ["ACIKLAMA"])
               print("Paylaşıldı:", link)
-              telegram(f"📸 {kanal}: video Instagram'da Reels olarak paylaşıldı (elle).\n{link}")
+              print(f"📸 {kanal}: video Instagram'da Reels olarak paylaşıldı (elle).\n{link}")
           EOF
       - name: TikTok anahtarını kaydet
         if: inputs.platform == 'tiktok'

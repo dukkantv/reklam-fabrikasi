@@ -307,22 +307,7 @@ def kuyruga_koy(b, mp4, zaman):
     if any(x.get("cizim") for x in b.get("sahneler", [])):
         os.environ["KAPAK_SEO_BASLIK"] = "0"   # 24 Ara 2026: başlık hikâyenin ilk cümlesi olarak elle yazıldı, yapay zekâ değiştirmesin
     yt_kuyruk.ekle("gizlitarih", mp4, b["baslik"], aciklama(b), ",".join(b["etiketler"]))
-    # TikTok: Gizli Tarih'in TikTok bağlantısı yok → Levent elle yükler, video + hazır açıklama Telegram'a
-    tt_baslik = b["baslik"].replace(" #shorts", "")
-    soru, etiket = (("Sence gerçekte ne oldu? 👇", TIKTOK_ETIKET_TARIH) if tarih_mi(b)
-                    else ("Sen olsan ne yapardın? 👇", TIKTOK_ETIKET))
-    metin = f"{tt_baslik} {soru} {etiket}"      # yalnız TikTok'a yapışacak yazı (iç not karışmasın, 24 Ara 2026)
-    from tt_ortak import tt_hesap
-    if tt_hesap("gizlitarih"):
-        return  # TikTok bağlı: video yayın saatinde TikTok taslaklarına kendiliğinden gider
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if tok:
-        import requests
-        with open(mp4, "rb") as f:
-            r = requests.post(f"https://api.telegram.org/bot{tok}/sendVideo", timeout=300, files={"video": f},
-                              data={"chat_id": chat, "caption": metin[:1024], "supports_streaming": "true"}).json()
-        if not r.get("ok"):
-            telegram(metin + "\n\n(Video Telegram'a gönderilemedi: " + str(r)[:200] + ")")
+    # 25 Ara 2026: ayrı video gönderimi kaldırıldı; TikTok'a Claude planlar, yüklenemezse paketi yt_kuyruk.py gönderir
 
 
 def durum_yaz(d):
@@ -437,7 +422,7 @@ def main():
     if sorunlar:
         telegram("🔎 Ne Olur? ses kontrolü: bazı cümleler tam anlaşılmadı, videoyu bir dinle:\n" + "\n".join(sorunlar)[:3500])
     if kalan in (10, 6, 3, 1):   # günde 2 bölüm: stok azalınca erken haber ver
-        telegram(f"ℹ️ Gizli Tarih \"Ne Olur?\" serisinde {kalan} bölüm kaldı. Claude'a yeni senaryolar yazdır.")
+        print(f"ℹ️ Gizli Tarih \"Ne Olur?\" serisinde {kalan} bölüm kaldı. Claude'a yeni senaryolar yazdır.")
 
 
 if __name__ == "__main__":

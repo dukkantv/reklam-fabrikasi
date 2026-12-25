@@ -82,11 +82,8 @@ jobs:
           BOLUM=$(python3 -c "import json;print(json.load(open('yayin.json'))['bolum'])")
           for i in 1 2 3; do python uret.py "$BOLUM" && break; echo "Deneme $i başarısız, tekrar"; sleep 20; done
           test -f cikti.mp4
-      - name: Telegram'a gönder ve yayın kuyruğuna ekle
+      - name: Yayın kuyruğuna ekle
         run: |
-          BASLIK=$(python3 -c "import json;print(json.load(open('kasa/yayin.json'))['baslik'])")
-          curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F video=@kasa/cikti.mp4 -F caption="🎬 Kasa Kurgu — $BASLIK" \
-            "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo" > /dev/null
           python3 - <<'PY'
           import json, os, subprocess
           y = json.load(open("kasa/yayin.json", encoding="utf-8"))

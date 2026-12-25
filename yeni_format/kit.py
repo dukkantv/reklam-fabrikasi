@@ -393,6 +393,10 @@ def _seslendir(tarz, metin, yol):
 
 
 def tg_video(yol, yazi):
+    """25 Ara 2026: önizlemeler Telegram'a gitmez (Levent hangi videoyu paylaşacağını karıştırıyordu). Deneme için TG_ONIZLEME=1."""
+    if os.environ.get("TG_ONIZLEME") != "1":
+        print("Önizleme Telegram'a gönderilmedi:", yazi[:80])
+        return
     import requests
     t, c = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not t:

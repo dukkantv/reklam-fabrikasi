@@ -40,10 +40,9 @@ jobs:
           python3 konu_analiz.py || true
           python3 - <<'PY' || true
           import json
-          from yt_ortak import telegram
           k = json.load(open("rapor/konu_analizi.json", encoding="utf-8"))
           if k.get("degisiklik", "yok") != "yok":
-              telegram("🎯 Konu analizi (Gizli Tarih): " + k["degisiklik"])
+              print("🎯 Konu analizi (Gizli Tarih): " + k["degisiklik"])
           PY
       - name: Raporu kaydet
         run: |

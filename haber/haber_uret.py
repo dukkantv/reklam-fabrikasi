@@ -113,8 +113,9 @@ def main():
     for f in (gorsel.ADAY_JSON, gorsel.ONIZLEME):   # bir sonraki haberle karışmasın
         if os.path.exists(f):
             os.remove(f)
-    telegram(f"📰 Günün haberi hazır, {zaman:%d.%m %H:%M}'de yayında:\n" + "\n".join(satirlar)
-             + ("\n\n🔎 Ses kontrolü: " + "; ".join(sorunlar)[:1500] if sorunlar else ""))
+    print(f"Günün haberi hazır, {zaman:%d.%m %H:%M}:", *satirlar, sep="\n")
+    if sorunlar:
+        telegram("🔎 Günün haberi ses kontrolü: " + "; ".join(sorunlar)[:1500])
 
 
 if __name__ == "__main__":

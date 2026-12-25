@@ -776,23 +776,6 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
                "etiketler": s.get("etiketler", []), "tur": tur, "sure_dk": round(toplam / 60, 1)},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    if TOKEN and not UYKU:   # uyku bölümleri tek tek gönderilmez; birleşik video uyku_derle.py'den gider
-        requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto", timeout=120,
-                      data={"chat_id": CHAT, "caption": f"🖼 Kapak: {s['baslik']}"},
-                      files={"photo": open(kapak_yol, "rb")})
-        tg = os.path.join(CIKTI, "telegram.mp4")
-        hk = int(44 * 8 * 1024 / max(toplam, 1)) - 100
-        calistir("-i", son, "-vf", "scale=854:480", "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{max(hk, 250)}k",
-                 "-maxrate", f"{max(hk, 250)}k", "-bufsize", "2M", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", tg)
-        try:
-          with open(tg, "rb") as f:
-            print(requests.post(f"https://api.telegram.org/bot{TOKEN}/sendVideo", timeout=900,
-                                data={"chat_id": CHAT, "supports_streaming": "true",
-                                      "caption": f"🎞 PİLOT [{tur}] ({'senin sesin' if SES_KULLANILAN == 'klon' else 'senin ücretsiz klon sesin' if SES_KULLANILAN == 'ucretsiz' else 'Ahmet sesi'}): {s['baslik']} · {toplam / 60:.1f} dk"},
-                                files={"video": f}).json().get("ok"))
-        except Exception as e:
-            print("Telegram video gönderilemedi (önemsiz):", str(e)[:120])
-
 
 if __name__ == "__main__":
     main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 10, sys.argv[3] if len(sys.argv) > 3 else "tarih")
