@@ -1,0 +1,61 @@
+name: Sahne çizimi (yedek yollar)
+
+# 25 Ara 2026: Cloudflare'in günlük çizim hakkı bittiğinde uzun videonun kusurlu sahneleri için aday çizer (yama_ciz.py). Yayın yapmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      servisler:
+        description: "JSON liste: hf, horde, sdxl"
+        default: '["hf","horde","sdxl"]'
+      parca:
+        description: "sdxl kaç makineye bölünsün"
+        default: "4"
+
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      isler: ${{ steps.l.outputs.isler }}
+    steps:
+      - id: l
+        env:
+          S: ${{ inputs.servisler }}
+          P: ${{ inputs.parca }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          L = []
+          for s in json.loads(os.environ["S"]):
+              n = int(os.environ["P"]) if s == "sdxl" else 1
+              L += [{"servis": s, "no": i, "kac": n} for i in range(n)]
+          print("isler=" + json.dumps(L))
+          PY
+  ciz:
+    needs: hazirla
+    strategy:
+      fail-fast: false
+      matrix:
+        is: ${{ fromJSON(needs.hazirla.outputs.isler) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HORDE_KEY: ${{ secrets.HORDE_KEY }}
+      HORDE_BEKLE_DK: "12"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests pillow numpy gradio_client
+      - if: matrix.is.servis == 'sdxl'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors
+      - run: python yama_ciz.py ${{ matrix.is.servis }} ${{ matrix.is.no }} ${{ matrix.is.kac }}
