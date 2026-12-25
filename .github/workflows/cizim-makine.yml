@@ -1,0 +1,96 @@
+name: Çizimleri makinede hazırla
+
+# 25 Ara 2026: sıradaki kısa videoların (Drama Bite, Gizli Tarih) eksik çizimlerini GitHub makinelerinde çizer ve ortak önbelleğe koyar
+# (makine_ciz.py). Cloudflare'in günlük hakkını harcamaz. Yayın yapmaz, mesaj göndermez.
+on:
+  workflow_dispatch:
+    inputs:
+      en_cok:
+        description: "En çok kaç çizim"
+        default: "26"
+      makine:
+        description: "Aynı anda en çok kaç makine"
+        default: "13"
+
+permissions:
+  contents: read
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      isler: ${{ steps.p.outputs.isler }}
+      kac: ${{ steps.p.outputs.kac }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/cache/restore@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
+          restore-keys: kare-cizim-
+      - run: pip install -q --break-system-packages requests || pip install -q requests
+      - id: p
+        env:
+          EN_COK: ${{ inputs.en_cok }}
+          MAKINE: ${{ inputs.makine }}
+        run: python3 makine_ciz.py plan kare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liste
+          path: /tmp/makine/liste.enc
+          retention-days: 2
+  ciz:
+    needs: plan
+    if: needs.plan.outputs.kac != '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        no: ${{ fromJSON(needs.plan.outputs.isler) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors requests pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: liste
+          path: /tmp/makine
+      - run: python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cizim-${{ matrix.no }}
+          path: /tmp/makine/cikti
+          retention-days: 3
+          if-no-files-found: ignore
+  topla:
+    needs: [plan, ciz]
+    if: always() && needs.plan.outputs.kac != '0' && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
+          restore-keys: kare-cizim-
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cizim-*
+          merge-multiple: true
+          path: /tmp/makine/cikti
+      - run: python3 makine_ciz.py topla
+      - uses: actions/cache/save@v4
+        with:
+          path: cikti/kare
+          key: kare-cizim-${{ github.run_id }}
