@@ -37,6 +37,7 @@ jobs:
     outputs:
       isler: ${{ steps.p.outputs.isler }}
       kac: ${{ steps.p.outputs.kac }}
+      sure: ${{ steps.p.outputs.sure }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
@@ -91,7 +92,10 @@ jobs:
         with:
           name: liste
           path: /tmp/makine
-      - run: python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
+      - name: Çiz (yavaş makine diğerlerini bekletmesin; çizdikleri yine saklanır)
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.sure) }}
+        continue-on-error: true
+        run: python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
         env:
           TOHUM_EK: ${{ inputs.yeniden != '' && github.run_number || '0' }}      # yeniden çizimde başka bir resim çıksın
       - if: always()

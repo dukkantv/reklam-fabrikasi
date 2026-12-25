@@ -61,7 +61,7 @@ def plan(ne):
     else: L = belgesel(ne)
     L = L[:int(os.environ.get("EN_COK") or 26)]
     n = min(len(L), int(os.environ.get("MAKINE") or 13)); json.dump(L, open(D + "/liste.json", "w", encoding="utf-8"), ensure_ascii=False); kasa.dosya_sifrele(D + "/liste.json", LISTE)
-    print(len(L), "eksik çizim,", n, "makine"); open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(f"isler={json.dumps(list(range(n)))}\nkac={n}\n")
+    print(len(L), "eksik çizim,", n, "makine"); open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(f"isler={json.dumps(list(range(n)))}\nkac={n}\nsure={-(-len(L) // max(1, n)) * 13 + 15}\n")      # sure: bir makineye verilen dakika
 
 
 def ciz(no, kac):
