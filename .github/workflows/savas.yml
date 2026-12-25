@@ -21,6 +21,9 @@ on:
       tohum:
         description: "Maç tohumu (boş = bugünün tarihi)"
         default: ""
+      not:
+        description: "TikTok paketiyle Levent'e gidecek not (ör. bu, öncekinin yenisi)"
+        default: ""
       hazir:
         description: "Son denemeyi yayına al (yeniden üretme)"
         type: boolean
@@ -110,8 +113,10 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           KAPAK_SEO: "0"
           YAYIN: ${{ inputs.yayin }}
+          NOT: ${{ inputs.not }}
         run: |
           export SABIT_YAYIN="${YAYIN:-$(TZ=Europe/Istanbul date +%Y-%m-%d)T18:43:00+03:00}"
+          [ -n "$NOT" ] && export KAYIT_EK=$(python3 -c 'import json, os; print(json.dumps({"tg_not": os.environ["NOT"]}))')
           python3 - <<'PY'
           import json, os, subprocess
           y = json.load(open("savas/out/yayin.json", encoding="utf-8"))

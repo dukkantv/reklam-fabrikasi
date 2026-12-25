@@ -7,6 +7,17 @@ from cizer import Cizer, W, H
 SIRA = ["marmara", "avrupa", "ege", "guneyamerika", "icanadolu", "afrika", "karadeniz", "asya", "akdeniz", "kuzeyamerika", "doguanadolu", "okyanusya", "guneydogu", "turkiye", "dunya"]      # iki seri dönüşümlü; finaller en sonda
 HEDEF = dict(turkiye=1230, dunya=1530, avrupa=760, asya=760, afrika=760)
 SESSIZ = bool(os.environ.get("SESSIZ_TEST"))
+# 25 Ara 2026: Avrupa maçında finale Ermenistan ile KKTC kaldı, Ermenistan bütün haritayı (Türkiye dahil) aldı; video yayından çekildi. Siyasi
+# tartışma çıkaracak final olmasın (Levent: siyasetten uzak): son ikide bu ülkelerden biri ya da aralarında gerginlik olan bir çift varsa sıradaki tohuma geçilir.
+UYGUNSUZ = {"am", "gr", "cy", "il", "ps", "ru", "ua"}
+def uygun_tohum(ad, tohum):
+    h = fetih.Harita(ad)
+    if h.tur != "ulke": return tohum
+    for t in range(tohum, tohum + 80):
+        e = tuple(h.uye[i][0] for i in fetih.Savas(h, t, HEDEF.get(ad, 570)).eleme[-2:])
+        if not UYGUNSUZ & set(e) and e not in fetih.Savas.BARIS and e[::-1] not in fetih.Savas.BARIS: return t
+        print(f"tohum {t} atlandı (final {e[0]}-{e[1]})", flush=True)
+    return tohum
 
 
 class Video:
@@ -165,7 +176,7 @@ def main():
         k = [x for x in SIRA if x not in dr["yapilan"]]
         if not k: print("Seri bitti: bütün haritalar yayınlandı"); return
         a = k[0]
-    os.makedirs(OUT, exist_ok=True); tohum = int(os.environ.get("TOHUM") or int(dt.datetime.now().strftime("%Y%m%d"))); tohum += 700 if os.environ.get("CANLI") else 0; V = Video(a, tohum); S = V.S; B = json.load(open(f"{BURA}/veri/baskent.json", encoding="utf-8")); L = anlatim.sozler(V, tohum, B)
+    os.makedirs(OUT, exist_ok=True); tohum = int(os.environ.get("TOHUM") or int(dt.datetime.now().strftime("%Y%m%d"))); tohum = uygun_tohum(a, tohum + (700 if os.environ.get("CANLI") else 0)); V = Video(a, tohum); S = V.S; B = json.load(open(f"{BURA}/veri/baskent.json", encoding="utf-8")); L = anlatim.sozler(V, tohum, B)
     if os.environ.get("CANLI"): L = [(t, m.replace("Hemen yorumlara yaz", "Hemen sohbete yaz").replace("hemen yorumlara yaz", "hemen sohbete yaz").replace("Yorumlara yaz", "Sohbete yaz").replace("Tahminini şimdi yaz", "Tahminini sohbete yaz")) for t, m in L]
     print(f"{a}: {V.h.M} yarışmacı, {S.sure / 60:.1f} dk, {len(L)} söz, tohum {tohum}", flush=True)
     if len(sys.argv) > 2 and sys.argv[2] == "metin": [print(f"{t:6.1f} {m}") for t, m in L]; return
