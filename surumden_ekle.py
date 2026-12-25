@@ -7,6 +7,7 @@ KOK = os.path.dirname(os.path.abspath(__file__)); Y = os.path.join(KOK, "rapor",
 
 
 def indir(ad):
+    if "/" in ad: return os.path.join(KOK, ad)      # depodaki hazır resim (ör. gorseller/x/kapak.jpg)
     if ad.startswith("tanitim-"):      # 25 Ara 2026: uygulama tanıtımları şifreli hâlde "tanitim-dosyalari" dalında durur
         import kasa, urllib.request
         yol = f"/tmp/ekle/{ad}"; urllib.request.urlretrieve(f"https://raw.githubusercontent.com/{DEPO}/tanitim-dosyalari/{ad}", yol); kasa.dosya_coz(yol); return yol

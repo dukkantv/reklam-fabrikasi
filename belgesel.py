@@ -464,8 +464,19 @@ def resimli_kapak(s, tur, hedef):
         n = s["sahneler"][max(0, int(s.get("kapak_sahne") or 1) - 1)]["nesne"]
         tarif = s.get("kapak_cizim") or f"{n}, dramatic close-up, intense emotion on the face, looking at the viewer"
         satir = s.get("kapak_satirlar") or re.sub(r"\s+", " ", s.get("kapak_yazi", s["baslik"][:20])).strip()
-        return kr.otomatik(lambda t, h, n_: ciz({"nesne": tarif.split(",")[0][:90], "gorsel": t}, tur, h, n_), tarif, satir, hedef,
-                           etiket=s.get("kapak_etiket", ""), gecici=CIKTI)
+        if kr.otomatik(lambda t, h, n_: ciz({"nesne": tarif.split(",")[0][:90], "gorsel": t}, tur, h, n_), tarif, satir, hedef,
+                       etiket=s.get("kapak_etiket", ""), gecici=CIKTI):
+            return True
+        # 25 Ara 2026: çizim hakkı bitmişse kapak videonun ilk sahnelerinden yapılır (yüzü en net olan); kilit-taç şablonu konuyu anlatmıyordu
+        import glob
+        A = [(y,) + kr.yer_bul(y) for y in sorted(glob.glob(os.path.join(CIKTI, "r_*.jpg")))[:12]]
+        if not A or max(a[2] for a in A) <= 0:
+            return False
+        y, plan, puan = max(A, key=lambda a: a[2])
+        print(f"Kapak: videodan {os.path.basename(y)} (puan {puan:.2f})")
+        kr.ciz(dict(plan, resim=os.path.abspath(y), satirlar=satir if isinstance(satir, list) else kr.satir_bol(satir),
+                    etiket=s.get("kapak_etiket", "")), hedef)
+        return True
     except Exception as e:
         print("Resimli kapak çizilemedi, eski kapak:", str(e)[:200])
         return False
@@ -686,7 +697,7 @@ SADECE JSON: {{"sahneler": [...]}}"""}])
         bosluk = 1.4 if UYKU else 0.6
         d = sure(mp3) + bosluk
         out = os.path.join(CIKTI, f"p_{i:03d}.mp4")
-        kare = int(d * FPS)
+        kare = int(d * FPS) + 2      # 25 Ara 2026: tam eşit olunca zoompan son karede başa sarıyor, sahne sonunda bir karelik sıçrama oluyordu
         adim, tavan, kay = (0.00022, 1.07, 0.1) if UYKU else (0.0005, 1.12, 0.25)
         yon = [f"zoom+{adim}", f"zoom+{adim}", f"{tavan - 0.02:.2f}-{adim}*on"][i % 3]
         x = ["iw/2-(iw/zoom/2)", f"iw/2-(iw/zoom/2)+on*{kay}", f"iw/2-(iw/zoom/2)-on*{kay}"][i % 3]
