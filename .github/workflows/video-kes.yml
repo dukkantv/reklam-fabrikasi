@@ -1,0 +1,33 @@
+name: Hazır videodan parça kes
+
+# 25 Ara 2026: bitmiş videodaki bozuk cümleyi ya da uzun sessizliği keser (video_kes.py), sonucu sürüme koyar. Yayınlamaz;
+# sıraya surumden-ekle.yml ile girer.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "kuyruk sürümündeki video adı"
+        required: true
+      kes:
+        description: "Kesilecek aralıklar, saniye (ör. 104.1-117.4,300-302.5)"
+        required: true
+      cikti:
+        description: "Yeni dosya adı (ör. kes-kart.mp4)"
+        required: true
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  kes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VIDEO: ${{ inputs.video }}
+      KES: ${{ inputs.kes }}
+      CIKTI: ${{ inputs.cikti }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 video_kes.py "$VIDEO" "$KES" "$CIKTI" yukle

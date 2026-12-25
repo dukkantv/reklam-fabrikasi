@@ -28,7 +28,7 @@ RENK = {"kirmizi": RED, "yesil": GREEN, "beyaz": WHITE, "sari": YELLOW}
 TARZ = "samimi"
 BOSLUK = 0.32          # cümleler arası
 SAHNE_SON = 0.55       # sahne sonunda nefes
-SERI = "DÜKKAN TV  ·  ÖĞREN"
+SERI = "KANAL DENEYİ  ·  ÖĞREN"      # 25 Ara 2026: kanalın adı 29 Kasım'da değişti
 
 # ---------- arka plan (sabit, bir kez) ----------
 def _bg():
@@ -557,7 +557,7 @@ def kapak(sen, yol):
         stamp(img, 1040, 120, sen["kapak_rozet"], font("black", 58), RED, t=1.0, angle=-8)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((70, 40, 96, 66), radius=6, fill=RED)
-    d.text((112, 53), "DÜKKAN TV", font=font("black", 34), fill=WHITE + (255,), anchor="lm")
+    d.text((112, 53), "KANAL DENEYİ", font=font("black", 34), fill=WHITE + (255,), anchor="lm")
     img.convert("RGB").save(yol, quality=92)
 
 

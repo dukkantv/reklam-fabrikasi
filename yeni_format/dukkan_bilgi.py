@@ -92,7 +92,7 @@ def caption(img, txt, lt, dur, y_mid=1440):
 def top_brand(img):
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((60, 90, 86, 116), radius=6, fill=RED)
-    d.text((104, 103), "DÜKKAN TV  ·  DOĞRU BİLİNEN YANLIŞLAR", font=font("bold", 30), fill=GREY + (255,), anchor="lm")
+    d.text((104, 103), "KANAL DENEYİ  ·  DOĞRU BİLİNEN YANLIŞLAR", font=font("bold", 30), fill=GREY + (255,), anchor="lm")
 
 
 def chapter_label(img, sc, lt, dur):
@@ -250,7 +250,7 @@ def s_son(img, sc, lt, dur):
         paste_alpha(img, L, 1.0)
     c = prog(lt, 1.6, 0.5)
     if c > 0:
-        glow_text(img, (540, 1400), "DÜKKAN TV", font("black", 70), WHITE, glow=8, strength=0, alpha=c)
+        glow_text(img, (540, 1400), "KANAL DENEYİ", font("black", 70), WHITE, glow=8, strength=0, alpha=c)
 
 
 TIPLER = {"kanca": s_kanca, "efsane": s_efsane, "gercek": s_gercek, "uyari": s_uyari, "liste": s_liste, "son": s_son}
