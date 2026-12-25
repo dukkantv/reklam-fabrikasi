@@ -65,9 +65,14 @@ TG_TUR_SINIRI = 4                         # bir çalışmada en fazla bu kadar p
 TG_SINIR = 49 * 1024 * 1024               # Telegram botu en fazla 50 MB video gönderebilir
 
 
+def yerine_yenisi_var(kayit):
+    """25 Ara 2026: videonun düzeltilmiş kopyası hazırsa eskisi hiçbir yerde paylaşılmaz (Kafes'in iki eski kopyası Facebook'a da gitmişti)."""
+    return bool(kayit.get("yerine_gecti") or kayit.get("yerine_gecen"))
+
+
 def tt_bekliyor(kayit):
     """Bu kanal için TikTok bağlıysa ve video henüz gönderilmediyse True."""
-    if not TT_TASLAK:
+    if not TT_TASLAK or yerine_yenisi_var(kayit):
         return False
     if kayit.get("tt") in ("taslak", "hata") or kayit.get("uzun"):
         return False
@@ -608,7 +613,7 @@ def ig_sira_sec(kayitlar):
 
 def ig_bekliyor(kayit):
     """Bu kanal için Instagram bağlıysa ve henüz paylaşılmadıysa True."""
-    if kayit.get("ig") in ("paylasildi", "hata") or ig_molada():
+    if kayit.get("ig") in ("paylasildi", "hata") or yerine_yenisi_var(kayit) or ig_molada():
         return False
     # Reddedilen video için araları açarak dene: 30 dk, 1 saat, 1,5 saat... (25 Kas 2026: eskiden 2/4/8 saatti
     # ve "Request processing failed" bütün hesapları 3 saat durduruyordu; tek bir sorunlu video kuyruğu kilitliyordu)
@@ -641,7 +646,7 @@ FB_KAPALI = set()   # History Maps artık kendi sayfasına (Gizli Tarih History 
 
 def fb_bekliyor(kayit):
     """Kanalın Facebook sayfasına Reels izni varsa ve henüz paylaşılmadıysa True."""
-    if kayit.get("fb") in ("paylasildi", "hata"):
+    if kayit.get("fb") in ("paylasildi", "hata") or yerine_yenisi_var(kayit):
         return False
     if kayit.get("kanal") in FB_KAPALI:
         return False
