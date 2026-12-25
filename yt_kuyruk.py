@@ -1052,6 +1052,32 @@ def yt_atlananlari_gizle(kayitlar, simdi):
             print("Gizleme hatası:", k["id"], str(e)[:200])
 
 
+def yt_saat_duzelt(kayitlar, simdi):
+    """25 Ara 2026: kayıtta "yayin_duzelt" (ISO saat) varsa YouTube'daki planlı yayını o saate alır; Instagram/Facebook/TikTok da
+    kayıttaki yeni saate uyar. Ör. bir hikâyenin 3. bölümü 2. bölümden önceye düşerse."""
+    for k in kayitlar.values():
+        if not (k.get("yayin_duzelt") and k.get("video_id") and k.get("yayin")):
+            continue
+        yeni = dt.datetime.fromisoformat(k["yayin_duzelt"])
+        if dt.datetime.fromisoformat(k["yayin"]) <= simdi + dt.timedelta(minutes=5) or yeni <= simdi + dt.timedelta(minutes=5):
+            k.pop("yayin_duzelt"); kaydet(k)      # zaten yayında ya da yeni saat geçmiş: dokunma
+            continue
+        try:
+            kod, _, v = istek("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT",
+                              headers={"Authorization": f"Bearer {erisim_anahtari(k['kanal'])}"},
+                              json_govde={"id": k["video_id"], "status": {
+                                  "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                                  "publishAt": yeni.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")}})
+            print("YouTube saati değişti:" if kod == 200 else "YouTube saati değişmedi:", k["id"], k["yayin"], "→", k["yayin_duzelt"], kod, str(v)[:120])
+            if kod == 200:
+                k["eski_yayin"], k["yayin"] = k["yayin"], k.pop("yayin_duzelt")
+                if k.get("sabit_yayin"):
+                    k["sabit_yayin"] = k["yayin"]
+                kaydet(k)
+        except Exception as e:
+            print("Saat düzeltme hatası:", k["id"], str(e)[:200])
+
+
 def mesaj_guncelle(kayit, metin):
     if kayit.get("mesaj_id"):
         veri = {"chat_id": os.environ.get("TELEGRAM_CHAT_ID"), "message_id": kayit["mesaj_id"]}
@@ -1116,6 +1142,7 @@ def kontrol():
             print(f"Onay dinleyicisine ulaşılamadı ({kod}): {str(kararlar)[:200]}")
 
     simdi = dt.datetime.now(TR)
+    yt_saat_duzelt(kayitlar, simdi)
     yt_atlananlari_gizle(kayitlar, simdi)
     # Günlük stok: bugün ya da ileri bir güne planlanmış stok videosu yoksa, en eski onaylı olan yüklenir; diğerleri bekler.
     # "sira" varsa onu kullan (derlemeler sıranın başına girer: Pazar günü yayınlansın diye)
