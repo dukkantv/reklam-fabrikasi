@@ -1,4 +1,4 @@
-"""Sıradaki videoların çizimlerini gece hazırlar (24 Ara 2026). Cloudflare'in ücretsiz çizim hakkı her gün 03.00'te (TR) yenilenir;
+"""Sıradaki videoların çizimlerini gece hazırlar (24 Ara 2026). Cloudflare'in ücretsiz çizim hakkı her gün 07.00'de (TR) yenilenir;
 gündüz uzun belgesel hakkı bitirse bile kısa videolar çizimsiz kalmasın. Çizimler cikti/kare klasöründe birikir (iş akışı önbelleği)."""
 import json, os, subprocess, sys, time
 KOK = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [KOK, os.path.join(KOK, "neolur")]; KARE = os.path.join(KOK, "cikti", "kare")

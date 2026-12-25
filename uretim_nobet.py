@@ -20,7 +20,9 @@ DEPO = os.environ.get("GITHUB_REPOSITORY", "dukkantv/reklam-fabrikasi")
 # iş dosyası: (günlük hedef saatler (TR), dispatch girdileri)
 # Saat sayısı = o iş için günde kaç çalışma isteniyor.
 ISLER = {
-    "cizim-gece.yml": (["03:20"], {}),          # sıradaki kısa videoların çizimleri (ücretsiz hak 03.00'te yenilenir)
+    # Sıradaki kısa videoların çizimleri. 25 Ara 2026: günlükler ücretsiz hakkın 07.00'de yenilendiğini gösterdi (24 Ara 06.44
+    # "hak bitti", 07.11 tamam; 25 Ara 06.51 "hak bitti", 07.03 tamam) → 03.20 yerine 07.04; ertesi günün videoları önbellekten çizilir.
+    "cizim-gece.yml": (["07:04"], {}),
     "youtube-rapor.yml": (["08:00"], {}),       # sabah raporu + konu analizi (09:47 Claude raporundan önce hazır olsun)
     "ne-olur.yml":     (["06:30", "13:00"], {}),   # Gizli Tarih: günde 2 (12:30 ve 20:00)            # Gizli Tarih "Ne Olur?" (her gün; gerek yoksa iş kendisi atlar)
     # 23 Kas 2026 (Levent): odak kanallar Dükkan TV, Drama Bite, Gizli Tarih → Drama Bite günde 2 hikâye
@@ -61,10 +63,19 @@ YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}, "ilce-yayin.y
 
 
 # Bir kerelik işler: iş → (gün, saat, girdiler). O gün, o saatten sonra iş hiç çalışmadıysa bir kez başlatılır; sonra satır silinebilir.
-# 24 Ara 2026: "Kafes Usulü" uzun videosu Cloudflare hakkı bittiği için yerel (zayıf) çizimlerle üretildi → hak yenilenince (03.00) yeniden.
-TEK_SEFER = {"belgesel.yml": ("2026-12-25", "03:40", {
-    "konu": "Kafes Usulü", "dakika": "10", "tur": "tarih", "kanal": "gizlitarih", "senaryo": "senaryolar/osmanli-kafes.json",
-    "yayin": "2026-12-25T20:00:00+03:00", "ses": "klon", "taze": "true", "yerine": "20261224-125619-gizlitarih"})}
+TEK_SEFER = {}
+
+
+def bekleyen_belgesel():
+    """25 Ara 2026: çizim hakkı yarıda biten belgesel (belgesel.yml bırakır). Hak yenilenince 07.05'te kaldığı yerden sürer."""
+    yol = os.path.join(KOK, "rapor", "belgesel_bekleyen.json")
+    if not os.path.exists(yol):
+        return
+    try:
+        b = json.load(open(yol, encoding="utf-8"))
+        TEK_SEFER["belgesel.yml"] = (b["gun"], "07:05", b["girdi"])
+    except Exception as e:
+        print("bekleyen belgesel okunamadı:", str(e)[:120])
 
 
 # run-name eklenmeden önce yapılan denemeler (o günün sayımından düşülür)
@@ -176,6 +187,7 @@ def kalan_saatler():
 
 
 if __name__ == "__main__":
+    bekleyen_belgesel()
     if len(sys.argv) > 1 and sys.argv[1] == "saatler":
         print("\n".join(z.isoformat() for z in kalan_saatler()))
     else:

@@ -105,6 +105,22 @@ jobs:
         with:
           path: cikti/onbellek
           key: belgesel-cizim-${{ github.run_id }}
+      - name: Hak yarıda bittiyse yarın sabah sürsün
+        if: failure() && inputs.kanal != ''
+        env:
+          GIRDI: ${{ toJSON(inputs) }}
+        run: |
+          [ -f cikti/belgesel/kota_bitti ] || exit 0
+          python3 - <<'PY'
+          import datetime as dt, json, os
+          simdi = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+          gun = simdi.date() + dt.timedelta(days=0 if simdi.hour < 7 else 1)      # hak 07.00'de yenilenir
+          g = {k: (str(v).lower() if isinstance(v, bool) else str(v)) for k, v in json.loads(os.environ["GIRDI"]).items() if v not in ("", None)}
+          json.dump({"gun": gun.isoformat(), "girdi": g}, open("rapor/belgesel_bekleyen.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("Yarın sabah sürecek:", gun, g.get("konu"))
+          PY
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && git add rapor/belgesel_bekleyen.json.enc; git diff --cached --quiet || (git commit -qm "Belgesel yarın sabah sürecek" && git pull --rebase -q origin main && git push -q)
       - name: Yayın kuyruğuna ekle
         if: inputs.kanal != ''
         env:
@@ -134,6 +150,7 @@ jobs:
               json.dump(k, open(eski, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PY
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          rm -f rapor/belgesel_bekleyen.json; git rm -q --ignore-unmatch rapor/belgesel_bekleyen.json.enc
           python3 kasa.py kapat && git add kuyruk; git commit -qm "Uzun video kuyruğa: $KANAL" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
       - name: Sakla
         if: always()

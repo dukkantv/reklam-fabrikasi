@@ -1,11 +1,11 @@
 name: Çizimleri gece hazırla
 
-# 24 Ara 2026: ücretsiz çizim hakkı 03.00'te yenilenir; sıradaki Gizli Tarih kısaları ve Drama Bite mesaj hikâyelerinin çizimleri
+# 24 Ara 2026: ücretsiz çizim hakkı her sabah 07.00'de yenilenir (25 Ara'da günlüklerden görüldü); sıradaki Gizli Tarih kısaları ve Drama Bite mesaj hikâyelerinin çizimleri
 # o saatte hazırlanıp önbelleğe konur (cizim_gece.py). Yayın yapmaz, mesaj göndermez.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "24 0 * * *"
+    - cron: "6 4 * * *"
 
 env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
