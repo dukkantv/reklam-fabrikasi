@@ -254,6 +254,20 @@ def birlestir():
     json.dump(kul + yeni, open(KULLANILAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def eskiyi_kapat():
+    """Yeniden üretilen belgesel sıraya girince aynı haftanın yüklenmemiş eski kopyası kapanır (çift video olmasın)."""
+    L = []
+    for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")):
+        k = json.load(open(f, encoding="utf-8"))
+        if isinstance(k, dict) and "Uyku İçin" in k.get("baslik", "") and k.get("durum") == "onaylandi" and not k.get("video_id"):
+            L.append((k["id"], f, k))
+    L.sort(key=lambda x: x[0])
+    for i, f, k in L[:-1]:
+        k.update(durum="iptal", yerine_gecen=L[-1][0])
+        json.dump(k, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("eski kopya kapandı:", i, "→", L[-1][0])
+
+
 def yayin_zamani():
     """Bu haftanın Cumartesi 22:13'ü (geçtiyse gelecek Cumartesi). Uyku içeriği gece izlenir."""
     tr = dt.timezone(dt.timedelta(hours=3))
@@ -273,5 +287,7 @@ if __name__ == "__main__":
         bolum(int(sys.argv[2]))
     elif k == "birlestir":
         birlestir()
+    elif k == "eskiyi_kapat":
+        eskiyi_kapat()
     elif k == "zaman":
         yayin_zamani()

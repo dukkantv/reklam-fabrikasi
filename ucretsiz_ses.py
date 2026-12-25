@@ -109,10 +109,22 @@ def _dinle(dalga, sr):
         return None
 
 
+def _bloklar(a, b):
+    """(en uzun fazlalık, en uzun eksiklik) harf olarak: tekrar edilen ya da yutulan söz. Harf harf yanlış duyma bunu büyütmez."""
+    L = [m for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if m.size >= 3 or m.size == 0]
+    ek = eksik = pa = pb = 0
+    for m in L:
+        x, y = m.a - pa, m.b - pb; ek, eksik = max(ek, y - x), max(eksik, x - y); pa, pb = m.a + m.size, m.b + m.size
+    return ek, eksik
+
+
 def _puan(metin, duyulan, sure):
-    """0–1: duyulan yazı metne ne kadar benziyor. Whisper tekrarları yutabildiği için çok uzun süren okuma da düşük sayılır."""
+    """0–1: duyulan yazı metne ne kadar benziyor. 8 harften uzun tekrar/atlama (25 Ara 2026 ölçümü: temiz sahnelerde en çok 5) ve
+    çok uzun süren okuma (Whisper tekrarı yutabiliyor) puanı eşiğin altına indirir."""
     a, b = _sade(metin), _sade(duyulan)
     p = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    if max(_bloklar(a, b)) >= 8:
+        p -= 0.12
     return p * 0.85 if sure > 0.13 * len(a) + 1.5 else p
 
 
@@ -128,9 +140,9 @@ def _denetimli(uret, sr, c, ic=False):
         if p >= KULAK_ESIK:
             break
         print(f"kulak: deneme {dn + 1} %{p * 100:.0f}, {w.shape[-1] / sr:.1f} sn | {c[:70]} → {duyulan[:200]}", flush=True)
-        if onceki is not None and min(p, onceki) >= 0.78 and abs(p - onceki) < 0.03:      # iki okuma da aynı uyuyor: okuma değil, yabancı ad/kısaltma farkı
-            return en_iyi
-        onceki = p
+        if onceki and p >= 0.7 and difflib.SequenceMatcher(None, _sade(onceki), _sade(duyulan), autojunk=False).ratio() >= 0.97:
+            return en_iyi      # iki okuma da birebir aynı duyuluyor: okuma hatası değil, yabancı ad/kısaltma farkı
+        onceki = duyulan
     alt = cumleler(c, 1)
     if en_iyi[0] < KULAK_ESIK and not ic and len(alt) > 1:      # cümle cümle okut
         L = [_denetimli(uret, sr, x, True) for x in alt]

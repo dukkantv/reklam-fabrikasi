@@ -18,6 +18,10 @@ on:
       senaryolar:
         description: "Belirli hikâyelerle yeniden üret (ör. ikinci-selim.json,osmanli-kafes.json); boş = sıradakiler"
         default: ""
+      zorla:
+        description: "Bu haftanın belgeseli kuyrukta olsa da üret (yenisi sıraya girince eskisi kapanır)"
+        type: boolean
+        default: false
       kapak:
         description: "Depodaki hazır kapak (ör. gorseller/uyku/x.jpg); boş = videodan yapılır"
         default: ""
@@ -55,6 +59,7 @@ jobs:
       - id: p
         env:
           UYKU_SENARYO: ${{ inputs.senaryolar }}
+          ZORLA: ${{ inputs.zorla && '1' || '' }}
         run: python3 uyku_derle.py plan
       - name: Planı şifrele (sonraki işler aynı planı kullansın)
         if: steps.p.outputs.bolumler != '[]'
@@ -179,6 +184,7 @@ jobs:
       - name: Birleştir
         env:
           UYKU_KAPAK: ${{ inputs.kapak }}
+          ZORLA: ${{ inputs.zorla && '1' || '' }}
         run: |
           python3 - <<'PY'
           import glob, os, shutil, kasa
@@ -207,6 +213,7 @@ jobs:
           subprocess.run(["python3", "yt_kuyruk.py", "ekle", "gizlitarih", y["video"], y["baslik"], y["aciklama"],
                           ",".join(y["etiketler"]), "", y["kapak"], "27"], check=True)
           PY
+          python3 uyku_derle.py eskiyi_kapat
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           python3 kasa.py kapat && git add -A kuyruk senaryolar
           git diff --cached --quiet || (git commit -qm "Uyku belgeseli kuyruğa" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -X theirs -q origin main; sleep $((i * 5)); done; exit 1))
