@@ -177,6 +177,9 @@ def _kisa(ad_, sinir=30):
 
 
 def birlestir():
+    var = _bu_hafta_var()
+    if var and os.environ.get("ZORLA") != "1":
+        sys.exit(f"Bu haftanın uyku belgeseli zaten kuyrukta: {var} — ikinci kopya eklenmedi")
     p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
     parcalar, zaman, bolum_satir = [], 0.0, []
     for n, b in enumerate(p["bolumler"], 1):
