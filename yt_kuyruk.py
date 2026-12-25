@@ -1343,7 +1343,7 @@ def kontrol():
             # Instagram denemesi bekleme süresindeyse (saatte bir dener) arşivleme: yoksa paylaşılmadan kalır.
             # 16 Kasım 2026: Drama Bite "Gece Gelen Mesaj" bu yüzden Instagram'a gitmeden arşivlendi.
             # 25 Kas 2026: Instagram'a gitmemiş video 72 saat boyunca beklenir (30 saatte arşivlenip kayboluyordu)
-            if (kayit.get("ig") not in ("paylasildi", "hata") and ig_hesap_var(kayit["kanal"])
+            if (kayit.get("ig") not in ("paylasildi", "hata") and not yerine_yenisi_var(kayit) and ig_hesap_var(kayit["kanal"])
                     and simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=72)):
                 continue
             for _d in (kayit["dosya"], kayit["dosya"][:-4] + "_ig.mp4", kayit["dosya"][:-4] + "_fragman_ig.mp4"):
