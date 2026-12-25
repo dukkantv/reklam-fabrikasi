@@ -66,30 +66,35 @@ def plan(ne):
 
 def ciz(no, kac):
     import gc, kasa, torch
-    from diffusers import DPMSolverSinglestepScheduler, StableDiffusionXLPipeline as P
-    kasa.dosya_coz(LISTE); L = json.load(open(LISTE, encoding="utf-8"))[no::kac]; print(len(L), "çizim", flush=True)
-    torch.set_num_threads(os.cpu_count()); M = "Lykon/dreamshaper-xl-v2-turbo"; ort = dict(torch_dtype=torch.float32, variant="fp16")
-    p = P.from_pretrained(M, unet=None, vae=None, **ort)
-    with torch.no_grad(): E = [p.encode_prompt(x["tarif"], device="cpu", num_images_per_prompt=1, do_classifier_free_guidance=True, negative_prompt=x["olumsuz"]) for x in L]
-    del p; gc.collect(); p = P.from_pretrained(M, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, **ort)
-    p.scheduler = DPMSolverSinglestepScheduler.from_config(p.scheduler.config, use_karras_sigmas=True); p.vae.enable_tiling()
+    from diffusers import DPMSolverSinglestepScheduler, StableDiffusionXLPipeline as P, UNet2DConditionModel
+    kasa.dosya_coz(LISTE); L = json.load(open(LISTE, encoding="utf-8"))[no::kac]; torch.set_num_threads(os.cpu_count()); M = "Lykon/dreamshaper-xl-v2-turbo"
+    # GitHub makinelerinin işlemcisi değişiyor: bf16 bilende yarı bellek ve ~2 kat hız; bilmeyende tam hassasiyet
+    bf = bool(re.search(r"avx512_bf16|amx_bf16", open("/proc/cpuinfo").read())); tur = torch.bfloat16 if bf else torch.float32; print(len(L), "çizim ·", "bf16" if bf else "fp32", flush=True)
+    p = P.from_pretrained(M, unet=None, vae=None, torch_dtype=torch.float32, variant="fp16")
+    with torch.no_grad(): E = [[t.to(tur) for t in p.encode_prompt(x["tarif"], device="cpu", num_images_per_prompt=1, do_classifier_free_guidance=True, negative_prompt=x["olumsuz"])] for x in L]
+    del p; gc.collect(); u = UNet2DConditionModel.from_pretrained(M, subfolder="unet", variant="fp16", torch_dtype=tur, low_cpu_mem_usage=True)
+    p = P.from_pretrained(M, unet=u, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32, variant="fp16")
+    p.scheduler = DPMSolverSinglestepScheduler.from_config(p.scheduler.config, use_karras_sigmas=True); p.vae.enable_tiling(); p.unet.to(tur)
+    try: p.enable_attention_slicing()
+    except Exception as e: print("dikkat dilimleme yok:", str(e)[:80])
     for x, (a, b, c, d) in zip(L, E):
         t0 = time.time(); t = int(hashlib.md5(x["tarif"].encode()).hexdigest()[:6], 16) % 90000 + int(os.environ.get("TOHUM_EK") or 0)
-        im = p(prompt_embeds=a, negative_prompt_embeds=b, pooled_prompt_embeds=c, negative_pooled_prompt_embeds=d, num_inference_steps=7, guidance_scale=2.0, width=x["w"], height=x["h"],
-               generator=torch.Generator("cpu").manual_seed(t)).images[0]
+        z = p(prompt_embeds=a, negative_prompt_embeds=b, pooled_prompt_embeds=c, negative_pooled_prompt_embeds=d, num_inference_steps=7, guidance_scale=2.0, width=x["w"], height=x["h"],
+              generator=torch.Generator("cpu").manual_seed(t), output_type="latent").images
+        with torch.no_grad(): im = p.image_processor.postprocess(p.vae.decode(z.to(torch.float32) / p.vae.config.scaling_factor, return_dict=False)[0], output_type="pil")[0]
         if x["w"] > x["h"]: im = im.crop((0, 0, x["w"], round(x["w"] * 9 / 16)))      # tam 16:9
         im.save(f"{C}/{x['dosya']}", quality=94, subsampling=0); print("çizildi", x["dosya"], f"{time.time() - t0:.0f} sn", flush=True)
 
 
 def topla():
-    """çizimleri önbellek klasörlerine koyar; Claude baksın diye küçük önizleme sayfaları yapar (belgesel_deneme/makine)"""
+    """çizimleri önbellek klasörlerine koyar; Claude baksın diye küçük önizleme sayfaları yapar (iş akışı belgesel_deneme/makine-kare ve makine-uzun klasörlerine koyar)"""
     import kasa, shutil
     from PIL import Image, ImageDraw
     os.makedirs(KARE, exist_ok=True); os.makedirs(ONBELLEK, exist_ok=True); kasa.dosya_coz(LISTE); L = [x for x in json.load(open(LISTE, encoding="utf-8")) if os.path.exists(f"{C}/{x['dosya']}") and os.path.getsize(f"{C}/{x['dosya']}") > 15000]
     for x in L:
         k = x["dosya"].endswith(".kare.jpg"); shutil.copy(f"{C}/{x['dosya']}", KARE if k else ONBELLEK)
         if not k: open(os.path.join(ONBELLEK, x["dosya"][:-4] + ".cf"), "w").close()      # "iyi çizim" işareti: belgesel.py yeniden çizmez
-    O = os.path.join(KOK, "belgesel_deneme", "makine"); shutil.rmtree(O, ignore_errors=True); os.makedirs(O)
+    O = "/tmp/makine/onizleme"; shutil.rmtree(O, ignore_errors=True); os.makedirs(O)
     for n in range(0, len(L), 20):
         P = L[n:n + 20]; b = 320; h = round(b * P[0]["h"] / P[0]["w"]); s = Image.new("RGB", (5 * b, ((len(P) + 4) // 5) * h))
         for j, x in enumerate(P):

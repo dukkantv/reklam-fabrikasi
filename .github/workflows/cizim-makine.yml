@@ -80,10 +80,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Ek bellek (model 16 GB'a kıl payı sığıyor; 13 makineden biri bellek bitince düştü)
+      - name: Ek bellek (model 16 GB'a kıl payı sığıyor; bellek bitince makine düşüyordu)
         run: |
-          d=/mnt; [ "$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -ge 14 ] 2>/dev/null || d=/
-          sudo fallocate -l 10G "$d/ek_bellek" && sudo chmod 600 "$d/ek_bellek" && sudo mkswap "$d/ek_bellek" >/dev/null && sudo swapon "$d/ek_bellek" || true
+          sudo systemctl stop docker.socket docker containerd snapd 2>/dev/null || true
+          d=/mnt; [ "$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -ge 18 ] 2>/dev/null || d=/
+          sudo fallocate -l 14G "$d/ek_bellek" && sudo chmod 600 "$d/ek_bellek" && sudo mkswap "$d/ek_bellek" >/dev/null && sudo swapon "$d/ek_bellek" || true
           free -g | head -3
       - run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
@@ -95,8 +96,9 @@ jobs:
       - name: Çiz (yavaş makine diğerlerini bekletmesin; çizdikleri yine saklanır)
         timeout-minutes: ${{ fromJSON(needs.plan.outputs.sure) }}
         continue-on-error: true
-        run: python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
+        run: nice -n 10 python makine_ciz.py ciz ${{ matrix.no }} ${{ needs.plan.outputs.kac }}
         env:
+          MALLOC_ARENA_MAX: "2"
           TOHUM_EK: ${{ inputs.yeniden != '' && github.run_number || '0' }}      # yeniden çizimde başka bir resim çıksın
       - if: always()
         uses: actions/upload-artifact@v4
@@ -146,7 +148,14 @@ jobs:
           path: cikti/onbellek
           key: belgesel-cizim-${{ github.run_id }}-m
       - name: Önizleme sayfalarını koy (Claude baksın)
+        continue-on-error: true
+        env:
+          K: ${{ inputs.ne == 'kare' && 'makine-kare' || 'makine-uzun' }}
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          git add belgesel_deneme/makine; git diff --cached --quiet && exit 0
-          git commit -qm "Makine çizimleri: önizleme"; for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 4)); done; exit 1
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -f -B main origin/main
+            rm -rf "belgesel_deneme/$K" belgesel_deneme/makine; mkdir -p "belgesel_deneme/$K"; cp /tmp/makine/onizleme/*.jpg "belgesel_deneme/$K/"
+            git add -A belgesel_deneme; git diff --cached --quiet && exit 0
+            git commit -qm "Makine çizimleri: önizleme"; git push -q origin main && exit 0; sleep $((i * 4))
+          done
