@@ -1,0 +1,81 @@
+{
+ "baslik_tr": "Habsburg İmparatorluğu",
+ "baslik_en": "Habsburg Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Habsburg Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Austrian Empire",
+  "Austria Hungary",
+  "Austro-Hungarian Empire",
+  "Austria"
+ ],
+ "vasallar": true,
+ "renk": [
+  200,
+  160,
+  40
+ ],
+ "vasal_renk": [
+  225,
+  195,
+  110
+ ],
+ "bolge": [
+  1,
+  32,
+  37,
+  56
+ ],
+ "yil_bas": 1683,
+ "yil_son": 1918,
+ "sure_sn": 28,
+ "yillar": [
+  1650,
+  1700,
+  1715,
+  1783,
+  1815,
+  1880,
+  1914,
+  1920
+ ],
+ "olaylar": [
+  {
+   "yil": 1683,
+   "tr": "Viyana Kuşatması",
+   "en": "Siege of Vienna",
+   "lon": 16.37,
+   "lat": 48.21
+  },
+  {
+   "yil": 1740,
+   "tr": "Maria Theresa tahtta",
+   "en": "Maria Theresa inherits the throne",
+   "lon": 16.37,
+   "lat": 48.21
+  },
+  {
+   "yil": 1815,
+   "tr": "Viyana Kongresi",
+   "en": "Congress of Vienna",
+   "lon": 16.37,
+   "lat": 48.21
+  },
+  {
+   "yil": 1867,
+   "tr": "Avusturya-Macaristan kuruldu",
+   "en": "Austria-Hungary formed",
+   "lon": 19.04,
+   "lat": 47.5
+  },
+  {
+   "yil": 1918,
+   "tr": "İmparatorluk dağıldı",
+   "en": "Empire dissolves",
+   "lon": 16.37,
+   "lat": 48.21
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "26 Ara 2026 haftalık görev: veri setinde Habsburg toprakları 1650'den önce Kutsal Roma İmparatorluğu içinde ayrı görünmüyor; bu yüzden 1650'den başlar. 1920'de yalnız 'Austria' kalır (çöküş görünür)."
+}

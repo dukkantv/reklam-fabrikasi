@@ -1,0 +1,88 @@
+{
+ "baslik_tr": "Portekiz İmparatorluğu",
+ "baslik_en": "Portuguese Empire · Every Year",
+ "kisa_en": "Portugal: From a Small Kingdom to a Global Empire",
+ "alt_en": "From Kingdom to Empire",
+ "adlar": [
+  "Portugal",
+  "Portuguese Brazil",
+  "Viceroyalty of Brazil",
+  "Portuguese East Africa",
+  "Portuguese Guinea",
+  "Goa",
+  "Angola (Portugal)",
+  "Angola",
+  "Mozambique"
+ ],
+ "vasallar": true,
+ "renk": [
+  0,
+  122,
+  94
+ ],
+ "vasal_renk": [
+  70,
+  170,
+  140
+ ],
+ "bolge": [
+  -80,
+  80,
+  -38,
+  45
+ ],
+ "yil_bas": 1415,
+ "yil_son": 1914,
+ "sure_sn": 28,
+ "yillar": [
+  1400,
+  1492,
+  1530,
+  1600,
+  1650,
+  1715,
+  1783,
+  1815,
+  1880,
+  1914
+ ],
+ "olaylar": [
+  {
+   "yil": 1415,
+   "tr": "Septe (Ceuta) alındı",
+   "en": "Portugal captures Ceuta",
+   "lon": -5.32,
+   "lat": 35.89
+  },
+  {
+   "yil": 1488,
+   "tr": "Dias Ümit Burnu'nu dolaştı",
+   "en": "Dias rounds the Cape of Good Hope",
+   "lon": 18.47,
+   "lat": -34.36
+  },
+  {
+   "yil": 1498,
+   "tr": "Vasco da Gama Hindistan'da",
+   "en": "Vasco da Gama reaches India",
+   "lon": 75.78,
+   "lat": 11.25
+  },
+  {
+   "yil": 1500,
+   "tr": "Cabral Brezilya'ya ulaştı",
+   "en": "Cabral reaches Brazil",
+   "lon": -39.06,
+   "lat": -16.45
+  },
+  {
+   "yil": 1822,
+   "tr": "Brezilya bağımsız",
+   "en": "Brazil becomes independent",
+   "lon": -43.2,
+   "lat": -22.9
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "26 Ara 2026 haftalık görev: veri setinde SUBJECTO=Portugal her yılda sömürgeleri kapsamıyor (1900, 1960 eksik); sömürgeler adlar listesiyle çizilir. 'Angola'/'Mozambique' 1975'te bağımsız olduğu için yıllar 1914'te biter; 'Kingdom of Brazil' (1880, bağımsız) listede yok."
+}

@@ -42,7 +42,15 @@ TEMALAR = [
                           "ao"]),
     ("WORLD CUP NATIONS", "football", ["br", "ar", "fr", "de", "es", "gb", "it", "pt", "nl", "be", "hr", "uy", "mx",
                                        "us", "jp", "kr", "ma", "sn", "tr", "co"]),
+    # 26 Ara 2026 haftalık görev: bayrak özelliğine göre gruplar (rakipte "If Your Flag Has Green..." kalıbı 2 günde
+    # 70 bin; izleyici kendi bayrağını arıyor). Listeler bugünkü bayraklara göre elle kontrol edildi.
+    ("STAR ON THE FLAG", "star", ["au", "ba", "br", "cl", "cm", "cn", "cu", "dz", "gh", "hn", "jo", "ma", "my", "nz",
+                                  "pa", "ph", "pk", "sg", "sn", "tr", "tn", "us", "uz", "ve", "vn", "zw", "et", "ao"]),
+    ("GREEN IN THE FLAG", "green", ["br", "mx", "it", "ng", "pk", "sa", "za", "ke", "gh", "sn", "cm", "et", "ie", "pt",
+                                    "bd", "dz", "ma", "bo", "ci", "lt", "bg", "hu", "ae", "om", "kw", "jo", "tz", "zw",
+                                    "jm", "lk"]),
 ]
+TEMA_SONEK = {"STAR ON THE FLAG": "With a Star on the Flag", "GREEN IN THE FLAG": "With Green in the Flag"}
 
 
 def durum_oku(yol):
@@ -149,6 +157,8 @@ def ring_out(tur, deneme):
                  "WORLD CUP NATIONS": "World Cup"}.get(ad, "")
         # 11 Ara 2026: başlıkta oyunun kuralı (rakipte "Touch X and You're Deleted – Only 1 Survives" kalıbı tutuyor)
         ulke = f"{len(secilen)} {sifat + ' ' if sifat else ''}Countries"
+        if ad in TEMA_SONEK:
+            ulke += " " + TEMA_SONEK[ad]
         kural = {"kacis": f"Fall Out of the Ring and You're Eliminated – {ulke} 🏆 #shorts",
                  "cift_kapi": f"2 Exits, Only 1 Survivor – {ulke} in a Ring 🏆 #shorts",
                  "ters_dunya": f"Gravity Spins, Fall Out = Eliminated – {ulke} 🌀 #shorts"}
