@@ -34,6 +34,7 @@
 - Kanal anahtar kelimeleri `kanal_ayarlari.json`'da Studio'daki güncel hâliyle aynı (27 Kasım'da arama verisine göre genişletildi).
 
 ## YouTube otomasyonu (bilgisayar gerekmez)
+- **Dağıtım denetimi (26 Ara 2026):** bir kanalın videoları birden izlenmez olursa *Kanal Ayar* → `dagitim` son 21 günün izlenmesini kaynağına göre (Shorts akışı, arama, önerilen) ve son 25 videonun durumunu (ret, yaş sınırı, engel) `rapor/dagitim.json`'a yazar. *Kanal Ayar* → `dil_duzelt` konuşma dili yanlış kalmış videoları listeler (`yeni_baslik=uygula` ile düzeltir): YouTube güncellemede gönderilmeyen alanı siler, bu yüzden 20 Türkçe video "İngilizce" görünüyordu.
 - **YouTube Rapor** (sabah raporu): her sabah 08:47 üç markanın YouTube, Instagram ve TikTok raporu Telegram'a AYRI mesajlar hâlinde gelir; sonda onay bekleyen Dükkan TV videoları Onayla/Reddet butonlarıyla ve sistem uyarıları (izin süresi vb.) gelir (`rapor/son.json`).
 - **Yayın yetkisi**: Dükkan TV = Levent'in onayı şart. Drama Bite ve Kasa Kurgu = onaysız otomatik yayın (Telegram'a "Durdur" butonlu bilgi gelir).
 - **Yayın onayı**: Otomatik Bölüm videosu bitince Telegram'a "YouTube'a yüklensin mi?" mesajı gelir. ✅ Onayla → 19:00'da yayında. Cevapsız/iptal → yayınlanmaz.
