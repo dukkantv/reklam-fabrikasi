@@ -1,430 +1,422 @@
 {
- "baslik": "Osmanlı Kafesi: Şehzadeler Neden Yıllarca Odaya Kapatıldı?",
- "kapak_yazi": "KAPIYI AÇMADI",
- "kapak_cizim": "close-up of a frightened young Ottoman prince in a white turban and kaftan peeking through a gap in a carved wooden lattice screen, candlelight on his face, wide eyes looking at the viewer, 17th century, anonymous person",
- "kapak_etiket": "KAFES USULÜ",
+ "baslik": "Şehzade Bayezid: Kanuni'nin Oğlu Neden İran'a Kaçtı?",
+ "kapak_yazi": "İRAN'A KAÇTI",
+ "kapak_cizim": "close-up of an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan, looking at the viewer with fear and anger, holding the reins of a horse, mountain pass behind him, dusk light, anonymous person",
+ "kapak_etiket": "ŞEHZADE BAYEZİD",
  "kapak_satirlar": [
   [
-   "KAPIYI",
+   "İRAN'A",
    "beyaz"
   ],
   [
-   "AÇMADI",
+   "KAÇTI",
    "sari"
   ]
  ],
- "aciklama": "Şubat 1640. Topkapı Sarayı'nda kilitli bir dairede yaşayan Şehzade İbrahim'e padişah olduğu haberi geldi; ama o kapıyı açmak istemedi. Osmanlı şehzadeleri neden yıllarca sarayın içinde bir daireye kapatıldı? Kardeş katlinden kafes usulüne geçiş, I. Ahmed'in kardeşi Mustafa'yı neden öldürtmediği, kafeste hayatın nasıl geçtiği, 36 yıl kapalı kalan II. Süleyman ve kafesten Fransa Kralı XVI. Louis'ye mektup yazan Şehzade Selim'in hikâyesi.\n\nKaynaklar: TDV İslâm Ansiklopedisi 'Şimşirlik', 'Sancağa Çıkma' ve 'İshak Bey' (Kemal Beydilli) maddeleri; Mehmed III, Mustafa I, İbrahim, Süleyman II, Ahmed II maddeleri (Wikipedia ve kaynakları); JSTOR Daily 'Why Ottoman Sultans Locked Away Their Brothers'. Şehzade Mahmud'un ölümüne dair kehanet, İbrahim'in kapıyı açmaması ve II. Süleyman'ın tahta çıkarken söyledikleri ile II. Mahmud'un saklanarak kurtulması rivayettir. II. Süleyman'ın kafeste kaldığı süre kaynaklarda 36 ile 40 yıl arasında verilir. Görseller temsilidir.",
+ "aciklama": "1559 yazında Kanuni Sultan Süleyman'ın oğlu Şehzade Bayezid, dört oğluyla Amasya'dan doğuya kaçtı; arkasında babasının ordusu vardı. Kardeşi Selim'le taht kavgası, Düzme Mustafa söylentisi, Konya Savaşı (1559), Şah Tahmasb'ın Kazvin'deki sarayında geçen iki yıl ve iki imparatorluk arasındaki büyük pazarlık.\n\nKaynaklar: TDV İslâm Ansiklopedisi 'Bayezid, Şehzade' (Şerafettin Turan) ve 'Selim II' (Feridun Emecen) maddeleri; Küre Ansiklopedi 'Bayezid, Şehzade'; Şerafettin Turan, Kanunî'nin Oğlu Şehzâde Bayezid Vak'ası (1961). Hürrem Sultan'ın ölüm tarihi, Konya Savaşı'nın sonucu, şaha ödenen altın miktarı ve idam tarihi kaynaklarda farklı verilir; videoda tahminlere göre/kaynaklara göre diye belirtilmiştir. Busbecq'in suikast iddiası ve Düzme Mustafa olayıyla ilgili söylenti doğrulanmamış rivayettir. Görseller temsilidir.",
  "etiketler": [
-  "Osmanlı kafes usulü",
-  "kafes sistemi",
-  "şimşirlik",
+  "Şehzade Bayezid",
+  "şehzade bayezid neden öldürüldü",
+  "Kanuni Sultan Süleyman",
+  "II. Selim",
+  "Hürrem Sultan",
+  "Şah Tahmasb",
+  "Konya Savaşı 1559",
+  "taht kavgası",
   "Osmanlı şehzadeleri",
-  "kardeş katli",
-  "Sultan İbrahim",
-  "I. Mustafa",
-  "II. Süleyman",
-  "III. Selim",
-  "Topkapı Sarayı",
   "Osmanlı tarihi",
+  "saray entrikaları",
   "Gizli Tarih"
  ],
  "bolumler": [
   {
    "sahne": 1,
-   "ad": "Kapıyı açmayan şehzade"
+   "ad": "Doğuya kaçan şehzade"
   },
   {
    "sahne": 5,
-   "ad": "Sancağa çıkma düzeni"
+   "ad": "Hürrem'in oğlu, şair Şâhî"
   },
   {
-   "sahne": 8,
-   "ad": "Kardeş katli"
+   "sahne": 10,
+   "ad": "Mustafa'nın ölümü"
   },
   {
-   "sahne": 16,
-   "ad": "Mustafa neden yaşadı?"
+   "sahne": 13,
+   "ad": "Sahte Mustafa söylentisi"
+  },
+  {
+   "sahne": 17,
+   "ad": "Hürrem'in ölümü"
+  },
+  {
+   "sahne": 20,
+   "ad": "Cennetten cehenneme: Amasya"
   },
   {
    "sahne": 25,
-   "ad": "En yaşlı tahta geçer"
+   "ad": "Konya Savaşı"
   },
   {
-   "sahne": 26,
-   "ad": "Kafesin içinde hayat"
+   "sahne": 29,
+   "ad": "Kaçış"
   },
   {
-   "sahne": 31,
-   "ad": "Hanedanın tek erkeği: İbrahim"
+   "sahne": 35,
+   "ad": "Kazvin'de tören"
   },
   {
-   "sahne": 40,
-   "ad": "36 yıl kapalı kalan padişah"
+   "sahne": 39,
+   "ad": "Misafirden esire"
   },
   {
-   "sahne": 49,
-   "ad": "Kafesten krala mektup"
+   "sahne": 41,
+   "ad": "İki yıllık pazarlık"
   },
   {
-   "sahne": 55,
-   "ad": "Kafesin sonu"
+   "sahne": 44,
+   "ad": "Kazvin, 1562"
+  },
+  {
+   "sahne": 50,
+   "ad": "Kazanan kim oldu?"
+  },
+  {
+   "sahne": 53,
+   "ad": "Cevapsız sorular"
   }
  ],
- "kapak_sahne": 4,
+ "kapak_sahne": 2,
  "sahneler": [
   {
-   "metin": "Bin altı yüz kırk yılının şubat ayı. Topkapı Sarayı'nın derinlerinde, kapısı kilitli bir dairede yirmi iki yaşında bir şehzade, dışarıdan gelen ayak seslerini dinliyor.",
-   "nesne": "frightened young Ottoman prince listening at night",
-   "arama": "Topkapi harem door",
-   "gorsel": "medium shot of a frightened young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, sitting on the floor of a dark locked palace room and turning his head toward a heavy wooden door, light coming under the door, single candle, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bin beş yüz elli dokuz yılının yazı. Amasya'dan doğuya doğru, tozlu bir yolda bir şehzade, dört oğlu ve binlerce adamıyla at sürüyor. Arkasında babasının ordusu var.",
+   "nesne": "Ottoman prince on horseback leading riders on a dusty road",
+   "arama": "Ottoman cavalry road",
+   "gorsel": "wide shot of an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan on a dark horse leading a column of riders on a dusty mountain road at sunset, four young boys on horses behind him, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kapının önündekiler ona padişah olduğunu söylüyor. Ama şehzade kapıyı açmak istemiyor. Çünkü yıllardır bu kapıdan gelen her haberin ölüm olabileceğini biliyor.",
-   "nesne": "young Ottoman prince holding a wooden door shut",
-   "arama": "Ottoman door latch",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, pressing both hands against a heavy wooden door to keep it closed, fear in his wide eyes, candle light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bu şehzade, dünyanın en güçlü hükümdarlarından Kanuni Sultan Süleyman'ın oğlu. Peki bir padişah oğlu neden kendi babasının topraklarından kaçmak zorunda kaldı?",
+   "nesne": "Ottoman prince looking back over his shoulder",
+   "arama": "Ottoman prince portrait",
+   "gorsel": "close-up of an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan, looking back over his shoulder with worried eyes, wind on his kaftan, dusk light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Osmanlı şehzadeleri neden yıllarca bir odaya kapatıldı? Bu videoda kafes denen usulü, nasıl başladığını, içeride hayatın nasıl geçtiğini ve tahta çıkanların başına neler geldiğini anlatıyoruz.",
-   "nesne": "Ottoman prince behind a wooden lattice screen",
-   "arama": "Topkapi kafes window",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, seen through a carved wooden lattice screen, shadows of the lattice on his sad face, soft daylight, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bu videoda Şehzade Bayezid'in hikâyesini anlatıyoruz: kardeşiyle taht kavgasını, Konya'daki savaşı, İran şahının sarayındaki iki yılını ve kaynakların ne dediğini.",
+   "nesne": "old Ottoman document with a wax seal on a table",
+   "arama": "Ottoman firman seal",
+   "gorsel": "an old Ottoman document with a red wax seal and a quill on a wooden table, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Üstelik kafesten çıkıp tahta oturanlardan biri hayatının otuz altı yılını orada geçirmişti. Bir başkası ise kafesin içinden bir Avrupa kralıyla gizlice yazışmıştı.",
-   "nesne": "Ottoman prince with a long greying beard alone in a room",
-   "arama": "secret letters",
-   "gorsel": "an Ottoman prince with a long greying beard and a modest brown kaftan sitting alone on a divan in a closed palace room, tired eyes looking at the viewer, dim light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Üstelik bu hikâyenin sonunda, iki imparatorluk arasında bir şehzade için yapılmış büyük bir pazarlık var. Ama önce başa dönelim.",
+   "nesne": "Persian palace courtyard at night",
+   "arama": "Safavid palace night",
+   "gorsel": "a sixteenth century Persian palace courtyard at night with a long reflecting pool and lanterns, empty, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Hikâyeyi anlamak için önce kafesten önceki düzene bakmak gerekiyor.",
-   "nesne": "old Ottoman manuscript pages on a low desk",
-   "arama": "Ottoman manuscript",
-   "gorsel": "old Ottoman manuscript pages and an inkwell on a low wooden desk, soft light, blank pages without readable text, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Bayezid, bin beş yüz yirmi altı yılında İstanbul'da doğdu. Annesi Hürrem Sultan, babası Kanuni Sultan Süleyman'dı.",
+   "nesne": "Ottoman palace nursery with an embroidered cradle",
+   "arama": "Ottoman cradle",
+   "gorsel": "an Ottoman palace room with a richly embroidered wooden cradle, soft morning light through a latticed window, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Osmanlı'nın ilk yüzyıllarında şehzadeler sarayda kapalı yaşamazdı. Genç yaşta Manisa, Amasya, Konya gibi sancaklara gönderilir, devlet yönetmeyi orada öğrenirlerdi. Buna sancağa çıkma denirdi.",
-   "nesne": "young Ottoman prince on horseback leading riders",
-   "arama": "Ottoman sancak prince",
-   "gorsel": "a confident young Ottoman prince in a red kaftan and white turban riding a horse in front of a small group of horsemen, green Anatolian hills and a stone town behind, 16th century, historically accurate, no modern objects, main figure centered"
+   "metin": "Onun bir ağabeyi daha vardı: Hürrem'in oğullarından Selim. İkisi aynı sarayda büyüdü, aynı hocalardan ders aldı. Ama ileride aynı tahtı isteyeceklerdi. Selim, Bayezid'den iki yaş kadar büyüktü ve sarayda ikisi hep birlikte anılırdı.",
+   "nesne": "two young Ottoman princes studying with a teacher",
+   "arama": "Ottoman school manuscript",
+   "gorsel": "two Ottoman teenage princes in kaftans and small turbans studying a large book with an old bearded teacher in a palace room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Yanlarında tecrübeli devlet adamları olurdu. Şehzade divan toplar, asker tanır, halkın derdini dinlerdi. Yani tahta hazırlanırdı.",
-   "nesne": "young Ottoman prince leading a council",
-   "arama": "Ottoman divan room",
-   "gorsel": "a young Ottoman prince in a red kaftan and white turban sitting on a divan and listening to elderly bearded advisors in turbans, provincial council room, warm daylight, 16th century, historically accurate, no modern objects"
+   "metin": "Osmanlı'da şehzadeler genç yaşta bir sancağa, yani bir vilayete gönderilirdi. Orada yönetmeyi öğrenir, kendi adamlarını toplarlardı. Bu düzenin gizli bir anlamı da vardı: Padişah ölünce, başkente ilk ulaşan şehzadenin tahtı alma şansı çok yüksekti.",
+   "nesne": "Ottoman prince receiving officials in a provincial hall",
+   "arama": "Ottoman provincial governor",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan sitting on a cushion in a modest provincial hall, receiving bowing officials, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ama bu düzenin karanlık bir yüzü vardı. Padişah ölünce şehzadeler arasında taht kavgası başlar, kazanan da çoğu zaman rakiplerini ortadan kaldırırdı.",
-   "nesne": "two Ottoman princes on horseback staring at each other",
-   "arama": "Ottoman succession struggle",
-   "gorsel": "two Ottoman princes in armor and turbans on horseback staring at each other across an empty field, two armies waiting far behind them, stormy sky, 16th century, no fighting, historically accurate"
+   "metin": "Bayezid bin beş yüz kırk altıda Konya'ya, Karaman sancağına gönderildi. Kaynaklara göre halk arasında sevilen, şiir yazan, cömert bir şehzadeydi. Bundan önce, bin beş yüz otuz dokuzda kardeşi Cihangir'le birlikte büyük bir sünnet düğünüyle kutlanmış, bin beş yüz kırk birde babasıyla Macaristan seferine katılmıştı.",
+   "nesne": "Ottoman prince writing poetry by candlelight",
+   "arama": "Ottoman calligraphy poem",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan writing poetry with a reed pen on a long paper, candle light, quiet room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kaynaklara göre Fatih Sultan Mehmed, devletin düzeni için tahta çıkan şehzadenin kardeşlerini öldürtebileceğini kanunnamesine yazdırmıştı. Buna kardeş katli denir.",
-   "nesne": "Ottoman sultan with a blank sealed scroll",
-   "arama": "Fatih kanunname",
-   "gorsel": "an Ottoman sultan with an aquiline nose, short reddish beard and a large white turban sitting at a low desk, his hand resting on a blank unrolled scroll with a red wax seal, serious face, candle light, 15th century, main figure centered"
+   "metin": "Şiirlerinde Şâhî mahlasını kullandı. Bugün bin dört yüzü aşkın beyitlik bir divanı kütüphanede saklanıyor.",
+   "nesne": "old Ottoman divan manuscript open on a stand",
+   "arama": "Ottoman manuscript divan",
+   "gorsel": "an old open Ottoman manuscript of poetry on a carved wooden reading stand, illuminated margins, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Bu kuralın en ağır sonucu bin beş yüz doksan beş yılında görüldü. Üçüncü Mehmed tahta çıktığında, kaynaklara göre on dokuz kardeşi öldürüldü.",
-   "nesne": "row of small unlit oil lamps in a dark palace room",
-   "arama": "Mehmed III 1595",
-   "gorsel": "a long row of small unlit oil lamps on a stone shelf in a dark Ottoman palace room, one lamp still burning, somber mood, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Ama Kanuni'nin en büyük oğlu ve veliaht olarak görülen kişi, başka bir anneden olan Şehzade Mustafa'ydı. Mustafa, ordunun ve halkın sevdiği, deneyimli bir şehzadeydi. Tahtın ona geçeceği neredeyse kesin gibi görünüyordu.",
+   "nesne": "Ottoman prince in armor in a military camp",
+   "arama": "Ottoman camp tent",
+   "gorsel": "an Ottoman prince in his late thirties with a dark beard, light armor and turban, standing confidently before army tents, anonymous person, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "İstanbul halkı bu olaydan derinden sarsıldı. Saray da bunun böyle süremeyeceğini görmeye başladı.",
-   "nesne": "sad crowd in a street of old Istanbul",
-   "arama": "old Istanbul skyline",
-   "gorsel": "a crowd of sad people of old Istanbul in turbans and headscarves standing silently in a narrow street with wooden houses, grey sky, 16th century, historically accurate, no modern buildings"
+   "metin": "Bin beş yüz elli üç yılının altı Ekim günü, sefer yolunda Mustafa, babasının otağında öldürüldü. Bu olay Osmanlı'yı derinden sarstı. Ordunun içinde büyük bir öfke doğdu. Ve bu ölüm, sıradaki şehzadeler için tahtın kapısını aniden araladı.",
+   "nesne": "large Ottoman imperial tent on a windy plain",
+   "arama": "Ottoman imperial tent",
+   "gorsel": "a large Ottoman imperial tent on a windy plain at dusk, army tents behind, banners moving, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Aynı padişahın döneminde bir olay daha yaşandı. Üçüncü Mehmed'in oğlu Şehzade Mahmud, bin altı yüz üç yılında babasının emriyle öldürüldü.",
-   "nesne": "young Ottoman prince in a dark palace corridor",
-   "arama": "Şehzade Mahmud",
-   "gorsel": "a proud young Ottoman prince with a dark beard in a silver kaftan and white turban standing in a dark palace corridor, worried look over his shoulder, long shadows of guards on the wall, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "O sırada Bayezid, babasının emriyle Edirne'de tahtı korumakla görevliydi. Ama kısa süre sonra adı tehlikeli bir olaya karıştı.",
+   "nesne": "Ottoman prince on a palace balcony at dusk",
+   "arama": "Edirne palace",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan standing on a palace balcony at dusk, looking toward the horizon, worried, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Anlatılana göre sarayda bir kehanet dolaşıyordu: padişahın yakında öleceği ve yerine oğlunun geçeceği söyleniyordu. Padişah bir komplodan şüphelendi.",
-   "nesne": "old man whispering to a worried Ottoman sultan",
-   "arama": "Ottoman secret letter",
-   "gorsel": "a mysterious old man with a long white beard whispering to a worried Ottoman sultan with a dark beard and a large white turban, candle light, dark palace room, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Mustafa'nın ölümünden sonra Rumeli'de bir adam ortaya çıktı ve kendisinin Şehzade Mustafa olduğunu söyledi. Tarih ona Düzme Mustafa, yani sahte Mustafa diyecekti.",
+   "nesne": "crowd gathering around a man on horseback in a village",
+   "arama": "Ottoman rebel crowd",
+   "gorsel": "a crowd of sixteenth century Balkan villagers gathering around a mysterious man on horseback who raises his hand, autumn, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bu olay, şehzadeleri sarayın dışına salmanın ne kadar tehlikeli görüldüğünü gösteriyordu. Zamanla şehzadelerin sancağa çıkması sona erdi.",
-   "nesne": "two Ottoman guards at a closed palace gate",
-   "arama": "Topkapi gate",
-   "gorsel": "two Ottoman guards with spears standing in front of the closed stone gate with two pointed towers of Topkapi palace, evening light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bayezid bu isyanı bastırmakta yavaş davrandı. Bu yüzden saraya bir söylenti yayıldı: Sahte Mustafa'nın arkasında Bayezid mi vardı?",
+   "nesne": "courtiers whispering in a palace corridor",
+   "arama": "Ottoman palace corridor",
+   "gorsel": "two Ottoman courtiers in kaftans and turbans whispering in a dim palace corridor, one looking over his shoulder, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Peki şehzadeler öldürülmeyecek ve sancağa da gitmeyecekse, nerede yaşayacaklardı? Cevap, sarayın en gizli köşelerinden birindeydi.",
-   "nesne": "dark corridor of the Topkapi harem",
-   "arama": "Topkapi harem corridor",
-   "gorsel": "a narrow tiled corridor deep inside the Topkapi harem, blue Iznik tiles, dim light at the end, empty, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Bu iddia kanıtlanamadı. Ama kaynaklara göre Kanuni'nin oğluna olan güveni sarsıldı. Yine de padişah onu affetti ve Kütahya'ya gönderdi.",
+   "nesne": "elderly Ottoman sultan reading a letter",
+   "arama": "Ottoman sultan letter",
+   "gorsel": "an elderly Ottoman sultan, long grey beard, very large white turban, gold embroidered kaftan reading a letter with a stern face, sitting on a divan, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Dönüm noktası bin altı yüz üç yılında geldi. Üçüncü Mehmed öldü, yerine on üç yaşındaki oğlu Birinci Ahmed geçti.",
-   "nesne": "boy sultan on a large golden throne",
-   "arama": "Ahmed I throne",
-   "gorsel": "a thirteen year old Ottoman boy sultan with a large white turban with a feather plume and a golden kaftan sitting on a golden throne that is too big for him, serious face, viziers bowing in the background, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Aynı yılın kasımında, şehzadelerin en küçüğü Cihangir de Halep'te hayatını kaybetti. Artık tahtın yalnız iki adayı kalmıştı: Selim ve Bayezid. Cihangir doğuştan hastaydı ve hiçbir zaman güçlü bir taht adayı olarak görülmemişti.",
+   "nesne": "two empty cushions in an Ottoman throne room",
+   "arama": "Ottoman throne room",
+   "gorsel": "two empty embroidered cushions side by side before an empty golden throne in a quiet palace hall, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Ahmed'in bir kardeşi vardı: Mustafa. Gelenek, onun da öldürülmesini gerektiriyordu. Ama genç padişah bunu yapmadı.",
-   "nesne": "boy sultan holding his little brother's hand",
-   "arama": "Ottoman slippers",
-   "gorsel": "a young Ottoman boy sultan in a golden kaftan and white turban holding the hand of his little brother in a simple blue kaftan in a palace corridor, guards waiting far behind, tender and tense mood, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "İki kardeşi bir arada tutan en güçlü bağ ise anneleriydi. Hürrem Sultan, bin beş yüz elli sekiz baharında öldü.",
+   "nesne": "Ottoman mausoleum with tiled walls",
+   "arama": "Hurrem tomb Suleymaniye",
+   "gorsel": "interior of an Ottoman tomb with blue tiled walls and a green-covered sarcophagus, soft light from a high window, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Neden? Kaynaklar birkaç sebep sayıyor. Ahmed'in henüz oğlu yoktu; Mustafa'yı öldürüp kendisi de çocuksuz ölseydi, hanedan sona erebilirdi.",
-   "nesne": "Ottoman viziers beside an empty throne",
-   "arama": "dynasty tree",
-   "gorsel": "three elderly Ottoman viziers with white beards and large turbans talking quietly beside an empty golden throne, worried faces, candle light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kaynaklara göre onun ölümü, Bayezid'in en güçlü koruyucusunu kaybetmesi demekti. İki kardeş arasındaki gerilim bundan sonra hızla büyüdü.",
+   "nesne": "two Ottoman princes facing each other coldly",
+   "arama": "Ottoman princes",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan and an Ottoman prince in his mid thirties, short reddish blond beard, white turban, dark green kaftan standing face to face in a palace hall, cold stares, courtiers in the background, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Rivayete göre Mustafa'nın zihnen zayıf olduğu düşünülüyor, bu yüzden tehlike sayılmıyordu. Bazı elçi raporlarıysa Ahmed'in kardeşini sevdiğini yazar. Hangisinin asıl sebep olduğunu bugün kesin olarak bilmiyoruz.",
-   "nesne": "European ambassador writing by candle light",
-   "arama": "ambassador report",
-   "gorsel": "a European ambassador in black 17th century clothes with a white collar writing with a quill at a small desk by candle light, view of old Istanbul through the window, no modern objects, main figure centered"
+   "metin": "Peki Kanuni bu gerilimi nasıl çözmeye çalıştı? Cevabı, iki şehzadeyi birbirinden uzaklaştıran bir fermandı.",
+   "nesne": "elderly Ottoman sultan sealing a decree",
+   "arama": "Ottoman tughra decree",
+   "gorsel": "an elderly Ottoman sultan, long grey beard, very large white turban, gold embroidered kaftan pressing a seal onto a decree at a low desk, two scribes waiting, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Böylece Mustafa yaşadı. Ama serbest kalmadı. Sarayın içinde, gözetim altında bir dairede tutuldu. İşte kafes usulü böyle başladı.",
-   "nesne": "Ottoman guard in front of a closed door",
-   "arama": "palace guard",
-   "gorsel": "an Ottoman guard with a spear and a tall felt hat standing in front of a closed wooden door in a dark palace corridor, single lantern, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Altı Eylül bin beş yüz elli sekizde Kanuni, Selim'i Konya'ya, Bayezid'i ise çok daha uzaktaki Amasya'ya gönderdi. Üstelik iki şehzadenin gelirine eşit olarak üç yüz bin akçe eklendi. Yani bu, kâğıt üzerinde bir ceza değil, bir düzenlemeydi.",
+   "nesne": "old map of Anatolia on a table",
+   "arama": "Anatolia old map",
+   "gorsel": "an old hand-drawn map of Anatolia on a wooden table, two small brass markers on it, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Bu daire zamanla kafes diye anıldı. Kaynaklarda şimşirlik adıyla da geçer. Şehzadeler ve tahttan indirilen padişahlar Topkapı'nın harem bölümünde burada tutulurdu.",
-   "nesne": "boxwood trees in a small enclosed palace courtyard",
-   "arama": "şimşirlik Topkapı",
-   "gorsel": "a small enclosed courtyard in the Topkapi harem with trimmed boxwood shrubs and tiled walls, no people, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Bayezid bu emirden hiç hoşlanmadı. Kaynaklara göre bu yolculuğu cennetten cehenneme gitmek diye anlattı.",
+   "nesne": "Ottoman prince angrily reading a decree",
+   "arama": "Ottoman prince angry",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan gripping a decree with an angry face, standing in a richly decorated room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bin altı yüz on yedi yılında Birinci Ahmed genç yaşta öldü. Oğulları küçüktü. Ve ilk kez taht, padişahın oğluna değil kardeşine geçti.",
-   "nesne": "viziers placing a turban on a confused prince",
-   "arama": "Ottoman succession",
-   "gorsel": "a pale young man with a thin beard and confused eyes in a grey kaftan while two elderly viziers place a large white imperial turban on his head, palace hall, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kütahya'dan yola çıkmayı haftalarca geciktirdi. Sonunda yola çıktı ve elli beş günlük bir yolculuktan sonra Amasya'ya vardı. Amasya, ağabeyi Mustafa'nın da son yıllarında yönettiği şehirdi. Belki de bu yüzden Bayezid için ağır bir anlam taşıyordu.",
+   "nesne": "caravan crossing snowy hills",
+   "arama": "Anatolia winter caravan",
+   "gorsel": "a long sixteenth century Ottoman caravan of horses and carts crossing snowy hills under a grey sky, NO modern objects, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Mustafa tahta çıktı. Ama sadece üç ay kadar kalabildi. Bin altı yüz on sekizde tahttan indirildi ve yeniden kapalı daireye döndü.",
-   "nesne": "pale man looking back as a door closes",
-   "arama": "door closing",
-   "gorsel": "a pale young man with a thin beard and confused eyes in a grey kaftan, looking back over his shoulder while a heavy wooden door closes behind him, last light on his face, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bu yavaşlık İstanbul'da itaatsizlik olarak görüldü. Bu arada iki kardeş de kendi bölgelerinde asker toplamaya başladı.",
+   "nesne": "soldiers gathering in a provincial town square",
+   "arama": "Ottoman soldiers gathering",
+   "gorsel": "sixteenth century Ottoman soldiers with spears and bows gathering in a stone town square, banners, cold morning, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Daha da şaşırtıcısı, dört yıl sonra bir isyanda yeğeni Genç Osman tahtını kaybedince Mustafa ikinci kez padişah yapıldı. Bin altı yüz yirmi üçte yine indirildi.",
-   "nesne": "Ottoman soldiers leading a confused man to a throne",
-   "arama": "Ottoman kaftan",
-   "gorsel": "excited Ottoman soldiers in red uniforms and tall white hats surrounding a pale young man with a thin beard and confused eyes in a grey kaftan, leading him toward a golden throne, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Avusturya elçisi Busbecq, Bayezid'in kardeşine suikastçılar gönderdiğini yazdı. Ama bu iddiayı doğrulayan başka bir belge yoktur.",
+   "nesne": "European ambassador writing a letter by candlelight",
+   "arama": "Busbecq letter",
+   "gorsel": "a sixteenth century European ambassador in a dark doublet and ruff writing a letter by candlelight, quill pen, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Zamanla yeni bir kural yerleşti: tahta, hanedanın en yaşlı erkeği geçecekti. Buna ekber ve erşed usulü denir. Bu kuralla kafes artık kalıcı bir düzene dönüştü.",
-   "nesne": "three Ottoman princes of different ages",
-   "arama": "seniority rule",
-   "gorsel": "three Ottoman princes of different ages in turbans standing side by side, the eldest with a long grey beard in front, palace hall, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kanuni bu kavgada tarafını seçti: emrine uyan Selim'in yanında durdu. Ona askerlerle birlikte vezir Sokullu Mehmed Paşa'yı yardıma gönderdi. Selim'in yanında ise lalası, yani yetiştiricisi Lala Mustafa vardı. Bu adın, hikâyenin geri kalanında önemi büyük olacaktı.",
+   "nesne": "Ottoman vizier leading soldiers out of a city gate",
+   "arama": "Sokullu Mehmed Pasha",
+   "gorsel": "an Ottoman vizier with a long dark beard and tall white turban riding out of a stone city gate at the head of soldiers, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Peki kafesin içinde hayat nasıldı? Kafes adı bir hücreyi çağrıştırsa da burası demir parmaklıklı bir zindan değildi.",
-   "nesne": "Ottoman room with Iznik tiles and colored glass windows",
-   "arama": "Topkapi harem room",
-   "gorsel": "an Ottoman palace room with blue and turquoise Iznik tiles of cypress and vine motifs, small colored glass windows, sunlight, empty, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Ve bin beş yüz elli dokuz yılının mayıs sonunda, iki kardeş Konya önlerinde karşı karşıya geldi.",
+   "nesne": "two armies facing each other on a plain",
+   "arama": "Ottoman armies plain",
+   "gorsel": "two sixteenth century Ottoman armies facing each other across a wide dry plain at dawn, banners and dust, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Duvarlarda İznik çinileri, pencerelerde renkli camlar vardı. Ama dışarıyı görmek, dışarıdan biriyle konuşmak, kendi isteğiyle bir yere gitmek mümkün değildi.",
-   "nesne": "lonely Ottoman prince beside a colored glass window",
-   "arama": "stained glass Topkapi",
-   "gorsel": "a lonely Ottoman prince in a white turban standing beside a colored glass window, colorful light falling on his face and on blue Iznik tiles, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kaynaklara göre Bayezid'in yanında otuz bine yakın adam vardı. Savaş iki gün sürdü.",
+   "nesne": "Ottoman cavalry charging across a plain",
+   "arama": "Ottoman cavalry charge",
+   "gorsel": "Ottoman cavalry charging across a dusty plain, spears raised, banners, dramatic light, no blood, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Şehzadelerin yanında sadece hizmetkârlar ve muhafızlar olurdu. Pek çok şehzadenin eğitimi de kafese girdiği yaşta yarıda kalıyordu.",
-   "nesne": "bored young Ottoman prince with a closed book",
-   "arama": "Ottoman book",
-   "gorsel": "a bored young Ottoman prince in a white turban sitting on cushions with a closed book on his lap, an old servant waiting by the door, palace room, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kaynakların çoğuna göre ikinci günün sonunda Bayezid yenildi. Bazı anlatılar ise kesin bir galip olmadığını söyler. Bir kaynağa göre bu sonuçta Selim'in lalası Lala Mustafa'nın gayreti belirleyici oldu.",
+   "nesne": "tired Ottoman prince on a hill watching smoke",
+   "arama": "Ottoman battlefield smoke",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan on a hill at sunset, tired and disappointed, looking at smoke rising over a distant plain, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bazıları zamanını sanatla geçirdi. Kimi hat yazdı, kimi tarih okudu, kimi müzikle uğraştı. Kalem ve mürekkep, dış dünyaya açılan tek kapıydı. Birinci Abdülhamid'in de kapalı geçen yıllarında annesinden tarih ve hat dersleri aldığı yazılır.",
-   "nesne": "Ottoman prince with a reed pen at a low desk",
-   "arama": "Ottoman calligraphy",
-   "gorsel": "an Ottoman prince in a white turban bending over a low desk and holding a reed pen above an empty sheet of paper, brass inkwell, soft window light, concentrated face, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bayezid Amasya'ya döndü ve babasına af dilemek için bir müftü gönderdi. Ama bu sefer Kanuni affetmedi ve oğlunun yakalanmasını emretti.",
+   "nesne": "old scholar in a turban riding a mule on a road",
+   "arama": "Ottoman scholar travel",
+   "gorsel": "an old Ottoman scholar with a white beard and large turban riding a mule on a mountain road, carrying a letter, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ama asıl yük duvarlar değil, belirsizlikti. Her yeni padişah, kafesteki şehzadeyi tehdit olarak görebilirdi. Kapı her açıldığında akla gelen soru aynıydı.",
-   "nesne": "frightened prince staring at a slightly open door",
-   "arama": "candle shadow",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, sitting in the corner of a dark room and staring at a slightly open door, the long shadow of a visitor on the floor, candle light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Dönemin âlimlerinden fetvalar alındı. Bu fetvalarda Bayezid, devlete karşı ayaklanan biri olarak anılıyordu.",
+   "nesne": "Ottoman scholars writing at low desks",
+   "arama": "Ottoman fetva",
+   "gorsel": "three elderly Ottoman scholars in white turbans writing documents at low desks in a quiet hall, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bin altı yüz otuz iki yılında İstanbul'da büyük bir asker ayaklanması oldu. İsyancılar saraya gelip şehzadelerin kendilerine gösterilmesini istedi.",
-   "nesne": "angry Ottoman soldiers in a palace courtyard",
-   "arama": "janissary revolt 1632",
-   "gorsel": "angry Ottoman soldiers in red uniforms and tall white hats shouting with raised fists in a stone palace courtyard, torches, evening, no fighting, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Artık önünde iki yol vardı: teslim olmak ya da kaçmak. Bayezid kaçmayı seçti.",
+   "nesne": "Ottoman prince at a crossroads at night",
+   "arama": "night road torches",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan standing at a crossroads at night holding a torch, two dark roads ahead, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Çünkü kafesteki şehzadeleri kimse göremiyordu. Hayatta olup olmadıkları bile bilinmiyordu.",
-   "nesne": "Ottoman soldiers looking up at a latticed balcony",
-   "arama": "palace balcony",
-   "gorsel": "Ottoman soldiers in tall white hats looking up at a closed wooden latticed balcony on a palace wall, tense evening light, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Yedi Temmuz bin beş yüz elli dokuzda, dört oğlu Orhan, Osman, Mahmud ve Abdullah ile birlikte Amasya'dan ayrıldı.",
+   "nesne": "prince and his young sons leaving a castle at dawn",
+   "arama": "Amasya castle",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan and four young sons on horseback leaving a hillside castle at dawn, mountains behind, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bu dönemin padişahı Dördüncü Murad'dı. Saltanatı boyunca kardeşleri Bayezid, Süleyman ve Kasım öldürüldü. Geriye sadece bir kardeş kaldı: İbrahim.",
-   "nesne": "stern Ottoman sultan with a thick black beard",
-   "arama": "Murad IV brothers",
-   "gorsel": "a stern powerful Ottoman sultan with a thick black beard, large white turban and dark red kaftan sitting on a throne, cold eyes looking at the viewer, half of his face in shadow, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Yolda onu durdurmak isteyen sancak beyleriyle çarpıştı ve bu çatışmayı kazandı. Ağustos ortasında İran topraklarına geçti.",
+   "nesne": "riders crossing a mountain pass",
+   "arama": "mountain pass riders",
+   "gorsel": "a column of riders crossing a rocky high mountain pass, distant snowy peaks, late summer light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "İbrahim yıllarca kafeste, sıradakinin kendisi olacağı korkusuyla yaşadı. Kaynaklar bu yılların sağlığını derinden etkilediğini yazar.",
-   "nesne": "sleepless young Ottoman prince at night",
-   "arama": "prisoner silhouette",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, hugging his knees on a divan at night, sleepless frightened eyes, single candle, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Peki şah, padişahın kaçak oğlunu neden kabul etti? Cevabı, şahın elindeki çok değerli bir koza dönüşecekti. Üstelik bu, Osmanlı ile Safeviler arasında dört yıl önce Amasya'da imzalanan barışı da tehlikeye atıyordu.",
+   "nesne": "Persian shah sitting on a throne",
+   "arama": "Safavid shah throne",
+   "gorsel": "a sixteenth century Persian shah with a black beard, Safavid turban with a tall red baton, rich silk robe sitting on a carpeted throne platform, thoughtful expression, servants in the background, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bin altı yüz kırkta Dördüncü Murad öldü. İbrahim artık hanedanın hayatta kalan tek erkeğiydi. Osmanlı hanedanının geleceği bu odadaki tek kişiye bağlıydı.",
-   "nesne": "lonely Ottoman prince in a large dark room",
-   "arama": "Topkapi night",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, standing alone in the middle of a large empty dark palace room, a single beam of light on him, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Yirmi üç Ekim bin beş yüz elli dokuzda Bayezid, Safevi başkenti Kazvin'e vardı. Şah Tahmasb onu büyük bir törenle karşıladı.",
+   "nesne": "grand welcome ceremony in a Persian palace courtyard",
+   "arama": "Qazvin palace ceremony",
+   "gorsel": "a grand welcome ceremony in a Persian palace courtyard, an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan arriving on horseback, musicians and courtiers lined up, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Üç yüz yılı aşkın bir hanedanın geleceği, yıllarını korku içinde geçirmiş tek bir gencin vereceği karara kalmıştı.",
-   "nesne": "single oil lamp in a vast dark hall",
-   "arama": "lone lamp",
-   "gorsel": "a single small oil lamp burning in the middle of a vast dark Ottoman palace hall, symbolic, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Kaynaklara göre şehzadenin başından mücevherler saçıldı. Ziyafetler verildi. Dışarıdan bakan biri, iki hükümdar arasında yeni bir dostluk başladığını sanabilirdi. Bir Osmanlı şehzadesinin, yıllarca savaşılan bir komşunun sarayında böyle karşılanması, İstanbul'da büyük bir endişe yarattı.",
+   "nesne": "jewels scattered over a carpet in a palace hall",
+   "arama": "Persian feast",
+   "gorsel": "jewels and gold coins scattered on a rich Persian carpet in a palace hall, feast dishes in the background, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "İşte videonun başındaki sahne bu. Haber gelince İbrahim inanmadı. Anlatılana göre ağabeyinin hâlâ yaşadığını ve kendisini tuzağa düşürmek istediğini düşündü.",
-   "nesne": "Ottoman officials knocking on a closed door",
-   "arama": "door ajar candle",
-   "gorsel": "Ottoman officials in large turbans with lanterns standing at a closed wooden door in a palace corridor, one of them knocking, worried faces, night, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Ama perde arkasında mektuplar gidip geliyordu. Şah, Kanuni'ye şehzade için af dileyen mektuplar yazdı. Kanuni bunu kısa bir süre düşündü.",
+   "nesne": "Persian scribe sealing a letter",
+   "arama": "Persian letter seal",
+   "gorsel": "a Persian scribe sealing a letter with wax in a palace office, courier waiting at the door, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kaynaklara göre annesi Kösem Sultan ve devlet adamları onu ikna etmek zorunda kaldı. İbrahim tahtı ancak ağabeyinin öldüğünü kendi gözleriyle görünce kabul etti.",
-   "nesne": "Ottoman queen mother holding her frightened son's hands",
-   "arama": "Kösem Ibrahim accession",
-   "gorsel": "a dignified Ottoman queen mother in a dark cloak with a white veil and a small jeweled crown holding the hands of a frightened young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, candle light, palace room, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Ama Selim de, şah da başka bir yol istiyordu. Bayezid artık bir misafir değil, bir pazarlık kozuydu.",
+   "nesne": "Persian shah watching through a lattice window",
+   "arama": "Persian palace window",
+   "gorsel": "a sixteenth century Persian shah with a black beard, Safavid turban with a tall red baton, rich silk robe watching a courtyard through a carved wooden lattice window, calculating expression, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "İbrahim sekiz yıl tahtta kaldı. Bin altı yüz kırk sekizde tahttan indirildi ve kısa süre sonra öldürüldü. Kafesin bıraktığı iz, tahtta da peşini bırakmamıştı.",
-   "nesne": "restless Ottoman sultan in a fur lined kaftan",
-   "arama": "fall of Ibrahim",
-   "gorsel": "a restless Ottoman sultan with a dark beard, large white turban and a luxurious fur lined kaftan sitting on a throne, anxious eyes looking to the side, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "On altı Nisan bin beş yüz altmışta, şah Bayezid'in askerlerini dağıttı. Ardından bir suikast planı bahane edilerek şehzade ve oğulları hapsedildi.",
+   "nesne": "guards closing a heavy wooden door in a Persian palace",
+   "arama": "Persian palace guards",
+   "gorsel": "Persian palace guards with spears closing a heavy carved wooden door at night, lantern light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ama kafesin en uzun hikâyeleri sonra yaşandı. İbrahim'in oğlu Süleyman, bin altı yüz elli bir yılında kafese girdi.",
-   "nesne": "small Ottoman boy looking back at a door",
-   "arama": "child prince",
-   "gorsel": "a nine year old Ottoman boy in a small white turban and blue kaftan looking back with sad eyes while an old servant leads him through a heavy wooden door, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bayezid'in yanındaki askerlerin akıbeti hakkında kaynaklar farklı şeyler anlatır. Kesin olan, şehzadenin artık bir esir olduğuydu.",
+   "nesne": "Ottoman prince sitting alone in a dim room",
+   "arama": "prisoner room candle",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan sitting alone on the floor of a dim stone room, candle light, head lowered, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ağabeyi Dördüncü Mehmed yıllarca tahtta kaldı. Süleyman ise kaynaklara göre otuz altı yıl kapalı yaşadı. Bazı yazarlar bu süreyi kırk yıla yakın verir.",
-   "nesne": "Ottoman man beside an hourglass at a lattice window",
-   "arama": "hourglass",
-   "gorsel": "Ottoman man of forty five with a long dark beard in a modest brown kaftan, sitting beside an hourglass at a wooden lattice window and looking outside, tired eyes, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bundan sonra iki yıl boyunca İstanbul ile Kazvin arasında elçiler gidip geldi. Konu tekti: Şehzade kime ve hangi bedelle teslim edilecekti?",
+   "nesne": "envoys traveling with a caravan through desert hills",
+   "arama": "Ottoman envoys caravan",
+   "gorsel": "Ottoman envoys in kaftans traveling with a small caravan through dry hills, banners, late afternoon light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bin altı yüz seksen yedide Dördüncü Mehmed tahttan indirildi. Devlet adamları Süleyman'ı tahta çıkarmak için kafesin kapısına geldi.",
-   "nesne": "Ottoman officials with lanterns in a dark corridor",
-   "arama": "officials at night",
-   "gorsel": "a group of Ottoman officials in large turbans carrying lanterns walking through a dark palace corridor toward the viewer, serious faces, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Kaynaklara göre şah büyük miktarda altın ve Kars kalesini istedi. Selim de, padişah olunca İran'la dost kalacağına dair yazılı söz verdi. Pazarlık uzadıkça, şehzadenin ve oğullarının hapisteki günleri de uzadı.",
+   "nesne": "pile of gold coins next to a sealed document",
+   "arama": "Ottoman gold coins",
+   "gorsel": "a pile of gold coins next to a sealed document on a carpet, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Rivayete göre Süleyman onları görünce ölüm emri geldiğini sandı. İki rekât namaz kılmak için izin istediği, böyle yaşamaktansa ölmenin daha iyi olduğunu söylediği anlatılır.",
-   "nesne": "Ottoman man praying on a rug",
-   "arama": "prayer rug",
-   "gorsel": "Ottoman man of forty five with a long dark beard in a modest brown kaftan, kneeling on a prayer rug with open hands and closed eyes, a tear on his cheek, dim room, a lantern at the door, respectful mood, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Bu arada Bayezid, babasına mektuplar yazdı. Onun af dilediği ve her beyti baba diye biten bir şiiri, imparatorlukta çok okundu.",
+   "nesne": "Ottoman prince writing a letter in a prison room",
+   "arama": "prison letter candle",
+   "gorsel": "an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan writing a letter in a dim prison room, tired eyes, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Oysa gelenler ona tahtı getiriyordu. Süleyman kırk beş yaşında padişah oldu. Hayatının yarısından fazlasını dört duvar arasında geçirmişti.",
-   "nesne": "Ottoman man stepping out into sunlight",
-   "arama": "door opening light",
-   "gorsel": "Ottoman man of forty five with a long dark beard in a modest brown kaftan, stepping out of a dark room into bright sunlight, shielding his eyes with his hand, officials bowing outside, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Ama mektuplar sonucu değiştirmedi. Devlet için bir taht kavgası, bir babanın acısından daha ağır basıyordu.",
+   "nesne": "elderly Ottoman sultan alone in a dark room",
+   "arama": "old sultan sorrow",
+   "gorsel": "an elderly Ottoman sultan, long grey beard, very large white turban, gold embroidered kaftan sitting alone in a dark palace room, holding a letter, sorrowful face, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kardeşi İkinci Ahmed de benzer bir kader yaşadı. Yıllarca kafeste kaldı ve tahta çıktığında kırk sekiz yaşındaydı.",
-   "nesne": "tired Ottoman sultan with a greying beard on a throne",
-   "arama": "aged hands book",
-   "gorsel": "an Ottoman sultan with a long greying beard and a large white turban sitting on a throne with a thoughtful tired face, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "On altı Temmuz bin beş yüz altmış ikide Osmanlı elçileri Kazvin'e vardı. Pazarlık bitmişti.",
+   "nesne": "Ottoman envoys arriving at a Persian city gate",
+   "arama": "Qazvin gate",
+   "gorsel": "Ottoman envoys on horseback arriving at a Persian city gate with blue tiled arches, summer light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bir düşünün: Bir ülkeyi yönetecek kişi, dünyayı yıllarca sadece bir pencereden izliyor. Ne bir orduyu görmüş, ne bir sancağı yönetmiş.",
-   "nesne": "Ottoman prince looking at the Bosphorus through a lattice",
-   "arama": "Bosphorus through lattice",
-   "gorsel": "an Ottoman prince in a white turban seen from the side looking at the Bosphorus and small sailing boats through a wooden lattice window, dreamy sad eyes, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Yirmi üç Temmuz'da Bayezid, Selim'in adamı çavuşbaşı Ali Ağa'ya teslim edildi. Kaynaklara göre orada, dört oğluyla birlikte öldürüldü.",
+   "nesne": "empty courtyard at dusk with a closed gate",
+   "arama": "empty courtyard dusk",
+   "gorsel": "an empty Persian courtyard at dusk with a closed wooden gate and a single lantern, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Tarihçilerin önemli bir kısmı, bu usulün devlet yönetimini zayıflattığını düşünür. Ama kafes, en azından kardeş katlini büyük ölçüde sona erdirmişti.",
-   "nesne": "balance scale with feather and stone",
-   "arama": "two sides",
-   "gorsel": "an old brass balance scale with a feather on one side and a stone on the other, dark background, symbolic, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
+   "metin": "Bazı kaynaklar olayın tarihini farklı verir. Ama belgelerin çoğu, sonun bin beş yüz altmış iki yazında geldiğini söyler.",
+   "nesne": "old archive documents stacked on a shelf",
+   "arama": "Ottoman archive documents",
+   "gorsel": "old Ottoman archive documents and scrolls stacked on wooden shelves, soft light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Kafesten çıkan bazı padişahlar devlet işlerini büyük ölçüde vezirlere ve saraydaki güçlü isimlere bırakmak zorunda kaldı. Tarihçiler, valide sultanların ve sadrazamların bu dönemde güçlenmesini kısmen buna bağlar.",
-   "nesne": "Ottoman grand vizier speaking to a silent sultan",
-   "arama": "Ottoman divan",
-   "gorsel": "a powerful Ottoman grand vizier with a white beard speaking while a silent uncertain sultan listens on his throne, palace council hall, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Hikâye burada da bitmedi. Bursa'da kalan en küçük oğlu da kurtulamadı. Taht kavgası, Bayezid'in soyunu tamamen sildi.",
+   "nesne": "quiet Bursa garden with cypress trees",
+   "arama": "Bursa cypress",
+   "gorsel": "a quiet old garden with tall cypress trees and a small Ottoman fountain, grey morning, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Kafesin içinden dünyaya uzanan en şaşırtıcı hikâye ise yüz yıl sonra yaşandı. Kahramanı, Şehzade Selim'di.",
-   "nesne": "elegant Ottoman prince sealing a secret letter",
-   "arama": "sealed letter",
-   "gorsel": "elegant young Ottoman prince with a black beard, white turban with a jeweled plume and a dark blue kaftan, sealing a folded letter with red wax by candle light and looking over his shoulder, 18th century, historically accurate, main figure centered"
+   "metin": "Şehzadelerin naaşları Sivas'a getirildi ve şehrin surlarının dışına gömüldü. O türbe bugün ayakta değil.",
+   "nesne": "old city walls with cypress trees at sunset",
+   "arama": "Sivas old walls",
+   "gorsel": "old stone city walls with a few cypress trees outside at sunset, simple graves, NO modern buildings, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Amcası Birinci Abdülhamid döneminde Selim, öncekilere göre daha serbest bir şehzadelik yaşadı. Ve sarayın içinden, gizlice bir krala mektup yazdı.",
-   "nesne": "Ottoman prince handing a folded letter to a servant",
-   "arama": "Selim III letters",
-   "gorsel": "elegant young Ottoman prince with a black beard, white turban with a jeweled plume and a dark blue kaftan, handing a folded letter to a trusted old servant in a dark palace corridor, secretive mood, 18th century, historically accurate, main figures centered"
+   "metin": "Şah ise söz verilenin tamamını alamadı. Kaynaklara göre teslimden sonra gönderilen altın, konuşulan miktardan azdı. Selim'in saltanatı sekiz yıl sürdü. Babası gibi uzun bir döneme değil, kısa ama hareketli bir saltanata imza attı.",
+   "nesne": "Persian shah counting coins with a frown",
+   "arama": "Persian treasury",
+   "gorsel": "a sixteenth century Persian shah with a black beard, Safavid turban with a tall red baton, rich silk robe looking at an open chest of gold coins with a frown, treasurer bowing, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "TDV İslâm Ansiklopedisi'ne göre bin yedi yüz seksen altı yılında İshak Bey adlı bir elçi, Şehzade Selim'in mektuplarıyla Fransa Kralı On Altıncı Louis'ye gitmek üzere yola çıktı.",
-   "nesne": "Ottoman envoy presenting a letter to a European king",
-   "arama": "envoy journey",
-   "gorsel": "an Ottoman envoy in a white turban and red kaftan bowing and presenting a sealed letter to a European king in 18th century clothes in a golden palace hall, historically accurate, main figures centered"
+   "metin": "Kanuni, yetişkin oğullarından dördünün ölümünü gördü: Mehmed hastalıktan, Cihangir Halep'te, Mustafa ve Bayezid ise kendi verdiği kararlarla.",
+   "nesne": "Ottoman prince on a throne receiving homage",
+   "arama": "Ottoman accession ceremony",
+   "gorsel": "an Ottoman prince in his mid thirties, short reddish blond beard, white turban, dark green kaftan sitting on a golden throne receiving homage from bowing officials in a grand hall, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kafesteki bir şehzade, yabancı bir hükümdarla yazışıyordu. Selim, bin yedi yüz seksen dokuzda tahta çıktı ve yenilik hareketi olarak bilinen Nizam-ı Cedid'i başlattı.",
-   "nesne": "Ottoman sultan watching soldiers drill",
-   "arama": "Nizam-ı Cedid",
-   "gorsel": "an Ottoman sultan with a black beard and a white turban with a jeweled plume watching rows of soldiers in new blue uniforms drilling, 18th century, sunny field, historically accurate, main figure centered"
+   "metin": "Kanuni'nin hayatında dört oğlunun ölümünü gördüğü söylenir: Mehmed hastalıktan, Cihangir Halep'te, Mustafa ve Bayezid ise kendi emriyle.",
+   "nesne": "elderly Ottoman sultan by a window at dusk",
+   "arama": "old sultan window",
+   "gorsel": "an elderly Ottoman sultan, long grey beard, very large white turban, gold embroidered kaftan standing by a palace window at dusk, looking down at a garden, alone, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ama bin sekiz yüz yedide bir isyanla tahttan indirildi ve kafese döndü. Bir yıl sonra kafeste öldürüldü.",
-   "nesne": "sad Ottoman sultan alone with a reed flute",
-   "arama": "empty room",
-   "gorsel": "an Ottoman sultan with a black beard and a white turban sitting alone in a dim palace room holding a reed flute, sad eyes, curtains moving in the wind, evening, early 19th century, main figure centered"
+   "metin": "Bayezid'in hikâyesi bugün çoğu zaman dizilerden bilinir. Ama gerçek hikâye; belgeler, elçi raporları ve iki imparatorluk arasındaki yazışmalarla örülü.",
+   "nesne": "stack of old letters tied with a ribbon",
+   "arama": "old letters ribbon",
+   "gorsel": "a stack of old letters tied with a red ribbon on a wooden desk, ink pot, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, NO faces visible"
   },
   {
-   "metin": "Aynı gece kafeste bir şehzade daha vardı: Mahmud. Rivayete göre saklanarak hayatta kaldı ve aynı gün İkinci Mahmud olarak tahta çıktı. Kafes ona hem hapis hem okul olmuştu.",
-   "nesne": "young Ottoman prince hiding behind a curtain",
-   "arama": "hiding place",
-   "gorsel": "a frightened young Ottoman prince with a short dark beard hiding behind a heavy curtain at night, holding his breath, light of lanterns passing outside, early 19th century, main figure centered"
+   "metin": "Ve bazı sorular hâlâ cevapsız. Sahte Mustafa'nın arkasında gerçekten Bayezid var mıydı? Yoksa bu, kardeşler arasındaki savaşın ilk söylentisi miydi?",
+   "nesne": "Ottoman prince silhouette at a window",
+   "arama": "silhouette window",
+   "gorsel": "silhouette of an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan standing at a tall arched window, moonlight, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "On dokuzuncu yüzyılda usul yumuşadı. Sultan Abdülaziz, bin sekiz yüz altmış yedide yeğenlerini Avrupa yolculuğuna yanında götürdü.",
-   "nesne": "Ottoman sultan and two princes on a steam ship",
-   "arama": "1867 Europe trip",
-   "gorsel": "an Ottoman sultan with a dark beard in a red fez and a dark 19th century uniform with two young princes in red fezzes on the deck of a 19th century steam ship, sea behind them, historically accurate, main figures centered"
-  },
-  {
-   "metin": "Ama kafesin gölgesi tamamen kalkmadı. Son padişah Vahdeddin, tahta çıktığında elli altı yaşındaydı ve hayatının büyük bölümünü sarayda kapalı geçirmişti.",
-   "nesne": "elderly thin Ottoman sultan at a palace window",
-   "arama": "late Ottoman palace",
-   "gorsel": "an elderly thin Ottoman sultan with glasses and a grey moustache in a red fez and a dark early 20th century uniform standing at a tall palace window at dusk, the Bosphorus outside, lonely mood, main figure centered"
-  },
-  {
-   "metin": "Kafes, bir hanedanın kendi çocuklarını korumak ile onlardan korkmak arasında bulduğu tuhaf bir çözümdü. Kardeş katlini azalttı ama tahta tecrübesiz padişahlar çıkardı.",
-   "nesne": "father and son on two sides of a lattice screen",
-   "arama": "lattice shadow",
-   "gorsel": "an old Ottoman sultan and a young prince looking at each other from two sides of a carved wooden lattice screen, candle light, symbolic, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
-  },
-  {
-   "metin": "Bugün Topkapı Sarayı'nı gezenler, harem bölümünde bu dairelerin bir kısmını görebilir. Çinilerin güzelliği, ardındaki yalnızlığı saklamaya yetmez.",
-   "nesne": "Iznik tiled wall in soft daylight",
-   "arama": "Topkapi harem tiles",
-   "gorsel": "a wall of blue Iznik tiles in the Topkapi harem in soft daylight, empty, peaceful, 17th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO text, NO faces visible"
-  },
-  {
-   "metin": "Sence kafes usulü kardeş katlinden daha mı insaniydi, yoksa Osmanlı'yı zayıflatan bir hata mıydı? Yorumlara yaz. Bir sonraki dosyada görüşmek üzere; Gizli Tarih Dosyası'nı takipte kal.",
-   "nesne": "young Ottoman prince at a half open door",
-   "arama": "parchment quill",
-   "gorsel": "young Ottoman prince, 22 years old, thin dark beard, white turban and faded green kaftan, standing at a half open wooden door with bright light outside, looking at the viewer, 17th century Ottoman era, historically accurate, no modern objects, no electric lights, main figure centered, head fully visible"
+   "metin": "Sence Bayezid kaçmasaydı babası onu affeder miydi? Yorumlara yaz. Bir sonraki dosyada görüşmek üzere; Gizli Tarih Dosyası'nı takipte kal.",
+   "nesne": "Ottoman prince looking at the viewer",
+   "arama": "Ottoman prince portrait",
+   "gorsel": "close-up of an Ottoman prince in his early thirties, short dark beard, white turban with a dark red plume, crimson kaftan, looking directly at the viewer with sad, proud eyes, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO text, main figure centered, head fully visible, anonymous person"
   }
  ]
 }
