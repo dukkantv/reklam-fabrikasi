@@ -70,6 +70,6 @@ jobs:
           mkdir -p /tmp/sp && gh run download "${{ inputs.kosu }}" -R ${{ github.repository }} -D /tmp/sp
           python3 telefon/ses_paketi.py birlestir /tmp/sp
           python3 telefon/ses_paketi.py denetle /tmp/sp
-          mkdir -p telefon/sehir2 && cp /tmp/sp/ses.bin /tmp/sp/ses.json /tmp/sp/denetim.json telefon/sehir2/
+          mkdir -p telefon/sehir3 && cp /tmp/sp/ses.bin /tmp/sp/ses.json /tmp/sp/denetim.json telefon/sehir3/
           git config user.name "Dukkan TV" && git config user.email "actions@users.noreply.github.com"
-          git add -f telefon/sehir2 && git commit -qm "Şehir Savaşı klon sesleri" && git push origin HEAD:dev-geliyor-ses
+          git add -f telefon/sehir3 && git commit -qm "Şehir Savaşı klon sesleri" && git push origin HEAD:dev-geliyor-ses
