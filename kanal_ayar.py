@@ -629,7 +629,7 @@ def dil_duzelt():
         for i in range(0, len(idler), 50):
             for v in yt_get(kanal, "videos?part=snippet&id=" + ",".join(idler[i:i + 50])).get("items", []):
                 sn = v["snippet"]
-                if (sn.get("defaultAudioLanguage") or "").split("-")[0] == olmasi:
+                if (sn.get("defaultAudioLanguage") or olmasi).split("-")[0] == olmasi:   # boşsa YouTube kendisi tanır, dokunma
                     continue
                 say += 1
                 print(kanal, v["id"], sn.get("defaultAudioLanguage"), "->", olmasi, "|", sn["title"][:50])
