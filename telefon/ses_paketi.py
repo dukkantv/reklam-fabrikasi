@@ -8,7 +8,7 @@ GENEL = {"d1": "Dikkat! Dev kaleye doğru geliyor!", "d2": "Bursa bölüğü sah
  "son10": "Son on saniye!", "son10b": "Süre doluyor! En küçük olan elenecek!", "son3": "Üç il kaldı!", "son2": "Son iki il! Büyük final!", "son10il": "Son on il kaldı!", "yari": "Yarısı elendi, yarısı ayakta!", "coklu": "Birden fazla il elendi!", "cark": "Kader çarkı dönüyor!", "kiyasi": "Kıyasıya bir mücadele var!",
  "kucuk": "Küçük iller daha hırslı saldırıyor!", "sinir": "Sınırlar her an değişiyor!", "bekle": "Sıradaki maç birazdan başlıyor!", "tebrik": "Tebrikler! Bütün haritayı ele geçirdi!", "marmara": "Marmara Bölgesi kapışıyor!", "ege": "Ege Bölgesi kapışıyor!", "icanadolu": "İç Anadolu Bölgesi kapışıyor!", "akdeniz": "Akdeniz Bölgesi kapışıyor!", "karadeniz": "Karadeniz Bölgesi kapışıyor!", "guneydogu": "Güneydoğu Anadolu Bölgesi kapışıyor!", "doguanadolu": "Doğu Anadolu Bölgesi kapışıyor!", "turkiye": "Türkiye'nin seksen bir ili kapışıyor!"}
 def sehir():   # Şehir Savaşı sunucusu (26 Ara 2026)
-    J = json.load(open(f"{BURA}/sehir_replik.json", encoding="utf-8")); return {**J["m"], **{f"hs{i}": f"Hoş geldin {a}!" for i, a in enumerate(J["ad"])}, **{f"du{i}": f"{a}, duydum seni!" for i, a in enumerate(J["ad"])}}
+    J = json.load(open(f"{BURA}/sehir_replik.json", encoding="utf-8")); V = json.load(open(f"{BURA}/sehir_var.json")); L = {**J["m"], **{f"hs{i}": f"Hoş geldin {a}!" for i, a in enumerate(J["ad"])}, **{f"du{i}": f"{a}, duydum seni!" for i, a in enumerate(J["ad"])}}; return {k: m for k, m in L.items() if k not in V}   # yalnız eksikler
 def sozler():
     if os.environ.get("PAKET") == "sehir": return sehir()
     from bilgi import guzel
