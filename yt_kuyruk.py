@@ -681,6 +681,12 @@ YAYIN_KANALLARI = {"dukkantv", "dramabite", "kasakurgu", "gizlitarih", "ilturnuv
 # History Maps'in Instagram hesabı yok; @sagacraftarc Levent'in AYRI kanalı, History Maps oraya gitmez.
 INGILIZCE_KANALLAR = {"historymaps", "ringout"}
 
+
+def konusma_dili(kanal):
+    """Videonun konuşma dili. YouTube güncellemede gönderilmeyen alanı siler, sonra kendisi tahmin eder: 26 Ara 2026'da başlığı
+    düzeltilen Türkçe bir Gizli Tarih videosu "İngilizce (ABD)" görünüyordu. Her güncellemede dil de yazılır."""
+    return "en" if kanal in INGILIZCE_KANALLAR else "tr"
+
 KUYRUK = os.path.join(KOK, "kuyruk")
 TR = dt.timezone(dt.timedelta(hours=3))
 TG = f"https://api.telegram.org/bot{os.environ.get('TELEGRAM_BOT_TOKEN', '')}"
@@ -1499,7 +1505,8 @@ def urunleri_ekle():
             govde = {"id": k["video_id"], "snippet": {"title": sn["title"], "description": yeni,
                                                        "categoryId": sn.get("categoryId", "24"),
                                                        "tags": sn.get("tags", []),
-                                                       "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+                                                       "defaultLanguage": sn.get("defaultLanguage", "tr"),
+                                                       "defaultAudioLanguage": konusma_dili(k["kanal"])}}
             kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
                                  headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
             print("Güncellendi" if kod == 200 else f"Hata {kod} {str(veri)[:150]}", k["id"], sn["title"][:40])
@@ -1551,7 +1558,8 @@ def urunleri_kaldir():
                 govde = {"id": it["id"], "snippet": {"title": sn["title"], "description": yeni,
                                                      "categoryId": sn.get("categoryId", "24"),
                                                      "tags": sn.get("tags", []),
-                                                     "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+                                                     "defaultLanguage": sn.get("defaultLanguage", "tr"),
+                                                     "defaultAudioLanguage": konusma_dili(kanal)}}
                 kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
                                      headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
                 print(kanal, "temizlendi" if kod == 200 else f"HATA {kod} {str(veri)[:150]}", sn["title"][:50])
@@ -1646,7 +1654,8 @@ def basliklari_duzelt():
             govde = {"id": k["video_id"], "snippet": {"title": k["baslik"][:100], "description": sn.get("description", ""),
                                                        "categoryId": sn.get("categoryId", "24"),
                                                        "tags": sn.get("tags", []),
-                                                       "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+                                                       "defaultLanguage": sn.get("defaultLanguage", "tr"),
+                                                       "defaultAudioLanguage": konusma_dili(k["kanal"])}}
             kod, _, veri = istek("https://www.googleapis.com/youtube/v3/videos?part=snippet", method="PUT",
                                  headers={"Authorization": f"Bearer {token}"}, json_govde=govde)
             print("Başlık düzeltildi" if kod == 200 else f"Başlık hatası {kod} {str(veri)[:150]}", k["id"], k["baslik"][:50])

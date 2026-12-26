@@ -613,8 +613,34 @@ def yt_gizle():
     q.yt_atlananlari_gizle(K, dt.datetime.now(q.TR))
 
 
+def dil_duzelt():
+    """26 Ara 2026: konuşma dili yanlış kalmış videoları (Türkçe kanalda en-US gibi) düzeltir; başka hiçbir şeye dokunmaz."""
+    from yt_kuyruk import konusma_dili
+    for kanal in KANALLAR:
+        up = yt_get(kanal, "channels?part=contentDetails&mine=true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        idler, sayfa = [], ""
+        while True:
+            v = yt_get(kanal, f"playlistItems?part=contentDetails&maxResults=50&playlistId={up}{sayfa}")
+            idler += [i["contentDetails"]["videoId"] for i in v.get("items", [])]
+            if not v.get("nextPageToken"):
+                break
+            sayfa = "&pageToken=" + v["nextPageToken"]
+        olmasi, say = konusma_dili(kanal), 0
+        for i in range(0, len(idler), 50):
+            for v in yt_get(kanal, "videos?part=snippet&id=" + ",".join(idler[i:i + 50])).get("items", []):
+                sn = v["snippet"]
+                if (sn.get("defaultAudioLanguage") or "").split("-")[0] == olmasi:
+                    continue
+                say += 1
+                print(kanal, v["id"], sn.get("defaultAudioLanguage"), "->", olmasi, "|", sn["title"][:50])
+                if os.environ.get("YENI_BASLIK") == "uygula":
+                    yeni = {a: sn[a] for a in ("title", "description", "categoryId", "tags", "defaultLanguage") if a in sn}
+                    yt_post(kanal, "videos?part=snippet", {"id": v["id"], "snippet": {**yeni, "defaultAudioLanguage": olmasi}}, method="PUT")
+        print(kanal, len(idler), "video,", say, "yanlış dil")
+
+
 if __name__ == "__main__":
-    {"yt_gizle": yt_gizle, "denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
+    {"dil_duzelt": dil_duzelt, "yt_gizle": yt_gizle, "denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
      "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web}[sys.argv[1]]()
