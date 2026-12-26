@@ -38,7 +38,7 @@ def kanal(k):
 
 if __name__ == "__main__":
     S = {"tarih": datetime.datetime.utcnow().isoformat(timespec="minutes") + "Z", "kanallar": {}}
-    for k in kanallar():
+    for k in [x for x in kanallar() if not x.startswith("ig_")]:   # ig_* Instagram izinleridir
         try:
             S["kanallar"][k] = kanal(k)
             print(k, "tamam")
