@@ -118,6 +118,12 @@ KONULAR = [
     "ilkokul öğretmenine 20 yıl sonra yazan adam, öğretmenin onun için sakladığı eski bir karne notunu öğreniyor",
     "dedesinin eski cep telefonunda yalnızca “Sakın silme” diye kayıtlı bir ses kaydı bulunuyor",
     "yanlışlıkla aile grubuna gönderilen bir mesaj, yıllardır küs iki kardeşi aynı gece aynı kapıda buluşturuyor",
+    # 26 Ara 2026: en çok izlenenler babanın sessiz dersi (çite çivi), yanlış mesaj, küs kardeş, öğretmen ve emanet/iyilik → beklenmedik karşılık.
+    "komşusu taşınırken ona bir zarf emanet ediyor; 10 yıl sonra kapıyı çalan komşunun oğlu zarfın asıl kime yazıldığını söylüyor",
+    "kuyumcu fark etmeden fazla altın veriyor; altını geri götüren kadın, kuyumcunun yıllardır sakladığı bir şeyi öğreniyor",
+    "babasının telefonunda yıllardır her sabah altıda çalan bir alarm var; oğlu alarmın adını görünce sebebini anlıyor",
+    "bahçesinden elma toplayan çocuğa kızmayan adam, 15 yıl sonra o çocuktan beklenmedik bir mesaj alıyor",
+    "dedesi her yıl doğum gününde ona bir taş verip saklatıyor; son taşın altındaki yazıyı yıllar sonra okuyor",
 ]
 
 BICIMLER = {
