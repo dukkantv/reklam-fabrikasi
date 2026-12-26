@@ -206,7 +206,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          KAYIT_EK: '{"inceleme_bekle": true}'   # Claude bakana kadar yüklenmez; bakılmazsa yayına 4 saat kala yüklenir (yt_kuyruk.py)
+          KAYIT_EK: '{"inceleme_bekle": true, "tt_atla": "içindeki hikâyeler TikTok paketleri olarak ayrı ayrı gitti"}'   # Claude bakana kadar yüklenmez; bakılmazsa yayına 4 saat kala yüklenir (yt_kuyruk.py)
           KAPAK_SEO: "0"   # uyku başlığı/etiketleri bilinçli seçildi; SEO aracı değiştirmesin
         run: |
           export SABIT_YAYIN="${{ inputs.yayin }}"
