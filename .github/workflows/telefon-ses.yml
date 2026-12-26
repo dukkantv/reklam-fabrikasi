@@ -48,3 +48,28 @@ jobs:
           name: ses-${{ matrix.p }}
           path: telefon/out/*.ogg
           retention-days: 7
+  # 26 Ara 2026: Levent'in açık izniyle Şehir Savaşı sesleri yalnız bu deneme dalına kaydedilir
+  kaydet:
+    if: inputs.kosu != '' && github.ref_name == 'dev-geliyor-ses'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PAKET: sehir
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q "av==12.3.0" faster-whisper requests numpy
+          mkdir -p /tmp/sp && gh run download "${{ inputs.kosu }}" -R ${{ github.repository }} -D /tmp/sp
+          python3 telefon/ses_paketi.py birlestir /tmp/sp
+          python3 telefon/ses_paketi.py denetle /tmp/sp
+          mkdir -p telefon/sehir && cp /tmp/sp/ses.bin /tmp/sp/ses.json /tmp/sp/denetim.json telefon/sehir/
+          git config user.name "Dukkan TV" && git config user.email "actions@users.noreply.github.com"
+          git add -f telefon/sehir && git commit -qm "Şehir Savaşı klon sesleri" && git push origin HEAD:dev-geliyor-ses
