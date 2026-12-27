@@ -89,6 +89,15 @@ def tt_bekliyor(kayit):
 # planlar (tt_buffer.py). Kayda yine "tt_web" yazılır, "tt_buffer" gönderi numarasıdır. "tt_atla": TikTok'a hiç gitmeyecek video.
 TT_WEB_KANALLAR = {"dukkantv", "ilturnuva", "dramabite", "gizlitarih"}
 TT_WEB_BEKLE = dt.timedelta(hours=2)
+# 27 Ara 2026 (Levent: "kısa veya uzun sen paylaş; Telegram'a sadece benim paylaşacağım videoları gönder"): bu üç kanalın hiçbir
+# videosu Telegram'a gitmez, hepsini Claude Buffer ile planlar. Elle istenirse kayda "tg_paket_iste": true yazılır.
+BUFFER_KANALLAR = {"ilturnuva", "dramabite", "gizlitarih"}
+
+
+def buffer_bekliyor(kayit):
+    """Buffer'a planlanmamış video: dosyası silinmesin, kaydı arşive gitmesin."""
+    return (kayit.get("kanal") in BUFFER_KANALLAR and kayit.get("tg_paket") != "gonderildi" and not yerine_yenisi_var(kayit)
+            and not any(kayit.get(a) for a in ("tt_web", "tt_atla", "yt_gizlendi")))
 
 
 def tt_web_planli(kayit):
@@ -106,8 +115,8 @@ def tg_bekliyor(kayit):
         return False
     if "YouTube veya Instagram yorumuna yaz" in (kayit.get("aciklama") or ""):
         return False      # Lezzet Savaşı oylaması: oylar TikTok'ta sayılmıyor, izleyici yanıltılmasın
-    if kayit.get("kanal") == "ilturnuva" and kayit.get("uzun"):
-        return False      # 27 Ara 2026 (Levent: "İller Savaşı TikTok'u sende"): bölümleri Buffer ile Claude planlar (tt_buffer.py bol)
+    if kayit.get("kanal") in BUFFER_KANALLAR:
+        return False
     if kayit.get("tg_gunu"):      # günler öncesinden hazırlanan seri: paket yayın gününde gelsin, telefonda karışmasın
         try:
             if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > dt.timedelta(hours=11):
@@ -207,7 +216,7 @@ def kanal_rozet(kanal, ad=""):
 
 def tg_etiketler(kayit, adet=8):
     ek = "#fyp #foryou" if kayit.get("kanal") in INGILIZCE_KANALLAR else "#fyp #keşfet"
-    et = " ".join("#" + e.replace(" ", "").replace("#", "") for e in kayit.get("etiketler", [])[:adet] if e.strip())
+    et = " ".join("#" + re.sub(r"\W", "", e) for e in kayit.get("etiketler", [])[:adet] if e.strip())
     return (et + " " + ek).strip()
 
 
@@ -249,7 +258,7 @@ def tg_paket(kayit, ad):
     """TikTok'ta Levent'in elle paylaşması için TEK PAKET (12 Ara 2026):
     üstte video, yanında kapak (tek albüm), altında renkli kanal numarası + saat; TikTok'a yapışacak yazı hemen
     ardından TEK BAŞINA ayrı mesaj olarak gelir (24 Ara 2026).
-    25 Ara 2026 (Levent): uzun videolar bölüm bölüm; her bölüm dikey video + dikey kapak + kendi yazısı (tg_dikey.py).
+    25 Ara 2026 (Levent): uzun videolar da dikey; 27 Ara 2026: 15 dakikaya kadar tek video. Her biri dikey video + dikey kapak + kendi yazısı (tg_dikey.py).
     Döndürür: True = bitti, False = süre doldu, kalan bölümler sonraki turda."""
     import time
     basladi = time.time()
@@ -268,7 +277,7 @@ def tg_paket(kayit, ad):
     dosya_adi = f"{no}_{dosya_kok}_{yayin:%d.%m_%H%M}.mp4"
     rozet = f"{renk}{renk} <b>{no} · {html.escape(isim)}</b> {renk}{renk}"
 
-    # 1) VİDEO — uzunsa ~3 dakikalık bölümler; yatay olan dikeye çevrilir
+    # 1) VİDEO — 27 Ara 2026 (Levent): uzun da TEK video; yalnız 15 dakikayı aşan bölünür. Yatay olan dikeye çevrilir
     parcalar = tg_dikey.bolumler(video, sure)
     n = len(parcalar)
     gen, yuk = tg_dikey.boyut(video)
@@ -1343,6 +1352,8 @@ def kontrol():
             if (kayit.get("ig") not in ("paylasildi", "hata") and not yerine_yenisi_var(kayit) and ig_hesap_var(kayit["kanal"])
                     and simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=72)):
                 continue
+            if buffer_bekliyor(kayit) and simdi < dt.datetime.fromisoformat(kayit["yayin"]) + dt.timedelta(hours=60):
+                continue      # TikTok planı bekleniyor (günde iki kez yapılır)
             for _d in (kayit["dosya"], kayit["dosya"][:-4] + "_ig.mp4", kayit["dosya"][:-4] + "_fragman_ig.mp4"):
                 try:
                     gh("release", "delete-asset", "kuyruk", _d, "-y")

@@ -1,15 +1,18 @@
 """Telegram'daki TikTok paketi için dikey bölümler ve dikey kapaklar (25 Ara 2026).
 
 Levent: "TikTok'ta paylaştığım için videolar uzun olsa da part part gönder, kapak ve videolar dikey olsun."
-- 3 dakikayı aşan video yaklaşık 3'er dakikalık bölümlere ayrılır (en fazla 10 bölüm); kesim yeri konuşmanın durduğu ana kaydırılır.
+- 15 dakikaya kadar tek video; daha uzunu en az sayıda bölüme ayrılır, kesim yeri konuşmanın durduğu ana kaydırılır.
 - Yatay görüntü 1080x1920'ye oturtulur: arkada bulanık hâli, ortada videonun tamamı, üstte başlık ve "BÖLÜM 1/3".
 """
+import math
 import os
 import re
 import subprocess
 import textwrap
 
-BOLUM_SN, EN_COK = 180, 10
+# 27 Ara 2026 (Levent: "uzun videoyu part part yerine tek video gönder"): 15 dakikaya kadar tek dosya. Telegram botu 50 MB'tan
+# büyüğünü almadığı için daha uzunu bölünür (46 MB'a 15 dakikadan fazlası okunur kalmıyor).
+BOLUM_SN, EN_COK = 900, 10
 SINIR = 45 * 1024 * 1024      # Telegram botu 50 MB'a kadar gönderebiliyor; kapakla aynı albümde gidiyor
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SAYFA = "1080:1920"
@@ -30,11 +33,11 @@ def _sessizlikler(video):
     return [(a + b) / 2 for a, b in zip(bas, son)]
 
 
-def bolumler(video, sure):
-    """[(başlangıç, uzunluk)]. 3 dk 20 sn'ye kadar tek parça."""
-    if sure <= BOLUM_SN + 20:
+def bolumler(video, sure, en_uzun=BOLUM_SN):
+    """[(başlangıç, uzunluk)]. en_uzun saniyeye kadar tek parça; aşarsa en az sayıda bölüm."""
+    if sure <= en_uzun:
         return [(0.0, sure)]
-    n = min(EN_COK, max(2, round(sure / BOLUM_SN)))
+    n = min(EN_COK, max(2, math.ceil(sure / (en_uzun - 12))))
     adim, sessiz = sure / n, _sessizlikler(video)
     kesim = [0.0]
     for i in range(1, n):
@@ -75,13 +78,31 @@ def _filtre(kaynak, baslik, etiket, kok):
     return f
 
 
-def video_parcasi(video, bas, uzunluk, cikti, baslik="", etiket=""):
-    hiz = min(2_600_000, int(SINIR * 0.9 * 8 / uzunluk) - 128_000)
+def video_parcasi(video, bas, uzunluk, cikti, baslik="", etiket="", sinir=None, hizlandir=1.0):
+    hiz = min(2_600_000, int((sinir or SINIR) * 0.9 * 8 / uzunluk) - 128_000)
+    if hiz < 1_600_000:      # uzun video: iki geçişle, az veriye en iyi görüntü
+        olcek = "" if hiz >= 900_000 else ",scale=720:1280"
+        ses = 128_000 if hiz >= 900_000 else 96_000
+        hiz = int((sinir or SINIR) * 0.95 * 8 / uzunluk) - ses
+        filtre = _filtre(video, baslik, etiket, cikti) + olcek
+        ara = cikti + ".ara.mp4"      # filtre bir kez çalışsın, iki geçiş hızlı olsun
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}", "-i", video,
+                        "-vf", filtre, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "192k", ara], check=True)
+        ort = ["ffmpeg", "-y", "-loglevel", "error", "-i", ara, "-c:v", "libx264", "-preset", "medium", "-b:v", str(hiz),
+               "-maxrate", str(hiz * 3), "-bufsize", str(hiz * 6), "-pix_fmt", "yuv420p", "-passlogfile", cikti + ".gecis"]
+        subprocess.run(ort + ["-pass", "1", "-an", "-f", "null", "/dev/null"], check=True)
+        subprocess.run(ort + ["-pass", "2", "-c:a", "aac", "-b:a", str(ses), "-movflags", "+faststart", cikti], check=True)
+        os.remove(ara)
+        if os.path.getsize(cikti) > (sinir or SINIR) * 1.08:
+            raise RuntimeError("video boyut sınırını aştı")
+        return cikti
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}", "-i", video,
-                    "-vf", _filtre(video, baslik, etiket, cikti), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+                    "-vf", _filtre(video, baslik, etiket, cikti) + (f",setpts=PTS/{hizlandir:.5f}" if hizlandir != 1.0 else ""),
+                    *(["-af", f"atempo={hizlandir:.5f}"] if hizlandir != 1.0 else []), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
                     "-pix_fmt", "yuv420p", "-b:v", str(hiz), "-maxrate", str(int(hiz * 1.4)), "-bufsize", str(hiz * 2),
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", cikti], check=True)
-    if os.path.getsize(cikti) > 49 * 1024 * 1024:
+    if not sinir and os.path.getsize(cikti) > 49 * 1024 * 1024:
         raise RuntimeError("bölüm Telegram sınırını aştı")
     return cikti
 
