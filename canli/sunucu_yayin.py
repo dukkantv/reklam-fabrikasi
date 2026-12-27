@@ -240,7 +240,7 @@ class Yayin:
         s.son_kare = time.time(); threading.Thread(target=ses, daemon=True).start(); threading.Thread(target=goruntu, daemon=True).start(); threading.Thread(target=bekci, daemon=True).start(); return p, q, vq
     def calistir(s, key, adres, bas=0., gercek=True, rapor=10):
         """→ gelinen saniye (yayın saati). gercek=False: beklemeden, olabildiğince hızlı"""
-        top = sum(d for _, _, d in s.L); p, sq, vq = s._yolla(key, adres); K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); g = 0.; ypan = None; apan = s.Y.alt(None); K[MH:H, 0:MW] = apan; yazi_bit = 0; simdi = None; son = t0; kop = 0; gec = 0.; ilk = True; suz = 0; s.t_yayin = bas
+        top = sum(d for _, _, d in s.L); p, sq, vq = s._yolla(key, adres); K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); g = 0.; ypan = None; apan = s.Y.alt(None); K[MH:H, 0:MW] = apan; yazi_bit = 0; simdi = None; son = t0; kop = 0; sonkop = -9999; gec = 0.; ilk = True; suz = 0; s.t_yayin = bas
         for ad, yol, d in s.L:
             if g + d <= bas + .2: g += d; continue
             ic = max(0., bas - g); s.B.mac = s.M.get(ad) or next(iter(s.M.values())); A = s.S[ad]; ss = ["-ss", f"{ic:.3f}"] if ic else []
@@ -271,8 +271,8 @@ class Yayin:
                     sq.put(np.clip(au * 32767, -32768, 32767).astype(np.int16).tobytes(), timeout=45); vq.put(K.tobytes(), timeout=45)
                 except (BrokenPipeError, queue.Full, OSError):
                     if not key: raise
-                    kop += 1; yaz("  Bağlantı koptu, yeniden bağlanılıyor", " ".join(p.hata[-2:])[:200]); p.kill()
-                    if kop > 25: raise RuntimeError("bağlantı kurulamadı")
+                    kop = kop + 1 if n - sonkop < 60 * FPS else 1; sonkop = n; yaz("  Bağlantı koptu, yeniden bağlanılıyor", " ".join(p.hata[-2:])[:200]); p.kill()
+                    if kop > 4: raise RuntimeError("bağlantı kurulamadı")
                     time.sleep(min(20, 3 * kop)); p, sq, vq = s._yolla(key, adres); t0 = time.time() - n / FPS
                 if os.environ.get("KARE") and n % 1200 == 600: os.makedirs(os.environ["KARE"], exist_ok=True); cv2.imwrite(f"{os.environ['KARE']}/{n // 1200:02d}.jpg", K, [1, 80])
                 n += 1; f += 1; fark = t0 + n / FPS - time.time()

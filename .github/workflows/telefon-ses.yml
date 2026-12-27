@@ -1,17 +1,75 @@
 name: Telefon oyunu ses paketi (İller Savaşı)
+# 23 Ara 2026 (Levent: "Hazırla"): TikTok ekran paylaşımlı yayın için telefon oyununun klon ses cümleleri. Bir kez üretilir.
 on:
   workflow_dispatch:
     inputs:
-      kosu: {default: ''}
-      ek: {default: ''}
+      kosu:
+        description: 'Doluysa üretim yapılmaz; bu koşunun sesleri denetlenip birleştirilir'
+        default: ''
+      ek:
+        description: 'kosu ile birlikte: yeniden üretilecek anahtarlar, virgüllü (ör. s49,e13)'
+        default: ''
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
-  sina:
+  ses:
+    if: inputs.kosu == '' || inputs.ek != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      PAKET: sehir
     steps:
       - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null; pip install -q numpy opencv-python-headless cairocffi pillow
-          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f; ffmpeg -version | head -1; nproc; python3 --version
-          ffmpeg -v error -f lavfi -i testsrc2=s=1280x720:r=30 -f lavfi -i sine=220 -t 25 -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac -ac 2 /tmp/b.mp4
-          python3 canli/sina.py
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
+          mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper "av==12.3.0"
+      - run: |
+          if [ -n "${{ inputs.ek }}" ]; then python telefon/ses_paketi.py ek ${{ matrix.p }} 10 "${{ inputs.ek }}"; else python telefon/ses_paketi.py uret ${{ matrix.p }} 10; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ses-${{ matrix.p }}
+          path: telefon/out/*.ogg
+          retention-days: 7
+  # 26 Ara 2026: Levent'in açık izniyle Şehir Savaşı sesleri yalnız bu deneme dalına kaydedilir
+  kaydet:
+    if: inputs.kosu != '' && github.ref_name == 'dev-geliyor-ses'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PAKET: sehir
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q "av==12.3.0" faster-whisper requests numpy
+          mkdir -p /tmp/sp && gh run download "${{ inputs.kosu }}" -R ${{ github.repository }} -D /tmp/sp
+          python3 telefon/ses_paketi.py birlestir /tmp/sp
+          python3 telefon/ses_paketi.py denetle /tmp/sp
+          mkdir -p telefon/sehir3 && cp /tmp/sp/ses.bin /tmp/sp/ses.json /tmp/sp/denetim.json telefon/sehir3/
+          git config user.name "Dukkan TV" && git config user.email "actions@users.noreply.github.com"
+          git add -f telefon/sehir3 && git commit -qm "Şehir Savaşı klon sesleri" && git push origin HEAD:dev-geliyor-ses
