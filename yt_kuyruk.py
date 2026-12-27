@@ -384,7 +384,7 @@ def tg_paketler():
     bas = time.time()
     kayitlar.sort(key=lambda k: not k.get("tg_parca"))      # yarım kalan uzun video önce tamamlansın
     for k in kayitlar[:TG_TUR_SINIRI]:
-        if time.time() - bas > 12 * 60:   # uzun videolar bölünürken iş 30 dk sınırını aşmasın; kalanlar sonraki tura
+        if time.time() - bas > 8 * 60:   # uzun videolar bölünürken iş 30 dk sınırını aşmasın; kalanlar sonraki tura
             print("Telegram paketleri: süre doldu, kalanlar sonraki çalışmada")
             break
         try:
