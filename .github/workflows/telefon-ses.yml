@@ -11,6 +11,8 @@ jobs:
     env:
       KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
       GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - run: |
