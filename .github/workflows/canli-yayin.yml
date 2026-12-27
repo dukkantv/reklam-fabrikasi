@@ -1,4 +1,5 @@
 name: Canlı Yayın (İller Savaşı, buluttan)
+run-name: ${{ inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
 
 # 23 Ara 2026: hazır maçları (kuyruk sürümündeki canli-*.mp4) YouTube'a canlı gönderir. Yalnız Levent'in onayladığı plan.json ya da elle.
 # Varsayılan: gizli deneme. Herkese açık yayın için gün ve saati Levent onaylar.
