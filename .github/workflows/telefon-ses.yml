@@ -19,5 +19,8 @@ jobs:
           pip install -q requests cryptography
           PYTHONPATH=.:canli python3 -c "
           import bulut
-          b=bulut.cagir('liveBroadcasts?part=status,snippet&id=ALro9Ms4f3U')['items'][0]; print('DURUM',b['status']['lifeCycleStatus'],b['status']['privacyStatus'],b['snippet'].get('actualStartTime'))
-          v=bulut.cagir('videos?part=liveStreamingDetails,statistics&id=ALro9Ms4f3U')['items'][0]; print('IZLEYEN',v.get('liveStreamingDetails',{}).get('concurrentViewers'),v.get('statistics'))"
+          b=bulut.cagir('liveBroadcasts?part=status,snippet&id=ALro9Ms4f3U')['items'][0]; k=b['snippet']['liveChatId']; print('DURUM',b['status']['lifeCycleStatus'])
+          c=bulut.cagir('liveChat/messages?part=snippet,authorDetails&maxResults=500&liveChatId='+k); K={}
+          for q in c['items']:
+              d,a=q['snippet'],q['authorDetails']; n=K.setdefault(a['channelId'],len(K)+1); print('MSJ',d['publishedAt'][11:19],'kisi',n,'SAHIP' if a.get('isChatOwner') else '',d['type'],'|',d.get('displayMessage','')[:80])
+          v=bulut.cagir('videos?part=liveStreamingDetails&id=ALro9Ms4f3U')['items'][0]; print('IZLEYEN',v.get('liveStreamingDetails',{}).get('concurrentViewers'))"
