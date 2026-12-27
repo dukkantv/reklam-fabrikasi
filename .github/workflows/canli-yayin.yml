@@ -80,7 +80,7 @@ jobs:
         if: always() && github.ref_name == 'dev-geliyor-ses' && inputs.gizlilik == 'private'
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -f canli/kare && git commit -qm "Gizli yayın denemesi kareleri" && git push -q origin HEAD:dev-geliyor-ses || true
+          git add -f canli/kare && git commit -qm "Gizli yayın denemesi kareleri" && git pull -q --rebase origin dev-geliyor-ses && git push -q origin HEAD:dev-geliyor-ses || true
       - name: Planı kaydet
         if: ${{ inputs.mod == 'planla' }}
         run: |
