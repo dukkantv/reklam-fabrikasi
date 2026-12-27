@@ -213,8 +213,9 @@ class DestekYayin(sy.Yayin):
         i = s.sira.index(bl) if bl in s.sira else -1
         if i < 0: return f"{ad}, {ADI[bl]} bu yayında yok."
         if i < s.no: return f"{ad}, {ADI[bl]} maçı oynandı, illeri 81 il finalinde yine sahnede!"
-        if i == s.no: return f"{ad}, {ADI[bl]} maçı şu anda oynanıyor!"
-        dk = sum((s.hedef or HEDEF.get(a, 570)) + 16 for a in s.sira[s.no:i]) - s.t; return f"{ad}, {ADI[bl]} maçı yaklaşık {max(1, round(dk / 60))} dakika sonra başlayacak!"
+        ac = s.bekleme[1] if s.bekleme and s.S is None else 0.
+        if i == s.no and not ac: return f"{ad}, {ADI[bl]} maçı şu anda oynanıyor!"
+        dk = sum((s.hedef or HEDEF.get(a, 570)) + 16 for a in s.sira[s.no:i]) + ac - s.t; return f"{ad}, {ADI[bl]} maçı yaklaşık {max(1, round(dk / 60))} dakika sonra başlayacak!"
     # --- anlatım
     def olay(s, t, tip, x):
         S, K = s.S, s.K; pl = lambda i: s.V[s.ad].h.uye[i][0]; G = lambda i: s.B.guzel(s.V[s.ad].h.uye[i][1]); n = int((S.pay[-1] > 0).sum())
