@@ -45,7 +45,7 @@ ISLER = {
     "dedektif-uzun.yml": (["08:40"], {}),      # Kasa Kurgu uzun Dedektif Dosyası (yalnız Salı + Perşembe, 20:43 yayın)
 }
 # Yalnız belirli günlerde çalışan işler (0 = Pazartesi)
-GUNLER = {"dedektif-uzun.yml": (1, 3)}
+GUNLER = {"dedektif-uzun.yml": (1, 3), "canli-yayin.yml": (4, 6)}      # 27 Ara 2026 (Levent onayladı): canlı yayın her Cuma ve Pazar 20.00
 # Belirli tarihlerde bilerek atlanan işler. 16 Ara 2026 (Levent onayladı): 24 Ara Perşembe 20:43'te Dedektif Gölge uzun
 # bölümü var; o günkü normal Dedektif Dosyası kendiliğinden sıradaki güne (29 Ara Salı) kayar. Elle başlatma!
 # 23 Ara 2026: 81 İl top turnuvası, Lezzet Savaşı bitene kadar ara verir (kanalda günde 1 kısa). Sezon 4'ün ilk maçı 3 Ocak'ta üretilir.
@@ -59,7 +59,7 @@ def _ilce_gunleri():
         return set()
 
 
-YALNIZ = {"lezzet.yml": LEZZET, "canli-yayin.yml": {"2026-12-27"}, "ilce-yayin.yml": _ilce_gunleri()}
+YALNIZ = {"lezzet.yml": LEZZET, "ilce-yayin.yml": _ilce_gunleri()}
 
 
 # Bir kerelik işler: iş → (gün, saat, girdiler). O gün, o saatten sonra iş hiç çalışmadıysa bir kez başlatılır; sonra satır silinebilir.

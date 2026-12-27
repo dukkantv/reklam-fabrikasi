@@ -7,7 +7,7 @@ import datetime as dt, os, subprocess, sys, threading, time
 BURA = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [BURA, os.path.dirname(BURA)]
 import yayin, yt_ortak
 API = "https://www.googleapis.com/youtube/v3/"; yaz = yayin.yaz
-BASLIK = "CANLI 🔴 81 İl Kapışıyor! Senin İlin Kazanacak mı? | İller Savaşı"
+BASLIK = "CANLI 🔴 81 İl Kapışıyor! " + ("Şehrini Yaz, İlin Güçlensin" if os.environ.get("DESTEK") == "1" else "Senin İlin Kazanacak mı?") + " | İller Savaşı"
 ACIKLAMA = """7 bölge ve 81 il finali, toplam 8 maç! Hangi şehirdensin? Sohbete yaz, iline destek ol! 🔥
 
 🗺️ Marmara, Ege, İç Anadolu, Akdeniz, Karadeniz, Güneydoğu, Doğu Anadolu ve büyük final: 81 il tek haritada.
@@ -16,6 +16,9 @@ ACIKLAMA = """7 bölge ve 81 il finali, toplam 8 maç! Hangi şehirdensin? Sohbe
 Maçlar önceden hazırlanmış oyun simülasyonudur, sonuçlar rastgeledir; sohbetteki yorumlar sonucu değiştirmez.
 
 #illersavasi #81il #canlıyayın"""
+
+DESTEK = os.environ.get("DESTEK") == "1"      # maç canlı hesaplanır, sohbete yazılan şehir güçlenir (27 Ara 2026)
+if DESTEK: ACIKLAMA = ACIKLAMA.replace("Maçlar önceden hazırlanmış oyun simülasyonudur, sonuçlar rastgeledir; sohbetteki yorumlar sonucu değiştirmez.", "💪 Sohbete şehrini yazan herkes iline güç verir, sonuç yayında belli olur! Herkesin desteği eşittir, ücretsizdir. Aynı kişinin desteği 25 saniyede bir tam sayılır.\n\nBu bir oyundur; sonuçlar şans ve sohbetteki desteklerle oluşur. Sunucu yapay zekâdır.")
 
 
 def cagir(yol, govde=None, method=None):
@@ -50,12 +53,23 @@ def kapat(y):
         time.sleep(BEKLE)
     return cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]
 PLAN = os.path.join(BURA, "plan.json")
+GUNLER = (4, 6)      # 27 Ara 2026 (Levent: "Uygun"): her Cuma ve Pazar 20:00, destekli yayın
+def siradaki(simdi=None):
+    """en az 6 saat sonraki ilk Cuma/Pazar 20:00"""
+    tr = dt.timezone(dt.timedelta(hours=3)); s = (simdi or dt.datetime.now(tr)).astimezone(tr)
+    for i in range(9):
+        g = (s + dt.timedelta(days=i)).replace(hour=20, minute=0, second=0, microsecond=0)
+        if g.weekday() in GUNLER and g - s > dt.timedelta(hours=6): return g
 def planla():
     """herkese açık yayını önceden duyurur (izleyici hatırlatma kurabilir) → plan.json"""
     import json
     if os.environ.get("ONAY") != "yayinla": sys.exit("Levent'in onayı gerekir (ONAY=yayinla)")
-    if os.path.exists(PLAN) and json.load(open(PLAN)).get("id"): sys.exit("Plan zaten var: " + open(PLAN).read())
-    bas = dt.datetime.fromisoformat(os.environ["BASLANGIC"]); y = olustur("public", bas); json.dump({"id": y, "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Planlandı: https://youtube.com/live/" + y)
+    e = json.load(open(PLAN)) if os.path.exists(PLAN) else {}
+    if e.get("id") and dt.datetime.fromisoformat(e["baslangic"]) > dt.datetime.now(dt.timezone.utc): yaz("Plan zaten var:", e["baslangic"]); return
+    bas = dt.datetime.fromisoformat(os.environ["BASLANGIC"]) if os.environ.get("BASLANGIC") else siradaki()
+    for x in cagir("liveBroadcasts?part=snippet,status&mine=true&maxResults=50").get("items", []):      # aynı saate ikinci duyuru açılmasın
+        if x["status"]["privacyStatus"] == "public" and x["status"]["lifeCycleStatus"] in ("created", "ready") and abs((dt.datetime.fromisoformat(x["snippet"]["scheduledStartTime"].replace("Z", "+00:00")) - bas).total_seconds()) < 7200: json.dump({"id": x["id"], "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Bu saatte duyurulmuş yayın var, plan ona bağlandı:", x["id"]); return
+    y = olustur("public", bas); json.dump({"id": y, "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Planlandı: https://youtube.com/live/" + y)
     k, _, c = yt_ortak.istek("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + y, method="POST", ham=open(os.path.join(BURA, "yayin-kapak.jpg"), "rb").read(), headers={"Authorization": "Bearer " + yt_ortak.erisim_anahtari("ilturnuva"), "Content-Type": "image/jpeg"}); yaz("Kapak:", k, "" if k == 200 else str(c)[:200])
 BEKLE = float(os.environ.get("CANLI_BEKLE", "15"))
 
@@ -81,8 +95,11 @@ def sohbet_dene(y):
     time.sleep(45)
     try:
         k = cagir("liveBroadcasts?part=snippet&id=" + y)["items"][0]["snippet"]["liveChatId"]
-        for m in ("selam Bursadan", "nasılsın", "Edirne kaçıncı", "sen robot musun", "iyi akşamlar", "Trabzonluyum"): cagir("liveChat/messages?part=snippet", {"snippet": {"liveChatId": k, "type": "textMessageEvent", "textMessageDetails": {"messageText": m}}}); yaz("  deneme mesajı:", m); time.sleep(25)
+        for m in (("Bursa", "Edirne", "Bursa kaçıncı", "Karadeniz ne zaman", "sen robot musun", "Trabzon", "Yalova") if DESTEK else ("selam Bursadan", "nasılsın", "Edirne kaçıncı", "sen robot musun", "iyi akşamlar", "Trabzonluyum")): cagir("liveChat/messages?part=snippet", {"snippet": {"liveChatId": k, "type": "textMessageEvent", "textMessageDetails": {"messageText": m}}}); yaz("  deneme mesajı:", m); time.sleep(25)
     except Exception as e: yaz("  deneme mesajı yazılamadı:", e)
+
+def destekli(L, deneme, sira=None):
+    import destek; d = destek.DestekYayin(sira or (["marmara", "karadeniz", "turkiye"] if deneme else None), hedef=110 if deneme else None, bekleme=None if sira else next(((y, t) for a, y, t in L if a == "bekleme"), None)); d.uzun = {a: s for a, _, s in L}; return d
 
 
 def main():
@@ -101,7 +118,7 @@ def main():
     L = maclar(deneme); top = sum(s for _, _, s in L); yaz(f"{len(L)} bölüm, {yayin.dk(top)}, {giz}")
     sun = None
     if os.environ.get("SUNUCU") == "1":      # yapay zekâ sunucu + sohbet (27 Ara 2026). Hazırlanamazsa yayın sunucusuz, eski hâliyle çıkar
-        try: import sunucu_yayin; sun = sunucu_yayin.Yayin(L)
+        try: sun = destekli(L, deneme) if DESTEK else __import__("sunucu_yayin").Yayin(L)
         except Exception as e: import traceback; traceback.print_exc(); yaz("Sunucu hazırlanamadı, sunucusuz devam:", e)
     simdi = dt.datetime.now(dt.timezone.utc); b = plan["baslangic"] if plan else os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
     if bas.tzinfo is None or (bas < simdi and not plan) or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
@@ -119,7 +136,12 @@ def main():
             sun.sohbet_ac(cagir, y)
             if os.environ.get("SOHBET_DENE") == "1" and giz == "private": threading.Thread(target=sohbet_dene, args=(y,), daemon=True).start()
             sun.calistir(key, yayin.ADRES); ok = True
-        except Exception as e: import traceback; traceback.print_exc(); gel = getattr(sun, "t_yayin", 0.); sun.birak(); yaz("Sunuculu yayın durdu, sunucusuz devam:", e)
+        except Exception as e:
+            import traceback; traceback.print_exc(); gel = getattr(sun, "t_yayin", 0.); sun.birak()
+            if DESTEK:      # önce destekli hâliyle kaldığı maçtan bir kez daha dener
+                try: os.environ.pop("BOZ", None); yaz("Destekli yayın yeniden başlıyor:", e); s2 = destekli(L, deneme, sun.sira[sun.no:]); s2.t_yayin = gel; sun = s2; sun.sohbet_ac(cagir, y); sun.calistir(key, yayin.ADRES, kum=gel); ok = True
+                except Exception as e2: traceback.print_exc(); gel = getattr(sun, "t_yayin", gel); sun.birak(); e = e2
+            if not ok: yaz("Sunuculu yayın durdu, sunucusuz devam:", e)
     try: ok = ok or gonder(L, top, key, gel)
     finally: dur.set(); time.sleep(min(20, BEKLE)); son = kapat(y); yaz("Son durum:", son)
     canli = any(d[0] == "live" for d in gor); yaz("YouTube'da canlı göründü:", canli)
