@@ -199,7 +199,7 @@ class DestekYayin(sy.Yayin):
                 s.S.ver(ad, k); s.sayac["destek"] += 1; p, r = s.B.mac.an(0); ca = f"x{s.S.carpan()[k]:.1f}".replace(".", ","); s.K.efekt("pop", 0, .5)
                 if s.t >= 0 and s.S.bit < 1e8: s.soyle(2, sl, 30, serit=h + f"bu maç bitti, desteğin için sağ ol!"); continue
                 if k in r:
-                    n = r.index(k) + 1; ys = lambda k=k, on=h + f"{g} senin desteğinle güçlendi!", g=g: on + s.yer(k); P = sl + ([f"c{pl}", f"r{n}"] if soru else [f"g{pl}"] + ([f"r{n}"] if random.random() < .6 else []))
+                    n = r.index(k) + 1; ys = lambda k=k, on=h + f"{g} senin desteğinle güçlendi!", g=g: on + s.yer(k); P = sl + ([f"c{pl}" if f"c{pl}" in s.D else f"g{pl}", f"r{n}"] if soru else [f"g{pl}"] + ([f"r{n}"] if random.random() < .6 else []))
                 else: ys = lambda y=h + f"{g} elendi ama desteğin boşa gitmedi: geri dönüş çarkında şansı arttı!": y; P = sl + ["al0"]
                 es = next((z for z in s.kuy if z[0] == 3 and z[5] and z[5][1] == k), None)      # aynı ile üst üste destek: tek cevapta topla
                 if es: es[5] = (es[5][0] + 1, k, lambda k=k, g=g, c=es[5][0] + 1: f"{c} destek birden {g} iline geldi!" + s.yer(k)); es[3] = [f"g{pl}"] if k in r else ["al0"]
