@@ -106,6 +106,8 @@ def tg_bekliyor(kayit):
         return False
     if "YouTube veya Instagram yorumuna yaz" in (kayit.get("aciklama") or ""):
         return False      # Lezzet Savaşı oylaması: oylar TikTok'ta sayılmıyor, izleyici yanıltılmasın
+    if kayit.get("kanal") == "ilturnuva" and kayit.get("uzun"):
+        return False      # 27 Ara 2026 (Levent: "İller Savaşı TikTok'u sende"): bölümleri Buffer ile Claude planlar (tt_buffer.py bol)
     if kayit.get("tg_gunu"):      # günler öncesinden hazırlanan seri: paket yayın gününde gelsin, telefonda karışmasın
         try:
             if dt.datetime.fromisoformat(kayit["yayin"]) - dt.datetime.now(dt.timezone.utc) > dt.timedelta(hours=11):
