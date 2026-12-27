@@ -25,6 +25,10 @@ on:
       baslangic:
         description: "Başlangıç (2026-12-27T20:00:00+03:00), boş = hemen"
         default: ""
+      destek:
+        description: "Destekli canlı maç: sohbete yazılan şehir güçlenir"
+        type: boolean
+        default: false
       boz:
         description: "Yalnız gizli deneme: şu saniyede bilerek hata çıkar"
         default: ""
@@ -52,6 +56,7 @@ jobs:
       BASLANGIC: ${{ inputs.baslangic }}
       ONAY: ${{ inputs.onay }}
       SUNUCU: "1"
+      DESTEK: ${{ inputs.destek && '1' || '' }}
       BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
       SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
