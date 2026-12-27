@@ -6,8 +6,8 @@ import cairocffi as cairo, cv2, numpy as np
 import lezzet_film as lf
 from lezzet_film import back, eo, ALT, BEY, SY, W, H
 OUT = f"{BURA}/out"; KIR = (.90, .08, .12); MAC = f"{BURA}/maclar"
-S = [("kanca", ["Türkiye'nin seksen bir ili, ilk kez canlı yayında kapışıyor!"], 4, .15, "turkiye", 4.5), ("tarih", ["Yirmi yedi Aralık Pazar akşamı, saat tam yirmide!"], 4, .15, "turkiye", 9),
-     ("mac", ["Önce yedi bölge, sonra seksen bir il. Tek şampiyon!"], 4, .15, "marmara", 20), ("cagri", ["Sen hangi şehirdensin? Abone ol, zili aç, sohbette ilini yalnız bırakma!"], 5, .8, "turkiye", 14)]
+S = [("kanca", ["Bu canlı yayında sonucu siz belirliyorsunuz!"], 4, .15, "turkiye", 4.5), ("tarih", ["Şehrini sohbete yaz, ilin haritada güçlensin!"], 4, .15, "turkiye", 9),
+     ("mac", ["Yedi bölge, seksen bir il, tek şampiyon!"], 4, .15, "marmara", 20), ("cagri", ["Her Cuma ve Pazar, akşam sekizde canlı yayındayız! Abone ol, ilini yalnız bırakma!"], 5, .8, "turkiye", 14)]
 
 
 class V: pass
@@ -32,18 +32,18 @@ class C(lf.Cizer):
             if o: s.kay[3] = b
         b = cv2.resize(s.kay[3][:640, :946], (1040, 704), interpolation=cv2.INTER_AREA); sf, s._tut = yuzey(b); s.kut(8, y - 12, 1064, 728, 26, KIR); s.c.set_source_surface(sf, 20, y); s.c.paint()
     def canli(s, u, y=210): k = 1 + .03 * np.sin(u * 7); s.kut(540 - 225 * k, y - 62 * k, 450 * k, 124 * k, 34, KIR); s.c.new_path(); s.c.arc(540 - 165 * k, y, 24 * k, 0, 7); s.c.set_source_rgba(1, 1, 1, 1 if int(u * 2.5) % 2 == 0 else .35); s.c.fill(); s.yaz("CANLI", 540 + 38 * k, y, 88 * k, BEY)
-    def s_kanca(s, u, t): s.canli(u); s.yaz("81 İL KAPIŞIYOR", 540, 385, 118 * back((u + .3) / .4), ALT, ol=18, mx=1000); s.harita(0, u); s.yaz("İLK CANLI YAYIN", 540, 1360, 100 * back((u - .5) / .35), BEY, ol=16, mx=960)
-    def s_tarih(s, u, t): s.canli(u); s.yaz("27 ARALIK PAZAR", 540, 385, 112 * back(u / .35), BEY, ol=18, mx=1000); s.harita(1, u); k = back((u - .5) / .35); s.kut(540 - 300 * k, 1262, 600 * k, 140 * k, 40, ALT); s.yaz("SAAT 20:00", 540, 1262 + 70 * k, 92 * k, SY, mx=520)
+    def s_kanca(s, u, t): s.canli(u); s.yaz("81 İL KAPIŞIYOR", 540, 385, 118 * back((u + .3) / .4), ALT, ol=18, mx=1000); s.harita(0, u); s.yaz("SONUCU SEN BELİRLE", 540, 1360, 100 * back((u - .5) / .35), BEY, ol=16, mx=960)
+    def s_tarih(s, u, t): s.canli(u); s.yaz("ŞEHRİNİ YAZ", 540, 385, 112 * back(u / .35), BEY, ol=18, mx=1000); s.harita(1, u); k = back((u - .5) / .35); s.kut(540 - 300 * k, 1262, 600 * k, 140 * k, 40, ALT); s.yaz("İLİN GÜÇLENSİN", 540, 1262 + 70 * k, 92 * k, SY, mx=520)
     def s_maclar(s, u, t): s.canli(u); s.yaz("8 MAÇ, 1,5 SAAT", 540, 385, 112 * back(u / .35), BEY, ol=18, mx=1000); s.harita(2, u); s.yaz("7 BÖLGE + 81 İL FİNALİ", 540, 1350, 84 * back((u - .4) / .35), ALT, ol=15, mx=980)
-    def s_cagri(s, u, t): s.canli(u); s.yaz("SENİN İLİN HANGİSİ?", 540, 385, 104 * back(u / .35), BEY, ol=18, mx=1000); s.harita(3, u); k = back((u - .8) / .35) * (1 + .03 * np.sin(u * 7)); s.kut(540 - 430 * k, 1272, 860 * k, 130 * k, 65, KIR); s.yaz("PAZAR 20:00 · ABONE OL", 540, 1272 + 65 * k, 64 * k, BEY, mx=780)
+    def s_cagri(s, u, t): s.canli(u); s.yaz("SENİN İLİN HANGİSİ?", 540, 385, 104 * back(u / .35), BEY, ol=18, mx=1000); s.harita(3, u); k = back((u - .8) / .35) * (1 + .03 * np.sin(u * 7)); s.kut(540 - 430 * k, 1272, 860 * k, 130 * k, 65, KIR); s.yaz("CUMA · PAZAR 20:00", 540, 1272 + 65 * k, 64 * k, BEY, mx=780)
 def ham(ad, sn): k = cv2.VideoCapture(f"{MAC}/canli-{ad}.mp4"); k.set(cv2.CAP_PROP_POS_MSEC, sn * 1000); return k.read()[1]
 def kapaklar():
     """yatay yayın kapağı (tarihsiz: yayın bitince de geçerli) + dikey duyuru kapağı"""
     os.makedirs(OUT, exist_ok=True); s = C(V()); y = f"{KOK}/savas/out/k_0004.3.jpg"; h = cv2.imread(y)[278:842, 0:1420] if os.path.exists(y) else ham("turkiye", 4.6)[185:561, 0:946]      # açılış haritası: 81 ilin hepsi adıyla görünür
     sf = cairo.ImageSurface(cairo.FORMAT_RGB24, 1280, 720); s.c = c = cairo.Context(sf); a, t1 = yuzey(cv2.resize(h, (1146, 455), interpolation=cv2.INTER_AREA)); z = h[8, 8] / 255.; c.set_source_rgb(z[2], z[1], z[0]); c.paint(); c.set_source_surface(a, 67, 142); c.paint()
-    s.kut(30, 34, 360, 116, 28, KIR); c.new_path(); c.arc(78, 92, 20, 0, 7); c.set_source_rgb(1, 1, 1); c.fill(); s.yaz("CANLI", 238, 92, 78, BEY); s.yaz("81 İL KAPIŞIYOR", 832, 94, 114, ALT, ol=20, mx=820); s.kut(0, 590, 1280, 130, 0, KIR); s.yaz("SENİN İLİN KAZANIR MI?", 640, 655, 104, BEY, ol=14, mx=1210)
+    s.kut(30, 34, 360, 116, 28, KIR); c.new_path(); c.arc(78, 92, 20, 0, 7); c.set_source_rgb(1, 1, 1); c.fill(); s.yaz("CANLI", 238, 92, 78, BEY); s.yaz("81 İL KAPIŞIYOR", 832, 94, 114, ALT, ol=20, mx=820); s.kut(0, 590, 1280, 130, 0, KIR); s.yaz("ŞEHRİNİ YAZ, İLİN GÜÇLENSİN!", 640, 655, 104, BEY, ol=14, mx=1210)
     sf.flush(); cv2.imwrite(f"{OUT}/yayin-kapak.jpg", np.frombuffer(sf.get_data(), np.uint8).reshape(720, 1280, 4)[..., :3], [1, 93])
-    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.c = c = cairo.Context(sf); c.set_source_surface(s.zem, 0, 0); c.paint(); a, t2 = yuzey(cv2.resize(h, (1080, 429), interpolation=cv2.INTER_AREA)); c.set_source_surface(a, 0, 790); c.paint(); s.canli(0, 420); s.yaz("81 İL", 540, 610, 230, ALT, ol=30); s.yaz("KAPIŞIYOR", 540, 1330, 150, BEY, ol=24, mx=1000); s.kut(90, 1430, 900, 150, 40, ALT); s.yaz("PAZAR 20:00", 540, 1505, 118, SY, mx=840)
+    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.c = c = cairo.Context(sf); c.set_source_surface(s.zem, 0, 0); c.paint(); a, t2 = yuzey(cv2.resize(h, (1080, 429), interpolation=cv2.INTER_AREA)); c.set_source_surface(a, 0, 790); c.paint(); s.canli(0, 420); s.yaz("81 İL", 540, 610, 230, ALT, ol=30); s.yaz("KAPIŞIYOR", 540, 1330, 150, BEY, ol=24, mx=1000); s.kut(90, 1430, 900, 150, 40, ALT); s.yaz("CUMA · PAZAR 20:00", 540, 1505, 118, SY, mx=840)
     sf.flush(); cv2.imwrite(f"{OUT}/duyuru-kapak.jpg", np.frombuffer(sf.get_data(), np.uint8).reshape(H, W, 4)[..., :3], [1, 92])
 def main():
     a = sys.argv[1] if len(sys.argv) > 1 else ""; kapaklar()

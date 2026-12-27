@@ -7,7 +7,7 @@ import datetime as dt, os, subprocess, sys, threading, time
 BURA = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [BURA, os.path.dirname(BURA)]
 import yayin, yt_ortak
 API = "https://www.googleapis.com/youtube/v3/"; yaz = yayin.yaz
-BASLIK = "CANLI 🔴 81 İl Kapışıyor! Senin İlin Kazanacak mı? | İller Savaşı"
+BASLIK = "CANLI 🔴 81 İl Kapışıyor! " + ("Şehrini Yaz, İlin Güçlensin" if os.environ.get("DESTEK") == "1" else "Senin İlin Kazanacak mı?") + " | İller Savaşı"
 ACIKLAMA = """7 bölge ve 81 il finali, toplam 8 maç! Hangi şehirdensin? Sohbete yaz, iline destek ol! 🔥
 
 🗺️ Marmara, Ege, İç Anadolu, Akdeniz, Karadeniz, Güneydoğu, Doğu Anadolu ve büyük final: 81 il tek haritada.
@@ -53,12 +53,23 @@ def kapat(y):
         time.sleep(BEKLE)
     return cagir("liveBroadcasts?part=status&id=" + y)["items"][0]["status"]["lifeCycleStatus"]
 PLAN = os.path.join(BURA, "plan.json")
+GUNLER = (4, 6)      # 27 Ara 2026 (Levent: "Uygun"): her Cuma ve Pazar 20:00, destekli yayın
+def siradaki(simdi=None):
+    """en az 6 saat sonraki ilk Cuma/Pazar 20:00"""
+    tr = dt.timezone(dt.timedelta(hours=3)); s = (simdi or dt.datetime.now(tr)).astimezone(tr)
+    for i in range(9):
+        g = (s + dt.timedelta(days=i)).replace(hour=20, minute=0, second=0, microsecond=0)
+        if g.weekday() in GUNLER and g - s > dt.timedelta(hours=6): return g
 def planla():
     """herkese açık yayını önceden duyurur (izleyici hatırlatma kurabilir) → plan.json"""
     import json
     if os.environ.get("ONAY") != "yayinla": sys.exit("Levent'in onayı gerekir (ONAY=yayinla)")
-    if os.path.exists(PLAN) and json.load(open(PLAN)).get("id"): sys.exit("Plan zaten var: " + open(PLAN).read())
-    bas = dt.datetime.fromisoformat(os.environ["BASLANGIC"]); y = olustur("public", bas); json.dump({"id": y, "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Planlandı: https://youtube.com/live/" + y)
+    e = json.load(open(PLAN)) if os.path.exists(PLAN) else {}
+    if e.get("id") and dt.datetime.fromisoformat(e["baslangic"]) > dt.datetime.now(dt.timezone.utc): yaz("Plan zaten var:", e["baslangic"]); return
+    bas = dt.datetime.fromisoformat(os.environ["BASLANGIC"]) if os.environ.get("BASLANGIC") else siradaki()
+    for x in cagir("liveBroadcasts?part=snippet,status&mine=true&maxResults=50").get("items", []):      # aynı saate ikinci duyuru açılmasın
+        if x["status"]["privacyStatus"] == "public" and x["status"]["lifeCycleStatus"] in ("created", "ready") and abs((dt.datetime.fromisoformat(x["snippet"]["scheduledStartTime"].replace("Z", "+00:00")) - bas).total_seconds()) < 7200: json.dump({"id": x["id"], "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Bu saatte duyurulmuş yayın var, plan ona bağlandı:", x["id"]); return
+    y = olustur("public", bas); json.dump({"id": y, "baslangic": bas.isoformat()}, open(PLAN, "w")); yaz("Planlandı: https://youtube.com/live/" + y)
     k, _, c = yt_ortak.istek("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + y, method="POST", ham=open(os.path.join(BURA, "yayin-kapak.jpg"), "rb").read(), headers={"Authorization": "Bearer " + yt_ortak.erisim_anahtari("ilturnuva"), "Content-Type": "image/jpeg"}); yaz("Kapak:", k, "" if k == 200 else str(c)[:200])
 BEKLE = float(os.environ.get("CANLI_BEKLE", "15"))
 

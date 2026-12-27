@@ -1,13 +1,13 @@
 name: Canlı Yayın (İller Savaşı, buluttan)
-run-name: ${{ inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
+run-name: ${{ inputs.mod == 'planla' && 'prova: yayın planı' || inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
 
 # 23 Ara 2026: hazır maçları (kuyruk sürümündeki canli-*.mp4) YouTube'a canlı gönderir. Yalnız Levent'in onayladığı plan.json ya da elle.
 # Varsayılan: gizli deneme. Herkese açık yayın için gün ve saati Levent onaylar.
 on:
   schedule:      # planlı yayın günü yedek başlatıcılar (asıl: uretim_nobet.py 16:30); plan yoksa ya da yayın bittiyse hemen çıkar
-    - cron: "17 14 27 12 *"
-    - cron: "11 15 27 12 *"
-    - cron: "3 16 27 12 *"
+    - cron: "17 14 * * 5,0"
+    - cron: "11 15 * * 5,0"
+    - cron: "3 16 * * 5,0"
   workflow_dispatch:
     inputs:
       mod:
@@ -57,7 +57,7 @@ jobs:
       BASLANGIC: ${{ inputs.baslangic }}
       ONAY: ${{ inputs.onay }}
       SUNUCU: "1"
-      DESTEK: ${{ inputs.destek && '1' || '' }}
+      DESTEK: ${{ (inputs.destek || inputs.mod != 'yayin') && '1' || '' }}
       BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
       SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
@@ -81,11 +81,16 @@ jobs:
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           git add -f canli/kare && git commit -qm "Gizli yayın denemesi kareleri" && git pull -q --rebase origin dev-geliyor-ses && git push -q origin HEAD:dev-geliyor-ses || true
+      - name: Sıradaki yayını duyur (Cuma ve Pazar 20.00)
+        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'planla' && inputs.mod != 'yayin' }}
+        env: {MOD: planla, ONAY: yayinla, BASLANGIC: ""}
+        run: |
+          git fetch -q origin main && git checkout -q origin/main -- canli/plan.json && python3 canli/bulut.py
       - name: Planı kaydet
-        if: ${{ inputs.mod == 'planla' }}
+        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'yayin' }}
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          git add canli/plan.json && git commit -qm "Canlı yayın planlandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
+          git add canli/plan.json; git diff --cached --quiet && exit 0; git commit -qm "Canlı yayın planlandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
       - name: Hata bildirimi
         if: failure() && inputs.gizlilik != 'private'
         run: |
