@@ -119,7 +119,7 @@ def main():
             sun.sohbet_ac(cagir, y)
             if os.environ.get("SOHBET_DENE") == "1" and giz == "private": threading.Thread(target=sohbet_dene, args=(y,), daemon=True).start()
             sun.calistir(key, yayin.ADRES); ok = True
-        except Exception as e: import traceback; traceback.print_exc(); gel = getattr(sun, "t_yayin", 0.); sun.dur.set(); yaz("Sunuculu yayın durdu, sunucusuz devam:", e)
+        except Exception as e: import traceback; traceback.print_exc(); gel = getattr(sun, "t_yayin", 0.); sun.birak(); yaz("Sunuculu yayın durdu, sunucusuz devam:", e)
     try: ok = ok or gonder(L, top, key, gel)
     finally: dur.set(); time.sleep(min(20, BEKLE)); son = kapat(y); yaz("Son durum:", son)
     canli = any(d[0] == "live" for d in gor); yaz("YouTube'da canlı göründü:", canli)

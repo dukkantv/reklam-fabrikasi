@@ -237,14 +237,20 @@ class Yayin:
             while p.poll() is None and not s.dur.is_set():
                 if time.time() - s.son_kare > 40: yaz("  40 sn'dir kare gitmiyor"); p.kill(); return
                 time.sleep(2)
-        s.son_kare = time.time(); threading.Thread(target=ses, daemon=True).start(); threading.Thread(target=goruntu, daemon=True).start(); threading.Thread(target=bekci, daemon=True).start(); return p, q, vq
+        s.son_kare = time.time(); threading.Thread(target=ses, daemon=True).start(); threading.Thread(target=goruntu, daemon=True).start(); threading.Thread(target=bekci, daemon=True).start(); s.p = p; return p, q, vq
+    def birak(s):
+        """sunucusuz yayına geçmeden önce yayın hattını boşaltır"""
+        s.dur.set()
+        for p in [getattr(s, "p", None), *getattr(s, "okur", [])]:
+            try: p.kill(); p.wait(10)
+            except Exception: pass
     def calistir(s, key, adres, bas=0., gercek=True, rapor=10):
         """→ gelinen saniye (yayın saati). gercek=False: beklemeden, olabildiğince hızlı"""
         top = sum(d for _, _, d in s.L); p, sq, vq = s._yolla(key, adres); K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); g = 0.; ypan = None; apan = s.Y.alt(None); K[MH:H, 0:MW] = apan; yazi_bit = 0; simdi = None; son = t0; kop = 0; sonkop = -9999; gec = 0.; ilk = True; suz = 0; s.t_yayin = bas
         for ad, yol, d in s.L:
             if g + d <= bas + .2: g += d; continue
             ic = max(0., bas - g); s.B.mac = s.M.get(ad) or next(iter(s.M.values())); A = s.S[ad]; ss = ["-ss", f"{ic:.3f}"] if ic else []
-            v = subprocess.Popen([FF, "-v", "error", *ss, "-i", yol, "-an", "-vf", f"scale={MW}:{MH}:flags=area", "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], stdout=subprocess.PIPE, bufsize=MW * MH * 3 * 4); u = subprocess.Popen([FF, "-v", "error", *ss, "-i", yol, "-vn", "-f", "s16le", "-ac", "2", "-ar", str(SR), "pipe:1"], stdout=subprocess.PIPE, bufsize=1 << 18); f = 0; bos = b"\0" * (N_SES * 4)
+            v = subprocess.Popen([FF, "-v", "error", *ss, "-i", yol, "-an", "-vf", f"scale={MW}:{MH}:flags=area", "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], stdout=subprocess.PIPE, bufsize=MW * MH * 3 * 4); u = subprocess.Popen([FF, "-v", "error", *ss, "-i", yol, "-vn", "-f", "s16le", "-ac", "2", "-ar", str(SR), "pipe:1"], stdout=subprocess.PIPE, bufsize=1 << 18); s.okur = [v, u]; f = 0; bos = b"\0" * (N_SES * 4)
             while True:
                 x = v.stdout.read(MW * MH * 3)
                 if len(x) < MW * MH * 3: break
@@ -275,6 +281,7 @@ class Yayin:
                     if kop > 4: raise RuntimeError("bağlantı kurulamadı")
                     time.sleep(min(20, 3 * kop)); p, sq, vq = s._yolla(key, adres); t0 = time.time() - n / FPS
                 if os.environ.get("KARE") and n % 1200 == 600: os.makedirs(os.environ["KARE"], exist_ok=True); cv2.imwrite(f"{os.environ['KARE']}/{n // 1200:02d}.jpg", K, [1, 80])
+                if os.environ.get("BOZ") and g + t > float(os.environ["BOZ"]): raise RuntimeError("bilerek bozuldu (deneme)")
                 n += 1; f += 1; fark = t0 + n / FPS - time.time()
                 if gercek and fark > 0: time.sleep(fark)
                 elif gercek: gec = max(gec, -fark)

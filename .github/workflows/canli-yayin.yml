@@ -25,6 +25,9 @@ on:
       baslangic:
         description: "Başlangıç (2026-12-27T20:00:00+03:00), boş = hemen"
         default: ""
+      boz:
+        description: "Yalnız gizli deneme: şu saniyede bilerek hata çıkar"
+        default: ""
       onay:
         description: "Herkese açık yayın için: yayinla"
         default: ""
@@ -49,6 +52,7 @@ jobs:
       BASLANGIC: ${{ inputs.baslangic }}
       ONAY: ${{ inputs.onay }}
       SUNUCU: "1"
+      BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
       SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
       KARE: ${{ inputs.gizlilik == 'private' && 'canli/kare' || '' }}
