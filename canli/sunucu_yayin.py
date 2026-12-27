@@ -218,7 +218,7 @@ class Yayin:
                 hata += 1; yaz("  sohbet okunamadı:", str(e)[:160]); s.dur.wait(min(300, 20 * hata))
                 if "quota" in str(e).lower(): yaz("  sorgu hakkı bitti, sohbet kapandı"); return
     def _yolla(s, key, adres):
-        r, w = os.pipe(); os.set_blocking(w, True); c = ["-hide_banner", "-loglevel", "error", "-thread_queue_size", "64", "-probesize", "32", "-analyzeduration", "0", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-thread_queue_size", "512", "-probesize", "32", "-analyzeduration", "0", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", f"pipe:{r}", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency" if os.environ.get("HIZLI") else "film", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-b:v", "3500k", "-minrate", "3500k", "-maxrate", "3500k", "-bufsize", "7000k", "-x264-params", "nal-hrd=cbr", "-c:a", "aac", "-b:a", "128k"]
+        r, w = os.pipe(); os.set_blocking(w, True); c = ["-hide_banner", "-loglevel", "error", "-thread_queue_size", "64", "-probesize", "32", "-analyzeduration", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-thread_queue_size", "512", "-probesize", "32", "-analyzeduration", "1", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", f"pipe:{r}", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency" if os.environ.get("HIZLI") else "film", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-b:v", "3500k", "-minrate", "3500k", "-maxrate", "3500k", "-bufsize", "7000k", "-x264-params", "nal-hrd=cbr", "-c:a", "aac", "-b:a", "128k"]
         p = subprocess.Popen([FF, "-y", *c, *(["-f", "flv", "-flvflags", "no_duration_filesize", adres + key] if key else [adres])], stdin=subprocess.PIPE, stderr=subprocess.PIPE, pass_fds=(r,)); os.close(r); p.hata = []; threading.Thread(target=lambda: [p.hata.append(x.decode("utf-8", "ignore").strip().replace(key or "\0", "****")) for x in p.stderr], daemon=True).start()
         q = queue.Queue(maxsize=60)
         def ses():
@@ -226,14 +226,21 @@ class Yayin:
                 while (x := q.get()) is not None: os.write(w, x)
             except OSError: pass
             finally: os.close(w)
+        vq = queue.Queue(maxsize=45)      # görüntü de kendi sırasından akar: ffmpeg açılışta sesi beklerken program kilitlenmesin
+        def goruntu():
+            try:
+                while (x := vq.get()) is not None: p.stdin.write(x); s.son_kare = time.time()
+                p.stdin.close()
+            except (OSError, ValueError): p.koptu = True
+        p.koptu = False
         def bekci():      # internet ya da kodlayıcı donarsa 40 sn sonra bağlantıyı düşür, yeniden kurulsun
             while p.poll() is None and not s.dur.is_set():
                 if time.time() - s.son_kare > 40: yaz("  40 sn'dir kare gitmiyor"); p.kill(); return
                 time.sleep(2)
-        s.son_kare = time.time(); threading.Thread(target=ses, daemon=True).start(); threading.Thread(target=bekci, daemon=True).start(); return p, q
+        s.son_kare = time.time(); threading.Thread(target=ses, daemon=True).start(); threading.Thread(target=goruntu, daemon=True).start(); threading.Thread(target=bekci, daemon=True).start(); return p, q, vq
     def calistir(s, key, adres, bas=0., gercek=True, rapor=10):
         """→ gelinen saniye (yayın saati). gercek=False: beklemeden, olabildiğince hızlı"""
-        top = sum(d for _, _, d in s.L); p, sq = s._yolla(key, adres); K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); g = 0.; ypan = None; apan = s.Y.alt(None); K[MH:H, 0:MW] = apan; yazi_bit = 0; simdi = None; son = t0; kop = 0; gec = 0.; ilk = True; suz = 0; s.t_yayin = bas
+        top = sum(d for _, _, d in s.L); p, sq, vq = s._yolla(key, adres); K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); g = 0.; ypan = None; apan = s.Y.alt(None); K[MH:H, 0:MW] = apan; yazi_bit = 0; simdi = None; son = t0; kop = 0; gec = 0.; ilk = True; suz = 0; s.t_yayin = bas
         for ad, yol, d in s.L:
             if g + d <= bas + .2: g += d; continue
             ic = max(0., bas - g); s.B.mac = s.M.get(ad) or next(iter(s.M.values())); A = s.S[ad]; ss = ["-ss", f"{ic:.3f}"] if ic else []
@@ -259,16 +266,21 @@ class Yayin:
                 if simdi is None and yazi_bit and g + t > yazi_bit and s.hazir.empty(): K[MH:H, 0:MW] = apan; yazi_bit = 0
                 if f % 2 == 0: K[0:SU_Y, MW:W] = s.yuz.ciz(o, tip, 2 / FPS, kon); e = s.et; yy = SU_Y - e.shape[0] - 4; xx = MW + (W - MW - e.shape[1]) // 2; q = K[yy:yy + e.shape[0], xx:xx + e.shape[1]]; mk = e.max(2) > 3; q[mk] = e[mk]
                 if s.kirli: s.kirli = False; K[SU_Y:H, MW:W] = s.Y.sohbet(list(s.soh))
-                try: sq.put(np.clip(au * 32767, -32768, 32767).astype(np.int16).tobytes(), timeout=40); p.stdin.write(K.tobytes()); s.son_kare = time.time()
+                try:
+                    if p.koptu or p.poll() is not None: raise BrokenPipeError
+                    sq.put(np.clip(au * 32767, -32768, 32767).astype(np.int16).tobytes(), timeout=45); vq.put(K.tobytes(), timeout=45)
                 except (BrokenPipeError, queue.Full, OSError):
                     if not key: raise
                     kop += 1; yaz("  Bağlantı koptu, yeniden bağlanılıyor", " ".join(p.hata[-2:])[:200]); p.kill()
                     if kop > 25: raise RuntimeError("bağlantı kurulamadı")
-                    time.sleep(min(20, 3 * kop)); p, sq = s._yolla(key, adres); t0 = time.time() - n / FPS
+                    time.sleep(min(20, 3 * kop)); p, sq, vq = s._yolla(key, adres); t0 = time.time() - n / FPS
                 if os.environ.get("KARE") and n % 1200 == 600: os.makedirs(os.environ["KARE"], exist_ok=True); cv2.imwrite(f"{os.environ['KARE']}/{n // 1200:02d}.jpg", K, [1, 80])
                 n += 1; f += 1; fark = t0 + n / FPS - time.time()
                 if gercek and fark > 0: time.sleep(fark)
                 elif gercek: gec = max(gec, -fark)
                 if rapor and time.time() - son > rapor: son = time.time(); yaz(f"  YAYINDA {(g + t) / 60:.1f} / {top / 60:.1f} dk  {ad}  gecikme {max(0, -fark):.1f} sn  {dict(s.sayac)}")
             v.kill(); u.kill(); bas = 0.; g += d; suz = 0; bas = g
-        sq.put(None); p.stdin.close(); p.wait(); s.dur.set(); yaz(f"  bitti: {n} kare, en çok gecikme {gec:.1f} sn, {dict(s.sayac)}"); return g
+        sq.put(None); vq.put(None)
+        try: p.wait(60)
+        except subprocess.TimeoutExpired: p.kill()
+        s.dur.set(); yaz(f"  bitti: {n} kare, en çok gecikme {gec:.1f} sn, {dict(s.sayac)}"); return g
