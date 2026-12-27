@@ -48,12 +48,17 @@ jobs:
       DENEME: ${{ inputs.deneme && '1' || '' }}
       BASLANGIC: ${{ inputs.baslangic }}
       ONAY: ${{ inputs.onay }}
+      SUNUCU: "1"
+      SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
+      SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
+      KARE: ${{ inputs.gizlilik == 'private' && 'canli/kare' || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Araçlar
         run: |
           python3 kasa.py ac
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests cryptography
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null; pip install -q requests cryptography numpy opencv-python-headless cairocffi pillow
+          mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
       - name: Maçlar
         if: ${{ inputs.mod != 'planla' && (inputs.mod == 'yayin' || hashFiles('canli/plan.json') != '') }}
         run: |
@@ -61,6 +66,11 @@ jobs:
           ls -la canli/maclar
       - name: Yayın
         run: python3 canli/bulut.py
+      - name: Deneme kareleri (yalnız deneme dalı)
+        if: always() && github.ref_name == 'dev-geliyor-ses' && inputs.gizlilik == 'private'
+        run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f canli/kare && git commit -qm "Gizli yayın denemesi kareleri" && git push -q origin HEAD:dev-geliyor-ses || true
       - name: Planı kaydet
         if: ${{ inputs.mod == 'planla' }}
         run: |

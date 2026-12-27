@@ -60,8 +60,8 @@ def planla():
 BEKLE = float(os.environ.get("CANLI_BEKLE", "15"))
 
 
-def gonder(L, top, key):
-    bas = 0.; kop = 0
+def gonder(L, top, key, bas=0.):
+    kop = 0
     while True:
         bitti, bas2, h = yayin.gonder(L, bas, key, top)
         if bitti: return True
@@ -76,6 +76,15 @@ def maclar(deneme):
         if deneme: k = os.path.join(BURA, "maclar", f"kisa-{a}.mp4"); subprocess.run([yayin.FF, "-v", "error", "-y", "-i", y, "-t", "40", "-c", "copy", k], check=True); y = k
         L.append((a, y, yayin.sure(y)))
     return L
+def sohbet_dene(y):
+    """yalnız gizli denemede: kanalın kendi adıyla sohbete örnek mesaj yazar, okuma ve cevap uçtan uca sınanır"""
+    time.sleep(45)
+    try:
+        k = cagir("liveBroadcasts?part=snippet&id=" + y)["items"][0]["snippet"]["liveChatId"]
+        for m in ("selam Bursadan", "nasılsın", "Edirne kaçıncı", "sen robot musun", "iyi akşamlar", "Trabzonluyum"): cagir("liveChat/messages?part=snippet", {"snippet": {"liveChatId": k, "type": "textMessageEvent", "textMessageDetails": {"messageText": m}}}); yaz("  deneme mesajı:", m); time.sleep(25)
+    except Exception as e: yaz("  deneme mesajı yazılamadı:", e)
+
+
 def main():
     if os.environ.get("MOD") == "planla": planla(); return
     plan = None
@@ -90,6 +99,10 @@ def main():
     if giz == "public" and not plan and (os.environ.get("ONAY") != "yayinla" or deneme): sys.exit("Herkese açık yayın için Levent'in gün ve saat onayı gerekir (ONAY=yayinla, DENEME kapalı)")
     if plan: giz, deneme = "public", False
     L = maclar(deneme); top = sum(s for _, _, s in L); yaz(f"{len(L)} bölüm, {yayin.dk(top)}, {giz}")
+    sun = None
+    if os.environ.get("SUNUCU") == "1":      # yapay zekâ sunucu + sohbet (27 Ara 2026). Hazırlanamazsa yayın sunucusuz, eski hâliyle çıkar
+        try: import sunucu_yayin; sun = sunucu_yayin.Yayin(L)
+        except Exception as e: import traceback; traceback.print_exc(); yaz("Sunucu hazırlanamadı, sunucusuz devam:", e)
     simdi = dt.datetime.now(dt.timezone.utc); b = plan["baslangic"] if plan else os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
     if bas.tzinfo is None or (bas < simdi and not plan) or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
     y = plan["id"] if plan else olustur(giz, bas); a, adres, key = ac(y, not plan); yaz("Yayın açıldı: https://youtube.com/live/" + y); yayin.ADRES = adres.rstrip("/") + "/"; g = os.environ.get("GITHUB_STEP_SUMMARY"); g and open(g, "a").write(f"https://youtube.com/live/{y} ({giz})\n")
@@ -100,7 +113,14 @@ def main():
             try: d = durum(y, a); gor.append(d); yaz("  YouTube:", *d)
             except Exception as e: yaz("  durum okunamadı:", e)
     threading.Thread(target=izle, daemon=True).start()
-    try: ok = gonder(L, top, key)
+    ok = False; gel = 0.
+    if sun:
+        try:
+            sun.sohbet_ac(cagir, y)
+            if os.environ.get("SOHBET_DENE") == "1" and giz == "private": threading.Thread(target=sohbet_dene, args=(y,), daemon=True).start()
+            sun.calistir(key, yayin.ADRES); ok = True
+        except Exception as e: import traceback; traceback.print_exc(); gel = getattr(sun, "t_yayin", 0.); sun.dur.set(); yaz("Sunuculu yayın durdu, sunucusuz devam:", e)
+    try: ok = ok or gonder(L, top, key, gel)
     finally: dur.set(); time.sleep(min(20, BEKLE)); son = kapat(y); yaz("Son durum:", son)
     canli = any(d[0] == "live" for d in gor); yaz("YouTube'da canlı göründü:", canli)
     if not (ok and canli and son == "complete"): sys.exit("Yayın sorunsuz tamamlanmadı")
