@@ -57,7 +57,7 @@ jobs:
     if: inputs.is == 'rakip'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+    env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
     steps:
       - uses: actions/checkout@v4
       - run: python3 canli/uzman/${{ inputs.sozler || 'rakip.py' }} 8
