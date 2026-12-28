@@ -171,7 +171,7 @@ def paket(sozler, no, kac, klasor):
         if os.path.exists(f"{klasor}/{k}.ogg"): continue
         tz, S = (v[0], v[1:]) if isinstance(v, list) else ("sunucu", [v]); en = (None, {"puan": -1, "kayip": ["?"] * 9}); 
         for m in S:
-            x, b = iyi_uret(K, Q, m, tz, deneme=9 if yine else 4, kay_=ko); b["metin"] = m
+            x, b = iyi_uret(K, Q, m, tz, deneme=9 if yine else 4, kay_=ko); b["metin"] = m; yine and b.update({"yine": 1})
             if x is not None and b["puan"] - .12 * len(b["kayip"]) > en[1]["puan"] - .12 * len(en[1]["kayip"]): en = (x, b)
             if en[1]["puan"] >= .93 and not en[1]["kayip"]: break
         if en[0] is None: print("ÇIKMADI", k, S, flush=True); continue

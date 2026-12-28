@@ -11,7 +11,7 @@ for kl in sys.argv[1:]:
     for y in glob.glob(f"{kl}/**/rapor-*.json", recursive=True): r.update(json.load(open(y, encoding="utf-8")))
     for y in glob.glob(f"{kl}/**/*.ogg", recursive=True):
         k = os.path.basename(y)[:-4]; b = r.get(k)
-        if b and (k not in B or b.get("metin") != B[k].get("metin") and not_(b) >= .8 or not_(b) > not_(B[k])): V[k] = open(y, "rb").read(); B[k] = b; yeni += 1
+        if b and (k not in B or b.get("metin") != B[k].get("metin") and not_(b) >= .8 or b.get("yine") and not_(b) >= .93 or not_(b) > not_(B[k])): V[k] = open(y, "rb").read(); B[k] = b; yeni += 1
     print(kl, "→", len(r), "söz,", yeni, "tanesi alındı")
 for kl in sys.argv[1:]:                                      # yeniden dinleme sonuçları (ses.py denetle)
     for y in glob.glob(f"{kl}/**/denetim-*.json", recursive=True):
