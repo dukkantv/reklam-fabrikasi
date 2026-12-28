@@ -37,7 +37,10 @@ class Posta:
         R = []
         for x in sorted(L, key=lambda x: x["name"]):
             if x["name"].startswith(onek) and x["state"] == "uploaded" and x["id"] not in s.gor:
-                s.gor.add(x["id"]); R.append((x["name"], s.kasa.coz_bayt(s._is("GET", x["url"], kabul="application/octet-stream")))); threading.Thread(target=s.at, args=(x["id"],), daemon=True).start()
+                s.gor.add(x["id"])
+                try: v = s.kasa.coz_bayt(s._is("GET", x["url"], kabul="application/octet-stream"))
+                except Exception as e: yaz("  mektup okunamadı:", x["name"], str(e)[:80]); s.et.pop(onek, None); continue
+                R.append((x["name"], v)); threading.Thread(target=s.at, args=(x["id"],), daemon=True).start()
         return R
     def at(s, i):
         try: s._is("DELETE", f"repos/{DEPO}/releases/assets/{i}")
@@ -86,16 +89,18 @@ def main():
     no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem="kanal"); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); K.dalga(K.birim("Merhaba, hoş geldiniz!", "sicak")[0], "sicak"); yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn")
     p = Posta(); 
     if not p.bul(5 * 3600): yaz("yayın kutusu bulunamadı"); return
-    p.koy(f"c-hazir{no}", b"."); yaz("yayına bağlandı"); bas = time.time(); bos = time.time(); n_ = 0; son_kontrol = time.time()
+    p.koy(f"c-hazir{no}", b"."); yaz("yayına bağlandı"); bas = time.time(); n_ = 0; yok = 0; ben = (f"i{no}-", "i-son")
     while time.time() - bas < 5.5 * 3600:
-        try: L = p.yeni("i")
+        try: L = p.yeni(ben); yok = 0
         except urllib.error.HTTPError as e:
-            if e.code == 404: yaz("yayın bitti (kutu kapandı)"); break
-            yaz("okuma:", e.code); time.sleep(5); continue
+            if e.code == 404:                                    # GitHub taslak kutuyu arada bir anlık "yok" gösterebiliyor: 90 sn üst üste yoksa bitmiştir
+                yok = yok or time.time()
+                if time.time() - yok > 90: yaz("yayın bitti (kutu kapandı)"); break
+            else: yaz("okuma:", e.code)
+            time.sleep(5); continue
         except Exception as e: yaz("okuma:", str(e)[:100]); time.sleep(4); continue
         if any(a == "i-son" for a, _ in L): yaz("yayın bitti"); break
         for ad, v in L:
-            if not ad.startswith(f"i{no}-"): continue
             j = json.loads(v); t = time.time(); en = (-1, None); ok = ses.okunus(j["m"])
             for d in range(2):
                 U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); x = ses.uclar(K.dalga(U, j["t"])); su = len(x) / ses.SR
