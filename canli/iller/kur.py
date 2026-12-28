@@ -41,7 +41,7 @@ H('S.kuy=[];S.soyle(d.ad,4);', 'KON.q=[];S.soyle(d.ad,4);'); H('S.kuy=[];S.soyle
 H('if(z-aT>3600&&!g.bit&&g.t>0)durum()}', 'if(z-aT>3600&&!g.bit&&g.t>0)durum();denemeAkis(dt);SN.ciz(z,Math.min(.05,dt));if(z-uS>250){uS=z;SORU.bak(z);YON.bak();$("ky").textContent=g.kal;$("sy").textContent=$("sn").textContent;$("sy").className=$("saat").className;$("ty").textContent=$("tur").textContent;const b=SORU.ilk();$("sr").textContent=b||(g.lid>=0?"Lider: "+ad(g.lid):"")}}let uS=0;')
 H("/* ---------- giriş ---------- */", "/* ---------- sunucu ---------- */\n" + re.search(r"const kac=s=>.*", s).group(0) + "\n" + beyin + oku(B + "/beyin_iller.js") + bag + an + "\n/* ---------- giriş ---------- */")
 H("if(!S.bin&&!S.den){S.den=1;await S.yukle()}", 'if(!S.den){try{dw&&dw.close()}catch{}KON.ac();await Promise.all([S.yukle(),KON.yukle(),SN.yukle("../sehir-savasi/sunucu/")]);S.den=1;const c=$("sc");c.style.aspectRatio=SN.J.W+"/"+SN.J.H;SN.kur(c);baglan(oku("ss_ku")||"81ilturnuvasi",oku("ss_an"));UZ.deneme=deneme;UZ.ac("iller")}')
-H('<script>\n// Chrome', '<script src="../ortak/uzman.js?v=1"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>\n// Chrome')
+H('<script>\n// Chrome', '<script src="../ortak/uzman.js?v=2"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>\n// Chrome')
 open(C + "/index.html", "w", encoding="utf-8").write(h)
 # --- sözler
 R0 = json.loads(oku(SITE + "/lav-kulesi/replik.json")); RS = json.loads(oku(SS + "/replik.json")); BB = json.loads(oku(B + "/../uzman/bilgi.json")); D = {g: L for g, L in R0["d"].items() if not re.fullmatch(r"l[a-z]{3}", g)}; ATLA = {"me9", "be3"}

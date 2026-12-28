@@ -1,7 +1,7 @@
 /* Canlı yayın uzmanının ortak beyni: üç oyunun sayfası da bunu kullanır (28 Ara 2026).
    Defter: sunucu ne söyleyince sohbet canlandı, ölçer; işe yarayan sözü ve türü daha sık seçtirir. Bir oyunda öğrenilen ötekilere de geçer (aynı telefon).
    Bulut açılınca (BULUT dolu) dersler bütün yayınlarla ortaklaşır ve hazır sözü olmayan mesajlara doğaçlama cevap gelir. Kişi adı ve mesaj metni saklanmaz. */
-const UZ=(()=>{const BULUT="",G=75e3,GEC=12e3,oku=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))||v}catch{return v}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},sin=(x,a,b)=>x<a?a:x>b?b:x;
+const UZ=(()=>{const BULUT="https://canli-beyin.dukkan-tvstudio.workers.dev",G=75e3,GEC=12e3,oku=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))||v}catch{return v}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},sin=(x,a,b)=>x<a?a:x>b?b:x;
  /* oyunların söz türleri → ortak ad (YouTube yayınıyla aynı) */
  const AD={muhabbet:"sohbet",hediyeiste:"hediye",begeniiste:"begeni",lbeg:"begeni",hatirlat:"hatirla",sessiz:"davet",davet:"davet",lsec:"davet",lgel:"davet",lnas:"davet",lbek:"merak",kapisma:"merak"};
  const U={oyun:"",D:oku("uz_ders",{tur:{},soz:{}}),H:[],M:[],I:[],K:new Set(),turler:{},n:{cevapsiz:0,akil:0},bas:0,son:[],canli:0,
