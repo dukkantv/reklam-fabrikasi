@@ -153,6 +153,7 @@ def main():
     simdi = dt.datetime.now(dt.timezone.utc); b = plan["baslangic"] if plan else os.environ.get("BASLANGIC"); bas = dt.datetime.fromisoformat(b) if b else simdi + dt.timedelta(seconds=60)
     if bas.tzinfo is None or (bas < simdi and not plan) or (bas - simdi).total_seconds() + top > 5.4 * 3600: sys.exit("Başlangıç geçmişte ya da çok ileride (iş en çok 6 saat sürebilir)")
     y = plan["id"] if plan else olustur(giz, bas); a, adres, key = ac(y, not plan); yaz("Yayın açıldı: https://youtube.com/live/" + y); yayin.ADRES = adres.rstrip("/") + "/"; g = os.environ.get("GITHUB_STEP_SUMMARY"); g and open(g, "a").write(f"https://youtube.com/live/{y} ({giz})\n")
+    if hasattr(sun, "hazirla"): sun.hazirla()
     if b: time.sleep(max(0, (bas - dt.datetime.now(dt.timezone.utc)).total_seconds()))
     dur = threading.Event(); gor = []
     def izle():

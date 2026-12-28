@@ -33,7 +33,7 @@ class Posta:
             except Exception as e: yaz("  kutu aranıyor:", str(e)[:80])
             n += 1
             if n % 3 == 0 and s.is_bitti(): return False
-            time.sleep(20 if time.time() - t > 120 else 5)
+            time.sleep(45 if time.time() - t > 120 else 5)      # GitHub sorgu hakkı bütün işlerle ortak (saatte 1.000)
         return False
     def koy_ayri(s, ad, veri): threading.Thread(target=s._koy_dene, args=(ad, veri), daemon=True).start()      # iki parça aynı anda yola çıksın
     def _koy_dene(s, ad, veri):
@@ -75,12 +75,28 @@ def bol(m, en=2):
 
 class Istek:
     """yayın işindeki uç: iste(metin) → numara; al() → {numara: (ses 44100 Hz, bilgi)}"""
-    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.sir = 0; s.p = None; threading.Thread(target=s._don, daemon=True).start()
+    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.hiz = {}; s.dolu = {}; s.tut = int(os.environ.get("KONUSAN_TUT", "3")); s.ilk = 0.; s.secildi = False; s.p = None; threading.Thread(target=s._don, daemon=True).start()
     def acik(s): s.zam = [z for z in s.zam if time.time() - z < 3600]; return bool(s.hazir) and len(s.bek) < 3 * len(s.hazir) and len(s.zam) < s.saatlik
     def iste(s, metin, tarz="sicak"):
         s.no += 1; P = bol(metin, min(3, len(s.hazir))); s.zam.append(time.time()); s.par[s.no] = (P, [None] * len(P)); s.bek[s.no] = time.time(); s.say["istek"] += 1
         for i, m in enumerate(P): s.q.put((s.no, i, m, tarz))
         return s.no
+    # makinelerin hızı çok değişiyor (aynı cümle 4 sn de 13 sn de sürebiliyor; yavaş işlemcide ses de daha bozuk): en hızlı üçü tutulur, ötekiler bırakılır
+    def _yeni_makine(s, w, v):
+        try: h = float(json.loads(v)["hiz"])
+        except Exception: h = 9.
+        s.hiz[w] = h; s.ilk = s.ilk or time.time(); yaz(f"  canlı ses hazır, konuşmacı {w} (deneme cümlesi {h:.1f} sn)")
+        if s.secildi and len(s.hazir) >= s.tut: s.p.koy_ayri(f"i{w}-cik", b"."); yaz(f"  konuşmacı {w} geç kaldı, bırakıldı")
+        else: s.hazir.add(w)
+    def _ele(s):
+        if s.secildi or not s.ilk or (len(s.hiz) < s.kac and time.time() - s.ilk < 200) or s.bek: return
+        s.secildi = True; L = sorted(s.hazir, key=lambda w: s.hiz[w])
+        for w in L[s.tut:]: s.hazir.discard(w); s.p.koy_ayri(f"i{w}-cik", b".")
+        yaz("  seçilen konuşmacılar:", {w: s.hiz[w] for w in L[:s.tut]}, "bırakılan:", L[s.tut:])
+    def _sec(s, m):
+        """en erken bitirecek makine"""
+        if not s.hazir: return 0
+        z = time.time(); w = min(s.hazir, key=lambda w: max(z, s.dolu.get(w, 0)) + s.hiz[w] * len(m) / 45); s.dolu[w] = max(z, s.dolu.get(w, 0)) + s.hiz[w] * len(m) / 45; return w
     def _birles(s, n):
         """parçaları soluk payıyla ekler"""
         P, X = s.par[n]; Y = []
@@ -95,12 +111,12 @@ class Istek:
         son = 0
         while not s.dur:
             try:
-                try: n, i, m, tz = s.q.get(timeout=.25); s.sir += 1; w = sorted(s.hazir)[s.sir % len(s.hazir)] if s.hazir else 0; s.p.koy_ayri(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
+                try: n, i, m, tz = s.q.get(timeout=.25); w = s._sec(m); s.p.koy_ayri(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
                 except queue.Empty: pass
                 if time.time() - son > (.6 if s.bek else 6):
                     son = time.time()
                     for ad, v in s.p.yeni("c"):
-                        if ad.startswith("c-hazir"): s.hazir.add(int(ad[7:])); yaz("  canlı ses hazır, konuşmacı", ad[7:]); continue
+                        if ad.startswith("c-hazir"): s._yeni_makine(int(ad[7:]), v); continue
                         n, i = int(ad[2:7]), int(ad[7]); t = s.bek.get(n); b, v = json.loads(v[:300].decode("utf-8", "ignore").strip()), v[300:]
                         if t is None: s.say["geç"] += 1; continue
                         if not b.get("ok"): s.say["çıkmadı"] += 1; s.bek.pop(n); s.C[n] = (None, b); continue
@@ -108,6 +124,7 @@ class Istek:
                         if any(z is None for z in s.par[n][1]): continue
                         s.bek.pop(n); s.sure.append(time.time() - t); s.say["geldi"] += 1
                         with s.kilit: s.C[n] = (s._birles(n), b)
+                s._ele()
                 for n, t in list(s.bek.items()):
                     if time.time() - t > 40: s.bek.pop(n); s.say["geç"] += 1; s.C[n] = (None, {"gec": 1})
             except Exception as e: yaz("  canlı ses hattı:", type(e).__name__, str(e)[:120]); time.sleep(5)
@@ -119,10 +136,10 @@ class Istek:
 
 
 def main():
-    no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem="kanal"); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); K.dalga(K.birim("Merhaba, hoş geldiniz!", "sicak")[0], "sicak"); yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn")
+    no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem="kanal"); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); cum = "Merhaba, hoş geldiniz; çayınızı alın, yerinize oturun!"; K.dalga(K.birim(cum, "sicak", tohum=1)[0], "sicak"); t1 = time.time(); [K.dalga(K.birim(cum, "sicak", tohum=i)[0], "sicak") for i in (2, 3)]; hz = (time.time() - t1) / 2; yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn; deneme cümlesi {hz:.1f} sn")
     p = Posta(); 
     if not p.bul(5 * 3600): yaz("yayın kutusu bulunamadı"); return
-    p.koy(f"c-hazir{no}", b"."); yaz("yayına bağlandı"); bas = time.time(); n_ = 0; yok = 0; ben = (f"i{no}-", "i-son")
+    p.koy(f"c-hazir{no}", json.dumps({"hiz": round(hz, 2)}).encode()); yaz("yayına bağlandı"); bas = time.time(); n_ = 0; yok = 0; son_is = time.time(); ben = (f"i{no}-", "i-son")
     while time.time() - bas < 5.5 * 3600:
         try: L = p.yeni(ben); yok = 0
         except urllib.error.HTTPError as e:
@@ -133,6 +150,7 @@ def main():
             time.sleep(5); continue
         except Exception as e: yaz("okuma:", str(e)[:100]); time.sleep(4); continue
         if any(a == "i-son" for a, _ in L): yaz("yayın bitti"); break
+        if any(a.endswith("-cik") for a, _ in L): yaz("daha hızlı makineler var, bu makine bırakıldı"); return
         for ad, v in L:
             j = json.loads(v); t = time.time(); en = (-1, None); ok = ses.okunus(j["m"])
             for d in range(2):
@@ -145,6 +163,7 @@ def main():
             g = en[1] is not None and en[0] > .72; b = json.dumps({"ok": bool(g), "p": round(en[0], 2), "s": round(time.time() - t, 1)}).encode().ljust(300)
             if g: ses.ogg(ses.duzey(en[1]), "/tmp/c.ogg"); b += open("/tmp/c.ogg", "rb").read()
             p.koy(f"c-{j['ad']}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn · {su:.1f} sn ses: birim {b_ - a_:.1f}, dalga {c_ - b_:.1f}, kulak {time.time() - c_:.1f}")
-        time.sleep(.5 if L else .8)
+        son_is = time.time() if L else son_is
+        time.sleep(.5 if L else .8 if time.time() - son_is < 420 else 2.5)      # değişmeyen liste (304) sorgu hakkından düşmez; uzun sessizlikte yine de seyrekleş
     yaz("konuşmacı bitti:", n_, "cümle")
 if __name__ == "__main__": main()

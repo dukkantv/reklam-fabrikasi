@@ -27,7 +27,7 @@ def main():
     sn = float(sys.argv[1]) if len(sys.argv) > 1 else 360; os.environ.setdefault("HEDIYE_ACIK", "1"); y = Prova(["marmara", "turkiye"], sayim=20, platform="youtube", konusan=int(os.environ.get("KONUSAN") or 0)); y.Y2.son["soru"] = -150
     if y.konusan:      # canlı konuşma makineleri bağlanana kadar bekle (yayında geri sayım bu işi görür)
         import konusmaci; y.canli = konusmaci.Istek(y.konusan); t = time.time()
-        while len(y.canli.hazir) < y.konusan and time.time() - t < 420: time.sleep(2)
+        while not y.canli.secildi and time.time() - t < 480: time.sleep(2)
         yaz("konuşmacılar:", sorted(y.canli.hazir), f"{time.time() - t:.0f} sn beklendi")
     os.makedirs(f"{KOK}/canli/kare", exist_ok=True); os.environ["KARE"] = f"{KOK}/canli/kare"; h = "/tmp/prova.mp4"; y.calistir(None, h, gercek=True, rapor=30, bitis=sn)
     k = f"{KOK}/canli/kare/prova.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", h, "-vf", "scale=540:-2", "-r", "24", "-c:v", "libx264", "-crf", "30", "-preset", "slow", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", k], check=True); yaz("video", round(os.path.getsize(k) / 1e6, 1), "MB")

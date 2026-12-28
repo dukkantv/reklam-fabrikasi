@@ -182,7 +182,7 @@ class UzmanYayin(ds.DestekYayin):
         s.A = by.Akil(f"{kanal}: 81 ilin haritada kapıştığı canlı oyun. İzleyici sohbete şehrini yazınca sunucu o şehrin atkısını takar, il haritada güçlenir. Kum saati bitince toprağı en küçük il elenir, son kalan şampiyon olur. Önce yedi bölge, en son 81 il finali.")
         s.yuz = sy.Yuz(SUW, SUH); s.atk = Atki(); s.agz = sy.Agiz(); s.soh = collections.deque(maxlen=6); s.kl = threading.Lock(); s.dur = threading.Event(); s.sayac = collections.Counter(); s.gelen = collections.deque(); s.K = ds.Karisim(); s.oz = {}; s.kuy = []; s.birikim = collections.Counter(); s.S = None; s.cagir = None; s.id = None; s.okur = []; s.t_yayin = 0.; s.B.mac = None; s.lig = collections.Counter(); s.ad = s.sira[0]; s.no = 0
         s.sira = list(s.sira); s.asil = len(s.sira); s.rovans = 0; s.son_an = 0.; s.bil = {}; s.bil_lider = None
-        s.t = s.z = 0.; s.soz_son = 0.; s.bal = None; s.bal_bit = 0.; s.bal_en = 0.; s.bal_k = None; s.sr = None; s.srk = set(); s.hd = {"n": 0, "top": 10, "altin": -1., "bas": 0., "uyar": False}; s.anilan = collections.deque(maxlen=26); s.sonra = []; s.akq = collections.deque(); s.dusunen = {}; s.canli = None; s.konusan = konusan; s.kc = {}; s.kb = Kalem(360, SUH); s.ks = Kalem(W, SRH); s.ka = Kalem(W, H - ALY); s.kc_ = Kalem(W, 54, True); s.kh = Kalem(W, SUY); s.sinama = sinama; s.izl = 0; s.ip = 0; s.son_tepki = -99.; s.hizli = collections.defaultdict(lambda: collections.deque(maxlen=6)); s.kapanis = False
+        s.t = s.z = 0.; s.soz_son = 0.; s.bal = None; s.bal_bit = 0.; s.bal_en = 0.; s.bal_k = None; s.sr = None; s.srk = set(); s.hd = {"n": 0, "top": 10, "altin": -1., "bas": 0., "uyar": False}; s.anilan = collections.deque(maxlen=60); s.sonra = []; s.akq = collections.deque(); s.dusunen = {}; s.canli = None; s.konusan = konusan; s.kc = {}; s.kb = Kalem(360, SUH); s.ks = Kalem(W, SRH); s.ka = Kalem(W, H - ALY); s.kc_ = Kalem(W, 54, True); s.kh = Kalem(W, SUY); s.sinama = sinama; s.izl = 0; s.ip = 0; s.son_tepki = -99.; s.hizli = collections.defaultdict(lambda: collections.deque(maxlen=6)); s.kapanis = False
         for k in [f"dd{i}" for i in range(16)] + [f"k{i}" for i in range(1, 13)]: s.ses_al([k])
     # --- yardımcılar
     G = lambda s, u: s.B.guzel(u)
@@ -202,6 +202,10 @@ class UzmanYayin(ds.DestekYayin):
         while len(s.kuy) > 18: s.kuy.pop()
     # --- gelenler
     def sohbet_ac(s, cagir, yayin_id): s.cagir, s.id = cagir, yayin_id; s.okuyan = YouTubeSohbet(cagir, yayin_id, s.mesaj, s.hediye_geldi, s.dur); threading.Thread(target=s.izleyen, daemon=True).start()
+    def hazirla(s):
+        """konuşma makineleriyle bağı kurar; planlı yayında saat gelmeden çağrılır (hızlılar seçilir, ötekiler erkenden bırakılır)"""
+        if s.konusan and not s.canli:
+            import konusmaci; s.canli = konusmaci.Istek(s.konusan)
     def sagir(s): return bool(getattr(getattr(s, "okuyan", None), "kapali", False))      # sohbet geçici okunamıyor: soru sorma, yazmaya çağırma
     def izleyen(s):
         while not s.dur.wait(60):
@@ -258,7 +262,7 @@ class UzmanYayin(ds.DestekYayin):
         if donen: P = s.adses(k, "du") + s.birini(["yine1", "yine2", "yine3"]); m = f"Yine geldin, ne iyi ettin! {k.yayin}. yayınında da {g} atkısı boynumda!"
         elif soru and x is not None and s.S is not None: P = [f"c{pl}", "r?"]; m = f"{g} cephesine bakalım!"
         elif ilk:
-            b = random.choice("by"); P = (s.adses(k) if yeni else []) + ([f"{b}{pl}"] if s.var(f"{b}{pl}") else [f"g{pl}"]); m = C[b]; w = k.gor.split()[0]
+            b = next((z for z in random.sample("by", 2) if f"{z}{pl}" not in s.anilan), random.choice("by")); s.anilan.append(f"{b}{pl}"); P = (s.adses(k) if yeni else []) + ([f"{b}{pl}"] if s.var(f"{b}{pl}") else [f"g{pl}"]); m = C[b]; w = k.gor.split()[0]
             if yeni and not s.adses(k) and s.canli and s.canli.acik() and not s.canli.bek and w != "Dostum" and re.fullmatch(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû]{3,11}", w) and re.search(r"[aeıioöuüâî]", w.lower()):      # adı hazır seslerde yok: karşılamayı o an kendi adıyla söyle
                 s.soyle(5, [], 70, serit=f"Hoş geldin {w}! {m}", kim=k, bas=bas, alt2=dr, canli=s.canli.iste(f"Hoş geldin {w}! {m}", "sicak")); s.bal = (bas, f"Hoş geldin! {g} atkını taktım...", dr if isinstance(dr, str) else dr(), True); s.bal_k = None; s.bal_bit = s.z + 5; return
         else:
@@ -439,8 +443,7 @@ class UzmanYayin(ds.DestekYayin):
     # --- ana döngü
     def calistir(s, key, adres, gercek=True, rapor=10, bitis=None, kum=0.):
         p, sq, vq = s._yolla(key, adres); s.Kr = K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); kop = 0; sonkop = -9999; son = t0; gec = 0.; ist = collections.Counter(); s.hd["bas"] = s.z = getattr(s, 'z_ek', 0.); s.soz_son = s.bal_en = s.bal_bit = s.z; s.Y2.son = {k: v + s.z for k, v in s.Y2.son.items()}; K[0:SUY] = s.ciz_ust(); K[SRY:ALY] = s.ciz_sira(); K[ALY:H] = s.ciz_alt(); s.et = s.etiket(); cip = None; alfa = None
-        if s.konusan and not s.canli:
-            import konusmaci; s.canli = konusmaci.Istek(s.konusan)
+        s.hazirla()
         def gonder():
             nonlocal p, sq, vq, n, t0, kop, sonkop, son, gec, cip, alfa
             s.z = getattr(s, 'z_ek', 0.) + n / FPS; x, z = s.K.al(); o, tip = s.agz(z) if z is not None and len(z) else (0., 0)
