@@ -377,6 +377,7 @@ class UzmanYayin(ds.DestekYayin):
         if m:
             m = re.sub(r"^%s, " % re.escape(q["kim"].gor), "", m) if q["kim"] else m; m = re.sub(r"^Hoş geldin [^!]{1,20}! (?=.*hoş geldin)", "", m, flags=re.I); m = buy(m[0]) + m[1:]; bas = q["bas"] or ((buy(q["kim"].gor) + (f" · {buy(s.G(q['kim'].sehir))}" if q["kim"].sehir else "")) if q["kim"] else None); a2 = q["alt2"]() if callable(q["alt2"]) else q["alt2"]
             s.bal = (bas, m, a2, q["cevap"]); s.bal_k = None; ok = 2.2 + len(m) * .055; s.bal_bit = T + max(su + 1.2, ok + 2.2 if q["cevap"] else ok); s.bal_en = T + max(su + .4, ok); q["cevap"] and s.yuz.tepki(2, .7)
+        if q["cevap"] and q["kim"] and q["kim"].sehir: s.atki(q["kim"].sehir)      # kiminle konuşuyorsa onun atkısı boynunda
         if q["cevap"]: s.sayac["cevap"] += 1; s.sayac["sesli cevap"] += x is not None; s.son_tepki = s.z
     # --- çizim
     def ciz_balon(s, T):
@@ -505,6 +506,7 @@ class UzmanYayin(ds.DestekYayin):
                         else: s.olay(*o)
                     kl = S.saat[-1][1] - t if S.saat else 99; fin = int((a[1] > 0).sum() == 2)
                     if t >= S.giris + olc * s.K.ol and S.bit > 1e8: s.K.olcu(olc, 2 if 0 < kl < 10 else 1 if olc % 16 >= 4 else 0, fin); olc += 1
+                    if s.sr is None and s.H.K and S.bit > 1e8 and 16 < kl < 900 and s.z > 100 and s.z - s.Y2.son["soru"] > 250 and s.K.soz is None and int((a[1] > 0).sum()) > 2 and s.soru_bas(): s.Y2.son["soru"] = s.z; s.DF.hamle(s.z, "soru")      # sohbet yoğunken de soru vakti kaçmaz
                     if t > bos_t and s.K.soz is None and not s.kuy and s.z - s.soz_son > 2.2 and S.bit > 1e8: s.bosluk(); bos_t = t + random.uniform(3.5, 7.5)
                     s.konusma(s.z); R.yolla((a[0], a[1], yo, ys, S.bit if S.bit < 1e8 and not bg else None, None, (S.carpan() - 1).astype(np.float32) if S.f % 6 == 0 else None)); bg = bg or S.bit < 1e8; c0 = R.cizilen; R.al(K); ist["c"] += R.cizilen - c0; ist["k"] += 1
                     if S.bit < 1e8 and sonraki is None and s.no + 1 < len(s.sira): sonraki = Ressam(s.sira[s.no + 1]); s.R2 = sonraki
