@@ -138,6 +138,7 @@ def main():
             for d in range(2):
                 a_ = time.time(); U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); b_ = time.time(); x = ses.uclar(K.dalga(U, j["t"])); x = ses.kirp.temizle(x, ok, ses.SR)[0] if len(x) > 2400 else x; c_ = time.time(); su = len(x) / ses.SR
                 if su < .3: continue
+                if tam and .05 < su / ses.kirp.harf(ok) < .125 and ses.kesik(x) < -20: en = (1., x); break      # yazı sonuna kadar söylendi, hız ve bitiş doğal: 2 sn'lik ikinci dinlemeyi bekleme
                 y = Q.duy(x); r, kay = ses.Kulak.puan(j["m"], y); q = r - .12 * len(kay)
                 if q > en[0]: en = (q, x)
                 if q > .86 or time.time() - t > 16: break
