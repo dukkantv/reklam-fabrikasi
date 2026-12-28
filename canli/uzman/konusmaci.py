@@ -75,7 +75,7 @@ def bol(m, en=2):
 
 class Istek:
     """yayın işindeki uç: iste(metin) → numara; al() → {numara: (ses 44100 Hz, bilgi)}"""
-    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.hiz = {}; s.dolu = {}; s.tut = int(os.environ.get("KONUSAN_TUT", "3")); s.ilk = 0.; s.secildi = False; s.p = None; threading.Thread(target=s._don, daemon=True).start()
+    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.hiz = {}; s.dolu = {}; s.atan = {}; s.hata = {}; s.tut = int(os.environ.get("KONUSAN_TUT", "3")); s.ilk = 0.; s.secildi = False; s.p = None; threading.Thread(target=s._don, daemon=True).start()
     def acik(s): s.zam = [z for z in s.zam if time.time() - z < 3600]; return bool(s.hazir) and len(s.bek) < 3 * len(s.hazir) and len(s.zam) < s.saatlik
     def iste(s, metin, tarz="sicak"):
         s.no += 1; P = bol(metin, min(3, len(s.hazir))); s.zam.append(time.time()); s.par[s.no] = (P, [None] * len(P)); s.bek[s.no] = time.time(); s.say["istek"] += 1
@@ -111,13 +111,14 @@ class Istek:
         son = 0
         while not s.dur:
             try:
-                try: n, i, m, tz = s.q.get(timeout=.25); w = s._sec(m); s.p.koy_ayri(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
+                try: n, i, m, tz = s.q.get(timeout=.25); w = s.atan[n, i] = s._sec(m); s.p.koy_ayri(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
                 except queue.Empty: pass
                 if time.time() - son > (.6 if s.bek else 6):
                     son = time.time()
                     for ad, v in s.p.yeni("c"):
                         if ad.startswith("c-hazir"): s._yeni_makine(int(ad[7:]), v); continue
                         n, i = int(ad[2:7]), int(ad[7]); t = s.bek.get(n); b, v = json.loads(v[:300].decode("utf-8", "ignore").strip()), v[300:]
+                        s.hata[s.atan.pop((n, i), -1)] = 0
                         if t is None: s.say["geç"] += 1; continue
                         if not b.get("ok"): s.say["çıkmadı"] += 1; s.bek.pop(n); s.C[n] = (None, b); continue
                         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", "44100", "pipe:1"], input=v, stdout=subprocess.PIPE).stdout, np.float32); s.par[n][1][i] = x
@@ -126,7 +127,13 @@ class Istek:
                         with s.kilit: s.C[n] = (s._birles(n), b)
                 s._ele()
                 for n, t in list(s.bek.items()):
-                    if time.time() - t > 40: s.bek.pop(n); s.say["geç"] += 1; s.C[n] = (None, {"gec": 1})
+                    if time.time() - t > 28:
+                        s.bek.pop(n); s.say["geç"] += 1; s.C[n] = (None, {"gec": 1})
+                        for i, x in enumerate(s.par[n][1]):      # iki kez susan makine düşmüştür, ona iş verilmez
+                            w = s.atan.pop((n, i), None)
+                            if x is None and w is not None:
+                                s.hata[w] = s.hata.get(w, 0) + 1
+                                if s.hata[w] >= 2 and w in s.hazir: s.hazir.discard(w); yaz(f"  konuşmacı {w} cevap vermiyor, devre dışı")
             except Exception as e: yaz("  canlı ses hattı:", type(e).__name__, str(e)[:120]); time.sleep(5)
     def kapat(s):
         s.dur = True
