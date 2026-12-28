@@ -50,7 +50,7 @@ jobs:
         run: python3 kasa.py ac
       - name: Yorum okuma denemesi
         if: ${{ inputs.oy_dene }}
-        run: pip install -q requests && python3 lezzet/yap.py oy_dene "${{ inputs.oy_dene }}"
+        run: pip install -q requests && python3 lezzet/yap.py oy_dene "${{ inputs.oy_dene }}" && python3 kasa.py gh release upload kuyruk /tmp/lezzet-yorum.json --clobber -R ${{ github.repository }}
       - name: Bugün iş var mı?
         run: |
           python3 - <<'PY'
