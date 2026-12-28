@@ -60,7 +60,7 @@ jobs:
     env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 canli/uzman/rakip.py 8
+      - run: python3 canli/uzman/${{ inputs.sozler || 'rakip.py' }} 8
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: rakip-kapak, path: rakip_kapak/, retention-days: 3}
