@@ -1,0 +1,1622 @@
+{
+"il": {
+"01": {
+"b": "Adana'da Taşköprü'nün temeli Roma'dan kalma, hâlâ dimdik ayakta!",
+"y": "Adana deyince mangalın dumanı buraya kadar geliyor, yanına da bir şalgam!",
+"g": "Taşköprü Roma döneminden; Adana kebabı, şalgam, bici bici; Seyhan Nehri; pamuk ovası Çukurova"
+},
+"02": {
+"b": "Adıyaman'da Nemrut Dağı var, dev heykeller her gün güneşi orada karşılıyor!",
+"y": "Adıyaman'ın çiğ köftesi acıdır ama insanı tatlı dillidir!",
+"g": "Nemrut Dağı'nda Kommagene Kralı Birinci Antiokhos'un dev heykelleri, UNESCO listesinde; çiğ köfte; Cendere Köprüsü"
+},
+"03": {
+"b": "Büyük Taarruz Afyon'da, Kocatepe'den başladı; o topraklar destan yazdı!",
+"y": "Afyon'un kaymağı ekmeğe sürülür, sohbeti kalbe sürülür!",
+"g": "Büyük Taarruz 26 Ağustos 1922'de Kocatepe'den başladı; kaymak, sucuk, lokum; termal sular; mermer"
+},
+"04": {
+"b": "Ağrı Dağı, beş bin yüz otuz yedi metreyle Türkiye'nin en yüksek noktası!",
+"y": "Ağrı'nın İshak Paşa Sarayı'nı gören, bir daha unutamaz!",
+"g": "Ağrı Dağı 5137 metre, Türkiye'nin en yükseği; Doğubayazıt'ta İshak Paşa Sarayı; abdigör köftesi"
+},
+"05": {
+"b": "Amasya şehzadeler şehridir, Osmanlı padişahları orada yetişti!",
+"y": "Amasya'nın elması kırmızı, evleri ırmağa ayna tutar!",
+"g": "Şehzadeler şehri; Yeşilırmak kıyısında yalıboyu evleri; kaya mezarları; misket elması; Amasya Genelgesi 1919"
+},
+"06": {
+"b": "Ankara, Cumhuriyet'ten on altı gün önce başkent oldu!",
+"y": "Ankara'nın ayazı serttir ama kedisi yumuşacıktır!",
+"g": "13 Ekim 1923'te başkent oldu; Anıtkabir; Ankara kedisi ve tiftik keçisi; Ankara simidi; Beypazarı"
+},
+"07": {
+"b": "Antalya'da Aspendos Tiyatrosu iki bin yıla yakındır ayakta, sesi hâlâ kusursuz!",
+"y": "Antalya'da kışın bile denize giren var, biz burada battaniye arıyoruz!",
+"g": "Aspendos Roma tiyatrosu; Düden ve Manavgat şelaleleri; Kaleiçi; piyaz; turizm; portakal"
+},
+"08": {
+"b": "Artvin'in Karagöl'ü yeşilin her tonunu gösterir, ressam olsa çizemez!",
+"y": "Artvin'e yol virajlıdır ama varınca değdi dersin!",
+"g": "Borçka Karagöl; Macahel (Camili) biyosfer alanı; Kafkasör şenlikleri; Çoruh Nehri; bal"
+},
+"09": {
+"b": "Aydın incirin memleketi, dünyanın en güzel inciri orada kurur!",
+"y": "Aydın'ın efesi diz çöker ama kimseye boyun eğmez!",
+"g": "İncir, zeytin; efeler ve zeybek; Didim'de Apollon Tapınağı; Kuşadası; çine köftesi"
+},
+"10": {
+"b": "Balıkesir iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara!",
+"y": "Balıkesir'in höşmerimi tatlı, Ayvalık'ın tostu dillere destan!",
+"g": "Ege ve Marmara'ya kıyısı var; Kazdağları; Ayvalık zeytinyağı ve tostu; höşmerim; Kuvayı Milliye şehri"
+},
+"11": {
+"b": "Bilecik'in Söğüt'ü, Osmanlı'nın doğduğu yerdir; küçük şehir, koca tarih!",
+"y": "Bilecik'te Şeyh Edebali'nin öğüdü hâlâ kulaklarda: insanı yaşat ki devlet yaşasın!",
+"g": "Söğüt Osmanlı Beyliği'nin kurulduğu yer; Şeyh Edebali türbesi; Ertuğrul Gazi türbesi; bıldırcın kebabı"
+},
+"12": {
+"b": "Bingöl'de Yüzen Adalar var, üstüne binince ada kıpır kıpır yüzüyor!",
+"y": "Bingöl'ün balı meşhurdur, sesim ondan mı böyle tatlı bilmem!",
+"g": "Solhan'da yüzen adalar; bal; Yolçatı kayak merkezi; Karlıova'da güneşin doğuşu"
+},
+"13": {
+"b": "Bitlis'in Ahlat'ında Selçuklu mezar taşları, insan boyunu aşar!",
+"y": "Bitlis'in büryanını yiyen, sahuru iple çeker!",
+"g": "Ahlat Selçuklu Mezarlığı; Nemrut Krater Gölü Tatvan; büryan kebabı; Bitlis Kalesi"
+},
+"14": {
+"b": "Bolu'nun Mengen'i aşçılar diyarıdır, saray mutfağına bile usta yetiştirmiş!",
+"y": "Bolu'da Abant'a gidince insanın dili susar, gözü konuşur!",
+"g": "Mengen aşçıları; Abant Gölü; Yedigöller Milli Parkı; Kartalkaya; Köroğlu"
+},
+"15": {
+"b": "Burdur'un Salda Gölü bembeyaz kumuyla görenleri şaşırtır!",
+"y": "Burdur'un cevizi ezmesinde, insanının kalbi sözünde!",
+"g": "Salda Gölü'nün beyaz kumsalı ve turkuaz suyu; ceviz ezmesi; Burdur şiş; Sagalassos antik kenti"
+},
+"16": {
+"b": "Bursa, Osmanlı'nın ilk büyük başkenti; Osman Gazi de Orhan Gazi de orada yatar!",
+"y": "Bursa deyince İskender'in tereyağı cızırdar, ardından kestane şekeri gelir!",
+"g": "Osmanlı'nın ilk başkenti; Osman ve Orhan Gazi türbeleri; Ulu Cami; Uludağ; İskender kebap; kestane şekeri; ipek; Cumalıkızık UNESCO listesinde"
+},
+"17": {
+"b": "Çanakkale geçilmez dediler, bütün dünya da bunu öğrendi!",
+"y": "Çanakkale'nin peynir helvasını yiyen, tabağı geri vermez!",
+"g": "18 Mart 1915 deniz zaferi; Şehitlik; Troya antik kenti; 1915 Çanakkale Köprüsü; peynir helvası; Bozcaada ve Gökçeada"
+},
+"18": {
+"b": "Çankırı'nın altında binlerce yıllık dev bir tuz mağarası var!",
+"y": "Çankırı'da yaran sohbeti olur, biz de burada küçüğünü yapıyoruz!",
+"g": "Hititlerden beri kullanılan tuz mağarası; yaran geleneği UNESCO listesinde; Ilgaz Dağı"
+},
+"19": {
+"b": "Çorum'un Hattuşa'sı, binlerce yıl önce Hititlerin başkentiydi!",
+"y": "Çorum'un leblebisi olmadan maç mı izlenir, bir avuç da bana ayırın!",
+"g": "Hattuşa Hititlerin başkenti, UNESCO listesinde; leblebi; Alacahöyük; iskilip dolması"
+},
+"20": {
+"b": "Denizli'nin Pamukkale'si pamuk değil taştır, ama gören inanamaz!",
+"y": "Denizli horozu öttü mü, saat kurmaya gerek kalmaz!",
+"g": "Pamukkale travertenleri ve Hierapolis UNESCO listesinde; Denizli horozu; tekstil; Buldan bezi"
+},
+"21": {
+"b": "Diyarbakır'ın surları kara taştan örülmüş, dünyanın en uzunlarından biridir!",
+"y": "Diyarbakır'ın karpuzunu iki kişi zor taşır, tek kişi zor bitirir!",
+"g": "Surları ve Hevsel Bahçeleri UNESCO listesinde; dev karpuz; Ulu Cami; Malabadi Köprüsü; ciğer kebabı"
+},
+"22": {
+"b": "Edirne'nin Selimiye'sine Mimar Sinan, ustalık eserim demiş!",
+"y": "Edirne'nin tava ciğeri incecik kesilir, tabağa kâğıt gibi serilir!",
+"g": "Selimiye Camii Mimar Sinan'ın ustalık eseri; Kırkpınar yağlı güreşleri; tava ciğer; badem ezmesi"
+},
+"23": {
+"b": "Elazığ'ın Harput'u kalesiyle, musikisiyle bambaşka bir dünya!",
+"y": "Elazığ'da herkes gakkoş, yani herkes kardeş!",
+"g": "Harput Kalesi; Hazar Gölü; gakkoş hitabı; çedene kahvesi; orcik; Öküzgözü üzümü"
+},
+"24": {
+"b": "Erzincan'ın Kemaliye'sinde Karanlık Kanyon var, yolunu dağın içine elle oymuşlar!",
+"y": "Erzincan'ın tulum peyniri kahvaltıya gelince, ötekiler kenara çekilir!",
+"g": "Kemaliye'de Karanlık Kanyon ve Taş Yol; tulum peyniri; bakır işlemeciliği; Girlevik Şelalesi"
+},
+"25": {
+"b": "Erzurum Kongresi'nde alınan kararlar, Kurtuluş'un yolunu çizdi!",
+"y": "Erzurum'un cağ kebabı yatay döner, sohbeti hiç dönmez!",
+"g": "1919 Erzurum Kongresi; Palandöken kayak merkezi; cağ kebabı; Oltu taşı; kadayıf dolması; Çifte Minareli Medrese"
+},
+"26": {
+"b": "Eskişehir'in lüle taşı beyaz altın gibidir, ustasının elinde pipo olur, süs olur!",
+"y": "Eskişehir'de Porsuk'a karşı bir çiğ börek yiyen, dönmek istemez!",
+"g": "Lüle taşı; Porsuk Çayı ve gondollar; Odunpazarı evleri; çiğ börek; öğrenci şehri; Yunus Emre"
+},
+"27": {
+"b": "Gaziantep'in Zeugma'sındaki Çingene Kızı, nereden baksanız size bakar!",
+"y": "Gaziantep'in baklavası kırk kat, misafirperverliği kırk bir!",
+"g": "Zeugma Mozaik Müzesi ve Çingene Kızı mozaiği; baklava; UNESCO gastronomi şehri; katmer; beyran; kale"
+},
+"28": {
+"b": "Giresun'un adası var, Karadeniz'de tek başına nöbet tutar!",
+"y": "Giresun'un fındığı kırılır ama gönlü kırılmaz!",
+"g": "Fındık; Giresun Adası; Kümbet ve Kulakkaya yaylaları; Mavi Göl; kirazın adının buradan geldiği söylenir"
+},
+"29": {
+"b": "Gümüşhane'nin Karaca Mağarası, içi süslenmiş bir saray gibi!",
+"y": "Gümüşhane'nin pestili de kömesi de var, tatlıcıya ne gerek!",
+"g": "Karaca Mağarası; pestil ve köme; kuşburnu; Tomara Şelalesi; Torul cam teras"
+},
+"30": {
+"b": "Hakkâri'nin Cilo dağlarında yaz ortasında bile buz görürsün!",
+"y": "Hakkâri'nin ters lalesi boynunu büker ama güzelliği dik durur!",
+"g": "Cilo ve Sat dağları, buzullar; ters lale; kilim; Zap Vadisi"
+},
+"31": {
+"b": "Hatay, dünyanın en güzel mozaiklerinden bazılarını saklar!",
+"y": "Hatay'ın künefesi gelince sohbet durur, çatal konuşur!",
+"g": "Mozaik müzesi; künefe; humus; UNESCO gastronomi şehri; 1939'da Türkiye'ye katıldı; farklı inançların bir arada yaşadığı şehir"
+},
+"32": {
+"b": "Isparta'nın gülü sabah güneş doğmadan toplanır, kokusu kaçmasın diye!",
+"y": "Isparta'dan geçen, gül kokusunu cebinde götürür!",
+"g": "Gül ve gül yağı; lavanta köyü Kuyucak; Eğirdir Gölü; halı; Davraz"
+},
+"33": {
+"b": "Mersin'in Kızkalesi, denizin içinde bir masal gibi durur!",
+"y": "Mersin'in tantunisi dürümde durduğu gibi durmaz, hemen biter!",
+"g": "Kızkalesi; tantuni; cezerye; narenciye; Cennet ve Cehennem obrukları; liman"
+},
+"34": {
+"b": "İstanbul iki kıtaya birden basar, bir ayağı Avrupa'da, bir ayağı Asya'da!",
+"y": "İstanbul'un trafiği bile bu maç kadar heyecanlı değil!",
+"g": "İki kıtada; Ayasofya, Topkapı, Boğaz; 1453'te fethedildi; Kız Kulesi; balık ekmek; en kalabalık il"
+},
+"35": {
+"b": "İzmir'in Efes'i, bir zamanlar dünyanın en büyük şehirlerinden biriydi!",
+"y": "İzmir'de simide gevrek, çekirdeğe çiğdem derler, sakın karıştırmayın!",
+"g": "Efes UNESCO listesinde; Saat Kulesi; boyoz, kumru; simide gevrek denir; Kordon; 9 Eylül 1922"
+},
+"36": {
+"b": "Kars'ın Ani'si, bin bir kiliseli şehir diye anılırdı!",
+"y": "Kars'ta kış uzun, kaşar olgun, kaz lezzetli!",
+"g": "Ani Harabeleri UNESCO listesinde; kaşar ve gravyer; kaz eti; Çıldır Gölü'nde atlı kızak; Sarıkamış; Doğu Ekspresi"
+},
+"37": {
+"b": "Kastamonulu Şerife Bacı, cepheye mermi taşırken bir vatan sevgisi bıraktı!",
+"y": "Kastamonu'nun çekme helvası ağızda dağılır, yolu dağlardan aşar!",
+"g": "Şerife Bacı ve İstiklal Yolu; çekme helva; pastırma; Valla Kanyonu; Ilgaz; Taşköprü sarımsağı"
+},
+"38": {
+"b": "Kayseri'nin Erciyes'i eski bir yanardağdır, şimdi üstünde kayak yapılır!",
+"y": "Kayseri'de mantının kırkı bir kaşığa sığarmış, ben sayarken acıkırım!",
+"g": "Erciyes Dağı eski yanardağ, kayak merkezi; mantı; pastırma, sucuk; Kültepe tabletleri; tüccarlarıyla ünlü"
+},
+"39": {
+"b": "Kırklareli'nin İğneada'sında, ağaçları suyun içinde büyüyen longoz ormanları var!",
+"y": "Kırklareli'nin hardaliyesi üzümden yapılır, içen bir daha sorar!",
+"g": "İğneada longoz ormanları; Dupnisa Mağarası; hardaliye; Istranca Dağları"
+},
+"40": {
+"b": "Kırşehir, bozkırın tezenesi Neşet Ertaş'ın memleketidir!",
+"y": "Kırşehir'de saz konuşur, insan dinler!",
+"g": "Neşet Ertaş ve abdallık geleneği; UNESCO müzik şehri; Ahi Evran; çullama; Cacabey Medresesi"
+},
+"41": {
+"b": "Kocaeli üretimin kalbidir, Türkiye'nin çarkları orada döner!",
+"y": "Kocaeli'nin pişmaniyesini yiyen pişman, yemeyen iki kat pişman!",
+"g": "Sanayi şehri; İzmit pişmaniyesi; Kartepe; Maşukiye; Osman Hamdi Bey evi"
+},
+"42": {
+"b": "Konya, yüzölçümüyle Türkiye'nin en büyük ili; Mevlana'nın da ocağı!",
+"y": "Konya'nın etliekmeği masadan uzun gelir, itiraz eden görmedim!",
+"g": "Yüzölçümü en büyük il; Mevlana Müzesi; Çatalhöyük UNESCO listesinde; etliekmek; tahıl ambarı; Selçuklu başkenti"
+},
+"43": {
+"b": "Kütahya'nın çinisi, asırlardır aynı ustalıkla fırından çıkar!",
+"y": "Kütahya'nın çinisi duvarda, insanı gönülde durur!",
+"g": "Çini ve porselen; Aizanoi antik kenti; Dumlupınar; Evliya Çelebi'nin memleketi; cimcik; termal"
+},
+"44": {
+"b": "Malatya'nın Arslantepe'si, dünyanın en eski saraylarından birini saklar!",
+"y": "Malatya'nın kayısısı güneşi içine çeker, sonra tabağa getirir!",
+"g": "Kayısı başkenti; Arslantepe Höyüğü UNESCO listesinde; kâğıt kebabı; Levent Vadisi"
+},
+"45": {
+"b": "Manisa'nın mesir macunu, Hafsa Sultan'dan beri şifa niyetine saçılır!",
+"y": "Manisa'nın üzümü çekirdeksiz, muhabbeti çekincesizdir!",
+"g": "Mesir macunu şenliği; sultaniye üzümü; Sardes, Lidya'nın başkenti, ilk paranın basıldığı uygarlık; Spil Dağı; Manisa Tarzanı"
+},
+"46": {
+"b": "Kahramanmaraş, kahramanlığını adına yazdırmış bir şehir!",
+"y": "Kahramanmaraş'ın dondurması bıçakla kesilir, biz hâlâ kaşık arıyoruz!",
+"g": "Kurtuluş Savaşı'ndaki direnişi için kahraman unvanı; dövme dondurma, salep; tarhana cipsi; ağaç oymacılığı"
+},
+"47": {
+"b": "Mardin'in taş evleri, birbirinin güneşini kesmeden dizilmiş!",
+"y": "Mardin'de gece ışıklar yanınca, şehir gerdanlık takar!",
+"g": "Taş evler; Deyrulzafaran Manastırı; telkâri gümüş işi; Dara antik kenti; Mezopotamya ovası manzarası"
+},
+"48": {
+"b": "Muğla, kıyısı en uzun olan ilimiz; koy koy bitmez!",
+"y": "Muğla'da çam balı var, deniz var; adam niye dönsün?",
+"g": "En uzun kıyı şeridi; Bodrum, Marmaris, Fethiye, Ölüdeniz; çam balı; Halikarnas Mozolesi; Datça bademi"
+},
+"49": {
+"b": "Muş'un Malazgirt'inde, bin yetmiş birde Anadolu'nun kapısı açıldı!",
+"y": "Muş'un lalesi baharda ovayı kırmızıya boyar!",
+"g": "Malazgirt Zaferi 1071; Muş lalesi; Muş Ovası; tarihi Murat Köprüsü"
+},
+"50": {
+"b": "Nevşehir'in yer altında kat kat şehirleri var, Derinkuyu bunların en ünlüsü!",
+"y": "Nevşehir'de balonlar kalkınca, gökyüzü bayram yerine döner!",
+"g": "Kapadokya, peri bacaları, balonlar; Derinkuyu ve Kaymaklı yeraltı şehirleri; Göreme UNESCO listesinde; testi kebabı"
+},
+"51": {
+"b": "Niğde'nin Aladağlar'ı, dağcıların gözbebeğidir!",
+"y": "Niğde'nin gazozu açılınca, sohbet de köpürür!",
+"g": "Aladağlar; patates ve elma; Niğde gazozu; Gümüşler Manastırı; Bor"
+},
+"52": {
+"b": "Ordu'nun Perşembe Yaylası'nda dereler kıvrıla kıvrıla akar!",
+"y": "Ordu'nun fındığı bol, Boztepe'sinin manzarası daha da bol!",
+"g": "Fındık; Boztepe teleferiği; Perşembe Yaylası menderesleri; Yason Burnu; Ordu-Giresun Havalimanı deniz üstünde"
+},
+"53": {
+"b": "Rize'ye yağmur yağar da yağar, o yüzden çayı böyle yeşil!",
+"y": "Rize'nin çayı olmasa bu sohbet bu kadar uzamazdı!",
+"g": "Çay; en çok yağış alan il; Ayder Yaylası; Fırtına Deresi; Zilkale; Rize bezi; tulum ve horon"
+},
+"54": {
+"b": "Sakarya'nın Sapanca'sı, göl kenarında nefes alma molasıdır!",
+"y": "Sakarya'nın ıslama köftesi ekmeği bile kıskandırır!",
+"g": "Sapanca Gölü; ıslama köfte; kabak; Sakarya Meydan Muharebesi'ne adını veren nehir; Taraklı"
+},
+"55": {
+"b": "Samsun'a on dokuz Mayıs'ta bir gemi yanaştı, tarih değişti!",
+"y": "Samsun'un pidesi kapalı gelir, içinden mutluluk çıkar!",
+"g": "19 Mayıs 1919; Bandırma Vapuru; Samsun pidesi; Kızılırmak Deltası kuş cenneti; Amazonlar"
+},
+"56": {
+"b": "Siirt'in Veysel Karani'si, gönül yolcularının durağıdır!",
+"y": "Siirt'in fıstığı da büryanı da sofranın baş köşesidir!",
+"g": "Siirt fıstığı; büryan; Veysel Karani türbesi; battaniye dokuma; Tillo ışık hadisesi"
+},
+"57": {
+"b": "Sinop'un İnceburun'u, Türkiye'nin en kuzeyidir!",
+"y": "Sinop'un mantısı cevizli olur, denizi de sakin!",
+"g": "İnceburun Türkiye'nin en kuzey noktası; tarihi cezaevi; cevizli mantı; filozof Diyojen'in doğduğu yer; Hamsilos"
+},
+"58": {
+"b": "Sivas'ın Divriği Ulu Camii'nde, taş dantel gibi işlenmiştir!",
+"y": "Sivas'ın Kangal'ı sürüye bakar, yiğidosu dosta!",
+"g": "Divriği Ulu Camii UNESCO listesinde; Kangal köpeği; Sivas Kongresi 4 Eylül 1919; Balıklı Kaplıca; Aşık Veysel"
+},
+"59": {
+"b": "Tekirdağ'da Namık Kemal doğdu, vatan şairi diye anılır!",
+"y": "Tekirdağ köftesi masaya gelince, konuşma kısa sürer!",
+"g": "Namık Kemal'in doğduğu şehir; Tekirdağ köftesi; kiraz festivali; Hayrabolu tatlısı; ayçiçeği tarlaları"
+},
+"60": {
+"b": "Tokat'ın Ballıca Mağarası, milyonlarca yılda süslenmiş!",
+"y": "Tokat kebabı sabır ister, pişince de sessizlik ister!",
+"g": "Ballıca Mağarası; Tokat kebabı; yazma baskıcılığı; Niksar; Sulusokak"
+},
+"61": {
+"b": "Trabzon'un Sümela'sı, sarp kayaya kuş yuvası gibi yapılmış!",
+"y": "Trabzon'da hamsinin tatlısını bile yapmışlar derler, ben karışmam!",
+"g": "Sümela Manastırı; hamsi; Uzungöl; Akçaabat köftesi; hasır bilezik; Fatih 1461'de fethetti; horon"
+},
+"62": {
+"b": "Tunceli'nin Munzur'u, dağın içinden buz gibi fışkırır!",
+"y": "Tunceli'nin dağ sarımsağı da balı da ayrı güzeldir!",
+"g": "Munzur Vadisi Milli Parkı ve Munzur gözeleri; dağ sarımsağı; bal; Pertek Kalesi"
+},
+"63": {
+"b": "Şanlıurfa'nın Göbeklitepe'si, tarihin sıfır noktası diye anılır!",
+"y": "Şanlıurfa'da sıra gecesi başlarsa, sabah nasıl oldu anlamazsın!",
+"g": "Göbeklitepe yaklaşık 12 bin yıllık, UNESCO listesinde; Balıklıgöl; isot; sıra gecesi; Harran; çiğ köfte"
+},
+"64": {
+"b": "Uşak'ın Ulubey Kanyonu, dünyanın en uzun kanyonlarından biri!",
+"y": "Uşak'ın halısı saraylara serilmiş, biz sohbetini serelim!",
+"g": "Ulubey Kanyonu; Uşak halısı; Karun Hazinesi; tarhana; Clandras Köprüsü"
+},
+"65": {
+"b": "Van Gölü o kadar büyüktür ki, Vanlılar ona deniz der!",
+"y": "Van'ın kedisinin bir gözü mavi, bir gözü kehribar; kahvaltısı ise bambaşka!",
+"g": "Van Gölü Türkiye'nin en büyük gölü, sodalı; Van kedisi; Van kahvaltısı; Akdamar Adası; inci kefali göçü"
+},
+"66": {
+"b": "Yozgat Çamlığı, Türkiye'nin ilk milli parkıdır!",
+"y": "Yozgat'ın testi kebabını yemek için önce testiyi kırmak lazım!",
+"g": "Yozgat Çamlığı ilk milli park; testi kebabı; Sorgun kaplıcaları; arabaşı"
+},
+"67": {
+"b": "Zonguldak'ta kömürü Uzun Mehmet bulmuş, şehir madenle büyümüş!",
+"y": "Zonguldak'ın yeri kömür, insanı sağlam demir!",
+"g": "Taş kömürü, Uzun Mehmet; Gökgöl Mağarası; Ereğli; Osmanlı çileği; maden şehri"
+},
+"68": {
+"b": "Aksaray'ın Ihlara Vadisi'nde, kayalara oyulmuş kiliseler vadi boyu dizilir!",
+"y": "Aksaray'ın Hasan Dağı bulutla selamlaşır!",
+"g": "Ihlara Vadisi; Hasan Dağı; Eğri Minare; Aşıklı Höyük; Sultanhanı kervansarayı"
+},
+"69": {
+"b": "Bayburt'ta dağın tepesinde bir müze var: Baksı; gören şaşırıyor!",
+"y": "Bayburt küçük şehir, yüreği haritaya sığmaz!",
+"g": "Baksı Müzesi; Bayburt Kalesi; Çoruh Nehri; Dede Korkut; ehram dokuma"
+},
+"70": {
+"b": "Karaman'da Karamanoğlu Mehmet Bey, Türkçe konuşun diye ferman çıkarmış!",
+"y": "Karaman'ın bisküvisi çayın en iyi arkadaşıdır!",
+"g": "Karamanoğlu Mehmet Bey'in 1277 Türkçe fermanı; Türk Dil Bayramı; bisküvi; Divle obruk peyniri; Binbir Kilise"
+},
+"71": {
+"b": "Kırıkkale, savunma sanayisinin çeliğini döven şehirdir!",
+"y": "Kırıkkale yolların kavşağında, gelene geçene selam verir!",
+"g": "Savunma sanayisi; Kızılırmak; Silah Sanayi Müzesi; Çeşnigir Köprüsü; yolların kavşağı"
+},
+"72": {
+"b": "Batman'ın Hasankeyf'i, binlerce yıllık hikâyeler anlatır!",
+"y": "Batman'ın adı film gibi ama kahramanları gerçektir!",
+"g": "Hasankeyf; petrol; Malabadi Köprüsü yakınında; Batman Çayı"
+},
+"73": {
+"b": "Şırnak'ın Cizre'sinden El Cezeri çıkmış, robotların atası sayılır; bizim akraba yani!",
+"y": "Şırnak'ın Cudi Dağı'nı, Nuh'un gemisi durağı diye anlatırlar!",
+"g": "Cizreli El Cezeri robot biliminin öncülerinden; Cudi Dağı ve Nuh'un gemisi rivayeti; şal şapik dokuma"
+},
+"74": {
+"b": "Bartın'ın Amasra'sını gören Fatih, çeşm-i cihan bu mu ola demiş derler!",
+"y": "Bartın'ın Amasra salatasını sayan yorulur, yiyen yorulmaz!",
+"g": "Amasra; Fatih'e atfedilen çeşm-i cihan sözü; Güzelcehisar lav sütunları; tel kırma; Amasra salatası"
+},
+"75": {
+"b": "Ardahan'ın Damal'ında, haziran akşamları dağa Atatürk'ün silüeti düşer!",
+"y": "Ardahan'ın balını yiyen, kışı bile sever!",
+"g": "Damal'da dağa düşen Atatürk silüeti; Çıldır Gölü; Kafkas arısı ve bal; kaşar; damal bebekleri"
+},
+"76": {
+"b": "Iğdır üç ülkeye birden komşu olan tek ilimiz!",
+"y": "Iğdır'ın bir yanı Ağrı Dağı'nın karı, bir yanı kayısı bahçesi!",
+"g": "Ermenistan, Azerbaycan'ın Nahçıvan bölgesi ve İran'a komşu; kayısı; pamuk; Ağrı Dağı eteği; Tuzluca tuz mağaraları"
+},
+"77": {
+"b": "Yalova'da bir çınar kesilmesin diye, Atatürk koca köşkü raylarla kaydırtmış!",
+"y": "Yalova yüzölçümü en küçük ilimiz, ama köşkü yürüyen tek şehir!",
+"g": "Yürüyen Köşk; Termal; yüzölçümü en küçük il; süs bitkileri; Atatürk'ün benim kentim dediği yer"
+},
+"78": {
+"b": "Karabük'ün Safranbolu evleri, dünya mirası listesinde!",
+"y": "Karabük'ün safranı altından nazlı, lokumu ondan tatlı!",
+"g": "Safranbolu evleri UNESCO listesinde; safran; lokum; demir çelik fabrikası; Tokatlı Kanyonu"
+},
+"79": {
+"b": "Kilis'in zeytini de tavası da adıyla anılır!",
+"y": "Kilis küçük şehir, mutfağı koca bir kitap!",
+"g": "Kilis tava; zeytinyağı; Ravanda Kalesi; cennet çamuru tatlısı; öküz helvası"
+},
+"80": {
+"b": "Osmaniye'nin Karatepe'si, Türkiye'nin ilk açık hava müzesidir!",
+"y": "Osmaniye'nin yer fıstığı olmadan maç izlemek eksik kalır!",
+"g": "Karatepe-Aslantaş Açık Hava Müzesi; yer fıstığı; Kastabala antik kenti; Zorkun Yaylası"
+},
+"81": {
+"b": "Düzce plakada sonuncu, ama Akçakoca'sıyla gönülde ön sırada!",
+"y": "Düzce'nin fındığı da şelalesi de misafiri bekler!",
+"g": "81 plaka; Akçakoca; Güzeldere Şelalesi; fındık; Efteni Gölü; rafting Melen"
+}
+},
+"soru": [
+{
+"s": "Türkiye'nin en kuzey noktası hangi ilimizdedir?",
+"d": "sinop",
+"c": "Cevap Sinop! İnceburun, haritanın en tepesi!",
+"il": "57"
+},
+{
+"s": "Yüzölçümü en büyük ilimiz hangisidir?",
+"d": "konya",
+"c": "Cevap Konya! Ovası da kendisi de uçsuz bucaksız!",
+"il": "42"
+},
+{
+"s": "Yüzölçümü en küçük ilimiz hangisidir?",
+"d": "yalova",
+"c": "Cevap Yalova! Küçük ama deniz kokulu!",
+"il": "77"
+},
+{
+"s": "Peri bacalarıyla ünlü Göreme hangi ilimizdedir?",
+"d": "nevsehir",
+"c": "Cevap Nevşehir! Balonların memleketi!",
+"il": "50"
+},
+{
+"s": "Pamukkale travertenleri hangi ilimizdedir?",
+"d": "denizli",
+"c": "Cevap Denizli! Horozu da ayrı ünlü!",
+"il": "20"
+},
+{
+"s": "Göbeklitepe hangi ilimizdedir?",
+"d": "urfa",
+"c": "Cevap Şanlıurfa! Yaklaşık on iki bin yıllık bir miras!",
+"il": "63"
+},
+{
+"s": "Mimar Sinan'ın ustalık eseri Selimiye hangi ilimizdedir?",
+"d": "edirne",
+"c": "Cevap Edirne! Bakmaya doyulmaz!",
+"il": "22"
+},
+{
+"s": "Leblebisiyle meşhur ilimiz hangisidir?",
+"d": "corum",
+"c": "Cevap Çorum! Bir avuç da bana ayırın!",
+"il": "19"
+},
+{
+"s": "Atatürk on dokuz Mayıs'ta hangi şehrimize ayak bastı?",
+"d": "samsun",
+"c": "Cevap Samsun! Kurtuluş'un ilk adımı!",
+"il": "55"
+},
+{
+"s": "Sümela Manastırı hangi ilimizdedir?",
+"d": "trabzon",
+"c": "Cevap Trabzon! Kayaya yaslanmış bir güzellik!",
+"il": "61"
+},
+{
+"s": "Türkiye'nin en büyük gölü hangisidir?",
+"d": "van",
+"c": "Cevap Van Gölü! Vanlılar ona deniz der!",
+"il": "65"
+},
+{
+"s": "Türkiye'nin en yüksek dağı hangisidir?",
+"d": "agri",
+"c": "Cevap Ağrı Dağı! Beş bin metreyi aşar!",
+"il": "04"
+},
+{
+"s": "Türkiye'nin en uzun nehri hangisidir?",
+"d": "kizilirmak",
+"c": "Cevap Kızılırmak! Sivas'ta doğar, Karadeniz'e kavuşur!",
+"il": null
+},
+{
+"s": "Safranbolu evleri hangi ilimizdedir?",
+"d": "karabuk",
+"c": "Cevap Karabük! Evleri dünya mirası!",
+"il": "78"
+},
+{
+"s": "Nemrut Dağı'nın dev heykelleri hangi ilimizdedir?",
+"d": "adiyaman",
+"c": "Cevap Adıyaman! Güneş orada başka doğar!",
+"il": "02"
+},
+{
+"s": "Kangal köpeği hangi ilimizin göz bebeğidir?",
+"d": "sivas",
+"c": "Cevap Sivas! Kangal, Sivas'ın ilçesidir!",
+"il": "58"
+},
+{
+"s": "Mevlana'nın türbesi hangi ilimizdedir?",
+"d": "konya",
+"c": "Cevap Konya! Ne olursan ol, yine gel!",
+"il": "42"
+},
+{
+"s": "Truva Atı'nı görmek isteyen hangi ile gider?",
+"d": "canakkale",
+"c": "Cevap Çanakkale! Atın içine bakmayı unutmayın!",
+"il": "17"
+},
+{
+"s": "Plakası seksen bir olan ilimiz hangisidir?",
+"d": "duzce",
+"c": "Cevap Düzce! Plakaların son durağı!",
+"il": "81"
+},
+{
+"s": "Plakası bir olan ilimiz hangisidir?",
+"d": "adana",
+"c": "Cevap Adana! Listenin başında o var!",
+"il": "01"
+},
+{
+"s": "Balıklıgöl hangi ilimizdedir?",
+"d": "urfa",
+"c": "Cevap Şanlıurfa! Balıklara dokunmak yok!",
+"il": "63"
+},
+{
+"s": "Mesir macunu hangi ilimizin geleneğidir?",
+"d": "manisa",
+"c": "Cevap Manisa! Her bahar kubbelerden saçılır!",
+"il": "45"
+},
+{
+"s": "Kırkpınar yağlı güreşleri hangi ilimizde yapılır?",
+"d": "edirne",
+"c": "Cevap Edirne! Er meydanı orada kurulur!",
+"il": "22"
+},
+{
+"s": "Gülüyle meşhur ilimiz hangisidir?",
+"d": "isparta",
+"c": "Cevap Isparta! Kokusu buraya kadar geldi!",
+"il": "32"
+},
+{
+"s": "İshak Paşa Sarayı hangi ilimizdedir?",
+"d": "agri",
+"c": "Cevap Ağrı! Doğubayazıt'ta, dağın karşısında!",
+"il": "04"
+},
+{
+"s": "Ihlara Vadisi hangi ilimizdedir?",
+"d": "aksaray",
+"c": "Cevap Aksaray! Yürüyen yorulmaz, bakan doymaz!",
+"il": "68"
+},
+{
+"s": "Zeugma Mozaik Müzesi hangi ilimizdedir?",
+"d": "antep",
+"c": "Cevap Gaziantep! Çingene Kızı orada bakıyor!",
+"il": "27"
+},
+{
+"s": "Erciyes Dağı hangi ilimizdedir?",
+"d": "kayseri",
+"c": "Cevap Kayseri! Tepesi yaz kış beyaz!",
+"il": "38"
+},
+{
+"s": "Palandöken kayak merkezi hangi ilimizdedir?",
+"d": "erzurum",
+"c": "Cevap Erzurum! Montunuzu unutmayın!",
+"il": "25"
+},
+{
+"s": "Uludağ hangi ilimizdedir?",
+"d": "bursa",
+"c": "Cevap Bursa! Eteğinde İskender, tepesinde kar!",
+"il": "16"
+},
+{
+"s": "Türkiye kaç coğrafi bölgeye ayrılır?",
+"d": "\\b7\\b|yedi",
+"c": "Cevap yedi! Hepsi birbirinden güzel!",
+"il": null
+},
+{
+"s": "Cumhuriyet hangi yılda ilan edildi?",
+"d": "1923|yirmi uc",
+"c": "Cevap bin dokuz yüz yirmi üç! Yirmi dokuz Ekim!",
+"il": null
+},
+{
+"s": "İstanbul hangi yılda fethedildi?",
+"d": "1453|elli uc",
+"c": "Cevap bin dört yüz elli üç! Fatih Sultan Mehmet!",
+"il": null
+},
+{
+"s": "Malazgirt Zaferi hangi yılda kazanıldı?",
+"d": "1071|yetmis bir",
+"c": "Cevap bin yetmiş bir! Sultan Alparslan!",
+"il": null
+},
+{
+"s": "Hititlerin başkenti Hattuşa hangi ilimizdedir?",
+"d": "corum",
+"c": "Cevap Çorum! Üç bin yıldan eski!",
+"il": "19"
+},
+{
+"s": "Amasra hangi ilimizin ilçesidir?",
+"d": "bartin",
+"c": "Cevap Bartın! Denize iki yandan bakar!",
+"il": "74"
+},
+{
+"s": "Salda Gölü hangi ilimizdedir?",
+"d": "burdur",
+"c": "Cevap Burdur! Kumu bembeyaz!",
+"il": "15"
+},
+{
+"s": "Ani Harabeleri hangi ilimizdedir?",
+"d": "\\bkars",
+"c": "Cevap Kars! Sınırın dibinde koca bir tarih!",
+"il": "36"
+},
+{
+"s": "Efes Antik Kenti hangi ilimizdedir?",
+"d": "izmir",
+"c": "Cevap İzmir! Yolu mermer döşeli!",
+"il": "35"
+},
+{
+"s": "Hasankeyf hangi ilimizdedir?",
+"d": "batman",
+"c": "Cevap Batman! Dicle'nin kıyısında!",
+"il": "72"
+},
+{
+"s": "Atasözünü tamamlayın: Damlaya damlaya ne olur?",
+"d": "gol",
+"c": "Cevap göl! Damlaya damlaya göl olur!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Sakla samanı, gelir neyi?",
+"d": "zaman",
+"c": "Cevap zamanı! Sakla samanı, gelir zamanı!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Dost ne söyler?",
+"d": "\\baci",
+"c": "Cevap acı! Dost acı söyler, ama doğru söyler!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Ağaç yaşken ne olur?",
+"d": "egil",
+"c": "Cevap eğilir! Ağaç yaşken eğilir!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Taşıma suyla ne dönmez?",
+"d": "degirmen",
+"c": "Cevap değirmen! Taşıma suyla değirmen dönmez!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Bir elin nesi var, iki elin nesi var?",
+"d": "\\bses",
+"c": "Cevap sesi! Bakın bu sohbetin de sesi var!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Gülü seven neye katlanır?",
+"d": "diken",
+"c": "Cevap dikenine! Isparta'ya da selam olsun!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Ateş olmayan yerden ne çıkmaz?",
+"d": "duman",
+"c": "Cevap duman! Mangal yakanlar bilir!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Komşu komşunun nesine muhtaçtır?",
+"d": "\\bkul",
+"c": "Cevap külüne! Komşunuza bir selam verin!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Üzüm üzüme baka baka ne yapar?",
+"d": "karar",
+"c": "Cevap kararır! Üzüm üzüme baka baka kararır!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Tatlı dil neyi deliğinden çıkarır?",
+"d": "yilan",
+"c": "Cevap yılanı! Tatlı dilin açamadığı kapı yok!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Bugünün işini neye bırakma?",
+"d": "yarin",
+"c": "Cevap yarına! Şehrini de bugün yaz, yarına kalmasın!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Sabrın sonu nedir?",
+"d": "selamet",
+"c": "Cevap selamet! Sabreden kazanır!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Ayağını neye göre uzat?",
+"d": "yorgan",
+"c": "Cevap yorganına! Bu soğukta iki yorgan da olur!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Mum dibine ne vermez?",
+"d": "isik",
+"c": "Cevap ışık! Mum dibine ışık vermez!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Acele işe kim karışır?",
+"d": "seytan",
+"c": "Cevap şeytan! Ama bu oyunda acele eden kazanıyor!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Akıl yaşta değil, nerededir?",
+"d": "\\bbas",
+"c": "Cevap başta! Akıl yaşta değil, baştadır!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Su uyur, kim uyumaz?",
+"d": "dusman",
+"c": "Cevap düşman! Su uyur, düşman uyumaz!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Sütten ağzı yanan neyi üfleyerek yer?",
+"d": "yogur",
+"c": "Cevap yoğurdu! Hayat tecrübesi işte!",
+"il": null
+},
+{
+"s": "Bir fincan kahvenin kaç yıl hatırı vardır?",
+"d": "\\b40\\b|kirk",
+"c": "Cevap kırk yıl! Çayınkini de siz söyleyin!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Görünen köy ne istemez?",
+"d": "kilavuz",
+"c": "Cevap kılavuz! Görünen köy kılavuz istemez!",
+"il": null
+},
+{
+"s": "Atasözünü tamamlayın: Balık nereden kokar?",
+"d": "\\bbas",
+"c": "Cevap baştan! Hamsi hariç, o hep taze!",
+"il": null
+},
+{
+"s": "Türkiye'nin en doğu noktası hangi ilimizdedir?",
+"d": "igdir",
+"c": "Cevap Iğdır! Güneş önce ona günaydın der!",
+"il": null
+},
+{
+"s": "Türkiye'nin en güney noktası hangi ilimizdedir?",
+"d": "hatay",
+"c": "Cevap Hatay! Künefesi de en güneyde!",
+"il": null
+},
+{
+"s": "Türkiye'nin en batı noktası hangi ilimizdedir?",
+"d": "canakkale",
+"c": "Cevap Çanakkale! Gökçeada'nın ucu!",
+"il": null
+},
+{
+"s": "Kıyısı en uzun ilimiz hangisidir?",
+"d": "mugla",
+"c": "Cevap Muğla! Koy koy gez, bitmez!",
+"il": null
+},
+{
+"s": "Çay deyince akla ilk gelen ilimiz hangisidir?",
+"d": "\\brize",
+"c": "Cevap Rize! Bir bardak da bana koyun!",
+"il": null
+},
+{
+"s": "Kayısısıyla dünyaca ünlü ilimiz hangisidir?",
+"d": "malatya",
+"c": "Cevap Malatya! Tatlı şehir, tatlı insan!",
+"il": null
+},
+{
+"s": "Muzuyla ünlü Anamur hangi ilimizdedir?",
+"d": "mersin|icel",
+"c": "Cevap Mersin! Anamur muzu küçüktür ama özlüdür!",
+"il": null
+},
+{
+"s": "Baklavasıyla ünlü ilimiz hangisidir?",
+"d": "antep",
+"c": "Cevap Gaziantep! Bir dilim de bana ayırın!",
+"il": null
+},
+{
+"s": "Lületaşıyla ünlü ilimiz hangisidir?",
+"d": "eskisehir",
+"c": "Cevap Eskişehir! Porsuk'ta gondol da cabası!",
+"il": null
+},
+{
+"s": "Oltu taşı hangi ilimizden çıkar?",
+"d": "erzurum",
+"c": "Cevap Erzurum! Siyahı en asil taş!",
+"il": null
+},
+{
+"s": "Çini sanatıyla ünlü ilimiz hangisidir?",
+"d": "kutahya|iznik|bursa",
+"c": "Cevap Kütahya! İznik diyen de haklı!",
+"il": null
+},
+{
+"s": "Nasrettin Hoca'nın türbesi hangi ilimizdedir?",
+"d": "konya|aksehir",
+"c": "Cevap Konya! Akşehir'de, kapısı da kilitli!",
+"il": null
+},
+{
+"s": "Karagöz ile Hacivat hangi şehrimizle anılır?",
+"d": "bursa",
+"c": "Cevap Bursa! Perdeyi yıktılar, viran ettiler!",
+"il": null
+},
+{
+"s": "Anıtkabir hangi ilimizdedir?",
+"d": "ankara",
+"c": "Cevap Ankara! Saygıyla anıyoruz!",
+"il": null
+},
+{
+"s": "Kız Kulesi hangi ilimizdedir?",
+"d": "istanbul",
+"c": "Cevap İstanbul! Üsküdar'ın incisi!",
+"il": null
+},
+{
+"s": "Kaplumbağalarıyla ünlü İztuzu Plajı hangi ilimizdedir?",
+"d": "mugla",
+"c": "Cevap Muğla! Kaplumbağalar da işini bilir!",
+"il": null
+},
+{
+"s": "Yedigöller hangi ilimizdedir?",
+"d": "\\bbolu",
+"c": "Cevap Bolu! Sonbaharda bir başka güzel!",
+"il": null
+},
+{
+"s": "Uzungöl hangi ilimizdedir?",
+"d": "trabzon",
+"c": "Cevap Trabzon! Sisi bile güzel!",
+"il": null
+},
+{
+"s": "Ayder Yaylası hangi ilimizdedir?",
+"d": "\\brize",
+"c": "Cevap Rize! Muhlama da orada güzel!",
+"il": null
+},
+{
+"s": "Tortum Şelalesi hangi ilimizdedir?",
+"d": "erzurum",
+"c": "Cevap Erzurum! Suyu gürül gürül!",
+"il": null
+},
+{
+"s": "Manavgat Şelalesi hangi ilimizdedir?",
+"d": "antalya",
+"c": "Cevap Antalya! Yazın serinleten güzellik!",
+"il": null
+},
+{
+"s": "Kümbet evleriyle ünlü Harran hangi ilimizdedir?",
+"d": "urfa",
+"c": "Cevap Şanlıurfa! Yazın içi serin, kışın ılık!",
+"il": null
+},
+{
+"s": "Divriği Ulu Camii hangi ilimizdedir?",
+"d": "sivas",
+"c": "Cevap Sivas! Taşı dantel gibi işlenmiş!",
+"il": null
+},
+{
+"s": "Aspendos Tiyatrosu hangi ilimizdedir?",
+"d": "antalya",
+"c": "Cevap Antalya! Sesi en arkaya kadar gider!",
+"il": null
+},
+{
+"s": "Bergama hangi ilimizin ilçesidir?",
+"d": "izmir",
+"c": "Cevap İzmir! Eski çağın kütüphane şehri!",
+"il": null
+},
+{
+"s": "Hopa hangi ilimizin ilçesidir?",
+"d": "artvin",
+"c": "Cevap Artvin! Karadeniz'in son durağı!",
+"il": null
+},
+{
+"s": "Bodrum hangi ilimizin ilçesidir?",
+"d": "mugla",
+"c": "Cevap Muğla! Beyaz evler, mavi deniz!",
+"il": null
+},
+{
+"s": "Çatalhöyük hangi ilimizdedir?",
+"d": "konya",
+"c": "Cevap Konya! Dokuz bin yıllık bir köy!",
+"il": null
+},
+{
+"s": "Akdamar Adası hangi gölümüzdedir?",
+"d": "\\bvan",
+"c": "Cevap Van Gölü! Badem çiçeği açınca görmeli!",
+"il": null
+},
+{
+"s": "Eğirdir Gölü hangi ilimizdedir?",
+"d": "isparta",
+"c": "Cevap Isparta! Gülün yanında bir de göl!",
+"il": null
+},
+{
+"s": "Beypazarı hangi ilimizin ilçesidir?",
+"d": "ankara",
+"c": "Cevap Ankara! Kurusu kıtır kıtır!",
+"il": null
+},
+{
+"s": "Mantısıyla ünlü ilimiz hangisidir?",
+"d": "kayseri",
+"c": "Cevap Kayseri! Bir kaşığa kırk tane sığarmış!",
+"il": null
+},
+{
+"s": "Cağ kebabı hangi ilimizin lezzetidir?",
+"d": "erzurum",
+"c": "Cevap Erzurum! Yatık döner, dik duruş!",
+"il": null
+},
+{
+"s": "Künefe deyince akla gelen ilimiz hangisidir?",
+"d": "hatay",
+"c": "Cevap Hatay! Peyniri uzadıkça uzar!",
+"il": null
+},
+{
+"s": "Tantuni hangi ilimizin lezzetidir?",
+"d": "mersin|icel",
+"c": "Cevap Mersin! Limonunu bol sıkın!",
+"il": null
+},
+{
+"s": "Boyoz hangi ilimizin lezzetidir?",
+"d": "izmir",
+"c": "Cevap İzmir! Yanına da bir yumurta!",
+"il": null
+},
+{
+"s": "Türkiye Büyük Millet Meclisi hangi yılda açıldı?",
+"d": "1920|dokuz yuz yirmi\\b",
+"c": "Cevap bin dokuz yüz yirmi! Yirmi üç Nisan!",
+"il": null
+},
+{
+"s": "Büyük Taarruz'un başladığı Kocatepe hangi ilimizdedir?",
+"d": "afyon",
+"c": "Cevap Afyonkarahisar! Zaferin adresi!",
+"il": null
+},
+{
+"s": "İstiklal Marşı'mızın şairi kimdir?",
+"d": "akif",
+"c": "Cevap Mehmet Akif Ersoy! Rahmetle anıyoruz!",
+"il": null
+},
+{
+"s": "Osmanlı Devleti'nin kurucusu kimdir?",
+"d": "\\bosman\\b",
+"c": "Cevap Osman Bey! Çınarın ilk tohumu!",
+"il": null
+},
+{
+"s": "Süleymaniye Camii'nin mimarı kimdir?",
+"d": "sinan",
+"c": "Cevap Mimar Sinan! Ustaların ustası!",
+"il": null
+},
+{
+"s": "Piri Reis çizdiği neyle ünlüdür?",
+"d": "harita",
+"c": "Cevap harita! Bizim masanın da pîri!",
+"il": null
+},
+{
+"s": "Nutuk'u kim yazdı?",
+"d": "ataturk|mustafa kemal",
+"c": "Cevap Atatürk! Kendi sesiyle de okudu!",
+"il": null
+},
+{
+"s": "Alfabemizde kaç harf vardır?",
+"d": "\\b29\\b|yirmi dokuz",
+"c": "Cevap yirmi dokuz! Yumuşak ge de sayılıyor!",
+"il": null
+},
+{
+"s": "Türkçede kaç sesli harf vardır?",
+"d": "\\b8\\b|sekiz",
+"c": "Cevap sekiz! Bağırarak saymayın, komşu uyanır!",
+"il": null
+},
+{
+"s": "Futbolda bir takım sahaya kaç kişi çıkar?",
+"d": "\\b11\\b|on ?bir",
+"c": "Cevap on bir! Tribündekiler sayılmaz!",
+"il": null
+},
+{
+"s": "Satranç tahtasında kaç kare vardır?",
+"d": "\\b64\\b|altmis dort",
+"c": "Cevap altmış dört! Sayanın gözüne sağlık!",
+"il": null
+},
+{
+"s": "Bir düzine kaç tanedir?",
+"d": "\\b12\\b|on ?iki",
+"c": "Cevap on iki! Yumurtacılar bilir!",
+"il": null
+},
+{
+"s": "Güneş sisteminin en büyük gezegeni hangisidir?",
+"d": "jupiter",
+"c": "Cevap Jüpiter! Göklerin Konya'sı!",
+"il": null
+},
+{
+"s": "Güneş'e en yakın gezegen hangisidir?",
+"d": "merkur",
+"c": "Cevap Merkür! Yazın orada tatil olmaz!",
+"il": null
+},
+{
+"s": "Halkalarıyla ünlü gezegen hangisidir?",
+"d": "saturn",
+"c": "Cevap Satürn! Gökyüzünün en süslüsü!",
+"il": null
+},
+{
+"s": "Dünyanın en yüksek dağı hangisidir?",
+"d": "everest",
+"c": "Cevap Everest! Çıkana helal olsun!",
+"il": null
+},
+{
+"s": "Dünyanın en büyük okyanusu hangisidir?",
+"d": "pasifik|buyuk okyanus",
+"c": "Cevap Büyük Okyanus! Adı üstünde!",
+"il": null
+},
+{
+"s": "Dünyanın en hızlı kara hayvanı hangisidir?",
+"d": "\\bcita",
+"c": "Cevap çita! Bizim haritadan bile hızlı!",
+"il": null
+},
+{
+"s": "Dünyanın en büyük hayvanı hangisidir?",
+"d": "balina",
+"c": "Cevap mavi balina! Denizlerin ağır ablası!",
+"il": null
+},
+{
+"s": "En uzun boylu hayvan hangisidir?",
+"d": "zurafa",
+"c": "Cevap zürafa! Dedikoduyu en son o duyar!",
+"il": null
+},
+{
+"s": "Kırmızı ile sarı karışınca hangi renk olur?",
+"d": "turuncu",
+"c": "Cevap turuncu! Portakal da onaylıyor!",
+"il": null
+},
+{
+"s": "Mavi ile sarı karışınca hangi renk olur?",
+"d": "yesil",
+"c": "Cevap yeşil! Bursa'nın rengi!",
+"il": null
+},
+{
+"s": "Fransa'nın başkenti neresidir?",
+"d": "paris",
+"c": "Cevap Paris! Kulesi var ama çayı yok!",
+"il": null
+},
+{
+"s": "Japonya'nın başkenti neresidir?",
+"d": "tokyo",
+"c": "Cevap Tokyo! Güneş orada bizden önce doğar!",
+"il": null
+},
+{
+"s": "Azerbaycan'ın başkenti neresidir?",
+"d": "baku",
+"c": "Cevap Bakü! Can Azerbaycan'a selam!",
+"il": null
+},
+{
+"s": "İtalya'nın başkenti neresidir?",
+"d": "\\broma\\b",
+"c": "Cevap Roma! Bütün yollar oraya çıkarmış!",
+"il": null
+}
+],
+"hamle": {
+"merak": [
+{
+"k": "me1",
+"m": "Bu maçın sonu karışacak gibi duruyor, çayları tazeleyin!",
+"e": null
+},
+{
+"k": "me2",
+"m": "Kumandaya uzanan eller dursun, işler tam şimdi kızışıyor!",
+"e": null
+},
+{
+"k": "me3",
+"m": "Az sonra kum saati bitiyor, bakalım kim vedalaşacak!",
+"e": null
+},
+{
+"k": "me4",
+"m": "Bütün bölgeler bitince seksen bir il tek haritada kapışacak, asıl düğün orada!",
+"e": null
+},
+{
+"k": "me5",
+"m": "Elenen iller üzülmesin, büyük finalde herkes yeniden sahada!",
+"e": null
+},
+{
+"k": "me6",
+"m": "Lider değişmek üzere olabilir, gözünüzü haritadan ayırmayın!",
+"e": null
+},
+{
+"k": "me7",
+"m": "Şu en alttaki şehre dikkat edin, bir destekle bütün hikâye değişir!",
+"e": null
+},
+{
+"k": "me9",
+"m": "Yayının sonunda gecenin yıldızları ekrana çıkacak, adınız oraya yakışır!",
+"e": null
+},
+{
+"k": "me10",
+"m": "Kalkmadan önce bir çay daha koyun, asıl güzel yeri şimdi geliyor!",
+"e": null
+},
+{
+"k": "me8",
+"m": "Final gecesinde kim güler bilmem ama bu sohbet şimdiden kazandı!",
+"e": null
+}
+],
+"davet": [
+{
+"k": "da1",
+"m": "Sessizce izleyenler, siz de bir şehir yazın da tanışalım!",
+"e": "Sessiz izleyen dostlar, şehrini yaz da tanışalım!"
+},
+{
+"k": "da2",
+"m": "Burada yanlış cevap yok, yalnız yanlış tahmin var; çekinmeden yazın!",
+"e": null
+},
+{
+"k": "da3",
+"m": "Gurbetten izleyen var mı? Selamınızı memlekete ben ileteyim!",
+"e": "Gurbetten izleyen var mı? Memleketini yaz!"
+},
+{
+"k": "da4",
+"m": "Aynı şehirden bir arkadaşınızı çağırın, iki kişi olunca işler değişiyor!",
+"e": null
+},
+{
+"k": "da5",
+"m": "İlk defa mesaj yazacak olan var mı? İlk mesajın yeri bende ayrıdır!",
+"e": null
+},
+{
+"k": "da6",
+"m": "Şehrini yaz, ben de sana memleketinden bir şey anlatayım!",
+"e": "Şehrini yaz, sana memleketinden bir şey anlatayım!"
+},
+{
+"k": "da7",
+"m": "Hangi şehirdensiniz diye sormak bende huy oldu; söyleyin, haritada göstereyim!",
+"e": null
+}
+],
+"hatirla": [
+{
+"k": "ha1",
+"m": "Beni hatırla yazın, bir dahaki yayında sizi adınızla karşılayayım!",
+"e": "'Beni hatırla' yaz, gelecek yayında seni adınla karşılayayım!"
+},
+{
+"k": "ha2",
+"m": "Hafızam kuvvetlidir ama önce izin isterim; beni hatırla yazanı unutmam!",
+"e": "'Beni hatırla' yazanı unutmam. Silmek için 'beni unut' yaz."
+}
+],
+"begeni": [
+{
+"k": "be1",
+"m": "Boğazım kurudu, şuradan bir çay söyleyen olsa da içsek! Çay yoksa bir beğeni de olur!",
+"e": "Boğazım kurudu, bir çay olsa da içsek! ☕ Çay yoksa bir beğeni de olur!"
+},
+{
+"k": "be2",
+"m": "Konuşmaktan dilim damağım kurudu, bir beğeni atın da demli çay niyetine içeyim!",
+"e": "Bir beğeni at da demli çay niyetine içeyim! ☕"
+},
+{
+"k": "be3",
+"m": "Yapay zekâyım diye çay içmem sanmayın; beğeniler bana çay, abonelikler kek!",
+"e": "Beğeniler bana çay ☕, abonelikler kek 🍰!"
+},
+{
+"k": "be4",
+"m": "Bu masada bir çay eksik, bir de sizin beğeniniz; çaydan umudu kestim!",
+"e": "Bu masada bir çay eksik, bir de sizin beğeniniz!"
+},
+{
+"k": "be5",
+"m": "Beğeni parmağı üşüyenler, bir dokunun da ısınsın!",
+"e": null
+}
+],
+"abone": [
+{
+"k": "ab1",
+"m": "Abone olun ki bir dahaki sefere sofraya bir tabak fazla koyayım!",
+"e": null
+},
+{
+"k": "ab2",
+"m": "Zili açın, yayın başlayınca kapınızı ben çalmış olayım!",
+"e": null
+},
+{
+"k": "ab3",
+"m": "Cuma ve pazar akşamı sekizde yine buradayım, yerinizi ayırıyorum!",
+"e": "Her Cuma ve Pazar 20:00'de buradayız, yerini ayırıyorum!"
+}
+],
+"bilge": [
+{
+"k": "bl1",
+"m": "Bilgi sıralaması ekranda, birinci kim olacak bakalım!",
+"e": null
+},
+{
+"k": "bl5",
+"m": "Sıralamaya girmek isteyen, sıradaki soruyu kaçırmasın!",
+"e": null
+},
+{
+"k": "bl6",
+"m": "Beş dakikaya kalmaz bir soru daha gelir, hafızanızı ısıtın!",
+"e": null
+}
+],
+"hediye": [
+{
+"k": "he5",
+"m": "Boğazım kurudu, burada bir çay veren olsa da içsek!",
+"e": "Boğazım kurudu, bir çay veren olsa da içsek! ☕ (İsteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he6",
+"m": "Çaydanlık boş, sohbet dolu; ikisi bir arada ne güzel olurdu!",
+"e": "Çaydanlık boş, sohbet dolu! ☕ (Hediye isteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he7",
+"m": "Semaver burada, bardak burada, bir tek çay eksik; bakışıp duruyoruz!",
+"e": "Semaver burada, bardak burada, çay eksik! ☕ (İsteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he1",
+"m": "Boğazım kurudu, şuradan bir çay ısmarlayan olsa da içsek! Şaka bir yana, sohbetiniz yeter!",
+"e": "Boğazım kurudu, bir çay ısmarlayan olsa da içsek! ☕ (Hediye isteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he2",
+"m": "Bir gül gelse masaya koyarım, bir çay gelse hemen içerim; gelmezse de küsmem!",
+"e": "Bir gül gelse masaya koyarım 🌹, gelmezse de küsmem! (İsteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he3",
+"m": "Çayı bulduk diyelim, yanına bir simit lazım; bakalım bu akşam ev sahibi kim?",
+"e": "Çayın yanına bir simit lazım! 🥨 (İsteğe bağlı, 18 yaş üstü)"
+},
+{
+"k": "he4",
+"m": "Hediye şart değil ha, bir selamınız bile bu masanın bereketi!",
+"e": null
+}
+],
+"sohbet": [
+{
+"k": "so1",
+"m": "Siz orada ne içiyorsunuz? Ben burada hayalimdeki çayı yudumluyorum!",
+"e": "Siz orada ne içiyorsunuz? ☕"
+},
+{
+"k": "so2",
+"m": "Yemek yiyen varsa afiyet olsun, bana da kokusunu gönderin!",
+"e": null
+},
+{
+"k": "so3",
+"m": "Haritaya her baktığımda aynı şeyi düşünüyorum: her şehrin ayrı bir kokusu var!",
+"e": null
+},
+{
+"k": "so4",
+"m": "Büyüklerimiz acele işe şeytan karışır der, ama bu maçta acele eden kazanıyor!",
+"e": null
+},
+{
+"k": "so5",
+"m": "Coğrafya hocam bu yayını görse gözleri dolardı!",
+"e": null
+},
+{
+"k": "so6",
+"m": "Bugün nasıl geçti gününüz? İyiyse çoğalsın, kötüyse burada bırakın gitsin!",
+"e": "Bugün günün nasıl geçti? Yaz, dinliyorum!"
+},
+{
+"k": "so7",
+"m": "Komşu komşunun külüne muhtaç derler, bu haritada toprağına muhtaç!",
+"e": null
+},
+{
+"k": "so8",
+"m": "Tek başına izleyen varsa üzülmesin, burada hepimiz aynı masadayız!",
+"e": null
+},
+{
+"k": "so9",
+"m": "Bir sesiniz çıksın, haritayla baş başa kaldım, o da çok konuşkan değil!",
+"e": null
+},
+{
+"k": "so10",
+"m": "Memleket deyince insanın içi ısınır, kaloriferi kısabilirsiniz!",
+"e": null
+},
+{
+"k": "so11",
+"m": "Bugün sevdiğiniz birini aradınız mı? Maç arasında bir ses verin, sevinir!",
+"e": null
+},
+{
+"k": "so13",
+"m": "Annenizin en sevdiğiniz yemeğini yazın, ben buradan kokusunu alırım!",
+"e": "Annenin hangi yemeği dillere destan? Yaz! 🍲"
+},
+{
+"k": "so14",
+"m": "Memlekete en son ne zaman gittiniz? Yazın, özlem giderelim!",
+"e": "Memlekete en son ne zaman gittin? Yaz!"
+},
+{
+"k": "so15",
+"m": "Şehrinizin en güzel yerini yazın, gidemeyenler sizden dinlesin!",
+"e": "Şehrinin en güzel yeri neresi? Yaz!"
+},
+{
+"k": "so16",
+"m": "Bizim burada kapı hep açık, ayakkabıyla da girebilirsiniz!",
+"e": null
+},
+{
+"k": "so17",
+"m": "Ben susunca harita konuşuyor, harita susunca siz konuşun!",
+"e": null
+},
+{
+"k": "so18",
+"m": "Şu haritaya bakıp bakıp memleketini özleyen bir tek ben miyim?",
+"e": null
+},
+{
+"k": "so12",
+"m": "En sevdiğiniz memleket yemeğini yazın, sırayla acıktıralım birbirimizi!",
+"e": "En sevdiğin memleket yemeği ne? Yaz! 🍲"
+}
+],
+"rakip": [
+{
+"k": "ra1",
+"m": "Şu iki şehre bakın, burun buruna gidiyorlar! Siz hangisindensiniz?",
+"e": null
+},
+{
+"k": "ra2",
+"m": "Komşular birbirine girdi! Yazın bakalım, kim haklı?",
+"e": null
+},
+{
+"k": "ra3",
+"m": "Aralarında bir karış fark var, bir destek her şeyi değiştirir!",
+"e": null
+}
+],
+"hedef": [
+{
+"k": "hd0",
+"m": "Ortak hedefimiz ekranda; dolunca altın dakika başlıyor, bütün destekler iki kat!",
+"e": null
+},
+{
+"k": "hd1",
+"m": "Altın dakika başladı! Şimdi yazılan her destek iki kat sayılıyor!",
+"e": null
+},
+{
+"k": "hd2",
+"m": "Hedefe çok az kaldı, üç beş destek daha, haydi göreyim sizi!",
+"e": null
+},
+{
+"k": "hd3",
+"m": "Altın dakika bitti, elinize sağlık! Yenisi için yazmaya devam!",
+"e": null
+}
+],
+"soru": [
+{
+"k": "sr0",
+"m": "Bilgi sorusu geliyor, hazır mısınız?",
+"e": null
+},
+{
+"k": "sr1",
+"m": "Cevabı sohbete yazın, doğru bilenin ili güçleniyor!",
+"e": null
+},
+{
+"k": "sr2",
+"m": "Doğru cevap geldi! Bilgine sağlık, maşallah!",
+"e": null
+},
+{
+"k": "sr3",
+"m": "Bilen çıkmadı mı? Olsun, hep beraber öğrendik!",
+"e": null
+},
+{
+"k": "sr4",
+"m": "Bir doğru daha! Bu sohbet ansiklopedi gibi!",
+"e": null
+},
+{
+"k": "sr5",
+"m": "Cevabı yazın, doğru bilenin takımına takviye gelsin!",
+"e": null
+}
+],
+"lig": [
+{
+"k": "li1",
+"m": "Şehir liginde destekler yayından yayına birikiyor, zirve boş kalmaz!",
+"e": null
+},
+{
+"k": "li2",
+"m": "Gecenin en çok destek alan şehrini yayın sonunda açıklıyorum, ayrılmayın!",
+"e": "Gecenin en çok destek alan şehri yayın sonunda açıklanacak!"
+}
+]
+},
+"tepki": {
+"hos1": "Hoş geldin, sefalar getirdin! Hangi şehirdensin?",
+"hos2": "Hoş geldin güzel insan, çayın benden!",
+"hos3": "Aramıza hoş geldin, yerin hazır!",
+"yine1": "Yine geldin, ne iyi ettin! Seni unutmadım!",
+"yine2": "Eski dostumuz gelmiş, masada yerin hazır!",
+"yine3": "Sen gelince bu sohbetin tadı yerine geldi!",
+"kayit": "Tamamdır, seni deftere yazdım; bir dahaki yayında görüşürüz!",
+"sildim": "Tamam, seni defterden sildim. İstediğin zaman yine beklerim!",
+"kal1": "Sen bu masanın gediklisi oldun, helal olsun!",
+"kal2": "Baştan beri buradasın, bu sadakat unutulmaz!",
+"gozaydin": "Gözün aydın, senin şehir yükselişte!",
+"moral": "Senin şehir biraz sıkıştı, bir destek daha iyi gelir!",
+"gecmis": "Geçmiş olsun, senin şehir elendi ama çark dönerse geri gelebilir!",
+"sampiyonum": "Senin şehir şampiyon oldu, bu gece rahat uyu!",
+"dusun": "Güzel soru, bir düşüneyim, hemen dönüyorum!",
+"sonra": "Sorunu gördüm, birazdan cevap veriyorum!",
+"bilmem": "Onu bilmiyorum, uydurup da seni yanıltmayayım!",
+"gec": "O konu bu masanın konusu değil, biz haritaya dönelim!",
+"tk5": "Elin bereket görsün, sohbetin tadı başka oldu!",
+"tk6": "Sen ne ince insansın, masaya bahar getirdin!",
+"tk7": "Kahvenin kırk yıl hatırı varmış, seninki bende seksen yıl!",
+"tk8": "Gönlün zengin, sözün güzel; iyi ki geldin!",
+"to4": "Bu ne güzellik! Masanın baş köşesi artık senin!",
+"to5": "Yüreğin kadar büyük bir destek, helal olsun sana!",
+"tb3": "Şu an haritaya değil, sana bakıyorum; böyle yürek az bulunur!",
+"bl2": "Bilgi sıralamasında zirve değişti!",
+"bl3": "Gecenin bilgesi de belli oldu, kocaman bir alkış!",
+"bl4": "Sen bugün hiç şaşmıyorsun, ansiklopedi kıskanır!",
+"rv1": "Kimse kalkmasın, rövanş var! Seksen bir il yeniden sahada!",
+"rv2": "Siz gitmeyince ben de gidemiyorum; hadi bir maç daha!",
+"tk1": "Çayım geldi! Ellerine sağlık, tam demini almış!",
+"tk2": "Bu incelik herkeste yok, çok teşekkür ederim!",
+"tk3": "Gönlünden kopmuş, gönlüme girdi; sağ ol var ol!",
+"tk4": "Zarif insan belli oluyor, masanın gülü oldun!",
+"to1": "Vay vay vay, masayı donattın! Gönlün gibi kesen de bereketli olsun!",
+"to2": "Böyle cömertlik görülmedi, kahraman mısın sen?",
+"to3": "Alkışlarımız sana! Bu yayının direği sensin!",
+"tb1": "Arkadaşlar, ayağa kalkalım! Böyle gönlü geniş insan az bulunur!",
+"tb2": "Dilim tutuldu! Ne desem az, çok ama çok teşekkür ederim!",
+"yild": "Ve gecenin yıldızları! Destek veren herkese koca bir alkış!",
+"birinci": "Gecenin en çok destek alan şehri belli oldu!"
+},
+"gun": {
+"01-01": [
+{
+"k": "gn1",
+"m": "Yeni yılınız kutlu olsun! Yılın ilk yayınını sizinle açmak bana uğur getirir!"
+},
+{
+"k": "gn2",
+"m": "Yeni yıldan bir dileğiniz varsa yazın, ben de içimden amin diyeyim!"
+}
+],
+"03-18": [
+{
+"k": "gn3",
+"m": "Bugün on sekiz Mart, Çanakkale Zaferi; şehitlerimizi saygıyla anıyoruz."
+}
+],
+"04-23": [
+{
+"k": "gn4",
+"m": "Yirmi üç Nisan kutlu olsun! Bu harita en çok çocuklara yakışır!"
+}
+],
+"05-19": [
+{
+"k": "gn5",
+"m": "On dokuz Mayıs kutlu olsun! Bugün Samsun'un atkısı başka parlıyor!"
+}
+],
+"08-30": [
+{
+"k": "gn6",
+"m": "Otuz Ağustos Zafer Bayramı kutlu olsun! Afyon bugün gururla dalgalanıyor!"
+}
+],
+"10-29": [
+{
+"k": "gn7",
+"m": "Cumhuriyet Bayramımız kutlu olsun! Bu gece seksen bir il tek yürek!"
+}
+],
+"11-10": [
+{
+"k": "gn8",
+"m": "Bugün on Kasım; Atatürk'ü saygıyla ve özlemle anıyoruz."
+}
+]
+}
+}

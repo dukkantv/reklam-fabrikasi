@@ -17,6 +17,7 @@ def kat(s):
 class Yuz:
     """sunucu.js'in küçük Python karşılığı: katmanları birleştirir, başı ve ağzı oynatır"""
     KUTU = (215, 0, 215 + 660, 608)
+    atki = None
     def __init__(s, w, h):
         s.w, s.h = w, h; J = s.J = json.load(open(f"{KAY}/sunucu.json")); o = lambda f: cv2.imread(f"{KAY}/{f}", -1).astype(np.float32); x0, y0, x1, y1 = s.KUTU; s.k = k = w / (x1 - x0)
         def kes(a): return cv2.resize(a[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA)
@@ -44,7 +45,9 @@ class Yuz:
         if gi >= 0: X, L, q = s.gz; p = a[X[1]:X[3], X[0]:X[2]]; p += (L[gi] - p) * q * gw
         yaw, pit, rol, tx, ty = s.b; k = s.k; nef = math.sin(t * 1.55); dz = (s.der - .4286) * s.J["kz"] * k; B = s.bas; ga = 2.2 * math.sin(t * .43) * k
         rx = s.X - ga - (tx + 1.6 * math.sin(t * .73)) * k * B - (yaw + .012 * math.sin(t * .61)) * dz * B; ry = s.Y - 1.2 * nef * k - (ty + (s.en - s.enY) * 7 - 1.1 * nef) * k * B - (pit + (s.en - s.enY) * .045) * dz * B; an = -(rol + .006 * math.sin(t * .9)) * B; cx, cy = s.piv; rx, ry = cx + (rx - cx) - an * -(ry - cy), cy + (ry - cy) + an * -(rx - cx) * -1
-        a = cv2.remap(a, rx.astype(np.float32), ry.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); z = s.arka * (1 + .03 * math.sin(t * 9.1) * math.sin(t * 2.3) + .10 * s.en); g = z * (1 - a[..., 3:] / 255) + a[..., :3] * (1.10 + .08 * s.en); g = g * (1 - s.mik[..., 3:] / 255) + s.mik[..., :3]; return np.clip(g * s.vin, 0, 255).astype(np.uint8)
+        a = cv2.remap(a, rx.astype(np.float32), ry.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); z = s.arka * (1 + .03 * math.sin(t * 9.1) * math.sin(t * 2.3) + .10 * s.en); g = z * (1 - a[..., 3:] / 255) + a[..., :3] * (1.10 + .08 * s.en); 
+        if s.atki is not None: q, y0, y1 = s.atki; g[y0:y1] = g[y0:y1] * (1 - q[..., 3:]) + q[..., :3]      # şehir atkısı (28 Ara 2026)
+        g = g * (1 - s.mik[..., 3:] / 255) + s.mik[..., :3]; return np.clip(g * s.vin, 0, 255).astype(np.uint8)
 
 
 class Agiz:
@@ -64,7 +67,11 @@ class Mac:
     def an(s, t): p = s.pay[int(cl(t, 0, len(s.pay) - 1))]; return p, [int(i) for i in np.argsort(-p) if p[i] > 0]
 
 
-KOTU = re.compile(r"(https?:|www\.|\.com|\.net|t\.me|\b(am[kqı]|amına|aq|oç|sik|sık(ey|er)|piç|orospu|yavşak|göt|ibne|kahpe|pezevenk|sikt)\w*)", re.I)
+class _Kotu:
+    """küfür ve bağlantı süzgeci. Eski düzen i/ı harflerini bir saydığı için "amin", "Amine", "sıkıldım", "götür" gibi temiz sözleri de siliyordu (28 Ara 2026)."""
+    D = re.compile(r"(https?:|www\.|\.com\b|\.net\b|t\.me/|\b(amk\w*|amq\w*|am[ıi]na\w*|am[ıi]nı\w*|aq+|oç|oçlar\w*|sik(e\w*|i[kmşy]\w*|ti\w*|ler\w*)?|sıktır(?!ma)\w*|piç\w*|orospu\w*|yavşak\w*|göt(ün\w*|üm\w*|ü|e|ten|ler\w*|veren\w*|lek\w*)?|ibne\w*|kahpe\w*|pezevenk\w*)\b)")
+    def search(s, m): return s.D.search((m or "").replace("İ", "i").replace("I", "ı").lower())
+KOTU = _Kotu()
 OLMAZ = re.compile(r"asker|ordu|takım|\bbina|kule|taraf|füze|bir ya da iki|saf(ın|lar)|orta hat|kanat|topa|\btop|şehirlerden biri|bu şehirlerin|kaleye|çayını alan|meydan|savunma|sahaya|toz yuttum|şehir tamamen|savaştan sonra|gözüm hem|savaşa göz|yönetiyorum", re.I); SERBEST = {"mac", "tarafin", "siyaset", "asker", "yemek", "saka", "ozledim"}
 DUZ = {"skor", "encok"}
 class Beyin:

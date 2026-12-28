@@ -40,8 +40,8 @@ ISLER = {
     # 15 Ara 2026: GitHub cron'u bu işi 8–15 saat geç başlatıyordu (8 Ara 20:10, 10 Ara 00:20) → buradan başlatılır.
     # 23 Ara 2026: Lezzet Savaşı (yemek turnuvası). Oylar 10:00'da kapanır, video 16:00'da yayında
     "lezzet.yml": (["10:05"], {}),
-    # 23 Ara 2026: ilk canlı yayın (Levent onayladı: 27 Aralık Pazar 20:00). İş 16:30'da başlar, 20:00'yi bekler.
-    "canli-yayin.yml": (["16:30"], {"mod": "planli"}),
+    # 23 Ara 2026: ilk canlı yayın (Levent onayladı: 27 Aralık Pazar 20:00). İş 18:30'da başlar, 20:00'yi bekler (28 Ara 2026: iş en çok 6 saat sürer, geç başlayınca rövanşa yer kalıyor).
+    "canli-yayin.yml": (["18:30"], {"mod": "planli"}),
     "dedektif-uzun.yml": (["08:40"], {}),      # Kasa Kurgu uzun Dedektif Dosyası (yalnız Salı + Perşembe, 20:43 yayın)
 }
 # Yalnız belirli günlerde çalışan işler (0 = Pazartesi)

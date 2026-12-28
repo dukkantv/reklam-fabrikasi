@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       is:
-        description: "olc: ses ölçümü · paket: ses üretimi · birlestir: sesleri paketle · rakip: rakip yayın incelemesi"
+        description: "olc: ses ölçümü · paket: ses üretimi · denetle: hazır paketi baştan dinle · birlestir: sesleri paketle · rakip: rakip yayın incelemesi"
         type: choice
-        options: [olc, paket, birlestir, rakip]
+        options: [olc, paket, denetle, birlestir, rakip]
         default: rakip
       makine: {description: "çalışacağı makineler (JSON)", default: '["ubuntu-latest"]'}
       sozler: {description: "paket: söz dosyası", default: ''}
@@ -24,9 +24,9 @@ jobs:
     steps:
       - id: x
         env: {IS: "${{ inputs.is }}", KAC: "${{ inputs.kac }}"}
-        run: python3 -c "import json,os; print('p='+json.dumps(list(range(int(os.environ['KAC']) if os.environ['IS']=='paket' else 1))))" >> $GITHUB_OUTPUT
+        run: python3 -c "import json,os; print('p='+json.dumps(list(range(int(os.environ['KAC']) if os.environ['IS'] in ('paket','denetle') else 1))))" >> $GITHUB_OUTPUT
   ses:
-    if: inputs.is == 'olc' || inputs.is == 'paket'
+    if: inputs.is == 'olc' || inputs.is == 'paket' || inputs.is == 'denetle'
     needs: plan
     runs-on: ${{ matrix.os }}
     timeout-minutes: 330
@@ -47,9 +47,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
-      - env: {IS: "${{ inputs.is }}", SOZ: "${{ inputs.sozler }}", KAC: "${{ inputs.kac }}"}
+      - env: {IS: "${{ inputs.is }}", SOZ: "${{ inputs.sozler }}", KAC: "${{ inputs.kac }}", DUZEN: "${{ inputs.is == 'olc' && inputs.sozler || '' }}"}
         run: |
-          if [ "$IS" = olc ]; then python canli/uzman/ses.py olc; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
+          if [ "$IS" = olc ]; then case "$SOZ" in *.py) python "canli/uzman/$SOZ";; *) python canli/uzman/ses.py olc;; esac; elif [ "$IS" = denetle ]; then python canli/uzman/ses.py denetle ${{ matrix.p }} "$KAC" canli/sunucu/uzman_ses sesout; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "ses-${{ matrix.os }}-${{ matrix.p }}", path: "olc/*.ogg\nsesout/*", retention-days: 7}
@@ -57,10 +57,25 @@ jobs:
     if: inputs.is == 'rakip'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+    env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 canli/uzman/rakip.py 8
+      - run: python3 canli/uzman/${{ inputs.sozler || 'rakip3.py' }} 8
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: rakip-kapak, path: rakip_kapak/, retention-days: 3}
+  birlestir:
+    if: inputs.is == 'birlestir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, actions: read}
+    env: {GH_TOKEN: "${{ github.token }}", KOSU: "${{ inputs.kosu }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy
+          D=""; for k in $(echo "$KOSU" | tr -c '0-9\n' ' '); do gh run download "$k" -D "parca/$k" -p 'ses-*'; D="$D parca/$k"; done
+          python3 canli/uzman/birlestir.py $D
+          rm -rf parca; git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add canli/sunucu/uzman_ses.bin canli/sunucu/uzman_ses.json canli/uzman/ses_rapor.json canli/uzman/yeniden.json
+          git commit -qm "Canlı yayın sesleri: paket güncellendi" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
