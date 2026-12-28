@@ -1,0 +1,66 @@
+name: Canlı yayın uzmanı atölyesi
+# 28 Ara 2026 (Levent: "hangi kanal, hangi platform olursa olsun canlı yayın uzmanı ol, kendini geliştir").
+# Bütün canlı yayınların ortak atölyesi: klon ses üretimi/ölçümü, rakip incelemesi, yayın sonrası öğrenme. Yalnız elle çalışır, yayın açmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      is:
+        description: "olc: ses ölçümü · paket: ses üretimi · birlestir: sesleri paketle · rakip: rakip yayın incelemesi"
+        type: choice
+        options: [olc, paket, birlestir, rakip]
+        default: rakip
+      makine: {description: "çalışacağı makineler (JSON)", default: '["ubuntu-latest"]'}
+      sozler: {description: "paket: söz dosyası", default: ''}
+      kac: {description: "paket: kaç parçaya bölünsün", default: '12'}
+      kosu: {description: "birlestir: ses koşusunun numarası", default: ''}
+permissions:
+  contents: read
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {p: "${{ steps.x.outputs.p }}"}
+    steps:
+      - id: x
+        env: {IS: "${{ inputs.is }}", KAC: "${{ inputs.kac }}"}
+        run: python3 -c "import json,os; print('p='+json.dumps(list(range(int(os.environ['KAC']) if os.environ['IS']=='paket' else 1))))" >> $GITHUB_OUTPUT
+  ses:
+    if: inputs.is == 'olc' || inputs.is == 'paket'
+    needs: plan
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(needs.plan.outputs.p) }}
+        os: ${{ fromJSON(inputs.makine) }}
+    env: {PYTHONUNBUFFERED: "1", HF_HUB_DISABLE_PROGRESS_BARS: "1", TQDM_DISABLE: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: "uzman-ses-v1"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
+      - env: {IS: "${{ inputs.is }}", SOZ: "${{ inputs.sozler }}", KAC: "${{ inputs.kac }}"}
+        run: |
+          if [ "$IS" = olc ]; then python canli/uzman/ses.py olc; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "ses-${{ matrix.os }}-${{ matrix.p }}", path: "olc/*.ogg\nsesout/*", retention-days: 7}
+  rakip:
+    if: inputs.is == 'rakip'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 canli/uzman/rakip.py 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: rakip-kapak, path: rakip_kapak/, retention-days: 3}
