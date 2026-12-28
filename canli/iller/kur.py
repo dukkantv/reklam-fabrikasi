@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """İller Savaşıyor telefon sayfasını kurar: temel.html (harita oyunu) + ortak sunucu.  python kur.py <site klasörü>"""
 import json, os, re, shutil, subprocess, sys, tempfile
-B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE = os.path.abspath(sys.argv[1]); C, SS = SITE + "/iller-savasi", SITE + "/sehir-savasi"; oku = lambda p: open(p, encoding="utf-8").read(); V = "?v=4"
+B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE = os.path.abspath(sys.argv[1]); C, SS = SITE + "/iller-savasi", SITE + "/sehir-savasi"; oku = lambda p: open(p, encoding="utf-8").read(); V = "?v=5"
 with tempfile.TemporaryDirectory() as t: shutil.copytree(TT, t + "/arac"); subprocess.run([sys.executable, "arac/duzelt3.py"], cwd=t, check=True); s = oku(t + "/arac/sehir.js")
 al = lambda a, b, d=s: d[d.index(a):d.index(b, d.index(a))]
 by = oku(TT + "/beyin.js"); beyin = al("let RP=null", "/* savaşı izler", by) + al("const NIYET=[", "const BEYIN={", by)
 def dg(m, a, b, n=1): assert m.count(a) == n, (a[:70], m.count(a)); return m.replace(a, b)
-beyin = re.sub(r"\?v=14", V, beyin); beyin = dg(beyin, "for(const x of e.p)if(S.ix2[x.k]){await this.cal(S.bin2,S.ix2[x.k]);c=1}", "for(const x of e.p){const I=x.es?S.ix:S.ix2;if(I&&I[x.k]){await this.cal(x.es?S.bin:S.bin2,I[x.k]);c=1}}")
+beyin = re.sub(r"\?v=15", V, beyin); beyin = dg(beyin, "for(const x of e.p)if(S.ix2[x.k]){await this.cal(S.bin2,S.ix2[x.k]);c=1}", "for(const x of e.p){const I=x.es?S.ix:S.ix2;if(I&&I[x.k]){await this.cal(x.es?S.bin:S.bin2,I[x.k]);c=1}}")
 beyin = dg(beyin, 'if(e.alt){A.innerHTML', 'if(e.alt&&e.p.some(x=>x.m)&&!e.p.some(x=>/^q\\d/.test(x.k))){A.innerHTML'); beyin = dg(beyin, 'this.v("sr5")', 'this.v("sr1")')
 bag = re.sub(r"\bdurum\b", "bagYaz", al("let deneme=true", "/* anahtar yokken")); an = al("const oku=k", '$("git").onclick')
 h = oku(B + "/temel.html"); H = lambda a, b, n=1: globals().__setitem__("h", dg(h, a, b, n))
@@ -40,7 +40,7 @@ H("g.eleme=Y;", 'g.eleme=Y;Y.forEach(v=>BEYIN.olay(v,"me5"));'); H('S.soyle("teb
 H('S.kuy=[];S.soyle(d.ad,4);', 'KON.q=[];S.soyle(d.ad,4);'); H('S.kuy=[];S.soyle("s"+pl(s),5);', 'KON.q=[];S.soyle("s"+pl(s),5);')
 H('if(z-aT>3600&&!g.bit&&g.t>0)durum()}', 'if(z-aT>3600&&!g.bit&&g.t>0)durum();denemeAkis(dt);SN.ciz(z,Math.min(.05,dt));if(z-uS>250){uS=z;SORU.bak(z);YON.bak();$("ky").textContent=g.kal;$("sy").textContent=$("sn").textContent;$("sy").className=$("saat").className;$("ty").textContent=$("tur").textContent;const b=SORU.ilk();$("sr").textContent=b||(g.lid>=0?"Lider: "+ad(g.lid):"")}}let uS=0;')
 H("/* ---------- giriş ---------- */", "/* ---------- sunucu ---------- */\n" + re.search(r"const kac=s=>.*", s).group(0) + "\n" + beyin + oku(B + "/beyin_iller.js") + bag + an + "\n/* ---------- giriş ---------- */")
-H("if(!S.bin&&!S.den){S.den=1;await S.yukle()}", 'if(!S.den){try{dw&&dw.close()}catch{}KON.ac();await Promise.all([S.yukle(),KON.yukle(),SN.yukle("../sehir-savasi/sunucu/")]);S.den=1;const c=$("sc");c.style.aspectRatio=SN.J.W+"/"+SN.J.H;SN.kur(c);baglan(oku("ss_ku")||"81ilturnuvasi",oku("ss_an"));UZ.deneme=deneme;UZ.ac("iller")}')
+H("if(!S.bin&&!S.den){S.den=1;await S.yukle()}", 'if(!S.den){try{dw&&dw.close()}catch{}KON.ac();await Promise.all([S.yukle(),KON.yukle(),SN.yukle("../sehir-savasi/sunucu/")]);S.den=1;const c=$("sc");c.style.aspectRatio=SN.J.W+"/"+SN.J.H;SN.kur(c);baglan(oku("ss_ku")||"81ilturnuvasi",oku("ss_an"));UZ.deneme=deneme;UZ.ac("iller");YAYINCI.kur()}')
 H('<script>\n// Chrome', '<script src="../ortak/uzman.js?v=2"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>\n// Chrome')
 open(C + "/index.html", "w", encoding="utf-8").write(h)
 # --- sözler
