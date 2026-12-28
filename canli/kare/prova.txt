@@ -1,195 +1,210 @@
 [0.3] Hoş geldiniz! Bu gece sonucu siz belirliyorsunuz!
 [6.0] (AYSE KAYA · BURSA) Bursa deyince İskender'in tereyağı cızırdar, ardından kestane şekeri gelir!
-[14.0] (MEHMET) Hoş geldin Mehmet! Selam dostum, iyi ki geldin. Hangi şehirdensin?
+[14.0] (MEHMET) Hoş geldin Mehmet! Selam selam, keyfin nasıl? Hangi şehirdensin?
 [20.0] Marmara Bölgesi kapışıyor! Son kalan il şampiyon!
 [26.2] (FATMA · TRABZON) Trabzon'un Sümela'sı, sarp kayaya kuş yuvası gibi yapılmış!
 [32.9] Kum saati bitince en küçük il elenir. Şehrini yaz, ilin güçlensin!
-[39.3] (AYSE KAYA · BURSA) Gözün aydın! Bursa liderliğe oturdu!
-[43.9] (CANBERK YAZDI) “işten yorgun geldim ya”
-[46.0] Kader çarkı dönüyor!
-[50.8] Kırklareli: çift güç zamanı!
-[54.6] (CANBERK) Hoş geldin, ayaklarını uzat; gerisini bu akşam harita yorulsun!
-[60.3] (ZEYNEP · MARAŞ) Kahramanmaraş, kahramanlığını adına yazdırmış bir şehir!
-[65.6] Kocaeli tehlikede! Kurtarmak için şehrini yaz!
-[68.9] Tekirdağ öne geçti!
-[71.0] (AYSE KAYA · BURSA) Bir destek daha! Bursa sana güveniyor!
-[74.3] Kocaeli haritadan silindi!
-[77.6] Son on il kaldı!
-[79.5] (MEHMET YAZDI) “sen evli misin”
-[88.0] (AMİNE) Hoş geldin Amine! Allah senden razı olsun, dualar karşılıklı.
-[94.6] (MEHMET) Ben yapay zekâyım, nikâh memuru beni sistemde bulamadı.
-[99.2] Çanakkale öne geçti!
-[101.2] (BİLGİ SORUSU) Cağ kebabı hangi ilimizin lezzetidir?
-[109.2] (HASAN · BALIKESİR) Balıkesir iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara!
-[117.3] (FATMA · TRABZON) Tamamdır, seni deftere yazdım! Gelecek yayında adınla karşılayacağım.
-[122.9] (AYSE KAYA BİLDİ) DOĞRU! İlk bilen sen oldun, maşallah! Bursa güç kazandı!
-[128.2] Bursa haritadan silindi!
-[130.5] (FATMA BİLDİ) DOĞRU! 2. bilen sensin! Trabzon güç kazandı!
-[135.5] Kader çarkı dönüyor!
-[138.4] Bilecik: çift güç zamanı!
-[141.9] Bilecik öne geçti!
-[143.8] Hedefe 2 destek kaldı, haydi göreyim sizi!
-[148.3] (ELİF) Can sıkıntısı çay bardağı boşalınca başlar, hemen dolduralım; haritada kapışma tam gaz sürüyor.
-[157.0] (CANBERK · ÇANAKKALE) Çanakkale'nin peynir helvasını yiyen, tabağı geri vermez!
-[162.9] (2 KİŞİ BİLDİ) Cevap Erzurum! Yatık döner, dik duruş!
-[166.4] (ZEYNEP · MARAŞ) Maraş seninle güçlendi, eline sağlık!
-[171.6] Tekirdağ tehlikede! Kurtarmak için şehrini yaz!
-[174.2] ALTIN DAKİKA! Şimdi yazılan her destek iki kat sayılıyor!
-[178.7] (HASAN · BALIKESİR) Balıkesir cephesine bakalım!
-[182.9] Sakarya haritadan silindi!
-[185.3] Boğazım kurudu, bir çay veren olsa da içsek! ☕ (İsteğe bağlı, 18 yaş üstü)
-[190.4] (AYSE KAYA YAZDI) “annemle izliyoruz selam söyle”
-[206.0] (KEREM) Hoş geldin Kerem! Yapay zekâyım ama heyecanım gerçek gibi!
-[213.0] Kırklareli öne geçti!
-[215.1] (ZEYNEP · HEDİYE) Gönlün zengin, sözün güzel; iyi ki geldin!
-[220.6] Kader çarkı dönüyor!
-[222.5] İstanbul öne geçti!
-[224.6] (AYSE KAYA · BURSA) Annenin ellerinden öperim, ikinizin de başköşede yeri var.
-[231.0] (ELİF · ESKİŞEHİR) Eskişehir'de Porsuk'a karşı bir çiğ börek yiyen, dönmek istemez!
-[234.7] Altın dakika bitti, elinize sağlık! Yenisi için yazmaya devam!
-[239.5] Yalova öne geçti!
-[241.5] (MEHMET · İSTANBUL) İstanbul iki kıtaya birden basar, bir ayağı Avrupa'da, bir ayağı Asya'da!
-[250.1] Bir beğeni at da demli çay niyetine içeyim! ☕
-[256.0] (FATMA · TRABZON) Trabzon seninle güçlendi, eline sağlık!
-[259.9] (MARAŞ) Kahramanmaraş, kahramanlığını adına yazdırmış bir şehir!
-[263.9] (HASAN · HEDİYE) Şu an haritaya değil, sana bakıyorum; böyle yürek az bulunur!
-[270.5] (KEREM YAZDI) “yarın sınavım var dua edin”
-[279.5] (CANBERK · ÇANAKKALE) Çanakkale tehlikede! Bir destek daha yaz, kurtaralım!
-[283.3] Bilecik öne geçti!
-[285.3] (KEREM) Derin bir nefes al, bildiğin zaten sende duruyor; yolun açık olsun.
-[290.3] Yalova haritadan silindi!
-[292.5] (HASAN · BALIKESİR) Gözün aydın! Balıkesir liderliğe oturdu!
-[296.9] (CANBERK YAZDI) “hep edirne kazanıyor hile mi var”
-[301.0] (ZEYNEP YAZDI) “sesin çok güzel abi”
-[304.5] (CANBERK · ÇANAKKALE) Her destek ekranda gözünün önünde sayılıyor, Çanakkale için biraz daha yaz bakalım.
-[311.1] Çanakkale: çift güç zamanı!
-[315.0] (ZEYNEP · MARAŞ) Kulağının güzelliği o dostum, çay içer gibi dinliyorsun.
-[321.3] (AYSE KAYA · BURSA) Bursa için 3. desteğin, helal olsun!
-[325.1] Büyüklerimiz acele işe şeytan karışır der, ama bu maçta acele eden kazanıyor!
-[332.0] 'Beni hatırla' yaz, gelecek yayında seni adınla karşılayayım!
-[335.7] Bilecik tehlikede! Kurtarmak için şehrini yaz!
-[338.4] (MEHMET · İSTANBUL) Gözün aydın! İstanbul liderliğe oturdu!
-[343.5] Bilecik haritadan silindi!
-[345.6] Çanakkale öne geçti!
-[347.7] (HASAN · BALIKESİR) İyi geceler, Allah rahatlık versin.
-[351.9] (BİLGİ SORUSU) Büyük Taarruz'un başladığı Kocatepe hangi ilimizdedir?
-[362.8] (CANBERK · ÇANAKKALE) Çanakkale için 1 destek verdin; bu masanın gediklisi oldun!
-[369.4] İlk defa mesaj yazacak olan var mı? İlk mesajın yeri bende ayrıdır!
-[373.7] (FATMA BİLDİ) DOĞRU! İlk bilen sen oldun, maşallah! Trabzon güç kazandı!
-[378.8] (CANBERK BİLDİ) DOĞRU! 2. bilen sensin! Çanakkale güç kazandı!
-[382.3] (FATMA · TRABZON) Bilgi sıralamasında yeni lider sensin: 5 puan!
-[387.4] Balıkesir tehlikede! Kurtarmak için şehrini yaz!
-[392.4] Şu en alttaki şehre dikkat edin, bir destekle bütün hikâye değişir!
-[397.4] Balıkesir haritadan silindi!
-[400.8] Durun, bitmedi! Geri dönüş çarkı dönüyor!
-[406.4] (BALIKESİR) Balıkesir iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara!
-[412.7] Kader çarkı dönüyor!
-[414.6] (2 KİŞİ BİLDİ) Cevap Afyonkarahisar! Zaferin adresi!
-[417.8] Tekirdağ: çift güç zamanı!
+[39.3] (CANBERK YAZDI) “işten yorgun geldim ya”
+[44.6] Balıkesir öne geçti!
+[46.8] Kader çarkı dönüyor!
+[50.2] (CANBERK) Hoş geldin, ayaklarını uzat; çayın demlenene kadar harita senin için yorulur.
+[57.7] (AYSE KAYA · BURSA) Bursa için 2. desteğin, helal olsun!
+[62.9] (ZEYNEP · MARAŞ) Kahramanmaraş'ın dondurması bıçakla kesilir, biz hâlâ kaşık arıyoruz!
+[70.7] Bugün günün nasıl geçti? Yaz, dinliyorum!
+[74.9] Edirne haritadan silindi!
+[77.2] Son on il kaldı!
+[79.1] (MEHMET YAZDI) “sen evli misin”
+[81.2] (AYSE KAYA · BURSA) Gözün aydın! Bursa liderliğe oturdu!
+[87.0] (MEHMET) Ben yapay zekâyım, nikâh masasında sadece haritanın kalbi atıyor.
+[92.2] Bilecik öne geçti!
+[94.2] (AMİNE) Hoş geldin Amine! Amin, cümlemizin inşallah.
+[98.4] (BİLGİ SORUSU) Boyoz hangi ilimizin lezzetidir?
+[106.2] (HASAN · BALIKESİR) Balıkesir iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara!
+[113.5] (HASAN · BALIKESİR) Gözün aydın! Balıkesir liderliğe oturdu!
+[117.9] Kocaeli tehlikede! Kurtarmak için şehrini yaz!
+[121.3] (FATMA BİLDİ) DOĞRU! İlk bilen sen oldun, maşallah! Trabzon güç kazandı!
+[126.4] (AYSE KAYA BİLDİ) DOĞRU! 2. bilen sensin! Bursa güç kazandı!
+[131.5] Yalova haritadan silindi!
+[133.7] Kader çarkı dönüyor!
+[135.8] (FATMA · TRABZON) Tamamdır, seni deftere yazdım! Gelecek yayında adınla karşılayacağım.
+[141.2] Tekirdağ: çift güç zamanı!
+[144.8] (ELİF) Can sıkıntısına birebir; bak haritada iller nasıl kapışıyor, hemen birini tut.
+[153.0] Hedefe 2 destek kaldı, haydi göreyim sizi!
+[157.5] (CANBERK · ÇANAKKALE) Çanakkale'nin peynir helvasını yiyen, tabağı geri vermez!
+[161.7] (2 KİŞİ BİLDİ) Cevap İzmir! Yanına da bir yumurta!
+[164.6] (ZEYNEP · MARAŞ) Bir destek daha! Maraş sana güveniyor!
+[168.4] En sevdiğin memleket yemeği ne? Yaz! 🍲
+[172.7] ALTIN DAKİKA! Şimdi yazılan her destek iki kat sayılıyor!
+[177.2] (HASAN · BALIKESİR) Balıkesir cephesine bakalım!
+[181.2] Boğazım kurudu, bir çay veren olsa da içsek! ☕ (İsteğe bağlı, 18 yaş üstü)
+[184.7] Kırklareli haritadan silindi!
+[187.1] Balıkesir öne geçti!
+[190.0] (AYSE KAYA YAZDI) “annemle izliyoruz selam söyle”
+[198.7] (AYSE KAYA · BURSA) Annenin ellerinden öperim, ikinizin de başköşede yeri var.
+[204.7] Sessiz izleyen dostlar, şehrini yaz da tanışalım!
+[208.9] (KEREM) Hoş geldin Kerem! Yapay zekâyım ama heyecanım gerçek gibi!
+[214.0] (ZEYNEP · HEDİYE) Kahvenin kırk yıl hatırı varmış, seninki bende seksen yıl!
+[220.0] Kader çarkı dönüyor!
+[223.8] (BURUN BURUNA) Bursa mı, Çanakkale mi? Tarafını yaz!
+[227.7] Tekirdağ: çift güç zamanı!
+[231.4] (ELİF · ESKİŞEHİR) Eskişehir'in lüle taşı beyaz altın gibidir, ustasının elinde pipo olur, süs olur!
+[236.5] Tekirdağ haritadan silindi!
+[238.9] Altın dakika bitti, elinize sağlık! Yenisi için yazmaya devam!
+[243.7] (MEHMET · İSTANBUL) İstanbul'un trafiği bile bu maç kadar heyecanlı değil!
+[249.4] (CANBERK · ÇANAKKALE) Gözün aydın! Çanakkale liderliğe oturdu!
+[254.8] (AYSE KAYA · BURSA) Bursa için 2 destek verdin; bu masanın gediklisi oldun!
+[259.2] (AYSE KAYA · BURSA) Gözün aydın! Bursa liderliğe oturdu!
+[263.7] (HASAN · HEDİYE) Dilim tutuldu! Ne desem az, çok ama çok teşekkür ederim!
+[270.0] (FATMA · TRABZON) Bir destek daha! Trabzon sana güveniyor!
+[274.4] (KEREM YAZDI) “yarın sınavım var dua edin”
+[279.5] Kocaeli tehlikede! Kurtarmak için şehrini yaz!
+[283.0] (KEREM) Derin bir nefes al, bildiğin zaten sende duruyor; yolun açık olsun.
+[288.1] Bilecik öne geçti!
+[290.0] Kocaeli haritadan silindi!
+[293.4] (CANBERK YAZDI) “hep edirne kazanıyor hile mi var”
+[298.6] (CANBERK · ÇANAKKALE) Destekler ekranda herkesin gözü önünde sayılıyor, seninkileri de yaz hemen hesabı bozalım.
+[305.9] (ZEYNEP YAZDI) “sesin çok güzel abi”
+[308.0] Kader çarkı dönüyor!
+[310.2] (ZEYNEP · MARAŞ) Kulağının güzelliği o, Maraş'ın dondurması gibi tatlı dinliyorsun!
+[315.0] Bilecik: çift güç zamanı!
+[318.5] (AYSE KAYA · BURSA) Bir destek daha! Bursa sana güveniyor!
+[322.3] (BİLGİ SORUSU) Göbeklitepe hangi ilimizdedir?
+[330.1] Bursa öne geçti!
+[333.5] (HASAN · BALIKESİR) Balıkesir tehlikede! Bir destek daha yaz, kurtaralım!
+[338.6] (MEHMET · İSTANBUL) Gözün aydın! İstanbul liderliğe oturdu!
+[343.5] Çanakkale haritadan silindi!
+[345.8] (FATMA BİLDİ) DOĞRU! İlk bilen sen oldun, maşallah! Trabzon güç kazandı!
+[351.0] (AYSE KAYA BİLDİ) DOĞRU! 2. bilen sensin! Bursa güç kazandı!
+[356.5] (HASAN · BALIKESİR) İyi geceler, Allah rahatlık versin.
+[362.7] Bir sesiniz çıksın, haritayla baş başa kaldım, o da çok konuşkan değil!
+[369.2] Hangi şehirdensiniz diye sormak bende huy oldu; söyleyin, haritada göstereyim!
+[376.2] Beğeniler bana çay ☕, abonelikler kek 🍰!
+[383.6] Bu maçın sonu karışacak gibi duruyor, çayları tazeleyin!
+[387.6] (2 KİŞİ BİLDİ) Cevap Şanlıurfa! Yaklaşık on iki bin yıllık bir miras!
+[393.7] Böyle maçı kaçıran çok üzülür!
+[397.4] Bilecik haritadan silindi!
 
 DUYULAN
 [0.0] Hoş geldiniz. Bu gece sonucu siz belirleyeceksiniz.
-[5.5] Hoş geldin Ayşe. Bursa deyince İskender'in tereyağı cızırlar arzından kestane şekeri gelir.
-[13.5] Hoş geldin Mehmet. Selam dostum. İyi ki geldin.
+[5.5] Hoş geldiniz Ayşe. Bursa deyince İskender'in tereyağı cızırlar arzından kestane şekeri gelir.
+[13.5] Hoş geldiniz Mehmet. Selam selam. Keyfin nasıl?
 [19.7] Marmara bölgesi kapışıyor. Savaş başladı. Son kalan il şampiyon olacak.
 [25.6] Hoş geldin Fatma. Trabzon'un sümelası Sarpkaya'ya kuş yuvası gibi yapılmış.
 [32.4] Kum saati bitince en küçük ilerlenir. Unutmayın şehrini sohbete yaz, destek ver, ilin güçlensin.
-[39.4] Ayşe duydum seni. Gözün aydın. Senin şehir yükselişte.
-[46.1] Kader çarkı dönüyor.
-[50.9] Kırklareli güç kazandı. Çift güç zamanı.
-[54.0] Hoş geldin ayaklarını uzat. Gerisini bu akşam harita yorulsun.
-[60.1] Hoş geldin Zeynep. Kahramanmaraş kahramanlığını adına yazdırmış bir şehir.
-[65.7] Kocaeli son sırada tehlikede.
-[69.0] Tekirdağ öne geçti.
-[71.1] Bursa güç kazandı. Şu an 5. sırada.
-[74.4] Kocaeli haritadan silindi.
-[77.0] Son 10 il kaldı.
-[79.7] Mehmet duydum seni.
-[84.0] Allah senden razı olsun. Dualar karşılıklı.
-[94.0] Ben yapay zekayım. Nikah memuru beni sisteminde bulamadı.
-[99.2] Çanakkale öne geçti. Bilgi sorusu geliyor. Hazır mısınız?
-[103.6] Cakhebabı hangi ilimizin lezzetidir? Cevabı sohbete yazın. Doğru bilenin ili güçleniyor.
-[108.6] Hoş geldin Hasan. Balıkesir, iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara.
-[117.3] Fatma, duydum seni. Tamamdır, seni deftere yazdım. Bir dahaki yayında görüşürüz.
-[123.0] Ayşe, duydum seni. Doğru cevap geldi. Bilgine sağlık. Maşallah. Bursa haritadan sivindi.
-[130.6] Fatma, duydum seni. Bir doğru daha. Bu sohbet ansiklopedi gibi. Kader çarkı dönüyor.
-[136.7] Bilecik güç kazandı. Çift güç zamanı. Bilecik öne geçti. Hedefe çok az kaldı. 3-5 destek daha. Haydi göreyim sizi.
-[148.4] Çan sıkıntısı. Çay bardağı. Boş alınka başlar. Hemen dolduralım. Haritada kapışma tam gaz sürüyor. Çanakkale'nin peynir helvasını yiyen tabağı geri vermez.
-[160.6] Cevap Erzurum, yatık tönel, dik duruş
-[165.9] Maraş güç kazandı
-[168.6] Tekirdağ son sırada tehlikede
-[173.7] 6 dakika başladı
-[175.5] Şimdi yazılan her destek 2 kat sayılıyor
-[178.2] Balıkesir cephesine bakalım
-[180.5] Şu an 6. sırada
-[182.5] Sakarya haritadan silindi
-[184.7] Boğazın kurudu
-[186.5] Burada bir çay veren olsa da içsek
-[188.3] Ayşe duydum seni
-[191.7] Hoş geldin Kerem
-[207.0] Yapay zekayım ama
-[208.4] Heyecanım gerçek gibi
-[213.0] Kırklareli öne geçti
-[214.7] Zeynep duydum seni
-[216.7] Gönlün zengin, sözün güzel, iyi ki geldin.
-[220.5] Kader çarkı dönüyor.
-[222.6] İstanbul öne geçti.
-[224.6] Annenin ellerinden öperim.
-[226.7] Bu kim izin?
-[227.8] De baş köset yeri var.
-[231.0] Eskişehir'de porsuka karşı bir çiğ börek yiyen dönmek istemez.
-[234.8] Altın dakika bitti.
-[236.4] Elinize sağlık.
-[237.7] Yenisi için yazmaya devam.
-[239.6] Yalova öne geçti.
-[241.6] İstanbul iki kıtaya birden basar.
-[243.9] Bir ayağı Avrupa'da, bir ayağı Asya'da.
-[246.7] Konuşmaktan dilim damağım kurudu
-[252.0] Bir beğeni atın da demli çay niyetine içeyim
-[255.2] Trabzon güç kazandı
-[258.1] Kahramanmaraş kahramanlığını adına yazdırmış bir şehir
-[263.5] Hasan duydum seni
-[265.1] Şu an haritaya değil sana bakıyorum böyle yürek az bulunur
-[269.4] Kerem duydum seni
-[276.7] Senin şehir biraz sıkıştı, bir destek daha iyi gelir.
-[283.4] Bilecik öne geçti.
-[285.4] Derin bir nefes al, bildiğin zaten sende duruyor.
-[288.8] Yolun açık olsun.
-[290.4] Yalova haritadan silindi.
-[292.5] Hasan, duydum seni.
-[294.0] Gözün aydın, senin şehir yükselişte.
-[296.3] Her destek ekranda gözünün önü de sayılıyor.
-[308.1] Çanakkale için biraz daha yaz bakalım.
-[311.2] Çanakkale güç kazandı.
-[313.3] Çift güç zamanı.
-[315.1] Kulağızının güzelliği o dostum.
-[317.2] Çay içer gibi dinliyorsun.
-[320.8] Bursa güç kazandı.
-[322.3] Büyüklerimiz acele işe şeyden karışır der ama bu maçta acele eden kazanıyor.
-[332.1] Beni hatırla yazın. Bir dahaki yayında siz adınızla karşılayayım.
-[335.8] Dikkat Bilecik tehlikede.
-[338.5] Mehmet duydum seni.
-[340.3] Gözün aydın. Senin şehir yükselişte.
-[343.5] Bilecik haritadan silindi.
-[345.7] Çanakkale öne geçti.
-[347.7] Hasan duydum seni. İyi geceler. Allah rahatlık versin.
-[351.4] Bilgi sorusu geliyor. Hazır mısınız?
-[354.4] Büyük taarruzun başladığı Kocatepe hangi ilimizdedir?
-[357.7] Cevabı sohbete yazın. Doğru bilenin ili güçleniyor.
-[362.3] Sen bu masanın gediklisi oldun. Helal olsun.
-[369.0] İlk defa mesaj yazacak olan var mı?
-[371.7] İlk mesajın yeri bende ayrıdır.
-[373.7] Fatma, duydum seni.
-[375.2] Doğru cevap geldi. Bilgine sağlık. Maşallah.
-[378.2] Bir doğru daha. Bu sohbet ansiklopedi gibi.
-[382.4] Fatma, duydum seni.
-[383.8] Bilgi sıralamasında zirve değişti.
-[387.5] Balıkesir son sırada tehlikede.
-[392.4] Şu en alttaki şehir dikkat edin. Bir destekle bütün hikaye değişir.
-[397.4] Balıkesir haritadan silindi.
-[400.9] Durum bitmedi. Geri dönüş çarkı dönüyor.
-[403.9] Balıkesir, iki denize birden kıyısı olan şehirlerimizden bir yanı Ege bir yanı Marmara.
-[412.7] Kader çarkı dönüyor.
-[414.7] Cevap Afyonkarahisar, zaferin adresi.
-[417.9] Tekirdağ güç kazandı.
-[419.7] Çift güç kazandı.
+[44.5] Balıkesir öne geçti. Kader çarkı dönüyor.
+[48.2] Hoş geldin, ayaklarını uzat.
+[53.0] Çayın dembenene kadar harita senin için yorulur.
+[57.8] Bursa güç kazandı.
+[62.3] Hoş geldin Zeynep.
+[64.3] Kahramanmaraş'ın dondurması bıçakla kesilir.
+[67.1] Biz hala kaşık arıyoruz.
+[70.7] Bugün nasıl geçti gününüz?
+[72.3] İyiyse çoğalsın, kötüyse burada bırakın gitsin.
+[75.0] Edirne haritadan silindi.
+[76.6] Son 10 il kaldı.
+[79.1] Mehmet duydum seni.
+[81.2] Ayşe duydum seni.
+[82.9] Gözün aydın. Senin şehir yükselişte.
+[87.0] Ben yapay zekayım.
+[88.5] Nikah masasında sadece haritanın kalbi atıyor.
+[92.3] Bilecik öne geçti.
+[94.3] Amin. Cümlemizin inşallah.
+[98.5] Bilgi sorusu geliyor. Hazır mısınız?
+[100.8] Boyoz hangi ilimizin lezzetidir?
+[103.1] Cevabı sohbete yazın.
+[104.5] Doğru bilenin ili güçleniyor.
+[105.7] Hoş geldin Hasan. Balıkesir, iki denize birden kıyısı olan şehirlerimizden bir yanı Ege bir yanı Marmara.
+[113.5] Hasan duydum seni.
+[115.1] Gözün aydın. Senin şehir yükselişte. Koca ailiği son sırada. Tehlikede.
+[121.4] Fatma duydum seni.
+[122.8] Doğru cevap geldi. Bilgine sağlık. Maşallah.
+[126.5] Ayşe duydum seni.
+[128.1] Bir doğru daha. Bu sohbet ansiklopedi gibi.
+[131.6] Yalova haritadan silindi.
+[133.8] Kader çarkı dönüyor.
+[135.7] Fatma, duydum seni. Tamamdır, seni deftere yazdım. Bir dahaki yayında görüşürüz.
+[141.2] Tekirdağ güç kazandı. Çift güç zamanı.
+[145.0] Can sıkıntısına birebir bak haritada iller nasıl kapışıyor.
+[151.1] Hemen birini tut.
+[153.1] Hedefe çok az kaldı. 3-5 destek daha. Haydi göreyim sizi.
+[157.3] Çanakkale'nin peynir helvasını yiyen tabağı geri vermez.
+[161.1] Cevap İzmir yanına da bir yumurta
+[164.1] Maraş güç kazandı
+[166.4] En sevdiğiniz memleket yemeğini yazın
+[170.4] Sırayla acıptıralım birbirimizi
+[172.2] Altın dakika başladı
+[174.0] Şimdi yazılan her destek iki kat sayılıyor
+[176.7] Balıkesir cephesine bakalım
+[179.0] Şu an üçüncü sırada
+[180.8] Boğazın kurudu
+[182.2] Burada bir çay veren olsa da içsek
+[184.2] Kırklareli haritadan silindi
+[186.5] Balıkesir öne geçti
+[188.8] Ayşe duydum seni
+[191.7] Annenin ellerinden öperim, kınızın da baş gösterdiği yeri var
+[202.5] Sessizce izleyenler, sizle bir şehir yazınla tanışalım
+[208.3] Hoş geldin Kerem, yapay zekayım ama heyecanın gerçek gibi
+[212.9] Zeynep duydum seni kahvenin 40 yıl hatırı varmış seninki bende 80 yıl
+[219.0] Kader çarkı dönüyor
+[221.4] Aralarında bir karış fark var bir destek her şeyi değiştirir
+[227.3] Tekirdağ güç kazandı çift güç zamanı
+[230.9] Eskişehir'in hülye taşı beyaz altın gibidir ustasının elinde pipo olur sus olur
+[236.1] Tekirdağ haritadan silindi
+[238.3] Altın dakika bitti, elinize sağlık, yenisi için yazmaya devam.
+[243.8] İstanbul'un trafiği bile bu maç kadar heyecanlı değil.
+[249.5] Gözün aydın, senin şehir yükselişte.
+[254.6] Ayşe, duydum seni. Sen bu masanın gediklisi oldun, helal olsun.
+[259.3] Ayşe, duydum seni.
+[260.9] Gözün aydın, senin şehir yükselişte.
+[263.7] Hasan, duydum seni.
+[264.8] Dilim tutuldu. Ne desem az. Çok ama çok teşekkür ederim.
+[270.0] Trabzon güç kazandı.
+[273.9] Kerem duydum seni.
+[279.6] Koca eli son sırada. Tehlikede.
+[283.1] Derin bir nefes al. Bildiğin zaten sende duruyor.
+[286.6] Yolun açık olsun.
+[288.2] Bilecik öne geçti.
+[290.1] Koca eli haritadan silindi.
+[294.8] Destekler ekranda, herkesin gözü önünde sayılıyor.
+[302.7] Seninkileri de yaz, hemen hesabı bozalım.
+[306.1] Zeynet, duydum seni.
+[308.1] Kader çarkı dönüyor.
+[310.3] Kulağının güzelliği, o, Maraş'ın dondurması gibi tatlı dinliyorsun.
+[315.2] Bilecik güç kazandı, çift güç zamanı.
+[318.6] Bursa güç kazandı.
+[321.9] Bilgi sorusu geliyor, hazır mısınız?
+[324.4] Göbekli Tepe hangi ilimizdedir?
+[326.6] Cevabı sohbete yazın.
+[328.3] Doğru bilenin ili güçleniyor.
+[330.2] Bursa öne geçti.
+[333.1] Hasan duydum seni.
+[335.0] Senin şehir biraz sıkıştı.
+[336.8] Bir destek daha iyi gelir.
+[338.8] Mehmet duydum seni.
+[340.5] Gözün aydın.
+[341.6] Senin şehir yükselişte.
+[343.6] Çanakkale haritadan silindi.
+[345.9] Fatma duydum seni.
+[347.4] Doğru cevap geldi.
+[348.7] Bilgine sağlık.
+[350.0] Maşallah.
+[351.1] Ayşe duydum seni.
+[352.2] Bir doğru daha.
+[353.4] Bu sohbet ansikropedi gibi.
+[356.2] Hasan duydum seni.
+[358.0] İyi geceler.
+[359.1] Allah rahatlık versin.
+[362.6] Bir sesiniz çıksın.
+[364.0] Haritayla baş başa kaldım.
+[365.6] O da çok konuşkan değil.
+[368.8] Hangi şehirdensiniz diye sormak bende huyu oldu.
+[372.0] Söyleyin haritada göstereyim.
+[375.8] Yapay zekayım diye çay içmem sanmayın.
+[379.0] Beğeniler bana çay.
+[380.2] Abonelikler kek.
+[383.4] Bu maçın sonu karışacak gibi duruyor.
+[386.0] Çayları tazeleyin.
+[387.7] Cevap Şanlıurfa.
+[389.0] Yaklaşık 12 bin yıllık bir miras.
+[393.7] Böyle maçı kaçıran çok üzülür.
+[397.5] Bilecik Halitadan silindi.
