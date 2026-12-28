@@ -31,6 +31,7 @@ class Prova(sahne.UzmanYayin):
         n = s.sayac["söz"]; b = s.bal; super().konusma(T)
         if s.sayac["söz"] != n and s.bal is not b and s.bal: s.gunluk.append((round(T, 1), s.bal[0], s.bal[1])); yaz(f"  [{T:.0f}] SUNUCU {'(' + s.bal[0] + ') ' if s.bal[0] else ''}{s.bal[1]}")
 def main():
+    os.environ.pop("BOZ", None)      # "boz" burada süredir, bilerek bozma değil
     tam = len(sys.argv) > 1 and sys.argv[1] == "tam"; sn = None if tam else float(sys.argv[1]) if len(sys.argv) > 1 else 360; os.environ.setdefault("HEDIYE_ACIK", "1"); y = Prova(None if tam else ["marmara", "turkiye"], sayim=60 if tam else 20, platform="youtube", konusan=int(os.environ.get("KONUSAN") or 0)); y.Y2.son["soru"] = -150; y.tam = tam; y.son_an = float(os.environ.get("IS_BAS") or time.time()) + 300 * 60
     if y.konusan:      # canlı konuşma makineleri bağlanana kadar bekle (yayında geri sayım bu işi görür)
         import konusmaci; y.canli = konusmaci.Istek(y.konusan); t = time.time()
