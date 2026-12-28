@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """İller Savaşıyor telefon sayfasını kurar: temel.html (harita oyunu) + ortak sunucu.  python kur.py <site klasörü>"""
 import json, os, re, shutil, subprocess, sys, tempfile
-B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE = os.path.abspath(sys.argv[1]); C, SS = SITE + "/iller-savasi", SITE + "/sehir-savasi"; oku = lambda p: open(p, encoding="utf-8").read(); V = "?v=3"
+B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE = os.path.abspath(sys.argv[1]); C, SS = SITE + "/iller-savasi", SITE + "/sehir-savasi"; oku = lambda p: open(p, encoding="utf-8").read(); V = "?v=4"
 with tempfile.TemporaryDirectory() as t: shutil.copytree(TT, t + "/arac"); subprocess.run([sys.executable, "arac/duzelt3.py"], cwd=t, check=True); s = oku(t + "/arac/sehir.js")
 al = lambda a, b, d=s: d[d.index(a):d.index(b, d.index(a))]
 by = oku(TT + "/beyin.js"); beyin = al("let RP=null", "/* savaşı izler", by) + al("const NIYET=[", "const BEYIN={", by)
 def dg(m, a, b, n=1): assert m.count(a) == n, (a[:70], m.count(a)); return m.replace(a, b)
-beyin = re.sub(r"\?v=13", V, beyin); beyin = dg(beyin, "for(const x of e.p)if(S.ix2[x.k]){await this.cal(S.bin2,S.ix2[x.k]);c=1}", "for(const x of e.p){const I=x.es?S.ix:S.ix2;if(I&&I[x.k]){await this.cal(x.es?S.bin:S.bin2,I[x.k]);c=1}}")
+beyin = re.sub(r"\?v=14", V, beyin); beyin = dg(beyin, "for(const x of e.p)if(S.ix2[x.k]){await this.cal(S.bin2,S.ix2[x.k]);c=1}", "for(const x of e.p){const I=x.es?S.ix:S.ix2;if(I&&I[x.k]){await this.cal(x.es?S.bin:S.bin2,I[x.k]);c=1}}")
 beyin = dg(beyin, 'if(e.alt){A.innerHTML', 'if(e.alt&&e.p.some(x=>x.m)&&!e.p.some(x=>/^q\\d/.test(x.k))){A.innerHTML'); beyin = dg(beyin, 'this.v("sr5")', 'this.v("sr1")')
 bag = re.sub(r"\bdurum\b", "bagYaz", al("let deneme=true", "/* anahtar yokken")); an = al("const oku=k", '$("git").onclick')
 h = oku(B + "/temel.html"); H = lambda a, b, n=1: globals().__setitem__("h", dg(h, a, b, n))
@@ -25,7 +25,7 @@ CSS = '''
 H("</style>", CSS); H("<title>İller Savaşı · Canlı", "<title>İller Savaşıyor · Canlı")
 i, j = h.index('<div id="oyun">'), h.index('<div id="son">')
 h = h[:i] + '''<div id="oyun"><div id="spk"><canvas id="sc"></canvas><div class="tk a"><b id="ky">81</b><span>İL KALDI</span></div><div class="tk b"><b id="sy"></b><span id="ty"></span></div><div id="yz">YAPAY ZEKÂ SUNUCU</div></div>
-<div id="hrt"><div id="cer"><canvas id="h"></canvas><canvas id="e"></canvas></div><div id="afis" class="m"></div><div id="so"></div><div id="alt"></div></div><div id="kr">Şehrini yaz, haritada güçlensin!</div>
+<div id="hrt"><div id="cer"><canvas id="h"></canvas><canvas id="e"></canvas></div><div id="afis" class="m"></div><div id="so"></div><div id="alt"></div></div><div id="kr">81 il savaşıyor, son kalan kim olacak?</div>
 <div id="msj"><div id="bs"><span id="bsy">DENEME MESAJLARI</span><em id="sr"></em></div><div id="ls"></div></div></div>
 <div style="display:none"><div id="ad"></div><small id="kalan"></small><div id="saat"><b id="sn"></b><span id="tur"></span></div><div id="bl"></div><div id="tl"></div><div id="gun"></div><div id="tus"></div></div>
 ''' + h[j:]
@@ -44,7 +44,7 @@ H("if(!S.bin&&!S.den){S.den=1;await S.yukle()}", 'if(!S.den){try{dw&&dw.close()}
 H('<script>\n// Chrome', '<script src="../ortak/uzman.js?v=2"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>\n// Chrome')
 open(C + "/index.html", "w", encoding="utf-8").write(h)
 # --- sözler
-R0 = json.loads(oku(SITE + "/lav-kulesi/replik.json")); RS = json.loads(oku(SS + "/replik.json")); BB = json.loads(oku(B + "/../uzman/bilgi.json")); D = {g: L for g, L in R0["d"].items() if not re.fullmatch(r"l[a-z]{3}", g)}; ATLA = {"me9", "be3"}
+R0 = json.loads(oku(SITE + "/lav-kulesi/replik.json")); RS = json.loads(oku(SS + "/replik.json")); BB = json.loads(oku(B + "/../uzman/bilgi.json")); D = {g: L for g, L in R0["d"].items() if not re.fullmatch(r"l[a-z]{3}", g)}; ATLA = {"me9", "be3", "be1", "be2", "be4", "be5", "da1", "da4", "he1", "he2", "he3", "he4", "he5", "he6", "he7"}      # TikTok: beğeni ve hediye isteği yok (28 Ara 2026)
 for g in ("muhabbet", "hediyeiste", "begeniiste", "hatirlat", "sessiz"): D.pop(g, None)
 M = {k: R0["m"][k] for L in D.values() for k in L}
 for g in ("merak", "davet", "sohbet", "hatirla", "begeni", "hediye", "rakip", "bilge"): L = [x for x in BB["hamle"][g] if x["k"] not in ATLA]; D[g] = [x["k"] for x in L]; M.update({x["k"]: x["m"] for x in L})

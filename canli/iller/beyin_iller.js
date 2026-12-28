@@ -4,7 +4,7 @@ const sz=g=>RP.d[g]&&RP.d[g].length?soz(g):null,vr=k=>RP.m[k]&&(!KON.klon||S.ix2
 S.soyle=(k,on=1)=>{if(!ayS||!S.ix||!S.ix[k]||!S.ac)return false;const z=performance.now();if(S.son[k]&&z-S.son[k]<9000&&on<3)return false;S.son[k]=z;KON.de([{k,m:"",es:1}],on==2?2.2:on,1);return true};
 const DEG={nasil:["da6"],siyaset:["gec"],tahmin:["merak"],tarafin:["merak"],sure:["merak"],skor:["genel"],encok:["genel"],adin:["robot"],neredesin:["genel"],yas:["robot"],evli:["robot"],saka:["sohbet"],hayde:["ovgu"]};
 const sozD=t=>{for(const g of DEG[t]||[t]){const x=vr(g)||sz(g);if(x)return x}return sz("genel")};
-const YON={T:{merak:[95,1],davet:[110,1],sohbet:[75,1.1],bilgi:[70,1],rakip:[170,1],bilge:[420,.8],begeni:[380,.9],hatirla:[520,.9],hediye:[900,.9]},z:{},s:4000,
+const YON={T:{merak:[95,1],davet:[260,.7],sohbet:[75,1.1],bilgi:[70,1],rakip:[170,1],bilge:[420,.8],begeni:[380,.9],hatirla:[520,.9],hediye:[900,.9]},z:{},s:4000,
  bak(){const g=G,z=performance.now();if(!g||g.bit||g.t<6||KON.m||KON.q.length||z-KON.bos<this.s)return;const kl=g.bas+g.T[g.i][0]-g.t;if(kl<9)return;this.s=3200+R()*3400;const n=KISI.size,U={bilge:SORU.bil.size>0,hatirla:n>2,hediye:n>2&&z-hedZ>9e5,begeni:n>0,rakip:g.kal>3},W=[];
   for(const k in this.T){const [a,w]=this.T[k],g0=this.z[k]??(this.z[k]=z-a*1e3*(.2+.6*R())),o=(z-g0)/1e3;if(o>=a&&U[k]!==false)W.push([k,w*UZ.wt(k)*Math.min(2,o/a)])}
   if(!W.length)return;let r=R()*W.reduce((a,w)=>a+w[1],0);const k=(W.find(w=>(r-=w[1])<=0)||W[0])[0];this.z[k]=z;

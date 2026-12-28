@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as t:
 def al(a, b, d=s): i = d.index(a); return d[i:d.index(b, i)]
 by = oku(TT + "/beyin.js"); J = oku(B + "/lav.js")
 beyin = al("let RP=null", "/* savaşı izler", by) + al("const NIYET=[", "/* bilgi yarışı", by) + oku(B + "/beyin_lav.js")
-beyin = re.sub(r"\?v=13", "?v=2", beyin).replace("const e=this.q.shift();if(!e)return;", "const kd=G.asama=='bek'||G.asama=='dus'&&G.at<2.4||G.asama=='soru'&&SURE.soru-G.at<2.2,ix=this.q.findIndex(e=>!kd||e.on>=4);if(ix<0)return;const e=this.q.splice(ix,1)[0];")
+beyin = re.sub(r"\?v=14", "?v=3", beyin).replace("const e=this.q.shift();if(!e)return;", "const kd=G.asama=='bek'||G.asama=='dus'&&G.at<2.4||G.asama=='soru'&&SURE.soru-G.at<2.2,ix=this.q.findIndex(e=>!kd||e.on>=4);if(ix<0)return;const e=this.q.splice(ix,1)[0];")
 assert "findIndex(e=>!kd" in beyin
 for a, b in (("const kac_=0;/*KAC*/", re.search(r"const kac=s=>.*", s).group(0)), ("/*PARCACIK*/", al("const PN=900", "/* ---------- şehir")), ("/*BEYIN*/", beyin), ("/*BAGLAN*/", al("let deneme=true", "/* anahtar yokken")), ("/*KAL*/", al("const KAL=", "/* ---------- çizim")), ("/*ANAHTAR*/", al("const oku=k", '$("git").onclick'))):
     assert J.count(a) == 1, a; J = J.replace(a, b)
@@ -24,6 +24,9 @@ at = {"acilis", "kapisma", "basabas", "fark", "yikim", "kule", "hediye", "destek
 D = {g: L2 for g, L in R0["d"].items() if g not in at and (L2 := [k for k in L if not SAV.search(kat(R0["m"][k]))])}; M = {k: R0["m"][k] for L in D.values() for k in L}
 sys.path.insert(0, B); from sozler import G; from sorular import L as SO
 for g, (_, L) in G.items(): D[g] = [f"{g}{i}" for i in range(len(L))]; M.update({f"{g}{i}": m for i, m in enumerate(L)})
+# TikTok: sürekli "yaz, beğen, hediye" çağrısı yayını kısıtlatabiliyor (28 Ara 2026) → istekler çıkarıldı
+SUS = {"be1","be2","be4","be5","he1","he2","he3","he4","he5","he6","he7","lbeg1","lsec0","lsec1","lsec2","lsec4","lson3","lgel1"}
+for g in list(D): D[g] = [k for k in D[g] if k not in SUS]
 lav = []
 for i, o in SO.items(): q = R0["soru"][i]; lav.append({"i": i, "s": q["s"], "c": q["c"], "o": list(o)}); M[f"q{i}"], M[f"a{i}"] = q["s"], q["c"]
 for k, m in R0["m"].items():
