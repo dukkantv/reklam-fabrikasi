@@ -212,7 +212,7 @@ class UzmanYayin(ds.DestekYayin):
             k = s.H.kisi(kid, ad, s.z); yeni, ara = k.n == 0, s.z - k.son; k.n += 1; k.son = s.z; s.DF.mesaj(s.z); q = by.kat(m); h = s.hizli[k.id]; h.append(s.z); sel = len(h) == 6 and s.z - h[0] < 18
             if yeni and k.izin: s.sayac["tanınan"] += 1
             if re.search(r"beni hatirla|beni unutma|unutma beni", q): s.H.izin(k); s.sayac["hatırla"] += 1; s.soyle(4, s.adses(k, "du") + ["kayit"], 60, serit=f"Tamamdır, seni deftere yazdım! Gelecek yayında adınla karşılayacağım.", kim=k, alt2="Silmek için: beni unut"); continue
-            if re.search(r"beni (unut|sil)\b|beni hatirlama", q): s.H.unut(k); s.soyle(4, ["sildim"], 60, serit="Tamam, seni defterden sildim. İstediğin zaman yine beklerim!", kim=k); continue
+            if re.search(r"beni (unut|sil)\b|beni hatirlama", q): s.H.unut(k); k.anma = k.olay = 9e9; s.soyle(4, ["sildim"], 60, serit="Tamam, seni defterden sildim. İstediğin zaman yine beklerim!", kim=k); continue
             if s.sr and s.z < s.sr["bit"] and s.sr["re"].search(q): s.bildi(k); continue
             u = s.B.bul(m)
             if u and re.search(r"gorusuruz|yalan|hile|istanbul'?u|savas|zafer", q): u = None
@@ -241,13 +241,15 @@ class UzmanYayin(ds.DestekYayin):
         ilk = k.sehir != u; donen = yeni and k.izin and k.yayin > 1; k.sehir = u; k.destek += 1; pl, g = s.plaka[u], s.G(u); s.atki(u); s.lig[u] += 1; s.hedefe(); s.sayac["destek"] += 1; s.K.efekt("pop", 0, .5); bas = f"{buy(k.gor)} · {buy(g)}"; C = s.C["il"][pl]; altin = s.z < s.hd["altin"]
         x = s.B.mac.uye.index(u) if s.B.mac and u in s.B.mac.uye else None
         if x is None or s.S is None or s.S.bit < 1e8:
-            s.birikim[u] += 1; s.sayac["sonraya"] += 1; y = next((ds.ADI[a] for a in s.sira[s.no + (1 if s.S is not None else 0):] if a != "turkiye" and u in [z[1] for z in s.V[a].h.uye]), None) or ("81 il finali" if s.no < len(s.sira) - 1 else None); dr = f"Desteğin {y} maçına yazıldı" if y and y != "81 il finali" else "Desteğin 81 il finaline yazıldı" if y else "Yarınki yayında yine beklerim"
+            s.birikim[u] += 1; s.sayac["sonraya"] += 1; y = next((ds.ADI[a] for a in s.sira[s.no + (1 if s.S is not None else 0):] if a != "turkiye" and u in [z[1] for z in s.V[a].h.uye]), None) or ("81 il finali" if s.no < len(s.sira) - 1 else None); dr = f"Desteğin {y} maçına yazıldı" if y and y != "81 il finali" else "Desteğin 81 il finaline yazıldı" if y else "Gelecek yayında yine bekleriz"
         else: s.S.ver(k.id, x, 2. if altin else 1.); dr = lambda x=x: s.yer(x)
         soru = re.search(r"kacinci|kac(ta|inci)|sirada|ne durumda|nasil gidiyor", q)
         if donen: P = s.adses(k, "du") + s.birini(["yine1", "yine2", "yine3"]); m = f"Yine geldin, ne iyi ettin! {k.yayin}. yayınında da {g} atkısı boynumda!"
         elif soru and x is not None and s.S is not None: P = [f"c{pl}", "r?"]; m = f"{g} cephesine bakalım!"
         elif ilk:
-            b = random.choice("by"); P = (s.adses(k) if yeni else []) + ([f"{b}{pl}"] if s.var(f"{b}{pl}") else [f"g{pl}"]); m = C[b]
+            b = random.choice("by"); P = (s.adses(k) if yeni else []) + ([f"{b}{pl}"] if s.var(f"{b}{pl}") else [f"g{pl}"]); m = C[b]; w = k.gor.split()[0]
+            if yeni and not s.adses(k) and s.canli and s.canli.acik() and not s.canli.bek and w != "Dostum" and re.fullmatch(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû]{3,11}", w) and re.search(r"[aeıioöuüâî]", w.lower()):      # adı hazır seslerde yok: karşılamayı o an kendi adıyla söyle
+                s.soyle(5, [], 70, serit=f"Hoş geldin {w}! {m}", kim=k, bas=bas, alt2=dr, canli=s.canli.iste(f"Hoş geldin {w}! {m}", "sicak")); s.bal = (bas, f"Hoş geldin! {g} atkını taktım...", dr if isinstance(dr, str) else dr(), True); s.bal_k = None; s.bal_bit = s.z + 5; return
         else:
             es = next((z for z in s.kuy if z["toplu"] and z["toplu"][0] == u), None)
             if es: n = es["toplu"][1] + 1; es["toplu"] = (u, n); es["m"] = f"{n} destek birden {g} iline geldi! Maşallah!"; es["bas"] = f"{buy(g)} TARAFTARI"; return
@@ -284,7 +286,7 @@ class UzmanYayin(ds.DestekYayin):
             if s.K.soz is None and not any(z["on"] >= 4 and z["canli"] is None for z in s.kuy) and random.random() < .6: s.soyle(4, s.adses(k, "du") + s.birini(["sonra", "dusun"] if "?" in m or nt == "soru" else []), 6, serit="Mesajını okudum, cevabım geliyor!", kim=k)
     # --- bilgi sorusu
     def soru_bas(s):
-        L = [i for i in range(len(s.C["soru"])) if i not in s.srk and s.var(f"q{i}")]
+        L = [i for i in range(len(s.C["soru"])) if i not in s.srk and (s.var(f"q{i}") or s.sinama)]
         if not L: return False
         i = random.choice(L); s.srk.add(i); S = s.C["soru"][i]; s.sr = {"i": i, "s": S["s"], "re": re.compile(S["d"]), "bit": s.z + 62, "dogru": [], "c": S["c"]}; s.K.efekt("ding", 0, .5); s.sayac["soru"] += 1; s.soyle(8, ["sr0", f"q{i}", "sr1"], 20, S["s"], bas="BİLGİ SORUSU"); return True
     def bildi(s, k):
@@ -328,7 +330,7 @@ class UzmanYayin(ds.DestekYayin):
     def bosluk(s):
         """söyleyecek olay yokken yönetmenin hamlesi"""
         S = s.S; p = S.pay[-1]; r = [int(i) for i in np.argsort(-p) if p[i] > 0]; t = max(1, p.sum()); U = s.V[s.ad].h.uye; n = len(r); kl = S.saat[-1][1] - s.t if S.saat else 99; yak = n > 1 and (p[r[0]] - p[r[1]]) / t < .03; akt = [k for k in s.H.K.values() if s.z - k.son < 600 and k.n >= 3 and s.z - k.anma > 420 and k.sehir]
-        tur = s.Y2.sec(s.z, {"soru": s.sr is None and kl > 20 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "abone": s.z > 300, "begeni": s.z > 150, "hatirla": s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
+        tur = s.Y2.sec(s.z, {"soru": s.sr is None and kl > 14 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "abone": s.z > 300, "begeni": s.z > 150, "hatirla": s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
         if tur == "soru" and s.soru_bas(): return
         if tur == "kisi": k = random.choice(akt); k.anma = s.z; s.atki(k.sehir); s.soyle(2, s.adses(k, "du") + s.birini(["kal1", "kal2"]), 6, serit=f"{s.G(k.sehir)} için {k.destek} destek verdin; bu masanın gediklisi oldun!", kim=k); return
         if tur == "bilgi":

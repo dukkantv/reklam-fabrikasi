@@ -28,6 +28,7 @@ class Kisi:
 def goster(ad):
     """@mehmet-yilmaz34 → Mehmet Yilmaz (ekranda ve seste kullanılacak kısa hâl)"""
     a = re.sub(r"^@", "", ad or ""); a = re.sub(r"(?<=[a-zçğıöşü])(?=[A-ZÇĞİÖŞÜ])", " ", a); a = re.sub(r"[-_.]+|\d+", " ", a); w = [x for x in re.sub(r"[^\w ]", " ", a).split() if len(x) > 1 and not re.fullmatch(r"[a-z]{1,3}", x)]; w = w or [x for x in a.split() if x] or [ad[:14] or "dostum"]
+    if kat(w[0]) in ("user", "kullanici", "misafir", "youtube"): return "Dostum"
     y = " ".join({"i": "İ", "ı": "I"}.get(x[0], x[0].upper()) + x[1:] for x in w[:2]); return y if len(y) <= 16 else y.split()[0][:16]
 
 
