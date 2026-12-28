@@ -53,6 +53,15 @@
    "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.mythboundclans"
   },
   {
+   "ad": "Wonderpost",
+   "paket": "tv.dukkan.wonderpost",
+   "dil": "en+tr",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-27",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.wonderpost",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.wonderpost"
+  },
+  {
    "ad": "Akıl Var Mı?: Bulmaca Oyunu",
    "paket": "tv.dukkan.akilvarmi",
    "dil": "tr",
