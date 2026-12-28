@@ -73,7 +73,7 @@ class Istek:
     def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.sir = 0; s.p = None; threading.Thread(target=s._don, daemon=True).start()
     def acik(s): s.zam = [z for z in s.zam if time.time() - z < 3600]; return bool(s.hazir) and len(s.bek) < 3 * len(s.hazir) and len(s.zam) < s.saatlik
     def iste(s, metin, tarz="sicak"):
-        s.no += 1; P = bol(metin, len(s.hazir)); s.zam.append(time.time()); s.par[s.no] = (P, [None] * len(P)); s.bek[s.no] = time.time(); s.say["istek"] += 1
+        s.no += 1; P = bol(metin, min(3, len(s.hazir))); s.zam.append(time.time()); s.par[s.no] = (P, [None] * len(P)); s.bek[s.no] = time.time(); s.say["istek"] += 1
         for i, m in enumerate(P): s.q.put((s.no, i, m, tarz))
         return s.no
     def _birles(s, n):
@@ -131,14 +131,14 @@ def main():
         for ad, v in L:
             j = json.loads(v); t = time.time(); en = (-1, None); ok = ses.okunus(j["m"])
             for d in range(2):
-                U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); x = ses.uclar(K.dalga(U, j["t"])); su = len(x) / ses.SR
+                a_ = time.time(); U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); b_ = time.time(); x = ses.uclar(K.dalga(U, j["t"])); c_ = time.time(); su = len(x) / ses.SR
                 if su < .3: continue
                 y = Q.duy(x); r, kay = ses.Kulak.puan(j["m"], y); q = r - .12 * len(kay)
                 if q > en[0]: en = (q, x)
                 if q > .86 or time.time() - t > 16: break
             g = en[1] is not None and en[0] > .72; b = json.dumps({"ok": bool(g), "p": round(en[0], 2), "s": round(time.time() - t, 1)}).encode().ljust(300)
             if g: ses.ogg(ses.duzey(en[1]), "/tmp/c.ogg"); b += open("/tmp/c.ogg", "rb").read()
-            p.koy(f"c-{j['ad']}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn")
+            p.koy(f"c-{j['ad']}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn · {su:.1f} sn ses: birim {b_ - a_:.1f}, dalga {c_ - b_:.1f}, kulak {time.time() - c_:.1f}")
         time.sleep(.8 if L else 1.3)
     yaz("konuşmacı bitti:", n_, "cümle")
 if __name__ == "__main__": main()

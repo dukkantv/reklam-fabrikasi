@@ -274,11 +274,11 @@ class UzmanYayin(ds.DestekYayin):
         if nt not in HAZIR and s.A.acik() and (s.z - k.cevap > 14 or yeni) and len(s.dusunen) < 4 and len(q) > 1:
             k.cevap = s.z; s.dusunen[k.id] = (k.gor, m[:60], s.z); g = s.C["il"][s.plaka[k.sehir]]["g"] if k.sehir else ""; o = tuple(k.sonlar); k.sonlar.append(m[:120]); oz = s.oyun_ozet(k); a = (m, s.G(k.sehir) if k.sehir else None, o, oz, g, yeni, yeni and k.izin)
             threading.Thread(target=lambda: s.akq.append((k, m, nt, yeni, s.A.sor(*a))), daemon=True).start()
-            if yeni and s.adses(k): s.soyle(4, s.adses(k), 12, serit="Aramıza hoş geldin! Mesajını okuyorum...", kim=k)
+            if len(s.kuy) < 4: s.soyle(4, s.adses(k) if yeni else s.adses(k, "du") if random.random() < .6 else [], 10, serit=f"“{m[:74].strip()}”", kim=k, bas=f"{buy(k.gor)} YAZDI")
             return
         k.sonlar.append(m[:120]); s.hazir_cevap(k, m, yeni)
     def hazir_cevap(s, k, m, yeni):
-        c = s.B.cevap(k.gor, m) if not yeni or k.gor not in s.B.gor else s.B.cevap(k.gor, m)
+        (s.B.gor.discard if yeni else s.B.gor.add)(k.gor); c = s.B.cevap(k.gor, m)      # yayında zaten konuşan kişiye ikinci kez "hoş geldin" denmez
         if c: s.soyle(5 if c[2] > 2 else 3, c[1], 60, serit=c[0], kim=k)
     def akil_geldi(s, k, m, nt, yeni, y):
         s.dusunen.pop(k.id, None)
@@ -288,7 +288,7 @@ class UzmanYayin(ds.DestekYayin):
         if no is None: s.soyle(4, s.adses(k, "du") if random.random() < .5 else [], 60, serit=yz, kim=k)
         else:
             s.soyle(5, [], 70, serit=yz, kim=k, canli=no)
-            if s.K.soz is None and not any(z["on"] >= 4 and z["canli"] is None for z in s.kuy) and random.random() < .6: s.soyle(4, s.adses(k, "du") + s.birini(["sonra", "dusun"] if "?" in m or nt == "soru" else []), 6, serit="Mesajını okudum, cevabım geliyor!", kim=k)
+            if s.K.soz is None and not s.kuy[1:] and ("?" in m or nt == "soru") and random.random() < .5: s.soyle(3, s.birini(["dusun"]), 5, serit="Güzel soru, bir düşüneyim!", kim=k)
     # --- bilgi sorusu
     def soru_bas(s):
         L = [i for i in range(len(s.C["soru"])) if i not in s.srk and (s.var(f"q{i}") or s.sinama)]
