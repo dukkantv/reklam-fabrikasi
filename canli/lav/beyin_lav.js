@@ -17,7 +17,7 @@ const BEYIN={L:[],gor:new Set(),
   const v=secim(s,m),dus=k.hal=="yok"&&!ilk||k.hal=="dus";
   const ag=NIYET.find(([t,f])=>["acil","olum","uzuntu"].includes(t)&&f(m,s));
   if(ag){if(k.hal=="yok")gir(k);return this.son_(ad,m,null,[sozD(ag[0])],"",false,3,"")}
-  if(v>=0&&G.asama=="soru"){const es=k.s;if(es==v&&k.hal!="yok"){return}sec(k,v);S.efekt("tik");ek=`${v?"SAĞ":"SOL"}: ${SORU.q.o[v]}`;p=[sz(yeni?"lkat":dus?"lger":R()<.45?(v?"lsag":"lsol"):"lemi")];if(!yeni&&es>=0)p=[sz("lemi")];if(!yeni&&!dus)ses=KON.q.filter(e=>e.on==2).length<1&&R()<.7}
+  if(v>=0&&G.asama=="soru"){const es=k.s;if(es==v&&k.hal!="yok"){return}sec(k,v);S.efekt("tik");ek=`${v?"SAĞ":"SOL"}: ${SORU.q.o[v]}`;p=[sz(yeni?"lkat":dus?"lger":R()<.45?(v?"lsag":"lsol"):"lemi")];if(!yeni&&es>=0)p=[sz("lemi")];if(dus)ses=R()<.45;else if(!yeni)ses=KON.q.filter(e=>e.on==2).length<1&&R()<.7}
   else if(v>=0){if(k.hal=="yok")gir(k);ek=G.asama=="bek"||G.asama=="dus"?"Zemin kilitlendi, sıradaki soruda yaz!":"Kuledesin, soru gelince yaz!";ses=yeni;p=[yeni?sz("lkat"):null]}
   else if(/\bgeri\b|\bdon(du|eyim|uyorum)|yeniden|tekrar/.test(s)&&dus){gir(k);p=[sz("lger")];ek="Kuleye döndün!"}
   else{if(k.hal=="yok"&&!dus)gir(k);const q=NIYET.find(([,f])=>f(m,s)),t=q?q[0]:"genel",il=["genel","memleket","selam","soru","bursa","gurbet","istanbul","baskent","ovgu","sevgi"].includes(t)?ilBul(s):null;p=[sozD(t)];if(il&&!["siyaset","soru"].includes(t)){const b=[(R()<.5?"b":"y")+il,"b"+il,"y"+il].find(x=>RP.m[x]&&(!KON.klon||S.ix2[x]));if(b){p=[{k:b,m:RP.m[b]}];on=2.5}}if(["skor","encok"].includes(t)){ek=enler().trim()||"Henüz puan alan yok, ilk sen ol!"}else if(t=="nasil"||yeni&&!il)ek="SOL ya da SAĞ yaz!";else if(dus)ek="Geri yaz, kuleye dön!"}

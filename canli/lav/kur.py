@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Lav Kulesi sayfasını kurar.  python kur.py <sitenin klasörü> <üç kitaplığının klasörü (three+esbuild)> [lav seslerinin klasörü]
+"""Lav Kulesi sayfasını kurar.  python kur.py <sitenin klasörü> <üç kitaplığının klasörü (three+esbuild)>
 Ortak parçalar Şehir Savaşı kaynağından alınır; çıktı: <site>/lav-kulesi/"""
-import json, os, re, shutil, subprocess, sys, tempfile, glob
-B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE, UC = map(os.path.abspath, sys.argv[1:3]); SESK = sys.argv[3] if len(sys.argv) > 3 else None
+import json, os, re, shutil, subprocess, sys, tempfile
+B = os.path.dirname(os.path.abspath(__file__)); TT = B + "/../tiktok"; SITE, UC = map(os.path.abspath, sys.argv[1:3]); SESK = B + "/../sunucu/uzman_ses"
 C, SS = SITE + "/lav-kulesi", SITE + "/sehir-savasi"; os.makedirs(C, exist_ok=True); oku = lambda p: open(p, encoding="utf-8").read()
 # --- Şehir Savaşı'nın birleşik kaynağı (duzelt3.py) → ortak parçalar
 with tempfile.TemporaryDirectory() as t:
@@ -10,7 +10,8 @@ with tempfile.TemporaryDirectory() as t:
 def al(a, b, d=s): i = d.index(a); return d[i:d.index(b, i)]
 by = oku(TT + "/beyin.js"); J = oku(B + "/lav.js")
 beyin = al("let RP=null", "/* savaşı izler", by) + al("const NIYET=[", "/* bilgi yarışı", by) + oku(B + "/beyin_lav.js")
-beyin = re.sub(r"\?v=11", "?v=1", beyin).replace("KON.klon||S.yukle()", "0")
+beyin = re.sub(r"\?v=11", "?v=1", beyin).replace("const e=this.q.shift();if(!e)return;", "const kd=G.asama=='bek'||G.asama=='dus'&&G.at<2.4||G.asama=='soru'&&SURE.soru-G.at<2.2,ix=this.q.findIndex(e=>!kd||e.on>=4);if(ix<0)return;const e=this.q.splice(ix,1)[0];")
+assert "findIndex(e=>!kd" in beyin
 for a, b in (("const kac_=0;/*KAC*/", re.search(r"const kac=s=>.*", s).group(0)), ("/*PARCACIK*/", al("const PN=900", "/* ---------- şehir")), ("/*BEYIN*/", beyin), ("/*BAGLAN*/", al("let deneme=true", "/* anahtar yokken")), ("/*KAL*/", al("const KAL=", "/* ---------- çizim")), ("/*ANAHTAR*/", al("const oku=k", '$("git").onclick'))):
     assert J.count(a) == 1, a; J = J.replace(a, b)
 os.makedirs(UC + "/src", exist_ok=True); open(UC + "/src/lav.js", "w", encoding="utf-8").write(J)
@@ -30,10 +31,9 @@ for k, m in R0["m"].items():
 json.dump({"d": D, "t": {}, "m": M, "ad": R0["ad"], "il": R0["il"], "lav": lav}, open(C + "/replik.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 # --- sesler: ortak paketten gerekenler + yeni kule sesleri
 I = json.loads(oku(SS + "/ses2.json")); b = open(SS + "/ses2.bin", "rb").read(); K = set(M) | {f"{t}{i}" for i in range(len(R0["ad"])) for t in ("hs", "du")}; V = {k: b[I[k][0]:sum(I[k])] for k in K if k in I}
-if SESK:
-    for y in glob.glob(SESK + "/**/l*.ogg", recursive=True):
-        k = os.path.basename(y)[:-4]
-        if k in K: V[k] = subprocess.run(["ffmpeg", "-v", "error", "-i", y, "-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "24k", "-map_metadata", "-1", "-f", "ogg", "pipe:1"], stdout=subprocess.PIPE, check=True).stdout
+UI = json.loads(oku(SESK + ".json")); ub = open(SESK + ".bin", "rb").read()
+for k in K:
+    if k.startswith("l") and k in UI: V[k] = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "24k", "-map_metadata", "-1", "-f", "ogg", "pipe:1"], input=ub[UI[k][0]:sum(UI[k])], stdout=subprocess.PIPE, check=True).stdout
 E, y = {}, 0
 with open(C + "/ses2.bin", "wb") as f:
     for k in sorted(V): E[k] = [y, len(V[k])]; f.write(V[k]); y += len(V[k])
