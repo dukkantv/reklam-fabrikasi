@@ -88,6 +88,11 @@ jobs:
         run: |
           mkdir -p /tmp/uzman; python3 kasa.py gh release download kuyruk -p "canli-hafiza.json" -p "canli-dersler.json" -p "canli-lig.json" -D /tmp/uzman --clobber -R ${{ github.repository }} 2>/dev/null || echo "henüz kayıt yok"
           for a in dersler lig; do [ -s /tmp/uzman/canli-$a.json ] && cp /tmp/uzman/canli-$a.json canli/uzman/$a.json; done; ls /tmp/uzman
+      - name: Ortak dersleri al (bütün canlı yayınların defteri)
+        if: ${{ inputs.mod != 'planla' && inputs.mod != 'tazele' && inputs.mod != 'prova' }}
+        continue-on-error: true
+        env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"}
+        run: python3 canli/uzman/ortak_ders.py al
       - name: Yayın
         if: ${{ inputs.mod != 'prova' }}
         run: python3 canli/bulut.py
@@ -102,6 +107,11 @@ jobs:
         run: |
           mkdir -p /tmp/uzman; for a in dersler lig; do [ -s canli/uzman/$a.json ] && cp canli/uzman/$a.json /tmp/uzman/canli-$a.json; done
           cd /tmp/uzman && L=$(ls canli-*.json 2>/dev/null) && [ -n "$L" ] && python3 $GITHUB_WORKSPACE/kasa.py gh release upload kuyruk $L --clobber -R ${{ github.repository }} || true
+      - name: Bu yayının derslerini ortak deftere yaz
+        if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' && inputs.mod != 'prova' }}
+        continue-on-error: true
+        env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"}
+        run: python3 canli/uzman/ortak_ders.py ver
       - name: Canlı ses kutusunu kaldır
         if: always()
         run: |
