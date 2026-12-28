@@ -2,7 +2,7 @@
 """Canlı konuşma: yayın işinin yanında ayrı bir makinede çalışır, sunucunun o an uydurduğu cümleyi Levent'in klon sesiyle söyler (28 Ara 2026).
 Haberleşme: taslak (kimseye görünmeyen) bir GitHub sürümüne konan şifreli küçük dosyalar; yayın bitince silinir.
   python canli/uzman/konusmaci.py <no> <kaç>      (yayın işiyle aynı GITHUB_RUN_ID altında)"""
-import base64, hashlib, hmac, json, os, queue, re, subprocess, sys, threading, time, urllib.error, urllib.request
+import json, os, queue, re, subprocess, sys, threading, time, urllib.error, urllib.request
 import numpy as np
 BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [BURA, KOK]
 yaz = lambda *a: print(*a, flush=True)
@@ -50,11 +50,29 @@ class Posta:
         except Exception as e: yaz("  ses kutusu silinemedi:", str(e)[:100])
 
 
+def bol(m, en=2):
+    """cümleyi soluk yerlerinden böler: parçalar ayrı makinelerde aynı anda seslendirilir, cevap daha çabuk gelir"""
+    P = [m]
+    while len(P) < en:
+        i = max(range(len(P)), key=lambda i: len(P[i])); u = P[i]; K = [z.end() for z in re.finditer(r"[.!?;,]\s+", u) if 14 <= z.end() <= len(u) - 14]
+        if len(u) < 44 or not K: break
+        k = min(K, key=lambda k: max(k, len(u) - k)); P[i:i + 1] = [u[:k].strip(), u[k:].strip()]
+    return P
+
+
 class Istek:
     """yayın işindeki uç: iste(metin) → numara; al() → {numara: (ses 44100 Hz, bilgi)}"""
-    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.p = None; threading.Thread(target=s._don, daemon=True).start()
+    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.par = {}; s.sir = 0; s.p = None; threading.Thread(target=s._don, daemon=True).start()
     def acik(s): s.zam = [z for z in s.zam if time.time() - z < 3600]; return bool(s.hazir) and len(s.bek) < 3 * len(s.hazir) and len(s.zam) < s.saatlik
-    def iste(s, metin, tarz="sicak"): s.no += 1; s.zam.append(time.time()); s.bek[s.no] = time.time(); s.say["istek"] += 1; s.q.put((s.no, metin, tarz)); return s.no
+    def iste(s, metin, tarz="sicak"):
+        s.no += 1; P = bol(metin, len(s.hazir)); s.zam.append(time.time()); s.par[s.no] = (P, [None] * len(P)); s.bek[s.no] = time.time(); s.say["istek"] += 1
+        for i, m in enumerate(P): s.q.put((s.no, i, m, tarz))
+        return s.no
+    def _birles(s, n):
+        """parçaları soluk payıyla ekler"""
+        P, X = s.par[n]; Y = []
+        for i, x in enumerate(X): Y.append(x); i < len(X) - 1 and Y.append(np.zeros(int(44100 * (.30 if P[i][-1] in ".!?" else .20 if P[i][-1] == ";" else .12)), np.float32))
+        return np.concatenate(Y)
     def al(s):
         with s.kilit: C, s.C = s.C, {}
         return C
@@ -64,17 +82,19 @@ class Istek:
         son = 0
         while not s.dur:
             try:
-                try: n, m, tz = s.q.get(timeout=.25); w = sorted(s.hazir)[n % len(s.hazir)] if s.hazir else 0; s.p.koy(f"i{w}-{n:05d}", json.dumps({"n": n, "m": m, "t": tz}, ensure_ascii=False).encode())
+                try: n, i, m, tz = s.q.get(timeout=.25); s.sir += 1; w = sorted(s.hazir)[s.sir % len(s.hazir)] if s.hazir else 0; s.p.koy(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
                 except queue.Empty: pass
-                if time.time() - son > (1.2 if s.bek else 6): 
+                if time.time() - son > (.9 if s.bek else 6):
                     son = time.time()
                     for ad, v in s.p.yeni("c"):
                         if ad.startswith("c-hazir"): s.hazir.add(int(ad[7:])); yaz("  canlı ses hazır, konuşmacı", ad[7:]); continue
-                        n = int(ad[2:7]); t = s.bek.pop(n, None); b, v = json.loads(v[:300].decode("utf-8", "ignore").strip()), v[300:]
+                        n, i = int(ad[2:7]), int(ad[7]); t = s.bek.get(n); b, v = json.loads(v[:300].decode("utf-8", "ignore").strip()), v[300:]
                         if t is None: s.say["geç"] += 1; continue
-                        if not b.get("ok"): s.say["çıkmadı"] += 1; s.C[n] = (None, b); continue
-                        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", "44100", "pipe:1"], input=v, stdout=subprocess.PIPE).stdout, np.float32); s.sure.append(time.time() - t); s.say["geldi"] += 1
-                        with s.kilit: s.C[n] = (x, b)
+                        if not b.get("ok"): s.say["çıkmadı"] += 1; s.bek.pop(n); s.C[n] = (None, b); continue
+                        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", "44100", "pipe:1"], input=v, stdout=subprocess.PIPE).stdout, np.float32); s.par[n][1][i] = x
+                        if any(z is None for z in s.par[n][1]): continue
+                        s.bek.pop(n); s.sure.append(time.time() - t); s.say["geldi"] += 1
+                        with s.kilit: s.C[n] = (s._birles(n), b)
                 for n, t in list(s.bek.items()):
                     if time.time() - t > 40: s.bek.pop(n); s.say["geç"] += 1; s.C[n] = (None, {"gec": 1})
             except Exception as e: yaz("  canlı ses hattı:", type(e).__name__, str(e)[:120]); time.sleep(5)
@@ -110,7 +130,7 @@ def main():
                 if q > .86 or time.time() - t > 16: break
             g = en[1] is not None and en[0] > .72; b = json.dumps({"ok": bool(g), "p": round(en[0], 2), "s": round(time.time() - t, 1)}).encode().ljust(300)
             if g: ses.ogg(ses.duzey(en[1]), "/tmp/c.ogg"); b += open("/tmp/c.ogg", "rb").read()
-            p.koy(f"c-{j['n']:05d}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn")
+            p.koy(f"c-{j['ad']}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn")
         time.sleep(.8 if L else 1.3)
     yaz("konuşmacı bitti:", n_, "cümle")
 if __name__ == "__main__": main()

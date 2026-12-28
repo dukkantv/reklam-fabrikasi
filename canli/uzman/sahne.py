@@ -111,12 +111,12 @@ class Atki:
 
 class YouTubeSohbet:
     """sohbeti akıtarak okur (mesaj 1-2 saniyede gelir); olmazsa aralıklı sorguya döner. Süper sohbet ve hediyeleri de verir."""
-    def __init__(s, cagir, yayin, mesaj, hediye, dur): s.cagir, s.y, s.m, s.h, s.dur = cagir, yayin, mesaj, hediye, dur; s.akis = True; s.kim = None; s.sf = None; s.sorgu = 0; s.gor = collections.deque(maxlen=900); threading.Thread(target=s.don, daemon=True).start()
+    def __init__(s, cagir, yayin, mesaj, hediye, dur): s.cagir, s.y, s.m, s.h, s.dur = cagir, yayin, mesaj, hediye, dur; s.akis = True; s.kim = None; s.sf = None; s.sorgu = 0; s.gor = collections.deque(maxlen=900); s.sonm = time.time(); s.butce = int(os.environ.get("SOHBET_BUTCE", "4800")); s.kapali = False; threading.Thread(target=s.don, daemon=True).start()
     def isle(s, L):
         for q in L:
             i = q.get("id")
             if i in s.gor: continue
-            s.gor.append(i); d, a = q["snippet"], q["authorDetails"]; tip = d.get("type"); ad, kid = a.get("displayName", ""), a.get("channelId"); y = d.get("displayMessage") or d.get("textMessageDetails", {}).get("messageText", "")
+            s.gor.append(i); s.sonm = time.time(); d, a = q["snippet"], q["authorDetails"]; tip = d.get("type"); ad, kid = a.get("displayName", ""), a.get("channelId"); y = d.get("displayMessage") or d.get("textMessageDetails", {}).get("messageText", "")
             if tip == "textMessageEvent": s.m(ad, y, kid, bool(a.get("isChatOwner")))
             elif tip in ("superChatEvent", "superStickerEvent"): z = d.get("superChatDetails") or d.get("superStickerDetails") or {}; s.h(ad, kid, "Süper Sohbet", int(z.get("amountMicros", 0)) / 1e6, int(z.get("tier", 1)), z.get("userComment", ""))
             elif tip and ("gift" in tip.lower() or tip in ("newSponsorEvent", "memberMilestoneChatEvent")): s.h(ad, kid, "hediye" if "gift" in tip.lower() else "üyelik", 0, 2, "")
@@ -137,6 +137,9 @@ class YouTubeSohbet:
                     if "error" in j: raise RuntimeError(str(j["error"])[:200])
                     s.sf = j.get("nextPageToken", s.sf); s.isle(j.get("items", []))
         return time.time() - t
+    def aralik(s):
+        """günlük sorgu hakkı (10.000 birim) bütün kanallarla ortaktır, her bağlantı 5 birim: sohbet sessizken seyrek, canlıyken aralıksız okunur; bütçe aşılmaz"""
+        z = time.time() - s.sonm; g = .2 if z < 90 else 3. if z < 300 else 6.; k = s.butce - 5 * s.sorgu; return g if k > 900 else max(g, 12.) if k > 0 else 45.
     def don(s):
         hata = 0
         while not s.dur.is_set():
@@ -145,12 +148,12 @@ class YouTubeSohbet:
                     s.kim = s.cagir("liveBroadcasts?part=snippet&id=" + s.y)["items"][0]["snippet"].get("liveChatId")
                     if not s.kim: s.dur.wait(15); continue
                     yaz("  Sohbet bağlandı")
-                if s.akis: g = s._akit(); hata = 0; s.dur.wait(max(.2, 6 - g))      # bağlantı yaklaşık 10 sn açık kalır; hemen kapanırsa hak yakma
+                if s.akis: g = s._akit(); hata = 0; s.kapali = False; s.dur.wait(max(s.aralik(), 6 - g))      # bağlantı yaklaşık 10 sn açık kalır; hemen kapanırsa hak yakma
                 else:
-                    c = s.cagir(f"liveChat/messages?part=id,snippet,authorDetails&maxResults=200&liveChatId={s.kim}" + (f"&pageToken={s.sf}" if s.sf else "")); s.sorgu += 1; s.sf = c.get("nextPageToken"); s.isle(c.get("items", [])); hata = 0; s.dur.wait(max(c.get("pollingIntervalMillis", 5000) / 1000, 8 if c.get("items") else 12))
+                    c = s.cagir(f"liveChat/messages?part=id,snippet,authorDetails&maxResults=200&liveChatId={s.kim}" + (f"&pageToken={s.sf}" if s.sf else "")); s.sorgu += 1; s.sf = c.get("nextPageToken"); s.isle(c.get("items", [])); hata = 0; s.kapali = False; s.dur.wait(max(c.get("pollingIntervalMillis", 5000) / 1000, 8 + s.aralik()))
             except Exception as e:
                 hata += 1; m = str(e) + (e.read()[:200].decode("utf-8", "ignore") if hasattr(e, "read") else ""); yaz("  sohbet:", m[:180])
-                if "quota" in m.lower(): yaz("  sorgu hakkı bitti, sohbet kapandı"); return
+                if "quota" in m.lower(): s.kapali = True; yaz(f"  günlük sorgu hakkı bitti ({s.sorgu} bağlantı); 10 dk sonra yeniden denenecek"); s.dur.wait(600); continue
                 if "ENDED" in m or "liveChatEnded" in m: return
                 if s.akis and hata >= 2: s.akis = False; hata = 0; yaz("  akıtma olmadı, aralıklı okumaya geçildi")
                 s.dur.wait(min(120, 4 * hata))
@@ -193,6 +196,7 @@ class UzmanYayin(ds.DestekYayin):
         while len(s.kuy) > 18: s.kuy.pop()
     # --- gelenler
     def sohbet_ac(s, cagir, yayin_id): s.cagir, s.id = cagir, yayin_id; s.okuyan = YouTubeSohbet(cagir, yayin_id, s.mesaj, s.hediye_geldi, s.dur); threading.Thread(target=s.izleyen, daemon=True).start()
+    def sagir(s): return bool(getattr(getattr(s, "okuyan", None), "kapali", False))      # sohbet geçici okunamıyor: soru sorma, yazmaya çağırma
     def izleyen(s):
         while not s.dur.wait(60):
             try: x = s.cagir("videos?part=liveStreamingDetails&id=" + s.id).get("items") or [{}]; n = int(x[0].get("liveStreamingDetails", {}).get("concurrentViewers", 0)); s.izl = n; s.DF.izleyen(s.z, n)
@@ -343,7 +347,7 @@ class UzmanYayin(ds.DestekYayin):
     def bosluk(s):
         """söyleyecek olay yokken yönetmenin hamlesi"""
         S = s.S; p = S.pay[-1]; r = [int(i) for i in np.argsort(-p) if p[i] > 0]; t = max(1, p.sum()); U = s.V[s.ad].h.uye; n = len(r); kl = S.saat[-1][1] - s.t if S.saat else 99; yak = n > 1 and (p[r[0]] - p[r[1]]) / t < .03; akt = [k for k in s.H.K.values() if s.z - k.son < 600 and k.n >= 3 and s.z - k.anma > 420 and k.sehir]
-        tur = s.Y2.sec(s.z, {"soru": s.sr is None and kl > 14 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "bilge": bool(s.bil) and s.sr is None, "abone": s.z > 300, "begeni": s.z > 150, "hatirla": s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
+        tur = s.Y2.sec(s.z, {"soru": not s.sagir() and s.sr is None and kl > 14 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "bilge": bool(s.bil) and s.sr is None, "davet": not s.sagir(), "abone": s.z > 300, "begeni": s.z > 150, "hatirla": not s.sagir() and s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
         if tur == "soru" and s.soru_bas(): return
         if tur == "kisi": k = random.choice(akt); k.anma = s.z; s.atki(k.sehir); s.soyle(2, s.adses(k, "du") + s.birini(["kal1", "kal2"]), 6, serit=f"{s.G(k.sehir)} için {k.destek} destek verdin; bu masanın gediklisi oldun!", kim=k); return
         if tur == "bilge":
@@ -385,6 +389,7 @@ class UzmanYayin(ds.DestekYayin):
         K = s.kb; K.zemin((.05, .06, .12), (.035, .045, .085)); c = K.c; w, h = K.w, K.h; ip = s.bal is None; bas, m, a2, cev = s.bal or (None, None, None, False)
         if ip and s.sr: bas, m, a2, cev = f"BİLGİ SORUSU · {max(0, math.ceil(s.sr['bit'] - s.z))} sn", s.sr["s"], "Cevabını sohbete yaz!", True
         elif ip and s.kapanis: bas, m, a2 = None, "Kendinize iyi bakın, görüşmek üzere!", None
+        elif ip and s.sagir(): bas, m, a2 = None, "Sohbeti kısa bir süre okuyamıyorum; maç bütün hızıyla sürüyor!", None
         elif ip: bas, m, a2 = None, SEN[s.ip % len(SEN)], f"{s.izl} kişi birlikte izliyoruz" if s.izl > 9 else None
         c.new_path(); c.move_to(2, 150); c.line_to(22, 132); c.line_to(22, 170); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill(); K.kut(16, 14, w - 28, h - 30, 24, (1, 1, 1)); y = 30; g = w - 64
         if bas: b = 22; gw = min(g, K.tw(bas, b, F)); K.kut(30, 28, gw + 24, 34, 10, (.86, .10, .16) if cev else (.10, .16, .34)); K.yaz(bas, 42, 52, b, BEY, F, g); y = 72
@@ -506,7 +511,7 @@ class UzmanYayin(ds.DestekYayin):
                         else: s.olay(*o)
                     kl = S.saat[-1][1] - t if S.saat else 99; fin = int((a[1] > 0).sum() == 2)
                     if t >= S.giris + olc * s.K.ol and S.bit > 1e8: s.K.olcu(olc, 2 if 0 < kl < 10 else 1 if olc % 16 >= 4 else 0, fin); olc += 1
-                    if s.sr is None and s.H.K and S.bit > 1e8 and 16 < kl < 900 and s.z > 100 and s.z - s.Y2.son["soru"] > 250 and s.K.soz is None and int((a[1] > 0).sum()) > 2 and s.soru_bas(): s.Y2.son["soru"] = s.z; s.DF.hamle(s.z, "soru")      # sohbet yoğunken de soru vakti kaçmaz
+                    if s.sr is None and s.H.K and not s.sagir() and S.bit > 1e8 and 16 < kl < 900 and s.z > 100 and s.z - s.Y2.son["soru"] > 250 and s.K.soz is None and int((a[1] > 0).sum()) > 2 and s.soru_bas(): s.Y2.son["soru"] = s.z; s.DF.hamle(s.z, "soru")      # sohbet yoğunken de soru vakti kaçmaz
                     if t > bos_t and s.K.soz is None and not s.kuy and s.z - s.soz_son > 2.2 and S.bit > 1e8: s.bosluk(); bos_t = t + random.uniform(3.5, 7.5)
                     s.konusma(s.z); R.yolla((a[0], a[1], yo, ys, S.bit if S.bit < 1e8 and not bg else None, None, (S.carpan() - 1).astype(np.float32) if S.f % 6 == 0 else None)); bg = bg or S.bit < 1e8; c0 = R.cizilen; R.al(K); ist["c"] += R.cizilen - c0; ist["k"] += 1
                     if S.bit < 1e8 and sonraki is None and s.no + 1 < len(s.sira): sonraki = Ressam(s.sira[s.no + 1]); s.R2 = sonraki
@@ -542,7 +547,7 @@ class UzmanYayin(ds.DestekYayin):
             except Exception: J = {"il": {}, "sampiyon": {}}
             for u, v in s.lig.items(): J["il"][u] = J["il"].get(u, 0) + v
             for u in getattr(s, "sampiyon", []): J["sampiyon"][u] = J["sampiyon"].get(u, 0) + 1
-            json.dump(J, open(f"{BURA}/lig.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); yaz(f"  hafızada izinli {n} kişi; dersler ve şehir ligi yazıldı; yapay zekâ: {dict(s.A.say)}")
+            json.dump(J, open(f"{BURA}/lig.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); yaz(f"  hafızada izinli {n} kişi; dersler ve şehir ligi yazıldı; yapay zekâ: {dict(s.A.say)}, orta {sorted(s.A.sure)[len(s.A.sure) // 2] if s.A.sure else 0:.1f} sn; sohbet {s.okuyan.sorgu if hasattr(s, 'okuyan') else 0} bağlantı")
         except Exception as e: import traceback; traceback.print_exc()
     def birak(s): sy.Yayin.birak(s)
     def devral(s, eski):

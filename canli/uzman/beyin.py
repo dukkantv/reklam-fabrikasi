@@ -86,30 +86,43 @@ KURALLAR
 "en uzun nehir hangisi" → Dünyada Nil diye bilinir, bizim topraklarda ise birincilik Kızılırmak'ta!
 Yalnız JSON döndür: {{"cevap": "..."}} ya da {{"gec": true}}"""
 class Akil:
-    MODEL = ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"); DUS = ({"thinkingBudget": 0}, {"thinkingLevel": "low"}, None)      # düşünme ayarı sürüme göre değişiyor; reddedilirse sıradaki denenir
-    def __init__(s, yayin, anahtar=None, sinir=600): s.a = (anahtar if anahtar is not None else os.environ.get("GEMINI_API_KEY", "")).strip(); s.sis = SISTEM.format(yayin=yayin); s.kapali = 0.; s.n = 0; s.sinir = sinir; s.son = collections.deque(maxlen=14); s.say = collections.Counter(); s.zam = collections.deque(maxlen=12); s.mi = 0; s.di = 0
+    MODEL = ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"); DUS = ({"thinkingLevel": "low"}, {"thinkingBudget": 0}, None)      # düşünme ayarı sürüme göre değişiyor; reddedilirse sıradaki denenir
+    def __init__(s, yayin, anahtar=None, sinir=600): s.a = (anahtar if anahtar is not None else os.environ.get("GEMINI_API_KEY", "")).strip(); s.sis = SISTEM.format(yayin=yayin); s.kapali = 0.; s.n = 0; s.sinir = sinir; s.son = collections.deque(maxlen=14); s.say = collections.Counter(); s.zam = collections.deque(maxlen=12); s.mi = 0; s.di = collections.Counter(); s.ard = 0; s.sure = []
     def acik(s): return bool(s.a) and time.time() > s.kapali and s.n < s.sinir and not (len(s.zam) == 12 and time.time() - s.zam[0] < 60)
-    def sor(s, mesaj, sehir=None, onceki=(), oyun="", gercek="", ilk=False, donen=False, zaman=6.):
-        """→ süzülmüş cümle ya da None"""
+    def _cagri(s, m, g, zaman):
+        dus = s.DUS[s.di[m]]; r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"Content-Type": "application/json", "x-goog-api-key": s.a}, data=json.dumps({"systemInstruction": {"parts": [{"text": s.sis}]}, "contents": [{"role": "user", "parts": [{"text": json.dumps(g, ensure_ascii=False)}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 1200, "responseMimeType": "application/json", **({"thinkingConfig": dus} if dus else {})}}).encode())
+        y = json.loads(urllib.request.urlopen(r, timeout=zaman).read()); y = y["candidates"][0]["content"]["parts"][0]["text"]; j = json.loads(re.sub(r"^```(json)?|```$", "", y.strip()).strip()); return j[0] if isinstance(j, list) else j
+    def sor(s, mesaj, sehir=None, onceki=(), oyun="", gercek="", ilk=False, donen=False, zaman=8.5, yedek=2.3):
+        """→ süzülmüş cümle, "GEC" ya da None. İlk model gecikirse (yedek sn) ya da hata verirse sıradaki model de sorulur; önce gelen kullanılır."""
         if not s.acik(): return None
+        import queue, threading
         s.n += 1; s.zam.append(time.time()); g = {"MESAJ": mesaj[:160], "KISI": {"sehri": sehir, "ilk_mesaji": ilk, "onceki_yayindan_tanidik": donen, "once_yazdiklari": list(onceki)[-2:]}, "OYUN": oyun, "GERCEKLER": gercek, "SON_SOZLER": list(s.son)[-6:]}
-        for d in range(4):
-            m = s.MODEL[s.mi % len(s.MODEL)]; dus = s.DUS[s.di]
-            try:
-                r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"Content-Type": "application/json", "x-goog-api-key": s.a}, data=json.dumps({"systemInstruction": {"parts": [{"text": s.sis}]}, "contents": [{"role": "user", "parts": [{"text": json.dumps(g, ensure_ascii=False)}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 1200, "responseMimeType": "application/json", **({"thinkingConfig": dus} if dus else {})}}).encode())
-                y = json.loads(urllib.request.urlopen(r, timeout=zaman).read()); y = y["candidates"][0]["content"]["parts"][0]["text"]; j = json.loads(re.sub(r"^```(json)?|```$", "", y.strip()).strip()); j = j[0] if isinstance(j, list) else j
+        t0 = time.time(); son = t0 + zaman; q = queue.Queue(); M = [s.MODEL[(s.mi + i) % len(s.MODEL)] for i in range(len(s.MODEL))]; ac = bek = 0
+        def dene(m):
+            try: q.put((m, s._cagri(m, g, max(1.5, son - time.time())), None))
+            except Exception as e: q.put((m, None, e))
+        def basla(): nonlocal ac, bek; threading.Thread(target=dene, args=(M[ac],), daemon=True).start(); ac += 1; bek += 1
+        basla()
+        while time.time() < son:
+            try: m, j, e = q.get(timeout=max(.05, min(yedek, son - time.time()) if ac < len(M) else son - time.time()))
+            except queue.Empty:
+                if ac < len(M): s.say["yedek model"] += 1; basla()
+                continue
+            bek -= 1
+            if e is None:
+                s.ard = 0; s.sure.append(time.time() - t0)
                 if j.get("gec"): s.say["konu değişti"] += 1; return "GEC"
-                c = suz(j.get("cevap", "")); s.ard = 0
+                c = suz(j.get("cevap", ""))
                 if c: s.son.append(c); s.say["cevap"] += 1; return c
                 s.say["süzgeç"] += 1; return None
-            except Exception as e:
-                k = getattr(e, "code", None); s.say[f"hata {k or type(e).__name__}"] += 1; g_ = e.read()[:300].decode("utf-8", "ignore") if hasattr(e, "read") else str(e)[:120]
-                if s.say["hata yazıldı"] < 6: s.say["hata yazıldı"] += 1; yaz("  doğaçlama hatası:", m, k, re.sub(r"\s+", " ", g_)[:220])
-                if k == 400 and s.di < len(s.DUS) - 1: s.di += 1; continue
-                if k in (429, 404, 503, 500): s.mi += 1; s.say["model değişti"] += 1
-                elif k in (400, 401, 403): s.kapali = time.time() + 600; return None
-                if d >= 2: break
-        s.ard = getattr(s, "ard", 0) + 1; s.kapali = time.time() + min(120, 15 * s.ard); return None
+            k = getattr(e, "code", None); s.say[f"hata {k or type(e).__name__}"] += 1; g_ = e.read()[:300].decode("utf-8", "ignore") if hasattr(e, "read") else str(e)[:120]
+            if s.say["hata yazıldı"] < 6: s.say["hata yazıldı"] += 1; yaz("  doğaçlama hatası:", m, k, re.sub(r"\s+", " ", g_)[:220])
+            if k == 400 and s.di[m] < len(s.DUS) - 1: s.di[m] += 1; M.insert(ac, m)
+            elif k in (429, 404, 503, 500) and m == s.MODEL[s.mi % len(s.MODEL)]: s.mi += 1; s.say["model değişti"] += 1
+            elif k in (400, 401, 403): s.kapali = time.time() + 600; return None
+            if ac < len(M): basla()
+            elif not bek: break
+        s.ard += 1; s.kapali = time.time() + min(120, 10 * s.ard); s.say["cevapsız"] += 1; return None
 def suz(c):
     """yapay zekâ cümlesi yayına uygun mu"""
     c = re.sub(r"[\"“”*_#]|[\U0001F000-\U0001FAFF☀-➿️]", "", str(c)).strip(); c = re.sub(r"\s+", " ", c); c = re.sub(r"(?i)\b(evladım|evlat|garibim|yavrum)\b", "dostum", c); c = {"i": "İ", "ı": "I"}.get(c[:1], c[:1].upper()) + c[1:]; c += "" if c[-1:] in ".!?" else "."

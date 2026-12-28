@@ -63,7 +63,7 @@ jobs:
       SUNUCU: "1"
       DESTEK: ${{ (inputs.destek || inputs.mod != 'yayin') && '1' || '' }}
       UZMAN: ${{ (inputs.uzman || github.event_name == 'schedule') && '1' || '' }}
-      KONUSAN: "2"
+      KONUSAN: "3"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       HAFIZA_DOSYA: /tmp/uzman/canli-hafiza.json
       BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
@@ -126,7 +126,7 @@ jobs:
     continue-on-error: true
     strategy:
       fail-fast: false
-      matrix: {no: [0, 1]}
+      matrix: {no: [0, 1, 2]}
     env: {GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", HF_HUB_DISABLE_PROGRESS_BARS: "1", TQDM_DISABLE: "1"}
     steps:
       - uses: actions/checkout@v4
@@ -139,4 +139,4 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
-      - run: python canli/uzman/konusmaci.py ${{ matrix.no }} 2
+      - run: python canli/uzman/konusmaci.py ${{ matrix.no }} 3
