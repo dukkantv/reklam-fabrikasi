@@ -1,0 +1,10 @@
+# Canlı yayınların ortak beyni — "Canlı Beyin Yükle" işi yükler. Onay dinleyicisinden ayrı bir servistir; aynı ücretsiz KV'de "cy:" ile başlayan kayıtları tutar.
+name = "canli-beyin"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+account_id = "ed3d80db5229ef604bc914062ff2f482"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "KV"
+id = "5234b7c3c9bf4f5d808208e560374ed9"

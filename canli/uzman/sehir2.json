@@ -1,0 +1,154 @@
+{
+"baski0_k": [
+"sicak",
+"Kırmızı taraf bastırıyor, karşı taraf geri çekiliyor!"
+],
+"baski0_y": [
+"sicak",
+"Yeşil taraf bastırıyor, karşı taraf geri çekiliyor!"
+],
+"baski1_k": [
+"sicak",
+"Kırmızı askerler durdurulamıyor!"
+],
+"baski1_y": [
+"sicak",
+"Yeşil askerler durdurulamıyor!"
+],
+"baski2_k": [
+"sicak",
+"Bakın bakın, kırmızı taraf ileri çıkıyor!"
+],
+"baski2_y": [
+"sicak",
+"Bakın bakın, yeşil taraf ileri çıkıyor!"
+],
+"baski3_k": [
+"sicak",
+"Kırmızı taraf rakip şehrin kapısına dayandı!"
+],
+"baski3_y": [
+"sicak",
+"Yeşil taraf rakip şehrin kapısına dayandı!"
+],
+"bina0_k": [
+"sicak",
+"Kırmızı şehirde bir bina daha yıkıldı!"
+],
+"bina0_y": [
+"sicak",
+"Yeşil şehirde bir bina daha yıkıldı!"
+],
+"bina1_k": [
+"sicak",
+"Eyvah, kırmızı şehir yara alıyor!"
+],
+"bina1_y": [
+"sicak",
+"Eyvah, yeşil şehir yara alıyor!"
+],
+"bina2_k": [
+"sicak",
+"Kırmızı şehir toz duman içinde!"
+],
+"bina2_y": [
+"sicak",
+"Yeşil şehir toz duman içinde!"
+],
+"yari0_k": [
+"sicak",
+"Kırmızı şehrin yarısı gitti!"
+],
+"yari0_y": [
+"sicak",
+"Yeşil şehrin yarısı gitti!"
+],
+"yari1_k": [
+"sicak",
+"Kırmızı taraf zor durumda, yarı yarıya eridi!"
+],
+"yari1_y": [
+"sicak",
+"Yeşil taraf zor durumda, yarı yarıya eridi!"
+],
+"kritik0_k": [
+"sicak",
+"Kırmızı şehir düşmek üzere!"
+],
+"kritik0_y": [
+"sicak",
+"Yeşil şehir düşmek üzere!"
+],
+"kritik1_k": [
+"sicak",
+"Kırmızı taraf son binalarını savunuyor!"
+],
+"kritik1_y": [
+"sicak",
+"Yeşil taraf son binalarını savunuyor!"
+],
+"donus0_k": [
+"sicak",
+"Kırmızı taraf geri dönüyor, bu iş bitmedi!"
+],
+"donus0_y": [
+"sicak",
+"Yeşil taraf geri dönüyor, bu iş bitmedi!"
+],
+"donus1_k": [
+"sicak",
+"Kırmızı taraf toparlandı, maç yeniden başladı!"
+],
+"donus1_y": [
+"sicak",
+"Yeşil taraf toparlandı, maç yeniden başladı!"
+],
+"onde0_k": [
+"sicak",
+"Şu an kırmızı taraf önde!"
+],
+"onde0_y": [
+"sicak",
+"Şu an yeşil taraf önde!"
+],
+"onde1_k": [
+"sicak",
+"Şimdilik kırmızı tarafın yüzü gülüyor!"
+],
+"onde1_y": [
+"sicak",
+"Şimdilik yeşil tarafın yüzü gülüyor!"
+],
+"kazan0_k": [
+"sicak",
+"Ve şehir düştü! Kazanan kırmızı taraf!"
+],
+"kazan0_y": [
+"sicak",
+"Ve şehir düştü! Kazanan yeşil taraf!"
+],
+"kazan1_k": [
+"sicak",
+"Bitti! Zafer kırmızı tarafın!"
+],
+"kazan1_y": [
+"sicak",
+"Bitti! Zafer yeşil tarafın!"
+],
+"katil0_k": [
+"sicak",
+"Kırmızı tarafa taze kuvvet geldi!"
+],
+"katil0_y": [
+"sicak",
+"Yeşil tarafa taze kuvvet geldi!"
+],
+"katil1_k": [
+"sicak",
+"Askerlerin kırmızı saflarına katıldı!"
+],
+"katil1_y": [
+"sicak",
+"Askerlerin yeşil saflarına katıldı!"
+]
+}

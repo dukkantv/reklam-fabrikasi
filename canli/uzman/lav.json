@@ -1,0 +1,410 @@
+{
+"lac0": [
+"cosku",
+"Lav Kulesi açıldı! Sol ya da sağ yazın, lava düşmeyin!"
+],
+"lac1": [
+"cosku",
+"Yeni tırmanış başlıyor! Ayakkabılar bağlandıysa çıkıyoruz!"
+],
+"lac2": [
+"cosku",
+"Aşağıda lav, yukarıda zafer! Haydi başlayalım!"
+],
+"lac3": [
+"cosku",
+"Kule hazır, lav sıcak, sizi bekliyoruz!"
+],
+"lsec0": [
+"cosku",
+"Sol mu, sağ mı? Yazın, yerinizi alın!"
+],
+"lsec1": [
+"cosku",
+"Ortada kalan düşer, seçiminizi yazın!"
+],
+"lsec2": [
+"cosku",
+"Karar zamanı! Solu ya da sağı yazın!"
+],
+"lsec3": [
+"cosku",
+"Zemin sizi bekliyor, sol mu sağ mı?"
+],
+"lsec4": [
+"cosku",
+"Düşünün, yazın, zıplayın!"
+],
+"lson0": [
+"cosku",
+"Son saniyeler! Ortada kalmayın!"
+],
+"lson1": [
+"cosku",
+"Çabuk, çabuk! Zemin dayanmıyor!"
+],
+"lson2": [
+"cosku",
+"Kararsızlar, lav size bakıyor!"
+],
+"lson3": [
+"cosku",
+"Şimdi yazmazsanız çok geç!"
+],
+"lcat0": [
+"cosku",
+"Zemin çatırdıyor! Hangisi gidecek?"
+],
+"lcat1": [
+"cosku",
+"Nefesler tutuldu!"
+],
+"lcat2": [
+"cosku",
+"Ayağınızın altını dinleyin!"
+],
+"lcat3": [
+"cosku",
+"Bakalım kim haklı çıkacak!"
+],
+"lcat4": [
+"cosku",
+"Eyvah, bir ses geldi!"
+],
+"lcat5": [
+"cosku",
+"Kıpırdamayın, açıklıyorum!"
+],
+"ldus0": [
+"cosku",
+"Eyvah, gittiler! Lav bugün aç!"
+],
+"ldus1": [
+"cosku",
+"Cup diye lavın içine!"
+],
+"ldus2": [
+"cosku",
+"Of, sıcak bir iniş oldu!"
+],
+"ldus3": [
+"cosku",
+"Zemin gitti, arkadaşlar da gitti!"
+],
+"ldus4": [
+"cosku",
+"Güle güle, birazdan yine bekleriz!"
+],
+"ldus5": [
+"cosku",
+"Kimse sormasın, aşağısı biraz ılık!"
+],
+"lcok0": [
+"cosku",
+"Toplu iniş oldu! Kulede yer açıldı!"
+],
+"lcok1": [
+"cosku",
+"Bu ne kalabalık bir düşüş böyle!"
+],
+"lcok2": [
+"cosku",
+"Neredeyse herkes gitti, kule bize kaldı!"
+],
+"lyok0": [
+"cosku",
+"Hepiniz bildiniz! Lav bu akşam aç kaldı!"
+],
+"lyok1": [
+"cosku",
+"Kimse düşmedi, helal olsun size!"
+],
+"lyok2": [
+"cosku",
+"Lav boşuna ısınmış, herkes ayakta!"
+],
+"lkur0": [
+"cosku",
+"Kurtulanlara kocaman bir alkış!"
+],
+"lkur1": [
+"cosku",
+"Bilen kurtuldu, tırmanış sürüyor!"
+],
+"lkur2": [
+"cosku",
+"Ayakta kalanlar, yukarı!"
+],
+"lkur3": [
+"cosku",
+"Sağlam zemin, sağlam bilgi!"
+],
+"lger0": [
+"sicak",
+"Küllerinden doğdun, hoş geldin!"
+],
+"lger1": [
+"sicak",
+"Geri geldin, lav seni istememiş!"
+],
+"lger2": [
+"sicak",
+"Pes etmek yok, işte bu!"
+],
+"lger3": [
+"sicak",
+"Üstünü silkele, devam ediyoruz!"
+],
+"lgel0": [
+"sicak",
+"Düşenler üzülmesin, geri yazan kuleye döner!"
+],
+"lgel1": [
+"sicak",
+"Lava düşmek bitiş değil, geri yazın, dönün!"
+],
+"lgel2": [
+"sicak",
+"Düşen var mı? Geri yaz, elinden tutayım!"
+],
+"lkat0": [
+"sicak",
+"Kuleye yeni biri çıktı, sıkı tutun!"
+],
+"lkat1": [
+"sicak",
+"Yerin hazır, aşağı bakma yeter!"
+],
+"lkat2": [
+"sicak",
+"Bir cesur daha! Kuleye hoş geldin!"
+],
+"lkat3": [
+"sicak",
+"Tam zamanında çıktın, zemin sağlam. Şimdilik!"
+],
+"lsol0": [
+"sicak",
+"Sol dedin, bakalım!"
+],
+"lsol1": [
+"sicak",
+"Sola geçtin, zemini yokluyorum!"
+],
+"lsol2": [
+"sicak",
+"Sol taraf kalabalıklaşıyor!"
+],
+"lsag0": [
+"sicak",
+"Sağ dedin, bakalım!"
+],
+"lsag1": [
+"sicak",
+"Sağa geçtin, hayırlısı!"
+],
+"lsag2": [
+"sicak",
+"Sağ taraf kalabalıklaşıyor!"
+],
+"lemi0": [
+"sicak",
+"Emin misin? O zemin bana pek sağlam gelmedi!"
+],
+"lemi1": [
+"sicak",
+"Hızlı karar verdin, cesaretine hayranım!"
+],
+"lemi2": [
+"sicak",
+"Yerini aldın, şimdi dua zamanı!"
+],
+"lemi3": [
+"sicak",
+"Son kararın mı? Benden duymuş olma!"
+],
+"lmet0": [
+"cosku",
+"Meteor katı! Gökten taş yağıyor!"
+],
+"lmet1": [
+"cosku",
+"Başınızı koruyun, meteor geliyor!"
+],
+"lkar0": [
+"cosku",
+"Karanlık kat! Işıkları kim kapattı?"
+],
+"lkar1": [
+"cosku",
+"Göz gözü görmüyor, yalnız lav parlıyor!"
+],
+"lbuz0": [
+"cosku",
+"Buz katı! Kaymayın, dikkat!"
+],
+"lbuz1": [
+"cosku",
+"Zemin buz tuttu, lav ise hiç üşümüyor!"
+],
+"lfin0": [
+"cosku",
+"Final katı! Bu soru iki puan!"
+],
+"lfin1": [
+"cosku",
+"Kulenin tepesi göründü, son soru!"
+],
+"lbit0": [
+"cosku",
+"Kulenin tepesindeyiz! Bu turun kahramanları burada!"
+],
+"lbit1": [
+"cosku",
+"Tırmanış bitti! Hepinize kocaman alkış!"
+],
+"lbit2": [
+"cosku",
+"Tepeye ulaştık, manzara şahane!"
+],
+"lyen0": [
+"sicak",
+"Birazdan yeni tırmanış var, bir yere ayrılmayın!"
+],
+"lyen1": [
+"sicak",
+"Kule yeniden kuruluyor, çayları tazeleyin!"
+],
+"lefs0": [
+"cosku",
+"Üst üste beş doğru! Bu bir efsane!"
+],
+"lefs1": [
+"cosku",
+"Bu kişi hiç düşmüyor, ayağında yapıştırıcı mı var?"
+],
+"lefs2": [
+"cosku",
+"Seri büyüyor, lav sinirden kaynıyor!"
+],
+"lnas0": [
+"sicak",
+"Çok kolay: soruya bak, sol ya da sağ yaz, düşme!"
+],
+"lnas1": [
+"sicak",
+"Doğru cevabın zemini durur, yanlış olan lava gider!"
+],
+"lnas2": [
+"sicak",
+"Düşersen geri yaz, kuleye dönersin!"
+],
+"lbek0": [
+"sicak",
+"Lav yükseliyor, ben burada terliyorum!"
+],
+"lbek1": [
+"sicak",
+"Bu kulenin asansörü yok, sormayın!"
+],
+"lbek2": [
+"sicak",
+"Aşağısı sıcak, sohbet daha sıcak!"
+],
+"lbek3": [
+"sicak",
+"Yükseklik korkum var, belli etmiyorum!"
+],
+"lbek4": [
+"sicak",
+"Mangal için güzel ateş, ama yaklaşmayın!"
+],
+"lbek5": [
+"sicak",
+"Kulede çay servisi yok, ona da el atacağız!"
+],
+"lbek6": [
+"sicak",
+"Hangi şehirdensiniz? Yazın, kuleden selam göndereyim!"
+],
+"lbek7": [
+"sicak",
+"Doğru bileni de severim, güzel düşeni de!"
+],
+"lhos0": [
+"sicak",
+"Hoş geldin, kulede yerin hazır!"
+],
+"lhos1": [
+"sicak",
+"Hoş geldin, aşağı bakma yeter!"
+],
+"lhos2": [
+"sicak",
+"Hoş geldin, tam zıplama vaktinde geldin!"
+],
+"liyi0": [
+"sicak",
+"İyiyim, biraz terledim, lav yakın!"
+],
+"liyi1": [
+"sicak",
+"Çok şükür iyiyim, ayağım yere basıyor!"
+],
+"lben0": [
+"sicak",
+"Yapay zekâ sunucuyum, bu kulenin bekçisi benim!"
+],
+"lhed0": [
+"sicak",
+"Lavın üstüne kar yağdı, içimiz ferahladı!"
+],
+"lhed1": [
+"sicak",
+"Bir serinlik geldi, eline sağlık!"
+],
+"lhed2": [
+"sicak",
+"Lav bile söndü bu incelik karşısında!"
+],
+"lbeg0": [
+"sicak",
+"Beğeniler geldikçe içim serinliyor, sağ olun!"
+],
+"lbeg1": [
+"sicak",
+"Bir beğeni atın, şu lav biraz soğusun!"
+],
+"lkim0": [
+"sicak",
+"Kimin düşeceğini ben de bilmiyorum, heyecan orada!"
+],
+"lkim1": [
+"sicak",
+"Cevabı söylersem lav bana kızar!"
+],
+"lsiy0": [
+"sicak",
+"Bu kulede siyaset yok, bizim derdimiz lav!"
+],
+"lsak0": [
+"sicak",
+"Lava sormuşlar neden kızgınsın, içim yanıyor demiş!"
+],
+"lsak1": [
+"sicak",
+"Merdiven asansöre ne demiş? Sen çıkarsın, ben basılırım!"
+],
+"lsak2": [
+"sicak",
+"Kuleye niye merdiven yapmamışlar? Lav da çıkmasın diye!"
+],
+"lhay0": [
+"cosku",
+"Kulede böyle bir coşku görülmedi! Devam!"
+],
+"lhay1": [
+"cosku",
+"Haydi bakalım, lav duysun sesinizi!"
+]
+}
