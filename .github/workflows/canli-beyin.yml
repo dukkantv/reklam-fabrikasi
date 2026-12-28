@@ -2,13 +2,21 @@ name: Canlı Beyin Yükle
 # Canlı yayınların ortak beynini (canli/ortak/worker.js) Cloudflare'e yükler ve dener. Gizli değerler yazdırılmaz.
 on:
   workflow_dispatch:
+    inputs:
+      is: {description: "yukle: yükler ve dener · oku: dersleri ve yayın sayılarını yazar", type: choice, options: [yukle, oku], default: yukle}
   push:
     branches: [main]
     paths: ["canli/ortak/worker.js", "canli/ortak/wrangler.toml", ".github/workflows/canli-beyin.yml"]
 permissions:
   contents: read
 jobs:
+  oku:
+    if: inputs.is == 'oku'
+    runs-on: ubuntu-latest
+    steps:
+      - run: for a in yayin ders; do echo "== $a"; curl -fsS https://canli-beyin.dukkan-tvstudio.workers.dev/$a | jq -c '.'; done
   yukle:
+    if: inputs.is != 'oku'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

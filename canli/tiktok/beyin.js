@@ -2,7 +2,7 @@
 let RP=null,ADI=new Map();const kat=s=>s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g,q=>({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"}[q]));
 const SON=[];function soz(g,t){const L0=t==null?RP.d[g]:RP.t[g][t],L1=L0.filter(k=>!KON.klon||S.ix2[k]),L=L1.length?L1:L0,u=L.filter(k=>!SON.includes(k)),Q=u.length?u:L.filter(k=>k!=SON[SON.length-1]),k=UZ.sec(Q.length?Q:L);SON.push(k);if(SON.length>70)SON.shift();return{k,m:RP.m[k],g}}
 /* hazır sözün tutmadığı mesaja, hazırsa, ortak beyinden özel cevap */
-function dogac(e,ad,m,durum,il,once){UZ.n.cevapsiz++;UZ.sor(m,durum,il,once).then(c=>{if(!c||!BEYIN.L.includes(e))return;e.c=ad+", "+(/^(Ben|Hoş)/.test(c)?c[0].toLocaleLowerCase("tr")+c.slice(1):c);BEYIN.ciz();SN.tepki("bak",1.4)})}
+function dogac(e,ad,m,durum,il,once){UZ.n.cevapsiz++;UZ.sor(m,durum,il,once).then(c=>{if(!c||!BEYIN.L.includes(e))return;e.c=ad+"! "+c;BEYIN.ciz();SN.tepki("bak",1.4)})}
 /* konuşma sırası: klon ses varsa onu çalar, yoksa telefonun Türkçe sesiyle okur; ağız ikisinde de oynar */
 const KON={q:[],cev:0,m:0,bos:0,tts:0,klon:0,
  async yukle(){RP=await fetch("replik.json?v=13").then(r=>r.json());RP.ad.forEach((a,i)=>ADI.set(kat(a),i));try{const [a,b]=await Promise.all([fetch("ses2.json?v=13").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("ses2.bin?v=13").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);S.ix2=a;S.bin2=b;this.klon=1}catch{this.klon=0}},
