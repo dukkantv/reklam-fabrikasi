@@ -977,5 +977,53 @@
 "tb2": "Dilim tutuldu! Ne desem az, çok ama çok teşekkür ederim!",
 "yild": "Ve gecenin yıldızları! Destek veren herkese koca bir alkış!",
 "birinci": "Gecenin en çok destek alan şehri belli oldu!"
+},
+"gun": {
+"01-01": [
+{
+"k": "gn1",
+"m": "Yeni yılınız kutlu olsun! Yılın ilk yayınını sizinle açmak bana uğur getirir!"
+},
+{
+"k": "gn2",
+"m": "Yeni yıldan bir dileğiniz varsa yazın, ben de içimden amin diyeyim!"
+}
+],
+"03-18": [
+{
+"k": "gn3",
+"m": "Bugün on sekiz Mart, Çanakkale Zaferi; şehitlerimizi saygıyla anıyoruz."
+}
+],
+"04-23": [
+{
+"k": "gn4",
+"m": "Yirmi üç Nisan kutlu olsun! Bu harita en çok çocuklara yakışır!"
+}
+],
+"05-19": [
+{
+"k": "gn5",
+"m": "On dokuz Mayıs kutlu olsun! Bugün Samsun'un atkısı başka parlıyor!"
+}
+],
+"08-30": [
+{
+"k": "gn6",
+"m": "Otuz Ağustos Zafer Bayramı kutlu olsun! Afyon bugün gururla dalgalanıyor!"
+}
+],
+"10-29": [
+{
+"k": "gn7",
+"m": "Cumhuriyet Bayramımız kutlu olsun! Bu gece seksen bir il tek yürek!"
+}
+],
+"11-10": [
+{
+"k": "gn8",
+"m": "Bugün on Kasım; Atatürk'ü saygıyla ve özlemle anıyoruz."
+}
+]
 }
 }

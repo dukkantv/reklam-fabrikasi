@@ -151,6 +151,13 @@ H = {
 "soru": [("sr0", "cosku", "Bilgi sorusu geliyor, hazır mısınız?", None), ("sr1", "sicak", "Cevabı sohbete yazın, doğru bilenin ili güçleniyor!", None), ("sr2", "cosku", "Doğru cevap geldi! Bilgine sağlık, maşallah!", None), ("sr3", "sicak", "Bilen çıkmadı mı? Olsun, hep beraber öğrendik!", None), ("sr4", "cosku", "Bir doğru daha! Bu sohbet ansiklopedi gibi!", None)],
 "lig": [("li1", "sicak", "Şehir liginde destekler yayından yayına birikiyor, zirve boş kalmaz!", None), ("li2", "cosku", "Gecenin en çok destek alan şehrini yayın sonunda açıklıyorum, ayrılmayın!", "Gecenin en çok destek alan şehri yayın sonunda açıklanacak!")],
 }
+# özel günler (ay-gün): yayının başında ve arada söylenir
+GUN = {
+"01-01": [("gn1", "sicak", "Yeni yılınız kutlu olsun! Yılın ilk yayınını sizinle açmak bana uğur getirir!"), ("gn2", "sicak", "Yeni yıldan bir dileğiniz varsa yazın, ben de içimden amin diyeyim!")],
+"03-18": [("gn3", "sakin", "Bugün on sekiz Mart, Çanakkale Zaferi; şehitlerimizi saygıyla anıyoruz.")], "04-23": [("gn4", "cosku", "Yirmi üç Nisan kutlu olsun! Bu harita en çok çocuklara yakışır!")],
+"05-19": [("gn5", "cosku", "On dokuz Mayıs kutlu olsun! Bugün Samsun'un atkısı başka parlıyor!")], "08-30": [("gn6", "cosku", "Otuz Ağustos Zafer Bayramı kutlu olsun! Afyon bugün gururla dalgalanıyor!")],
+"10-29": [("gn7", "cosku", "Cumhuriyet Bayramımız kutlu olsun! Bu gece seksen bir il tek yürek!")], "11-10": [("gn8", "sakin", "Bugün on Kasım; Atatürk'ü saygıyla ve özlemle anıyoruz.")],
+}
 # duruma göre söylenen sözler (hamle değil, tepki)
 T = {
 "hos1": ("sicak", "Hoş geldin, sefalar getirdin! Hangi şehirdensin?"), "hos2": ("sicak", "Hoş geldin güzel insan, çayın benden!"), "hos3": ("sicak", "Aramıza hoş geldin, yerin hazır!"),
@@ -164,8 +171,8 @@ T = {
 "yild": ("cosku", "Ve gecenin yıldızları! Destek veren herkese koca bir alkış!"), "birinci": ("cosku", "Gecenin en çok destek alan şehri belli oldu!"),
 }
 def main():
-    json.dump({"il": {p: {"b": a, "y": b, "g": c} for p, (a, b, c) in IL.items()}, "soru": [{"s": s, "d": d, "c": c, "il": i} for s, d, c, i in SORU], "hamle": {k: [{"k": x[0], "m": x[2], "e": x[3]} for x in v] for k, v in H.items()}, "tepki": {k: v[1] for k, v in T.items()}}, open(f"{BURA}/bilgi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    json.dump({"il": {p: {"b": a, "y": b, "g": c} for p, (a, b, c) in IL.items()}, "soru": [{"s": s, "d": d, "c": c, "il": i} for s, d, c, i in SORU], "hamle": {k: [{"k": x[0], "m": x[2], "e": x[3]} for x in v] for k, v in H.items()}, "tepki": {k: v[1] for k, v in T.items()}, "gun": {g: [{"k": x[0], "m": x[2]} for x in v] for g, v in GUN.items()}}, open(f"{BURA}/bilgi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     S = {f"b{p}": ["sicak", v[0]] for p, v in IL.items()}; S.update({f"y{p}": ["sicak", v[1]] for p, v in IL.items()}); S.update({f"q{i}": ["sicak", v[0]] for i, v in enumerate(SORU)}); S.update({f"a{i}": ["cosku", v[2]] for i, v in enumerate(SORU)})
     for v in H.values(): S.update({x[0]: [x[1], x[2]] for x in v})
-    S.update({k: list(v) for k, v in T.items()}); json.dump(S, open(f"{BURA}/sozler.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); print(len(S), "söz;", len(IL), "il;", len(SORU), "soru; en uzun", max(len(v[1]) for v in S.values()))
+    S.update({k: list(v) for k, v in T.items()}); S.update({x[0]: [x[1], x[2]] for v in GUN.values() for x in v}); json.dump(S, open(f"{BURA}/sozler.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); print(len(S), "söz;", len(IL), "il;", len(SORU), "soru; en uzun", max(len(v[1]) for v in S.values()))
 if __name__ == "__main__": main()

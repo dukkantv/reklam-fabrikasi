@@ -263,6 +263,7 @@ class UzmanYayin(ds.DestekYayin):
         return m
     def sohbetle(s, k, m, q, yeni, ara):
         nt = next((a for a, b, c in s.B.N if b.search({"m": m, "s": q}.get(c, q + m))), None); s.sayac["sohbet"] += 1
+        if nt not in ("acil", "olum") and re.search(r"ayrildim|ayrildik|bosandi|terk etti|kovuldum|hastayim|hastanede|cok uzgun|agladim|agliyorum", q): nt = "uzuntu"
         if nt not in HAZIR and s.A.acik() and (s.z - k.cevap > 14 or yeni) and len(s.dusunen) < 4 and len(q) > 1:
             k.cevap = s.z; s.dusunen[k.id] = (k.gor, m[:60], s.z); g = s.C["il"][s.plaka[k.sehir]]["g"] if k.sehir else ""; o = tuple(k.sonlar); k.sonlar.append(m[:120]); oz = s.oyun_ozet(k); a = (m, s.G(k.sehir) if k.sehir else None, o, oz, g, yeni, yeni and k.izin)
             threading.Thread(target=lambda: s.akq.append((k, m, nt, yeni, s.A.sor(*a))), daemon=True).start()
@@ -466,6 +467,8 @@ class UzmanYayin(ds.DestekYayin):
                 while not R.hazir():
                     s.isle(); s.konusma(s.z); gonder()
                     if time.time() - b0 > 60: raise RuntimeError("çizer hazırlanamadı")
+                import datetime as dt; gn = s.C.get("gun", {}).get((dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).strftime("%m-%d"), [])
+                if gn and s.no % 2 == 0: g_ = gn[(s.no // 2) % len(gn)]; s.sonra.append((26., "gun", g_))
                 s.soyle(8, [s.ad, "basla"], 12, {"turkiye": "BÜYÜK FİNAL! Türkiye'nin 81 ili kapışıyor!"}.get(s.ad, f"{s.V[s.ad].temiz} kapışıyor! Son kalan il şampiyon!")); s.sonra.append((13., "kural", None)); bos_t = 18.
                 while (a := S.adim()) is not None:
                     s.t = t = S.f / FPS; s.isle(); yo = ys = None
@@ -475,7 +478,8 @@ class UzmanYayin(ds.DestekYayin):
                     if len(S.saat) != si: si = len(S.saat); ys = list(S.saat)
                     for o in sorted([o for o in s.sonra if o[0] <= t], key=lambda o: o[0]):
                         s.sonra.remove(o)
-                        if o[1] == "kural":
+                        if o[1] == "gun": s.soyle(4, [o[2]["k"]], 25, o[2]["m"])
+                        elif o[1] == "kural":
                             if s.no % 2 == 0: s.soyle(7, ["dd12", "dd0"], 8, "Kum saati bitince en küçük il elenir. Şehrini yaz, ilin güçlensin!")
                             else: s.soyle(7, ["hd0"], 8, "Ortak hedef dolunca ALTIN DAKİKA başlıyor, bütün destekler iki kat!")
                         else: s.olay(*o)
