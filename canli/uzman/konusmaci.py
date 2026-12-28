@@ -1,0 +1,111 @@
+# -*- coding: utf-8 -*-
+"""Canlı konuşma: yayın işinin yanında ayrı bir makinede çalışır, sunucunun o an uydurduğu cümleyi Levent'in klon sesiyle söyler (28 Ara 2026).
+Haberleşme: taslak (kimseye görünmeyen) bir GitHub sürümüne konan şifreli küçük dosyalar; yayın bitince silinir.
+  python canli/uzman/konusmaci.py <no> <kaç>      (yayın işiyle aynı GITHUB_RUN_ID altında)"""
+import base64, hashlib, hmac, json, os, queue, re, subprocess, sys, threading, time, urllib.error, urllib.request
+import numpy as np
+BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [BURA, KOK]
+yaz = lambda *a: print(*a, flush=True)
+DEPO = os.environ.get("GITHUB_REPOSITORY", "dukkantv/reklam-fabrikasi"); ETIKET = "canli-ses-" + os.environ.get("GITHUB_RUN_ID", "yerel")
+
+
+class Posta:
+    """şifreli mektup kutusu"""
+    def __init__(s, kur=False):
+        import kasa; s.kasa = kasa; s.t = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"); s.et = {}; s.id = None; s.say = 0; s.gor = set()
+        if kur: s.id = s._is("POST", f"repos/{DEPO}/releases", {"tag_name": ETIKET, "name": "canlı ses (geçici)", "draft": True, "body": "Yayın sırasında geçici; bitince silinir."})["id"]
+    def _is(s, yontem, yol, govde=None, ham=None, ust=None, kabul="application/vnd.github+json", zaman=20):
+        u = yol if yol.startswith("http") else "https://api.github.com/" + yol; b = {"Authorization": "Bearer " + s.t, "Accept": kabul, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "canli-uzman", **(ust or {})}
+        if ham is not None: b["Content-Type"] = "application/octet-stream"
+        r = urllib.request.Request(u, method=yontem, headers=b, data=ham if ham is not None else json.dumps(govde).encode() if govde is not None else None)
+        with urllib.request.urlopen(r, timeout=zaman) as c: d = c.read(); s.son_ust = c.headers; return json.loads(d) if kabul.endswith("json") and d else d
+    def bul(s, bekle=600):
+        """yayın işinin açtığı kutuyu bekler"""
+        t = time.time()
+        while time.time() - t < bekle:
+            for r in s._is("GET", f"repos/{DEPO}/releases?per_page=20"):
+                if r["tag_name"] == ETIKET: s.id = r["id"]; return True
+            time.sleep(20 if time.time() - t > 120 else 5)
+        return False
+    def koy(s, ad, veri): s.say += 1; return s._is("POST", f"https://uploads.github.com/repos/{DEPO}/releases/{s.id}/assets?name={ad}", ham=s.kasa.sifrele_bayt(ad, veri))
+    def yeni(s, onek):
+        """onek ile başlayan yeni mektuplar → [(ad, veri)]. Değişiklik yoksa sorgu hakkı harcanmaz (ETag)."""
+        try: L = s._is("GET", f"repos/{DEPO}/releases/{s.id}/assets?per_page=100", ust={"If-None-Match": s.et[onek]} if onek in s.et else None); s.et[onek] = s.son_ust.get("ETag", "")
+        except urllib.error.HTTPError as e:
+            if e.code == 304: return []
+            raise
+        R = []
+        for x in sorted(L, key=lambda x: x["name"]):
+            if x["name"].startswith(onek) and x["state"] == "uploaded" and x["id"] not in s.gor:
+                s.gor.add(x["id"]); R.append((x["name"], s.kasa.coz_bayt(s._is("GET", x["url"], kabul="application/octet-stream")))); threading.Thread(target=s.at, args=(x["id"],), daemon=True).start()
+        return R
+    def at(s, i):
+        try: s._is("DELETE", f"repos/{DEPO}/releases/assets/{i}")
+        except Exception: pass
+    def sil(s):
+        try: s._is("DELETE", f"repos/{DEPO}/releases/{s.id}")
+        except Exception as e: yaz("  ses kutusu silinemedi:", str(e)[:100])
+
+
+class Istek:
+    """yayın işindeki uç: iste(metin) → numara; al() → {numara: (ses 44100 Hz, bilgi)}"""
+    def __init__(s, kac=1, saatlik=140): s.q = queue.Queue(); s.C = {}; s.kilit = threading.Lock(); s.no = 0; s.kac = kac; s.dur = False; s.bek = {}; s.hazir = set(); s.saatlik = saatlik; s.zam = []; s.say = {"istek": 0, "geldi": 0, "geç": 0, "çıkmadı": 0}; s.sure = []; s.p = None; threading.Thread(target=s._don, daemon=True).start()
+    def acik(s): s.zam = [z for z in s.zam if time.time() - z < 3600]; return bool(s.hazir) and len(s.bek) < 3 * len(s.hazir) and len(s.zam) < s.saatlik
+    def iste(s, metin, tarz="sicak"): s.no += 1; s.zam.append(time.time()); s.bek[s.no] = time.time(); s.say["istek"] += 1; s.q.put((s.no, metin, tarz)); return s.no
+    def al(s):
+        with s.kilit: C, s.C = s.C, {}
+        return C
+    def _don(s):
+        try: s.p = Posta(kur=True)
+        except Exception as e: yaz("  canlı ses kapalı:", str(e)[:120]); return
+        son = 0
+        while not s.dur:
+            try:
+                try: n, m, tz = s.q.get(timeout=.25); w = sorted(s.hazir)[n % len(s.hazir)] if s.hazir else 0; s.p.koy(f"i{w}-{n:05d}", json.dumps({"n": n, "m": m, "t": tz}, ensure_ascii=False).encode())
+                except queue.Empty: pass
+                if time.time() - son > (1.2 if s.bek else 6): 
+                    son = time.time()
+                    for ad, v in s.p.yeni("c"):
+                        if ad.startswith("c-hazir"): s.hazir.add(int(ad[7:])); yaz("  canlı ses hazır, konuşmacı", ad[7:]); continue
+                        n = int(ad[2:7]); t = s.bek.pop(n, None); b, v = json.loads(v[:300].decode("utf-8", "ignore").strip()), v[300:]
+                        if t is None: s.say["geç"] += 1; continue
+                        if not b.get("ok"): s.say["çıkmadı"] += 1; s.C[n] = (None, b); continue
+                        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", "44100", "pipe:1"], input=v, stdout=subprocess.PIPE).stdout, np.float32); s.sure.append(time.time() - t); s.say["geldi"] += 1
+                        with s.kilit: s.C[n] = (x, b)
+                for n, t in list(s.bek.items()):
+                    if time.time() - t > 40: s.bek.pop(n); s.say["geç"] += 1; s.C[n] = (None, {"gec": 1})
+            except Exception as e: yaz("  canlı ses hattı:", type(e).__name__, str(e)[:120]); time.sleep(5)
+    def kapat(s):
+        s.dur = True
+        try: s.p and s.p.koy("i-son", b"son"); time.sleep(4); s.p and s.p.sil()
+        except Exception as e: yaz("  canlı ses kapanışı:", str(e)[:100])
+        L = sorted(s.sure); yaz("  canlı ses:", s.say, "bekleme orta", round(L[len(L) // 2], 1) if L else "-", "en çok", round(L[-1], 1) if L else "-")
+
+
+def main():
+    no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem=True); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); K.dalga(K.birim("Merhaba, hoş geldiniz!", "sicak")[0], "sicak"); yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn")
+    p = Posta(); 
+    if not p.bul(5 * 3600): yaz("yayın kutusu bulunamadı"); return
+    p.koy(f"c-hazir{no}", b"."); yaz("yayına bağlandı"); bas = time.time(); bos = time.time(); n_ = 0; son_kontrol = time.time()
+    while time.time() - bas < 5.5 * 3600:
+        try: L = p.yeni("i")
+        except urllib.error.HTTPError as e:
+            if e.code == 404: yaz("yayın bitti (kutu kapandı)"); break
+            yaz("okuma:", e.code); time.sleep(5); continue
+        except Exception as e: yaz("okuma:", str(e)[:100]); time.sleep(4); continue
+        if any(a == "i-son" for a, _ in L): yaz("yayın bitti"); break
+        for ad, v in L:
+            if not ad.startswith(f"i{no}-"): continue
+            j = json.loads(v); t = time.time(); en = (-1, None); ok = ses.okunus(j["m"])
+            for d in range(2):
+                U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); x = ses.uclar(K.dalga(U, j["t"])); su = len(x) / ses.SR
+                if su < .3: continue
+                y = Q.duy(x); r, kay = ses.Kulak.puan(j["m"], y); q = r - .12 * len(kay)
+                if q > en[0]: en = (q, x)
+                if q > .86 or time.time() - t > 16: break
+            g = en[1] is not None and en[0] > .72; b = json.dumps({"ok": bool(g), "p": round(en[0], 2), "s": round(time.time() - t, 1)}).encode().ljust(300)
+            if g: ses.ogg(ses.duzey(en[1]), "/tmp/c.ogg"); b += open("/tmp/c.ogg", "rb").read()
+            p.koy(f"c-{j['n']:05d}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn")
+        time.sleep(.8 if L else 1.3)
+    yaz("konuşmacı bitti:", n_, "cümle")
+if __name__ == "__main__": main()

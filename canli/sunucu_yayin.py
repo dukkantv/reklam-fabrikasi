@@ -17,6 +17,7 @@ def kat(s):
 class Yuz:
     """sunucu.js'in küçük Python karşılığı: katmanları birleştirir, başı ve ağzı oynatır"""
     KUTU = (215, 0, 215 + 660, 608)
+    atki = None
     def __init__(s, w, h):
         s.w, s.h = w, h; J = s.J = json.load(open(f"{KAY}/sunucu.json")); o = lambda f: cv2.imread(f"{KAY}/{f}", -1).astype(np.float32); x0, y0, x1, y1 = s.KUTU; s.k = k = w / (x1 - x0)
         def kes(a): return cv2.resize(a[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA)
@@ -44,7 +45,9 @@ class Yuz:
         if gi >= 0: X, L, q = s.gz; p = a[X[1]:X[3], X[0]:X[2]]; p += (L[gi] - p) * q * gw
         yaw, pit, rol, tx, ty = s.b; k = s.k; nef = math.sin(t * 1.55); dz = (s.der - .4286) * s.J["kz"] * k; B = s.bas; ga = 2.2 * math.sin(t * .43) * k
         rx = s.X - ga - (tx + 1.6 * math.sin(t * .73)) * k * B - (yaw + .012 * math.sin(t * .61)) * dz * B; ry = s.Y - 1.2 * nef * k - (ty + (s.en - s.enY) * 7 - 1.1 * nef) * k * B - (pit + (s.en - s.enY) * .045) * dz * B; an = -(rol + .006 * math.sin(t * .9)) * B; cx, cy = s.piv; rx, ry = cx + (rx - cx) - an * -(ry - cy), cy + (ry - cy) + an * -(rx - cx) * -1
-        a = cv2.remap(a, rx.astype(np.float32), ry.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); z = s.arka * (1 + .03 * math.sin(t * 9.1) * math.sin(t * 2.3) + .10 * s.en); g = z * (1 - a[..., 3:] / 255) + a[..., :3] * (1.10 + .08 * s.en); g = g * (1 - s.mik[..., 3:] / 255) + s.mik[..., :3]; return np.clip(g * s.vin, 0, 255).astype(np.uint8)
+        a = cv2.remap(a, rx.astype(np.float32), ry.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); z = s.arka * (1 + .03 * math.sin(t * 9.1) * math.sin(t * 2.3) + .10 * s.en); g = z * (1 - a[..., 3:] / 255) + a[..., :3] * (1.10 + .08 * s.en); 
+        if s.atki is not None: q, y0, y1 = s.atki; g[y0:y1] = g[y0:y1] * (1 - q[..., 3:]) + q[..., :3]      # şehir atkısı (28 Ara 2026)
+        g = g * (1 - s.mik[..., 3:] / 255) + s.mik[..., :3]; return np.clip(g * s.vin, 0, 255).astype(np.uint8)
 
 
 class Agiz:
