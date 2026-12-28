@@ -94,7 +94,7 @@ jobs:
       - name: Prova (YouTube'suz)
         if: ${{ inputs.mod == 'prova' }}
         run: |
-          pip install -q faster-whisper "av==12.3.0" scipy; python3 canli/uzman/prova.py "${{ inputs.boz || '360' }}"
+          pip install -q faster-whisper scipy || echo "dinleme olmayacak"; python3 canli/uzman/prova.py "${{ inputs.boz || '360' }}"
           rm -f canli/uzman/dersler.json canli/uzman/lig.json
       - name: Hafızayı ve dersleri sakla (yalnız gerçek yayın)
         if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
