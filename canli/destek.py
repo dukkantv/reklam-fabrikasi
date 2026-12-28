@@ -27,7 +27,7 @@ _ns = dict(vars(fetih)); exec(_kaynak(), _ns)
 
 class CanliSavas(fetih.Savas):
     oyna = _ns["oyna"]; giris = 4.; bit = 1e9; sure = 1e9; kare = 10 ** 9; sampiyon = -1
-    def __init__(s, h, tohum, hedef): s.h = h; s.alan0 = np.bincount(h.S0, h.alan, h.M); s.yuk = np.zeros(h.M); s.yt = 0.; s.top = np.zeros(h.M); s.kisi = {}; s.don = np.zeros(h.M); s.sonra = []; s.f = 0; s.g = s.oyna(h, tohum, hedef)
+    def __init__(s, h, tohum, hedef): s.olay, s.saat, s.fark, s.pay = [], [], [], []; s.h = h; s.alan0 = np.bincount(h.S0, h.alan, h.M); s.yuk = np.zeros(h.M); s.yt = 0.; s.top = np.zeros(h.M); s.kisi = {}; s.don = np.zeros(h.M); s.sonra = []; s.f = 0; s.g = s.oyna(h, tohum, hedef)
     def carpan(s): return 1 + 1.7 * (1 - np.exp(-s.yuk / 2.6))
     def destek(s, t): s.yuk *= math.exp(-max(0, t - s.yt) / TAU); s.yt = t; return s.carpan()
     def donen(s, rg, L): w = np.array([1 + 1.5 * s.don[i] for i in L]); return int(rg.choice(L, p=w / w.sum()))
