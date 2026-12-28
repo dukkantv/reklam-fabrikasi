@@ -1,4 +1,105 @@
 {
+"hs213": [
+"sicak",
+"Hoş geldin Kevser!"
+],
+"l76": [
+"cosku",
+"Iğdır öne geçti!",
+"Yeni lider Iğdır!"
+],
+"s76": [
+"cosku",
+"Şampiyon Iğdır!",
+"Şampiyonumuz Iğdır oldu!"
+],
+"c76": [
+"cosku",
+"Iğdır cephesine bakalım!",
+"Bakalım Iğdır ne durumda!"
+],
+"g76": [
+"cosku",
+"Iğdır güç kazandı!",
+"Iğdır güçlendi, ilerliyor!"
+],
+"e76": [
+"cosku",
+"Iğdır haritadan silindi!",
+"Iğdır elendi, geçmiş olsun!"
+],
+"kritik0_1": [
+"sicak",
+"Sarı lacivert şehir düşmek üzere!"
+],
+"q2": [
+"sicak",
+"Yüzölçümü en küçük ilimiz hangisidir?"
+],
+"onde0_2": [
+"sicak",
+"Şu an siyah beyaz taraf önde!"
+],
+"q24": [
+"sicak",
+"İshak Paşa Sarayı hangi ilimizdedir?"
+],
+"b76": [
+"sicak",
+"Iğdır üç ülkeye birden komşu olan tek ilimiz!"
+],
+"du126": [
+"sicak",
+"Tuğba, duydum seni!"
+],
+"hs272": [
+"sicak",
+"Hoş geldin Yakup!"
+],
+"hs44": [
+"sicak",
+"Hoş geldin Volkan!"
+],
+"du44": [
+"sicak",
+"Volkan, duydum seni!"
+],
+"hs203": [
+"sicak",
+"Hoş geldin Hilmi!"
+],
+"hs73": [
+"sicak",
+"Hoş geldin Yavuz!"
+],
+"hs91": [
+"sicak",
+"Hoş geldin Necati!"
+],
+"du266": [
+"sicak",
+"Tuba, duydum seni!"
+],
+"du227": [
+"sicak",
+"Nazlı, duydum seni!"
+],
+"du5": [
+"sicak",
+"Hasan, duydum seni!"
+],
+"du224": [
+"sicak",
+"Müslüm, duydum seni!"
+],
+"yari0_3": [
+"sicak",
+"Bordo mavi şehrin yarısı gitti!"
+],
+"hs129": [
+"sicak",
+"Hoş geldin Ebru!"
+],
 "q70": [
 "sicak",
 "Lületaşıyla ünlü ilimiz hangisidir?"
@@ -6,6 +107,10 @@
 "a62": [
 "cosku",
 "Cevap Iğdır! Güneş önce ona günaydın der!"
+],
+"y19": [
+"sicak",
+"Çorum'un leblebisi olmadan maç mı izlenir, bir avuç da bana ayırın!"
 ],
 "q74": [
 "sicak",
@@ -19,33 +124,9 @@
 "cosku",
 "Cevap Rize! Muhlama da orada güzel!"
 ],
-"b01": [
-"sicak",
-"Adana'da Taşköprü'nün temeli Roma'dan kalma, hâlâ dimdik ayakta!"
-],
-"b02": [
-"sicak",
-"Adıyaman'da Nemrut Dağı var, dev heykeller her gün güneşi orada karşılıyor!"
-],
 "b03": [
 "sicak",
 "Büyük Taarruz Afyon'da, Kocatepe'den başladı; o topraklar destan yazdı!"
-],
-"b04": [
-"sicak",
-"Ağrı Dağı, beş bin yüz otuz yedi metreyle Türkiye'nin en yüksek noktası!"
-],
-"b05": [
-"sicak",
-"Amasya şehzadeler şehridir, Osmanlı padişahları orada yetişti!"
-],
-"b06": [
-"sicak",
-"Ankara, Cumhuriyet'ten on altı gün önce başkent oldu!"
-],
-"b07": [
-"sicak",
-"Antalya'da Aspendos Tiyatrosu iki bin yıla yakındır ayakta, sesi hâlâ kusursuz!"
 ],
 "b08": [
 "sicak",
@@ -55,53 +136,9 @@
 "sicak",
 "Aydın incirin memleketi, dünyanın en güzel inciri orada kurur!"
 ],
-"b10": [
-"sicak",
-"Balıkesir iki denize birden kıyısı olan şehirlerimizden, bir yanı Ege, bir yanı Marmara!"
-],
-"b11": [
-"sicak",
-"Bilecik'in Söğüt'ü, Osmanlı'nın doğduğu yerdir; küçük şehir, koca tarih!"
-],
-"b12": [
-"sicak",
-"Bingöl'de Yüzen Adalar var, üstüne binince ada kıpır kıpır yüzüyor!"
-],
-"b13": [
-"sicak",
-"Bitlis'in Ahlat'ında Selçuklu mezar taşları, insan boyunu aşar!"
-],
-"b14": [
-"sicak",
-"Bolu'nun Mengen'i aşçılar diyarıdır, saray mutfağına bile usta yetiştirmiş!"
-],
-"b15": [
-"sicak",
-"Burdur'un Salda Gölü bembeyaz kumuyla görenleri şaşırtır!"
-],
-"b16": [
-"sicak",
-"Bursa, Osmanlı'nın ilk büyük başkenti; Osman Gazi de Orhan Gazi de orada yatar!"
-],
 "b17": [
 "sicak",
 "Çanakkale geçilmez dediler, bütün dünya da bunu öğrendi!"
-],
-"b18": [
-"sicak",
-"Çankırı'nın altında binlerce yıllık dev bir tuz mağarası var!"
-],
-"b19": [
-"sicak",
-"Çorum'un Hattuşa'sı, binlerce yıl önce Hititlerin başkentiydi!"
-],
-"b20": [
-"sicak",
-"Denizli'nin Pamukkale'si pamuk değil taştır, ama gören inanamaz!"
-],
-"b21": [
-"sicak",
-"Diyarbakır'ın surları kara taştan örülmüş, dünyanın en uzunlarından biridir!"
 ],
 "b22": [
 "sicak",
@@ -111,53 +148,9 @@
 "sicak",
 "Elazığ'ın Harput'u kalesiyle, musikisiyle bambaşka bir dünya!"
 ],
-"b24": [
-"sicak",
-"Erzincan'ın Kemaliye'sinde Karanlık Kanyon var, yolunu dağın içine elle oymuşlar!"
-],
-"b25": [
-"sicak",
-"Erzurum Kongresi'nde alınan kararlar, Kurtuluş'un yolunu çizdi!"
-],
-"b26": [
-"sicak",
-"Eskişehir'in lüle taşı beyaz altın gibidir, ustasının elinde pipo olur, süs olur!"
-],
-"b27": [
-"sicak",
-"Gaziantep'in Zeugma'sındaki Çingene Kızı, nereden baksanız size bakar!"
-],
-"b28": [
-"sicak",
-"Giresun'un adası var, Karadeniz'de tek başına nöbet tutar!"
-],
-"b29": [
-"sicak",
-"Gümüşhane'nin Karaca Mağarası, içi süslenmiş bir saray gibi!"
-],
-"b30": [
-"sicak",
-"Hakkâri'nin Cilo dağlarında yaz ortasında bile buz görürsün!"
-],
 "b31": [
 "sicak",
 "Hatay, dünyanın en güzel mozaiklerinden bazılarını saklar!"
-],
-"b32": [
-"sicak",
-"Isparta'nın gülü sabah güneş doğmadan toplanır, kokusu kaçmasın diye!"
-],
-"b33": [
-"sicak",
-"Mersin'in Kızkalesi, denizin içinde bir masal gibi durur!"
-],
-"b34": [
-"sicak",
-"İstanbul iki kıtaya birden basar, bir ayağı Avrupa'da, bir ayağı Asya'da!"
-],
-"b35": [
-"sicak",
-"İzmir'in Efes'i, bir zamanlar dünyanın en büyük şehirlerinden biriydi!"
 ],
 "b36": [
 "sicak",
@@ -167,53 +160,9 @@
 "sicak",
 "Kastamonulu Şerife Bacı, cepheye mermi taşırken bir vatan sevgisi bıraktı!"
 ],
-"b38": [
-"sicak",
-"Kayseri'nin Erciyes'i eski bir yanardağdır, şimdi üstünde kayak yapılır!"
-],
-"b39": [
-"sicak",
-"Kırklareli'nin İğneada'sında, ağaçları suyun içinde büyüyen longoz ormanları var!"
-],
-"b40": [
-"sicak",
-"Kırşehir, bozkırın tezenesi Neşet Ertaş'ın memleketidir!"
-],
-"b41": [
-"sicak",
-"Kocaeli üretimin kalbidir, Türkiye'nin çarkları orada döner!"
-],
-"b42": [
-"sicak",
-"Konya, yüzölçümüyle Türkiye'nin en büyük ili; Mevlana'nın da ocağı!"
-],
-"b43": [
-"sicak",
-"Kütahya'nın çinisi, asırlardır aynı ustalıkla fırından çıkar!"
-],
-"b44": [
-"sicak",
-"Malatya'nın Arslantepe'si, dünyanın en eski saraylarından birini saklar!"
-],
 "b45": [
 "sicak",
 "Manisa'nın mesir macunu, Hafsa Sultan'dan beri şifa niyetine saçılır!"
-],
-"b46": [
-"sicak",
-"Kahramanmaraş, kahramanlığını adına yazdırmış bir şehir!"
-],
-"b47": [
-"sicak",
-"Mardin'in taş evleri, birbirinin güneşini kesmeden dizilmiş!"
-],
-"b48": [
-"sicak",
-"Muğla, kıyısı en uzun olan ilimiz; koy koy bitmez!"
-],
-"b49": [
-"sicak",
-"Muş'un Malazgirt'inde, bin yetmiş birde Anadolu'nun kapısı açıldı!"
 ],
 "b50": [
 "sicak",
@@ -223,53 +172,9 @@
 "sicak",
 "Niğde'nin Aladağlar'ı, dağcıların gözbebeğidir!"
 ],
-"b52": [
-"sicak",
-"Ordu'nun Perşembe Yaylası'nda dereler kıvrıla kıvrıla akar!"
-],
-"b53": [
-"sicak",
-"Rize'ye yağmur yağar da yağar, o yüzden çayı böyle yeşil!"
-],
-"b54": [
-"sicak",
-"Sakarya'nın Sapanca'sı, göl kenarında nefes alma molasıdır!"
-],
-"b55": [
-"sicak",
-"Samsun'a on dokuz Mayıs'ta bir gemi yanaştı, tarih değişti!"
-],
-"b56": [
-"sicak",
-"Siirt'in Veysel Karani'si, gönül yolcularının durağıdır!"
-],
-"b57": [
-"sicak",
-"Sinop'un İnceburun'u, Türkiye'nin en kuzeyidir!"
-],
-"b58": [
-"sicak",
-"Sivas'ın Divriği Ulu Camii'nde, taş dantel gibi işlenmiştir!"
-],
 "b59": [
 "sicak",
 "Tekirdağ'da Namık Kemal doğdu, vatan şairi diye anılır!"
-],
-"b60": [
-"sicak",
-"Tokat'ın Ballıca Mağarası, milyonlarca yılda süslenmiş!"
-],
-"b61": [
-"sicak",
-"Trabzon'un Sümela'sı, sarp kayaya kuş yuvası gibi yapılmış!"
-],
-"b62": [
-"sicak",
-"Tunceli'nin Munzur'u, dağın içinden buz gibi fışkırır!"
-],
-"b63": [
-"sicak",
-"Şanlıurfa'nın Göbeklitepe'si, tarihin sıfır noktası diye anılır!"
 ],
 "b64": [
 "sicak",
@@ -279,53 +184,9 @@
 "sicak",
 "Van Gölü o kadar büyüktür ki, Vanlılar ona deniz der!"
 ],
-"b66": [
-"sicak",
-"Yozgat Çamlığı, Türkiye'nin ilk milli parkıdır!"
-],
-"b67": [
-"sicak",
-"Zonguldak'ta kömürü Uzun Mehmet bulmuş, şehir madenle büyümüş!"
-],
-"b68": [
-"sicak",
-"Aksaray'ın Ihlara Vadisi'nde, kayalara oyulmuş kiliseler vadi boyu dizilir!"
-],
-"b69": [
-"sicak",
-"Bayburt'ta dağın tepesinde bir müze var: Baksı; gören şaşırıyor!"
-],
-"b70": [
-"sicak",
-"Karaman'da Karamanoğlu Mehmet Bey, Türkçe konuşun diye ferman çıkarmış!"
-],
-"b71": [
-"sicak",
-"Kırıkkale, savunma sanayisinin çeliğini döven şehirdir!"
-],
-"b72": [
-"sicak",
-"Batman'ın Hasankeyf'i, binlerce yıllık hikâyeler anlatır!"
-],
 "b73": [
 "sicak",
 "Şırnak'ın Cizre'sinden El Cezeri çıkmış, robotların atası sayılır; bizim akraba yani!"
-],
-"b74": [
-"sicak",
-"Bartın'ın Amasra'sını gören Fatih, çeşm-i cihan bu mu ola demiş derler!"
-],
-"b75": [
-"sicak",
-"Ardahan'ın Damal'ında, haziran akşamları dağa Atatürk'ün silüeti düşer!"
-],
-"b76": [
-"sicak",
-"Iğdır üç ülkeye birden komşu olan tek ilimiz!"
-],
-"b77": [
-"sicak",
-"Yalova'da bir çınar kesilmesin diye, Atatürk koca köşkü raylarla kaydırtmış!"
 ],
 "b78": [
 "sicak",
@@ -335,53 +196,9 @@
 "sicak",
 "Kilis'in zeytini de tavası da adıyla anılır!"
 ],
-"b80": [
-"sicak",
-"Osmaniye'nin Karatepe'si, Türkiye'nin ilk açık hava müzesidir!"
-],
-"b81": [
-"sicak",
-"Düzce plakada sonuncu, ama Akçakoca'sıyla gönülde ön sırada!"
-],
-"y01": [
-"sicak",
-"Adana deyince mangalın dumanı buraya kadar geliyor, yanına da bir şalgam!"
-],
-"y02": [
-"sicak",
-"Adıyaman'ın çiğ köftesi acıdır ama insanı tatlı dillidir!"
-],
-"y03": [
-"sicak",
-"Afyon'un kaymağı ekmeğe sürülür, sohbeti kalbe sürülür!"
-],
-"y04": [
-"sicak",
-"Ağrı'nın İshak Paşa Sarayı'nı gören, bir daha unutamaz!"
-],
-"y05": [
-"sicak",
-"Amasya'nın elması kırmızı, evleri ırmağa ayna tutar!"
-],
 "y06": [
 "sicak",
 "Ankara'nın ayazı serttir ama kedisi yumuşacıktır!"
-],
-"y07": [
-"sicak",
-"Antalya'da kışın bile denize giren var, biz burada battaniye arıyoruz!"
-],
-"y08": [
-"sicak",
-"Artvin'e yol virajlıdır ama varınca değdi dersin!"
-],
-"y09": [
-"sicak",
-"Aydın'ın efesi diz çöker ama kimseye boyun eğmez!"
-],
-"y10": [
-"sicak",
-"Balıkesir'in höşmerimi tatlı, Ayvalık'ın tostu dillere destan!"
 ],
 "y11": [
 "sicak",
@@ -391,53 +208,9 @@
 "sicak",
 "Bingöl'ün balı meşhurdur, sesim ondan mı böyle tatlı bilmem!"
 ],
-"y13": [
-"sicak",
-"Bitlis'in büryanını yiyen, sahuru iple çeker!"
-],
-"y14": [
-"sicak",
-"Bolu'da Abant'a gidince insanın dili susar, gözü konuşur!"
-],
-"y15": [
-"sicak",
-"Burdur'un cevizi ezmesinde, insanının kalbi sözünde!"
-],
-"y16": [
-"sicak",
-"Bursa deyince İskender'in tereyağı cızırdar, ardından kestane şekeri gelir!"
-],
-"y17": [
-"sicak",
-"Çanakkale'nin peynir helvasını yiyen, tabağı geri vermez!"
-],
-"y18": [
-"sicak",
-"Çankırı'da yaran sohbeti olur, biz de burada küçüğünü yapıyoruz!"
-],
-"y19": [
-"sicak",
-"Çorum'un leblebisi olmadan maç mı izlenir, bir avuç da bana ayırın!"
-],
 "y20": [
 "sicak",
 "Denizli horozu öttü mü, saat kurmaya gerek kalmaz!"
-],
-"y21": [
-"sicak",
-"Diyarbakır'ın karpuzunu iki kişi zor taşır, tek kişi zor bitirir!"
-],
-"y22": [
-"sicak",
-"Edirne'nin tava ciğeri incecik kesilir, tabağa kâğıt gibi serilir!"
-],
-"y23": [
-"sicak",
-"Elazığ'da herkes gakkoş, yani herkes kardeş!"
-],
-"y24": [
-"sicak",
-"Erzincan'ın tulum peyniri kahvaltıya gelince, ötekiler kenara çekilir!"
 ],
 "y25": [
 "sicak",
@@ -447,53 +220,9 @@
 "sicak",
 "Eskişehir'de Porsuk'a karşı bir çiğ börek yiyen, dönmek istemez!"
 ],
-"y27": [
-"sicak",
-"Gaziantep'in baklavası kırk kat, misafirperverliği kırk bir!"
-],
-"y28": [
-"sicak",
-"Giresun'un fındığı kırılır ama gönlü kırılmaz!"
-],
-"y29": [
-"sicak",
-"Gümüşhane'nin pestili de kömesi de var, tatlıcıya ne gerek!"
-],
-"y30": [
-"sicak",
-"Hakkâri'nin ters lalesi boynunu büker ama güzelliği dik durur!"
-],
-"y31": [
-"sicak",
-"Hatay'ın künefesi gelince sohbet durur, çatal konuşur!"
-],
-"y32": [
-"sicak",
-"Isparta'dan geçen, gül kokusunu cebinde götürür!"
-],
-"y33": [
-"sicak",
-"Mersin'in tantunisi dürümde durduğu gibi durmaz, hemen biter!"
-],
 "y34": [
 "sicak",
 "İstanbul'un trafiği bile bu maç kadar heyecanlı değil!"
-],
-"y35": [
-"sicak",
-"İzmir'de simide gevrek, çekirdeğe çiğdem derler, sakın karıştırmayın!"
-],
-"y36": [
-"sicak",
-"Kars'ta kış uzun, kaşar olgun, kaz lezzetli!"
-],
-"y37": [
-"sicak",
-"Kastamonu'nun çekme helvası ağızda dağılır, yolu dağlardan aşar!"
-],
-"y38": [
-"sicak",
-"Kayseri'de mantının kırkı bir kaşığa sığarmış, ben sayarken acıkırım!"
 ],
 "y39": [
 "sicak",
@@ -503,53 +232,9 @@
 "sicak",
 "Kırşehir'de saz konuşur, insan dinler!"
 ],
-"y41": [
-"sicak",
-"Kocaeli'nin pişmaniyesini yiyen pişman, yemeyen iki kat pişman!"
-],
-"y42": [
-"sicak",
-"Konya'nın etliekmeği masadan uzun gelir, itiraz eden görmedim!"
-],
-"y43": [
-"sicak",
-"Kütahya'nın çinisi duvarda, insanı gönülde durur!"
-],
-"y44": [
-"sicak",
-"Malatya'nın kayısısı güneşi içine çeker, sonra tabağa getirir!"
-],
-"y45": [
-"sicak",
-"Manisa'nın üzümü çekirdeksiz, muhabbeti çekincesizdir!"
-],
-"y46": [
-"sicak",
-"Kahramanmaraş'ın dondurması bıçakla kesilir, biz hâlâ kaşık arıyoruz!"
-],
-"y47": [
-"sicak",
-"Mardin'de gece ışıklar yanınca, şehir gerdanlık takar!"
-],
 "y48": [
 "sicak",
 "Muğla'da çam balı var, deniz var; adam niye dönsün?"
-],
-"y49": [
-"sicak",
-"Muş'un lalesi baharda ovayı kırmızıya boyar!"
-],
-"y50": [
-"sicak",
-"Nevşehir'de balonlar kalkınca, gökyüzü bayram yerine döner!"
-],
-"y51": [
-"sicak",
-"Niğde'nin gazozu açılınca, sohbet de köpürür!"
-],
-"y52": [
-"sicak",
-"Ordu'nun fındığı bol, Boztepe'sinin manzarası daha da bol!"
 ],
 "y53": [
 "sicak",
@@ -559,53 +244,9 @@
 "sicak",
 "Sakarya'nın ıslama köftesi ekmeği bile kıskandırır!"
 ],
-"y55": [
-"sicak",
-"Samsun'un pidesi kapalı gelir, içinden mutluluk çıkar!"
-],
-"y56": [
-"sicak",
-"Siirt'in fıstığı da büryanı da sofranın baş köşesidir!"
-],
-"y57": [
-"sicak",
-"Sinop'un mantısı cevizli olur, denizi de sakin!"
-],
-"y58": [
-"sicak",
-"Sivas'ın Kangal'ı sürüye bakar, yiğidosu dosta!"
-],
-"y59": [
-"sicak",
-"Tekirdağ köftesi masaya gelince, konuşma kısa sürer!"
-],
-"y60": [
-"sicak",
-"Tokat kebabı sabır ister, pişince de sessizlik ister!"
-],
-"y61": [
-"sicak",
-"Trabzon'da hamsinin tatlısını bile yapmışlar derler, ben karışmam!"
-],
 "y62": [
 "sicak",
 "Tunceli'nin dağ sarımsağı da balı da ayrı güzeldir!"
-],
-"y63": [
-"sicak",
-"Şanlıurfa'da sıra gecesi başlarsa, sabah nasıl oldu anlamazsın!"
-],
-"y64": [
-"sicak",
-"Uşak'ın halısı saraylara serilmiş, biz sohbetini serelim!"
-],
-"y65": [
-"sicak",
-"Van'ın kedisinin bir gözü mavi, bir gözü kehribar; kahvaltısı ise bambaşka!"
-],
-"y66": [
-"sicak",
-"Yozgat'ın testi kebabını yemek için önce testiyi kırmak lazım!"
 ],
 "y67": [
 "sicak",
@@ -615,53 +256,9 @@
 "sicak",
 "Aksaray'ın Hasan Dağı bulutla selamlaşır!"
 ],
-"y69": [
-"sicak",
-"Bayburt küçük şehir, yüreği haritaya sığmaz!"
-],
-"y70": [
-"sicak",
-"Karaman'ın bisküvisi çayın en iyi arkadaşıdır!"
-],
-"y71": [
-"sicak",
-"Kırıkkale yolların kavşağında, gelene geçene selam verir!"
-],
-"y72": [
-"sicak",
-"Batman'ın adı film gibi ama kahramanları gerçektir!"
-],
-"y73": [
-"sicak",
-"Şırnak'ın Cudi Dağı'nı, Nuh'un gemisi durağı diye anlatırlar!"
-],
-"y74": [
-"sicak",
-"Bartın'ın Amasra salatasını sayan yorulur, yiyen yorulmaz!"
-],
-"y75": [
-"sicak",
-"Ardahan'ın balını yiyen, kışı bile sever!"
-],
 "y76": [
 "sicak",
 "Iğdır'ın bir yanı Ağrı Dağı'nın karı, bir yanı kayısı bahçesi!"
-],
-"y77": [
-"sicak",
-"Yalova yüzölçümü en küçük ilimiz, ama köşkü yürüyen tek şehir!"
-],
-"y78": [
-"sicak",
-"Karabük'ün safranı altından nazlı, lokumu ondan tatlı!"
-],
-"y79": [
-"sicak",
-"Kilis küçük şehir, mutfağı koca bir kitap!"
-],
-"y80": [
-"sicak",
-"Osmaniye'nin yer fıstığı olmadan maç izlemek eksik kalır!"
 ],
 "y81": [
 "sicak",
@@ -671,53 +268,9 @@
 "sicak",
 "Türkiye'nin en kuzey noktası hangi ilimizdedir?"
 ],
-"q1": [
-"sicak",
-"Yüzölçümü en büyük ilimiz hangisidir?"
-],
-"q2": [
-"sicak",
-"Yüzölçümü en küçük ilimiz hangisidir?"
-],
-"q3": [
-"sicak",
-"Peri bacalarıyla ünlü Göreme hangi ilimizdedir?"
-],
-"q4": [
-"sicak",
-"Pamukkale travertenleri hangi ilimizdedir?"
-],
-"q5": [
-"sicak",
-"Göbeklitepe hangi ilimizdedir?"
-],
-"q6": [
-"sicak",
-"Mimar Sinan'ın ustalık eseri Selimiye hangi ilimizdedir?"
-],
-"q7": [
-"sicak",
-"Leblebisiyle meşhur ilimiz hangisidir?"
-],
 "q8": [
 "sicak",
 "Atatürk on dokuz Mayıs'ta hangi şehrimize ayak bastı?"
-],
-"q9": [
-"sicak",
-"Sümela Manastırı hangi ilimizdedir?"
-],
-"q10": [
-"sicak",
-"Türkiye'nin en büyük gölü hangisidir?"
-],
-"q11": [
-"sicak",
-"Türkiye'nin en yüksek dağı hangisidir?"
-],
-"q12": [
-"sicak",
-"Türkiye'nin en uzun nehri hangisidir?"
 ],
 "q13": [
 "sicak",
@@ -727,53 +280,9 @@
 "sicak",
 "Nemrut Dağı'nın dev heykelleri hangi ilimizdedir?"
 ],
-"q15": [
-"sicak",
-"Kangal köpeği hangi ilimizin göz bebeğidir?"
-],
-"q16": [
-"sicak",
-"Mevlana'nın türbesi hangi ilimizdedir?"
-],
-"q17": [
-"sicak",
-"Truva Atı'nı görmek isteyen hangi ile gider?"
-],
-"q18": [
-"sicak",
-"Plakası seksen bir olan ilimiz hangisidir?"
-],
-"q19": [
-"sicak",
-"Plakası bir olan ilimiz hangisidir?"
-],
-"q20": [
-"sicak",
-"Balıklıgöl hangi ilimizdedir?"
-],
-"q21": [
-"sicak",
-"Mesir macunu hangi ilimizin geleneğidir?"
-],
 "q22": [
 "sicak",
 "Kırkpınar yağlı güreşleri hangi ilimizde yapılır?"
-],
-"q23": [
-"sicak",
-"Gülüyle meşhur ilimiz hangisidir?"
-],
-"q24": [
-"sicak",
-"İshak Paşa Sarayı hangi ilimizdedir?"
-],
-"q25": [
-"sicak",
-"Ihlara Vadisi hangi ilimizdedir?"
-],
-"q26": [
-"sicak",
-"Zeugma Mozaik Müzesi hangi ilimizdedir?"
 ],
 "q27": [
 "sicak",
@@ -783,165 +292,9 @@
 "sicak",
 "Palandöken kayak merkezi hangi ilimizdedir?"
 ],
-"q29": [
-"sicak",
-"Uludağ hangi ilimizdedir?"
-],
-"q30": [
-"sicak",
-"Türkiye kaç coğrafi bölgeye ayrılır?"
-],
-"q31": [
-"sicak",
-"Cumhuriyet hangi yılda ilan edildi?"
-],
-"q32": [
-"sicak",
-"İstanbul hangi yılda fethedildi?"
-],
-"q33": [
-"sicak",
-"Malazgirt Zaferi hangi yılda kazanıldı?"
-],
-"q34": [
-"sicak",
-"Hititlerin başkenti Hattuşa hangi ilimizdedir?"
-],
-"q35": [
-"sicak",
-"Amasra hangi ilimizin ilçesidir?"
-],
 "q36": [
 "sicak",
 "Salda Gölü hangi ilimizdedir?"
-],
-"q37": [
-"sicak",
-"Ani Harabeleri hangi ilimizdedir?"
-],
-"q38": [
-"sicak",
-"Efes Antik Kenti hangi ilimizdedir?"
-],
-"q39": [
-"sicak",
-"Hasankeyf hangi ilimizdedir?"
-],
-"q42": [
-"sicak",
-"Atasözünü tamamlayın: Dost ne söyler?"
-],
-"q45": [
-"sicak",
-"Atasözünü tamamlayın: Bir elin nesi var, iki elin nesi var?"
-],
-"q48": [
-"sicak",
-"Atasözünü tamamlayın: Komşu komşunun nesine muhtaçtır?"
-],
-"q51": [
-"sicak",
-"Atasözünü tamamlayın: Bugünün işini neye bırakma?"
-],
-"q54": [
-"sicak",
-"Atasözünü tamamlayın: Mum dibine ne vermez?"
-],
-"q57": [
-"sicak",
-"Atasözünü tamamlayın: Su uyur, kim uyumaz?"
-],
-"q60": [
-"sicak",
-"Atasözünü tamamlayın: Görünen köy ne istemez?"
-],
-"q63": [
-"sicak",
-"Türkiye'nin en güney noktası hangi ilimizdedir?"
-],
-"q66": [
-"sicak",
-"Çay deyince akla ilk gelen ilimiz hangisidir?"
-],
-"q69": [
-"sicak",
-"Baklavasıyla ünlü ilimiz hangisidir?"
-],
-"q72": [
-"sicak",
-"Çini sanatıyla ünlü ilimiz hangisidir?"
-],
-"q75": [
-"sicak",
-"Anıtkabir hangi ilimizdedir?"
-],
-"q78": [
-"sicak",
-"Yedigöller hangi ilimizdedir?"
-],
-"q81": [
-"sicak",
-"Tortum Şelalesi hangi ilimizdedir?"
-],
-"q84": [
-"sicak",
-"Divriği Ulu Camii hangi ilimizdedir?"
-],
-"q87": [
-"sicak",
-"Hopa hangi ilimizin ilçesidir?"
-],
-"q90": [
-"sicak",
-"Akdamar Adası hangi gölümüzdedir?"
-],
-"q93": [
-"sicak",
-"Mantısıyla ünlü ilimiz hangisidir?"
-],
-"q96": [
-"sicak",
-"Tantuni hangi ilimizin lezzetidir?"
-],
-"q99": [
-"sicak",
-"Büyük Taarruz'un başladığı Kocatepe hangi ilimizdedir?"
-],
-"q102": [
-"sicak",
-"Süleymaniye Camii'nin mimarı kimdir?"
-],
-"q105": [
-"sicak",
-"Alfabemizde kaç harf vardır?"
-],
-"q108": [
-"sicak",
-"Satranç tahtasında kaç kare vardır?"
-],
-"q111": [
-"sicak",
-"Güneş'e en yakın gezegen hangisidir?"
-],
-"q114": [
-"sicak",
-"Dünyanın en büyük okyanusu hangisidir?"
-],
-"q117": [
-"sicak",
-"En uzun boylu hayvan hangisidir?"
-],
-"q120": [
-"sicak",
-"Fransa'nın başkenti neresidir?"
-],
-"q123": [
-"sicak",
-"İtalya'nın başkenti neresidir?"
-],
-"a0": [
-"cosku",
-"Cevap Sinop! İnceburun, haritanın en tepesi!"
 ],
 "a1": [
 "cosku",
@@ -951,53 +304,9 @@
 "cosku",
 "Cevap Yalova! Küçük ama deniz kokulu!"
 ],
-"a3": [
-"cosku",
-"Cevap Nevşehir! Balonların memleketi!"
-],
-"a4": [
-"cosku",
-"Cevap Denizli! Horozu da ayrı ünlü!"
-],
-"a5": [
-"cosku",
-"Cevap Şanlıurfa! Yaklaşık on iki bin yıllık bir miras!"
-],
-"a6": [
-"cosku",
-"Cevap Edirne! Bakmaya doyulmaz!"
-],
-"a7": [
-"cosku",
-"Cevap Çorum! Bir avuç da bana ayırın!"
-],
-"a8": [
-"cosku",
-"Cevap Samsun! Kurtuluş'un ilk adımı!"
-],
-"a9": [
-"cosku",
-"Cevap Trabzon! Kayaya yaslanmış bir güzellik!"
-],
 "a10": [
 "cosku",
 "Cevap Van Gölü! Vanlılar ona deniz der!"
-],
-"a11": [
-"cosku",
-"Cevap Ağrı Dağı! Beş bin metreyi aşar!"
-],
-"a12": [
-"cosku",
-"Cevap Kızılırmak! Sivas'ta doğar, Karadeniz'e kavuşur!"
-],
-"a13": [
-"cosku",
-"Cevap Karabük! Evleri dünya mirası!"
-],
-"a14": [
-"cosku",
-"Cevap Adıyaman! Güneş orada başka doğar!"
 ],
 "a15": [
 "cosku",
@@ -1007,53 +316,9 @@
 "cosku",
 "Cevap Konya! Ne olursan ol, yine gel!"
 ],
-"a17": [
-"cosku",
-"Cevap Çanakkale! Atın içine bakmayı unutmayın!"
-],
-"a18": [
-"cosku",
-"Cevap Düzce! Plakaların son durağı!"
-],
-"a19": [
-"cosku",
-"Cevap Adana! Listenin başında o var!"
-],
-"a20": [
-"cosku",
-"Cevap Şanlıurfa! Balıklara dokunmak yok!"
-],
-"a21": [
-"cosku",
-"Cevap Manisa! Her bahar kubbelerden saçılır!"
-],
-"a22": [
-"cosku",
-"Cevap Edirne! Er meydanı orada kurulur!"
-],
-"a23": [
-"cosku",
-"Cevap Isparta! Kokusu buraya kadar geldi!"
-],
 "a24": [
 "cosku",
 "Cevap Ağrı! Doğubayazıt'ta, dağın karşısında!"
-],
-"a25": [
-"cosku",
-"Cevap Aksaray! Yürüyen yorulmaz, bakan doymaz!"
-],
-"a26": [
-"cosku",
-"Cevap Gaziantep! Çingene Kızı orada bakıyor!"
-],
-"a27": [
-"cosku",
-"Cevap Kayseri! Tepesi yaz kış beyaz!"
-],
-"a28": [
-"cosku",
-"Cevap Erzurum! Montunuzu unutmayın!"
 ],
 "a29": [
 "cosku",
@@ -1063,165 +328,9 @@
 "cosku",
 "Cevap yedi! Hepsi birbirinden güzel!"
 ],
-"a31": [
-"cosku",
-"Cevap bin dokuz yüz yirmi üç! Yirmi dokuz Ekim!"
-],
-"a32": [
-"cosku",
-"Cevap bin dört yüz elli üç! Fatih Sultan Mehmet!"
-],
-"a33": [
-"cosku",
-"Cevap bin yetmiş bir! Sultan Alparslan!"
-],
-"a34": [
-"cosku",
-"Cevap Çorum! Üç bin yıldan eski!"
-],
-"a35": [
-"cosku",
-"Cevap Bartın! Denize iki yandan bakar!"
-],
-"a36": [
-"cosku",
-"Cevap Burdur! Kumu bembeyaz!"
-],
-"a37": [
-"cosku",
-"Cevap Kars! Sınırın dibinde koca bir tarih!"
-],
 "a38": [
 "cosku",
 "Cevap İzmir! Yolu mermer döşeli!"
-],
-"a39": [
-"cosku",
-"Cevap Batman! Dicle'nin kıyısında!"
-],
-"a42": [
-"cosku",
-"Cevap acı! Dost acı söyler, ama doğru söyler!"
-],
-"a45": [
-"cosku",
-"Cevap sesi! Bakın bu sohbetin de sesi var!"
-],
-"a48": [
-"cosku",
-"Cevap külüne! Komşunuza bir selam verin!"
-],
-"a51": [
-"cosku",
-"Cevap yarına! Şehrini de bugün yaz, yarına kalmasın!"
-],
-"a54": [
-"cosku",
-"Cevap ışık! Mum dibine ışık vermez!"
-],
-"a57": [
-"cosku",
-"Cevap düşman! Su uyur, düşman uyumaz!"
-],
-"a60": [
-"cosku",
-"Cevap kılavuz! Görünen köy kılavuz istemez!"
-],
-"a63": [
-"cosku",
-"Cevap Hatay! Künefesi de en güneyde!"
-],
-"a66": [
-"cosku",
-"Cevap Rize! Bir bardak da bana koyun!"
-],
-"a69": [
-"cosku",
-"Cevap Gaziantep! Bir dilim de bana ayırın!"
-],
-"a72": [
-"cosku",
-"Cevap Kütahya! İznik diyen de haklı!"
-],
-"a75": [
-"cosku",
-"Cevap Ankara! Saygıyla anıyoruz!"
-],
-"a78": [
-"cosku",
-"Cevap Bolu! Sonbaharda bir başka güzel!"
-],
-"a81": [
-"cosku",
-"Cevap Erzurum! Suyu gürül gürül!"
-],
-"a84": [
-"cosku",
-"Cevap Sivas! Taşı dantel gibi işlenmiş!"
-],
-"a87": [
-"cosku",
-"Cevap Artvin! Karadeniz'in son durağı!"
-],
-"a90": [
-"cosku",
-"Cevap Van Gölü! Badem çiçeği açınca görmeli!"
-],
-"a93": [
-"cosku",
-"Cevap Kayseri! Bir kaşığa kırk tane sığarmış!"
-],
-"a96": [
-"cosku",
-"Cevap Mersin! Limonunu bol sıkın!"
-],
-"a99": [
-"cosku",
-"Cevap Afyonkarahisar! Zaferin adresi!"
-],
-"a102": [
-"cosku",
-"Cevap Mimar Sinan! Ustaların ustası!"
-],
-"a105": [
-"cosku",
-"Cevap yirmi dokuz! Yumuşak ge de sayılıyor!"
-],
-"a108": [
-"cosku",
-"Cevap altmış dört! Sayanın gözüne sağlık!"
-],
-"a111": [
-"cosku",
-"Cevap Merkür! Yazın orada tatil olmaz!"
-],
-"a114": [
-"cosku",
-"Cevap Büyük Okyanus! Adı üstünde!"
-],
-"a117": [
-"cosku",
-"Cevap zürafa! Dedikoduyu en son o duyar!"
-],
-"a120": [
-"cosku",
-"Cevap Paris! Kulesi var ama çayı yok!"
-],
-"a123": [
-"cosku",
-"Cevap Roma! Bütün yollar oraya çıkarmış!"
-],
-"me1": [
-"cosku",
-"Bu maçın sonu karışacak gibi duruyor, çayları tazeleyin!"
-],
-"me2": [
-"sicak",
-"Kumandaya uzanan eller dursun, işler tam şimdi kızışıyor!"
-],
-"me3": [
-"cosku",
-"Az sonra kum saati bitiyor, bakalım kim vedalaşacak!"
 ],
 "me4": [
 "sicak",
@@ -1231,53 +340,9 @@
 "sicak",
 "Elenen iller üzülmesin, büyük finalde herkes yeniden sahada!"
 ],
-"me6": [
-"cosku",
-"Lider değişmek üzere olabilir, gözünüzü haritadan ayırmayın!"
-],
-"me7": [
-"sicak",
-"Şu en alttaki şehre dikkat edin, bir destekle bütün hikâye değişir!"
-],
-"me8": [
-"sicak",
-"Final gecesinde kim güler bilmem ama bu sohbet şimdiden kazandı!"
-],
-"da1": [
-"sicak",
-"Sessizce izleyenler, siz de bir şehir yazın da tanışalım!"
-],
-"da2": [
-"sicak",
-"Burada yanlış cevap yok, yalnız yanlış tahmin var; çekinmeden yazın!"
-],
-"da3": [
-"sicak",
-"Gurbetten izleyen var mı? Selamınızı memlekete ben ileteyim!"
-],
-"da4": [
-"sicak",
-"Aynı şehirden bir arkadaşınızı çağırın, iki kişi olunca işler değişiyor!"
-],
 "da5": [
 "sicak",
 "İlk defa mesaj yazacak olan var mı? İlk mesajın yeri bende ayrıdır!"
-],
-"da6": [
-"cosku",
-"Şehrini yaz, ben de sana memleketinden bir şey anlatayım!"
-],
-"da7": [
-"sicak",
-"Hangi şehirdensiniz diye sormak bende huy oldu; söyleyin, haritada göstereyim!"
-],
-"ha1": [
-"sicak",
-"Beni hatırla yazın, bir dahaki yayında sizi adınızla karşılayayım!"
-],
-"ha2": [
-"sicak",
-"Hafızam kuvvetlidir ama önce izin isterim; beni hatırla yazanı unutmam!"
 ],
 "be1": [
 "sicak",
@@ -1287,61 +352,9 @@
 "sicak",
 "Konuşmaktan dilim damağım kurudu, bir beğeni atın da demli çay niyetine içeyim!"
 ],
-"be3": [
-"sicak",
-"Yapay zekâyım diye çay içmem sanmayın; beğeniler bana çay, abonelikler kek!"
-],
-"be4": [
-"sicak",
-"Bu masada bir çay eksik, bir de sizin beğeniniz; çaydan umudu kestim!"
-],
-"be5": [
-"sicak",
-"Beğeni parmağı üşüyenler, bir dokunun da ısınsın!"
-],
-"ab1": [
-"sicak",
-"Abone olun ki bir dahaki sefere sofraya bir tabak fazla koyayım!"
-],
-"ab2": [
-"sicak",
-"Zili açın, yayın başlayınca kapınızı ben çalmış olayım!"
-],
-"ab3": [
-"sicak",
-"Cuma ve pazar akşamı sekizde yine buradayım, yerinizi ayırıyorum!"
-],
-"bl1": [
-"sicak",
-"Bilgi sıralaması ekranda, birinci kim olacak bakalım!"
-],
-"he5": [
-"sicak",
-"Boğazım kurudu, burada bir çay veren olsa da içsek!"
-],
-"he1": [
-"sicak",
-"Boğazım kurudu, şuradan bir çay ısmarlayan olsa da içsek! Şaka bir yana, sohbetiniz yeter!"
-],
 "he2": [
 "sicak",
 "Bir gül gelse masaya koyarım, bir çay gelse hemen içerim; gelmezse de küsmem!"
-],
-"he3": [
-"sicak",
-"Çayı bulduk diyelim, yanına bir simit lazım; bakalım bu akşam ev sahibi kim?"
-],
-"he4": [
-"sicak",
-"Hediye şart değil ha, bir selamınız bile bu masanın bereketi!"
-],
-"so1": [
-"sicak",
-"Siz orada ne içiyorsunuz? Ben burada hayalimdeki çayı yudumluyorum!"
-],
-"so2": [
-"sicak",
-"Yemek yiyen varsa afiyet olsun, bana da kokusunu gönderin!"
 ],
 "so3": [
 "sicak",
@@ -1351,61 +364,9 @@
 "sicak",
 "Büyüklerimiz acele işe şeytan karışır der, ama bu maçta acele eden kazanıyor!"
 ],
-"so5": [
-"sicak",
-"Coğrafya hocam bu yayını görse gözleri dolardı!"
-],
-"so6": [
-"sicak",
-"Bugün nasıl geçti gününüz? İyiyse çoğalsın, kötüyse burada bırakın gitsin!"
-],
-"so7": [
-"sicak",
-"Komşu komşunun külüne muhtaç derler, bu haritada toprağına muhtaç!"
-],
-"so8": [
-"sicak",
-"Tek başına izleyen varsa üzülmesin, burada hepimiz aynı masadayız!"
-],
-"so9": [
-"sicak",
-"Bir sesiniz çıksın, haritayla baş başa kaldım, o da çok konuşkan değil!"
-],
-"so10": [
-"sicak",
-"Memleket deyince insanın içi ısınır, kaloriferi kısabilirsiniz!"
-],
-"so11": [
-"sicak",
-"Bugün sevdiğiniz birini aradınız mı? Maç arasında bir ses verin, sevinir!"
-],
-"so13": [
-"sicak",
-"Annenizin en sevdiğiniz yemeğini yazın, ben buradan kokusunu alırım!"
-],
-"so16": [
-"sicak",
-"Bizim burada kapı hep açık, ayakkabıyla da girebilirsiniz!"
-],
 "so12": [
 "sicak",
 "En sevdiğiniz memleket yemeğini yazın, sırayla acıktıralım birbirimizi!"
-],
-"ra1": [
-"cosku",
-"Şu iki şehre bakın, burun buruna gidiyorlar! Siz hangisindensiniz?"
-],
-"ra2": [
-"sicak",
-"Komşular birbirine girdi! Yazın bakalım, kim haklı?"
-],
-"ra3": [
-"cosku",
-"Aralarında bir karış fark var, bir destek her şeyi değiştirir!"
-],
-"hd0": [
-"sicak",
-"Ortak hedefimiz ekranda; dolunca altın dakika başlıyor, bütün destekler iki kat!"
 ],
 "hd1": [
 "cosku",
@@ -1415,57 +376,13 @@
 "cosku",
 "Hedefe çok az kaldı, üç beş destek daha, haydi göreyim sizi!"
 ],
-"hd3": [
-"sicak",
-"Altın dakika bitti, elinize sağlık! Yenisi için yazmaya devam!"
-],
-"sr0": [
-"cosku",
-"Bilgi sorusu geliyor, hazır mısınız?"
-],
-"sr1": [
-"sicak",
-"Cevabı sohbete yazın, doğru bilenin ili güçleniyor!"
-],
-"sr2": [
-"cosku",
-"Doğru cevap geldi! Bilgine sağlık, maşallah!"
-],
-"sr3": [
-"sicak",
-"Bilen çıkmadı mı? Olsun, hep beraber öğrendik!"
-],
-"sr4": [
-"cosku",
-"Bir doğru daha! Bu sohbet ansiklopedi gibi!"
-],
 "sr5": [
 "sicak",
 "Cevabı yazın, doğru bilenin takımına takviye gelsin!"
 ],
-"li1": [
-"sicak",
-"Şehir liginde destekler yayından yayına birikiyor, zirve boş kalmaz!"
-],
 "li2": [
 "cosku",
 "Gecenin en çok destek alan şehrini yayın sonunda açıklıyorum, ayrılmayın!"
-],
-"hos1": [
-"sicak",
-"Hoş geldin, sefalar getirdin! Hangi şehirdensin?"
-],
-"hos2": [
-"sicak",
-"Hoş geldin güzel insan, çayın benden!"
-],
-"hos3": [
-"sicak",
-"Aramıza hoş geldin, yerin hazır!"
-],
-"yine1": [
-"sicak",
-"Yine geldin, ne iyi ettin! Seni unutmadım!"
 ],
 "yine2": [
 "sicak",
@@ -1475,69 +392,9 @@
 "sicak",
 "Sen gelince bu sohbetin tadı yerine geldi!"
 ],
-"kayit": [
-"sicak",
-"Tamamdır, seni deftere yazdım; bir dahaki yayında görüşürüz!"
-],
-"sildim": [
-"sakin",
-"Tamam, seni defterden sildim. İstediğin zaman yine beklerim!"
-],
-"kal1": [
-"sicak",
-"Sen bu masanın gediklisi oldun, helal olsun!"
-],
-"kal2": [
-"sicak",
-"Baştan beri buradasın, bu sadakat unutulmaz!"
-],
-"gozaydin": [
-"cosku",
-"Gözün aydın, senin şehir yükselişte!"
-],
-"moral": [
-"sicak",
-"Senin şehir biraz sıkıştı, bir destek daha iyi gelir!"
-],
-"gecmis": [
-"sakin",
-"Geçmiş olsun, senin şehir elendi ama çark dönerse geri gelebilir!"
-],
 "sampiyonum": [
 "cosku",
 "Senin şehir şampiyon oldu, bu gece rahat uyu!"
-],
-"dusun": [
-"sicak",
-"Güzel soru, bir düşüneyim, hemen dönüyorum!"
-],
-"sonra": [
-"sicak",
-"Sorunu gördüm, birazdan cevap veriyorum!"
-],
-"bilmem": [
-"sicak",
-"Onu bilmiyorum, uydurup da seni yanıltmayayım!"
-],
-"gec": [
-"sicak",
-"O konu bu masanın konusu değil, biz haritaya dönelim!"
-],
-"tk5": [
-"sicak",
-"Elin bereket görsün, sohbetin tadı başka oldu!"
-],
-"tk8": [
-"sicak",
-"Gönlün zengin, sözün güzel; iyi ki geldin!"
-],
-"tb3": [
-"cosku",
-"Şu an haritaya değil, sana bakıyorum; böyle yürek az bulunur!"
-],
-"bl4": [
-"cosku",
-"Sen bugün hiç şaşmıyorsun, ansiklopedi kıskanır!"
 ],
 "tk1": [
 "sicak",
@@ -1547,53 +404,9 @@
 "sicak",
 "Bu incelik herkeste yok, çok teşekkür ederim!"
 ],
-"tk3": [
-"sicak",
-"Gönlünden kopmuş, gönlüme girdi; sağ ol var ol!"
-],
-"tk4": [
-"sicak",
-"Zarif insan belli oluyor, masanın gülü oldun!"
-],
-"to1": [
-"cosku",
-"Vay vay vay, masayı donattın! Gönlün gibi kesen de bereketli olsun!"
-],
-"to2": [
-"cosku",
-"Böyle cömertlik görülmedi, kahraman mısın sen?"
-],
-"to3": [
-"cosku",
-"Alkışlarımız sana! Bu yayının direği sensin!"
-],
-"tb1": [
-"cosku",
-"Arkadaşlar, ayağa kalkalım! Böyle gönlü geniş insan az bulunur!"
-],
-"tb2": [
-"cosku",
-"Dilim tutuldu! Ne desem az, çok ama çok teşekkür ederim!"
-],
 "yild": [
 "cosku",
 "Ve gecenin yıldızları! Destek veren herkese koca bir alkış!"
-],
-"birinci": [
-"cosku",
-"Gecenin en çok destek alan şehri belli oldu!"
-],
-"gn1": [
-"sicak",
-"Yeni yılınız kutlu olsun! Yılın ilk yayınını sizinle açmak bana uğur getirir!"
-],
-"gn2": [
-"sicak",
-"Yeni yıldan bir dileğiniz varsa yazın, ben de içimden amin diyeyim!"
-],
-"gn3": [
-"sakin",
-"Bugün on sekiz Mart, Çanakkale Zaferi; şehitlerimizi saygıyla anıyoruz."
 ],
 "gn4": [
 "cosku",
@@ -1603,53 +416,9 @@
 "cosku",
 "On dokuz Mayıs kutlu olsun! Bugün Samsun'un atkısı başka parlıyor!"
 ],
-"gn6": [
-"cosku",
-"Otuz Ağustos Zafer Bayramı kutlu olsun! Afyon bugün gururla dalgalanıyor!"
-],
-"gn7": [
-"cosku",
-"Cumhuriyet Bayramımız kutlu olsun! Bu gece seksen bir il tek yürek!"
-],
-"gn8": [
-"sakin",
-"Bugün on Kasım; Atatürk'ü saygıyla ve özlemle anıyoruz."
-],
-"basla": [
-"cosku",
-"Savaş başladı! Son kalan il şampiyon olacak!"
-],
-"basla2": [
-"cosku",
-"Yeni maç başlıyor! Herkes hazır mı?"
-],
-"hos": [
-"sicak",
-"Yayına yeni katılanlar, hoş geldiniz!"
-],
-"k1": [
-"sunucu",
-"Haritada bir karış toprak bile boş kalmıyor!"
-],
 "k2": [
 "sunucu",
 "Sıralama her saniye değişiyor!"
-],
-"k3": [
-"sunucu",
-"Arkadan gelenler liderin peşini bırakmıyor!"
-],
-"k4": [
-"sunucu",
-"Bu maçın sonunu kimse tahmin edemez!"
-],
-"k5": [
-"sunucu",
-"Büyük olmak yetmiyor, sınırı korumak lazım!"
-],
-"k6": [
-"sunucu",
-"Sınır boylarında çetin bir savaş var!"
 ],
 "k7": [
 "sunucu",
@@ -1659,53 +428,9 @@
 "sunucu",
 "Zaman daralıyor, küçük iller tehlikede!"
 ],
-"k9": [
-"sunucu",
-"Lider rahat değil, arkadan gelenler var!"
-],
-"k10": [
-"sunucu",
-"Bir anda her şey tersine dönebilir!"
-],
-"k11": [
-"sunucu",
-"Her eleme haritayı baştan çiziyor!"
-],
-"k12": [
-"sunucu",
-"Ayakta kalan iller gittikçe büyüyor!"
-],
-"son10": [
-"sunucu",
-"Son on saniye!"
-],
-"son10b": [
-"sunucu",
-"Süre doluyor! En küçük olan elenecek!"
-],
-"son3": [
-"cosku",
-"Üç il kaldı!"
-],
 "son2": [
 "cosku",
 "Son iki il! Büyük final!"
-],
-"son10il": [
-"sunucu",
-"Son on il kaldı!"
-],
-"yari": [
-"sunucu",
-"Yarısı elendi, yarısı ayakta!"
-],
-"coklu": [
-"sunucu",
-"Birden fazla il elendi!"
-],
-"cark": [
-"cosku",
-"Kader çarkı dönüyor!"
 ],
 "kiyasi": [
 "sunucu",
@@ -1715,54 +440,9 @@
 "sunucu",
 "Küçük iller daha hırslı saldırıyor!"
 ],
-"sinir": [
-"sunucu",
-"Sınırlar her an değişiyor!"
-],
-"bekle": [
-"sicak",
-"Sıradaki maç birazdan başlıyor!"
-],
-"tebrik": [
-"cosku",
-"Tebrikler! Bütün haritayı ele geçirdi!"
-],
-"marmara": [
-"sunucu",
-"Marmara Bölgesi kapışıyor!"
-],
-"ege": [
-"sunucu",
-"Ege Bölgesi kapışıyor!"
-],
-"icanadolu": [
-"sunucu",
-"İç Anadolu Bölgesi kapışıyor!"
-],
-"akdeniz": [
-"sunucu",
-"Akdeniz Bölgesi kapışıyor!"
-],
 "karadeniz": [
 "sunucu",
 "Karadeniz Bölgesi kapışıyor!"
-],
-"guneydogu": [
-"sunucu",
-"Güneydoğu Anadolu Bölgesi kapışıyor!"
-],
-"doguanadolu": [
-"sunucu",
-"Doğu Anadolu Bölgesi kapışıyor!"
-],
-"turkiye": [
-"sunucu",
-"Türkiye'nin seksen bir ili kapışıyor!"
-],
-"g01": [
-"cosku",
-"Adana güç kazandı!",
-"Adana güçlendi, ilerliyor!"
 ],
 "e01": [
 "cosku",
@@ -1774,65 +454,10 @@
 "Adana öne geçti!",
 "Yeni lider Adana!"
 ],
-"s01": [
-"cosku",
-"Şampiyon Adana!",
-"Şampiyonumuz Adana oldu!"
-],
-"t01": [
-"cosku",
-"Adana son sırada, tehlikede!",
-"Dikkat, Adana tehlikede!"
-],
-"g02": [
-"cosku",
-"Adıyaman güç kazandı!",
-"Adıyaman güçlendi, ilerliyor!"
-],
-"e02": [
-"cosku",
-"Adıyaman haritadan silindi!",
-"Adıyaman elendi, geçmiş olsun!"
-],
-"l02": [
-"cosku",
-"Adıyaman öne geçti!",
-"Yeni lider Adıyaman!"
-],
-"s02": [
-"cosku",
-"Şampiyon Adıyaman!",
-"Şampiyonumuz Adıyaman oldu!"
-],
-"t02": [
-"cosku",
-"Adıyaman son sırada, tehlikede!",
-"Dikkat, Adıyaman tehlikede!"
-],
 "g03": [
 "cosku",
 "Afyon güç kazandı!",
 "Afyon güçlendi, ilerliyor!"
-],
-"e03": [
-"cosku",
-"Afyon haritadan silindi!",
-"Afyon elendi, geçmiş olsun!"
-],
-"l03": [
-"cosku",
-"Afyon öne geçti!",
-"Yeni lider Afyon!"
-],
-"s03": [
-"cosku",
-"Şampiyon Afyon!",
-"Şampiyonumuz Afyon oldu!"
-],
-"t03": [
-"cosku",
-"Afyon son sırada, tehlikede!",
-"Dikkat, Afyon tehlikede!"
 ],
 "g04": [
 "cosku",
@@ -1844,65 +469,10 @@
 "Ağrı haritadan silindi!",
 "Ağrı elendi, geçmiş olsun!"
 ],
-"l04": [
-"cosku",
-"Ağrı öne geçti!",
-"Yeni lider Ağrı!"
-],
-"s04": [
-"cosku",
-"Şampiyon Ağrı!",
-"Şampiyonumuz Ağrı oldu!"
-],
-"t04": [
-"cosku",
-"Ağrı son sırada, tehlikede!",
-"Dikkat, Ağrı tehlikede!"
-],
-"g05": [
-"cosku",
-"Amasya güç kazandı!",
-"Amasya güçlendi, ilerliyor!"
-],
-"e05": [
-"cosku",
-"Amasya haritadan silindi!",
-"Amasya elendi, geçmiş olsun!"
-],
-"l05": [
-"cosku",
-"Amasya öne geçti!",
-"Yeni lider Amasya!"
-],
-"s05": [
-"cosku",
-"Şampiyon Amasya!",
-"Şampiyonumuz Amasya oldu!"
-],
 "t05": [
 "cosku",
 "Dikkat, Amasya tehlikede!",
 "Dikkat, Amasya tehlikede!"
-],
-"g06": [
-"cosku",
-"Ankara güç kazandı!",
-"Ankara güçlendi, ilerliyor!"
-],
-"e06": [
-"cosku",
-"Ankara haritadan silindi!",
-"Ankara elendi, geçmiş olsun!"
-],
-"l06": [
-"cosku",
-"Ankara öne geçti!",
-"Yeni lider Ankara!"
-],
-"s06": [
-"cosku",
-"Şampiyon Ankara!",
-"Şampiyonumuz Ankara oldu!"
 ],
 "t06": [
 "cosku",
@@ -1914,65 +484,10 @@
 "Antalya güç kazandı!",
 "Antalya güçlendi, ilerliyor!"
 ],
-"e07": [
-"cosku",
-"Antalya haritadan silindi!",
-"Antalya elendi, geçmiş olsun!"
-],
-"l07": [
-"cosku",
-"Antalya öne geçti!",
-"Yeni lider Antalya!"
-],
-"s07": [
-"cosku",
-"Şampiyon Antalya!",
-"Şampiyonumuz Antalya oldu!"
-],
-"t07": [
-"cosku",
-"Antalya son sırada, tehlikede!",
-"Dikkat, Antalya tehlikede!"
-],
-"g08": [
-"cosku",
-"Artvin güç kazandı!",
-"Artvin güçlendi, ilerliyor!"
-],
-"e08": [
-"cosku",
-"Artvin haritadan silindi!",
-"Artvin elendi, geçmiş olsun!"
-],
-"l08": [
-"cosku",
-"Artvin öne geçti!",
-"Yeni lider Artvin!"
-],
 "s08": [
 "cosku",
 "Şampiyon Artvin!",
 "Şampiyonumuz Artvin oldu!"
-],
-"t08": [
-"cosku",
-"Artvin son sırada, tehlikede!",
-"Dikkat, Artvin tehlikede!"
-],
-"g09": [
-"cosku",
-"Aydın güç kazandı!",
-"Aydın güçlendi, ilerliyor!"
-],
-"e09": [
-"cosku",
-"Aydın haritadan silindi!",
-"Aydın elendi, geçmiş olsun!"
-],
-"l09": [
-"cosku",
-"Aydın öne geçti!",
-"Yeni lider Aydın!"
 ],
 "s09": [
 "cosku",
@@ -1984,65 +499,10 @@
 "Aydın son sırada, tehlikede!",
 "Dikkat, Aydın tehlikede!"
 ],
-"g10": [
-"cosku",
-"Balıkesir güç kazandı!",
-"Balıkesir güçlendi, ilerliyor!"
-],
-"e10": [
-"cosku",
-"Balıkesir haritadan silindi!",
-"Balıkesir elendi, geçmiş olsun!"
-],
-"l10": [
-"cosku",
-"Balıkesir öne geçti!",
-"Yeni lider Balıkesir!"
-],
-"s10": [
-"cosku",
-"Şampiyon Balıkesir!",
-"Şampiyonumuz Balıkesir oldu!"
-],
-"t10": [
-"cosku",
-"Balıkesir son sırada, tehlikede!",
-"Dikkat, Balıkesir tehlikede!"
-],
-"g11": [
-"cosku",
-"Bilecik güç kazandı!",
-"Bilecik güçlendi, ilerliyor!"
-],
-"e11": [
-"cosku",
-"Bilecik haritadan silindi!",
-"Bilecik elendi, geçmiş olsun!"
-],
 "l11": [
 "cosku",
 "Bilecik öne geçti!",
 "Yeni lider Bilecik!"
-],
-"s11": [
-"cosku",
-"Şampiyon Bilecik!",
-"Şampiyonumuz Bilecik oldu!"
-],
-"t11": [
-"cosku",
-"Dikkat, Bilecik tehlikede!",
-"Dikkat, Bilecik tehlikede!"
-],
-"g12": [
-"cosku",
-"Bingöl güç kazandı!",
-"Bingöl güçlendi, ilerliyor!"
-],
-"e12": [
-"cosku",
-"Bingöl haritadan silindi!",
-"Bingöl elendi, geçmiş olsun!"
 ],
 "l12": [
 "cosku",
@@ -2054,65 +514,10 @@
 "Şampiyon Bingöl!",
 "Şampiyonumuz Bingöl oldu!"
 ],
-"t12": [
-"cosku",
-"Bingöl son sırada, tehlikede!",
-"Dikkat, Bingöl tehlikede!"
-],
-"g13": [
-"cosku",
-"Bitlis güç kazandı!",
-"Bitlis güçlendi, ilerliyor!"
-],
-"e13": [
-"cosku",
-"Bitlis haritadan silindi!",
-"Bitlis elendi, geçmiş olsun!"
-],
-"l13": [
-"cosku",
-"Bitlis öne geçti!",
-"Yeni lider Bitlis!"
-],
-"s13": [
-"cosku",
-"Şampiyon Bitlis!",
-"Şampiyonumuz Bitlis oldu!"
-],
-"t13": [
-"cosku",
-"Bitlis son sırada, tehlikede!",
-"Dikkat, Bitlis tehlikede!"
-],
-"g14": [
-"cosku",
-"Bolu güç kazandı!",
-"Bolu güçlendi, ilerliyor!"
-],
 "e14": [
 "cosku",
 "Bolu haritadan silindi!",
 "Bolu elendi, geçmiş olsun!"
-],
-"l14": [
-"cosku",
-"Bolu öne geçti!",
-"Yeni lider Bolu!"
-],
-"s14": [
-"cosku",
-"Şampiyon Bolu!",
-"Şampiyonumuz Bolu oldu!"
-],
-"t14": [
-"cosku",
-"Bolu son sırada, tehlikede!",
-"Dikkat, Bolu tehlikede!"
-],
-"g15": [
-"cosku",
-"Burdur güç kazandı!",
-"Burdur güçlendi, ilerliyor!"
 ],
 "e15": [
 "cosku",
@@ -2124,65 +529,10 @@
 "Burdur öne geçti!",
 "Yeni lider Burdur!"
 ],
-"s15": [
-"cosku",
-"Şampiyon Burdur!",
-"Şampiyonumuz Burdur oldu!"
-],
-"t15": [
-"cosku",
-"Dikkat, Burdur tehlikede!",
-"Dikkat, Burdur tehlikede!"
-],
-"g16": [
-"cosku",
-"Bursa güç kazandı!",
-"Bursa güçlendi, ilerliyor!"
-],
-"e16": [
-"cosku",
-"Bursa haritadan silindi!",
-"Bursa elendi, geçmiş olsun!"
-],
-"l16": [
-"cosku",
-"Bursa öne geçti!",
-"Yeni lider Bursa!"
-],
-"s16": [
-"cosku",
-"Şampiyon Bursa!",
-"Şampiyonumuz Bursa oldu!"
-],
-"t16": [
-"cosku",
-"Bursa son sırada, tehlikede!",
-"Dikkat, Bursa tehlikede!"
-],
 "g17": [
 "cosku",
 "Çanakkale güç kazandı!",
 "Çanakkale güçlendi, ilerliyor!"
-],
-"e17": [
-"cosku",
-"Çanakkale haritadan silindi!",
-"Çanakkale elendi, geçmiş olsun!"
-],
-"l17": [
-"cosku",
-"Çanakkale öne geçti!",
-"Yeni lider Çanakkale!"
-],
-"s17": [
-"cosku",
-"Şampiyon Çanakkale!",
-"Şampiyonumuz Çanakkale oldu!"
-],
-"t17": [
-"cosku",
-"Çanakkale son sırada, tehlikede!",
-"Dikkat, Çanakkale tehlikede!"
 ],
 "g18": [
 "cosku",
@@ -2194,65 +544,10 @@
 "Çankırı haritadan silindi!",
 "Çankırı elendi, geçmiş olsun!"
 ],
-"l18": [
-"cosku",
-"Çankırı öne geçti!",
-"Yeni lider Çankırı!"
-],
-"s18": [
-"cosku",
-"Şampiyon Çankırı!",
-"Şampiyonumuz Çankırı oldu!"
-],
-"t18": [
-"cosku",
-"Çankırı son sırada, tehlikede!",
-"Dikkat, Çankırı tehlikede!"
-],
-"g19": [
-"cosku",
-"Çorum güç kazandı!",
-"Çorum güçlendi, ilerliyor!"
-],
-"e19": [
-"cosku",
-"Çorum haritadan silindi!",
-"Çorum elendi, geçmiş olsun!"
-],
-"l19": [
-"cosku",
-"Çorum öne geçti!",
-"Yeni lider Çorum!"
-],
-"s19": [
-"cosku",
-"Şampiyon Çorum!",
-"Şampiyonumuz Çorum oldu!"
-],
 "t19": [
 "cosku",
 "Çorum son sırada, tehlikede!",
 "Dikkat, Çorum tehlikede!"
-],
-"g20": [
-"cosku",
-"Denizli güç kazandı!",
-"Denizli güçlendi, ilerliyor!"
-],
-"e20": [
-"cosku",
-"Denizli haritadan silindi!",
-"Denizli elendi, geçmiş olsun!"
-],
-"l20": [
-"cosku",
-"Denizli öne geçti!",
-"Yeni lider Denizli!"
-],
-"s20": [
-"cosku",
-"Şampiyon Denizli!",
-"Şampiyonumuz Denizli oldu!"
 ],
 "t20": [
 "cosku",
@@ -2264,65 +559,10 @@
 "Diyarbakır güç kazandı!",
 "Diyarbakır güçlendi, ilerliyor!"
 ],
-"e21": [
-"cosku",
-"Diyarbakır haritadan silindi!",
-"Diyarbakır elendi, geçmiş olsun!"
-],
-"l21": [
-"cosku",
-"Diyarbakır öne geçti!",
-"Yeni lider Diyarbakır!"
-],
-"s21": [
-"cosku",
-"Şampiyon Diyarbakır!",
-"Şampiyonumuz Diyarbakır oldu!"
-],
-"t21": [
-"cosku",
-"Diyarbakır son sırada, tehlikede!",
-"Dikkat, Diyarbakır tehlikede!"
-],
-"g22": [
-"cosku",
-"Edirne güç kazandı!",
-"Edirne güçlendi, ilerliyor!"
-],
-"e22": [
-"cosku",
-"Edirne haritadan silindi!",
-"Edirne elendi, geçmiş olsun!"
-],
-"l22": [
-"cosku",
-"Edirne öne geçti!",
-"Yeni lider Edirne!"
-],
 "s22": [
 "cosku",
 "Şampiyon Edirne!",
 "Şampiyonumuz Edirne oldu!"
-],
-"t22": [
-"cosku",
-"Edirne son sırada, tehlikede!",
-"Dikkat, Edirne tehlikede!"
-],
-"g23": [
-"cosku",
-"Elazığ güç kazandı!",
-"Elazığ güçlendi, ilerliyor!"
-],
-"e23": [
-"cosku",
-"Elazığ haritadan silindi!",
-"Elazığ elendi, geçmiş olsun!"
-],
-"l23": [
-"cosku",
-"Elazığ öne geçti!",
-"Yeni lider Elazığ!"
 ],
 "s23": [
 "cosku",
@@ -2334,65 +574,10 @@
 "Elazığ son sırada, tehlikede!",
 "Dikkat, Elazığ tehlikede!"
 ],
-"g24": [
-"cosku",
-"Erzincan güç kazandı!",
-"Erzincan güçlendi, ilerliyor!"
-],
-"e24": [
-"cosku",
-"Erzincan haritadan silindi!",
-"Erzincan elendi, geçmiş olsun!"
-],
-"l24": [
-"cosku",
-"Erzincan öne geçti!",
-"Yeni lider Erzincan!"
-],
-"s24": [
-"cosku",
-"Şampiyon Erzincan!",
-"Şampiyonumuz Erzincan oldu!"
-],
-"t24": [
-"cosku",
-"Erzincan son sırada, tehlikede!",
-"Dikkat, Erzincan tehlikede!"
-],
-"g25": [
-"cosku",
-"Erzurum güç kazandı!",
-"Erzurum güçlendi, ilerliyor!"
-],
-"e25": [
-"cosku",
-"Erzurum haritadan silindi!",
-"Erzurum elendi, geçmiş olsun!"
-],
 "l25": [
 "cosku",
 "Erzurum öne geçti!",
 "Yeni lider Erzurum!"
-],
-"s25": [
-"cosku",
-"Şampiyon Erzurum!",
-"Şampiyonumuz Erzurum oldu!"
-],
-"t25": [
-"cosku",
-"Erzurum son sırada, tehlikede!",
-"Dikkat, Erzurum tehlikede!"
-],
-"g26": [
-"cosku",
-"Eskişehir güç kazandı!",
-"Eskişehir güçlendi, ilerliyor!"
-],
-"e26": [
-"cosku",
-"Eskişehir haritadan silindi!",
-"Eskişehir elendi, geçmiş olsun!"
 ],
 "l26": [
 "cosku",
@@ -2404,65 +589,10 @@
 "Şampiyon Eskişehir!",
 "Şampiyonumuz Eskişehir oldu!"
 ],
-"t26": [
-"cosku",
-"Eskişehir son sırada, tehlikede!",
-"Dikkat, Eskişehir tehlikede!"
-],
-"g27": [
-"cosku",
-"Antep güç kazandı!",
-"Antep güçlendi, ilerliyor!"
-],
-"e27": [
-"cosku",
-"Antep haritadan silindi!",
-"Antep elendi, geçmiş olsun!"
-],
-"l27": [
-"cosku",
-"Antep öne geçti!",
-"Yeni lider Antep!"
-],
-"s27": [
-"cosku",
-"Şampiyon Antep!",
-"Şampiyonumuz Antep oldu!"
-],
-"t27": [
-"cosku",
-"Antep son sırada, tehlikede!",
-"Dikkat, Antep tehlikede!"
-],
-"g28": [
-"cosku",
-"Giresun güç kazandı!",
-"Giresun güçlendi, ilerliyor!"
-],
 "e28": [
 "cosku",
 "Giresun haritadan silindi!",
 "Giresun elendi, geçmiş olsun!"
-],
-"l28": [
-"cosku",
-"Giresun öne geçti!",
-"Yeni lider Giresun!"
-],
-"s28": [
-"cosku",
-"Şampiyon Giresun!",
-"Şampiyonumuz Giresun oldu!"
-],
-"t28": [
-"cosku",
-"Dikkat, Giresun tehlikede!",
-"Dikkat, Giresun tehlikede!"
-],
-"g29": [
-"cosku",
-"Gümüşhane güç kazandı!",
-"Gümüşhane güçlendi, ilerliyor!"
 ],
 "e29": [
 "cosku",
@@ -2474,65 +604,10 @@
 "Gümüşhane öne geçti!",
 "Yeni lider Gümüşhane!"
 ],
-"s29": [
-"cosku",
-"Şampiyon Gümüşhane!",
-"Şampiyonumuz Gümüşhane oldu!"
-],
-"t29": [
-"cosku",
-"Gümüşhane son sırada, tehlikede!",
-"Dikkat, Gümüşhane tehlikede!"
-],
-"g30": [
-"cosku",
-"Hakkari güç kazandı!",
-"Hakkari güçlendi, ilerliyor!"
-],
-"e30": [
-"cosku",
-"Hakkari haritadan silindi!",
-"Hakkari elendi, geçmiş olsun!"
-],
-"l30": [
-"cosku",
-"Hakkari öne geçti!",
-"Yeni lider Hakkari!"
-],
-"s30": [
-"cosku",
-"Şampiyon Hakkari!",
-"Şampiyonumuz Hakkari oldu!"
-],
-"t30": [
-"cosku",
-"Hakkari son sırada, tehlikede!",
-"Dikkat, Hakkari tehlikede!"
-],
 "g31": [
 "cosku",
 "Hatay güç kazandı!",
 "Hatay güçlendi, ilerliyor!"
-],
-"e31": [
-"cosku",
-"Hatay haritadan silindi!",
-"Hatay elendi, geçmiş olsun!"
-],
-"l31": [
-"cosku",
-"Hatay öne geçti!",
-"Yeni lider Hatay!"
-],
-"s31": [
-"cosku",
-"Şampiyon Hatay!",
-"Şampiyonumuz Hatay oldu!"
-],
-"t31": [
-"cosku",
-"Hatay son sırada, tehlikede!",
-"Dikkat, Hatay tehlikede!"
 ],
 "g32": [
 "cosku",
@@ -2544,65 +619,10 @@
 "Isparta haritadan silindi!",
 "Isparta elendi, geçmiş olsun!"
 ],
-"l32": [
-"cosku",
-"Isparta öne geçti!",
-"Yeni lider Isparta!"
-],
-"s32": [
-"cosku",
-"Şampiyon Isparta!",
-"Şampiyonumuz Isparta oldu!"
-],
-"t32": [
-"cosku",
-"Isparta son sırada, tehlikede!",
-"Dikkat, Isparta tehlikede!"
-],
-"g33": [
-"cosku",
-"Mersin güç kazandı!",
-"Mersin güçlendi, ilerliyor!"
-],
-"e33": [
-"cosku",
-"Mersin haritadan silindi!",
-"Mersin elendi, geçmiş olsun!"
-],
-"l33": [
-"cosku",
-"Mersin öne geçti!",
-"Yeni lider Mersin!"
-],
-"s33": [
-"cosku",
-"Şampiyon Mersin!",
-"Şampiyonumuz Mersin oldu!"
-],
 "t33": [
 "cosku",
 "Mersin son sırada, tehlikede!",
 "Dikkat, Mersin tehlikede!"
-],
-"g34": [
-"cosku",
-"İstanbul güç kazandı!",
-"İstanbul güçlendi, ilerliyor!"
-],
-"e34": [
-"cosku",
-"İstanbul haritadan silindi!",
-"İstanbul elendi, geçmiş olsun!"
-],
-"l34": [
-"cosku",
-"İstanbul öne geçti!",
-"Yeni lider İstanbul!"
-],
-"s34": [
-"cosku",
-"Şampiyon İstanbul!",
-"Şampiyonumuz İstanbul oldu!"
 ],
 "t34": [
 "cosku",
@@ -2614,65 +634,10 @@
 "İzmir güç kazandı!",
 "İzmir güçlendi, ilerliyor!"
 ],
-"e35": [
-"cosku",
-"İzmir haritadan silindi!",
-"İzmir elendi, geçmiş olsun!"
-],
-"l35": [
-"cosku",
-"İzmir öne geçti!",
-"Yeni lider İzmir!"
-],
-"s35": [
-"cosku",
-"Şampiyon İzmir!",
-"Şampiyonumuz İzmir oldu!"
-],
-"t35": [
-"cosku",
-"İzmir son sırada, tehlikede!",
-"Dikkat, İzmir tehlikede!"
-],
-"g36": [
-"cosku",
-"Kars güç kazandı!",
-"Kars güçlendi, ilerliyor!"
-],
-"e36": [
-"cosku",
-"Kars haritadan silindi!",
-"Kars elendi, geçmiş olsun!"
-],
-"l36": [
-"cosku",
-"Kars öne geçti!",
-"Yeni lider Kars!"
-],
 "s36": [
 "cosku",
 "Şampiyon Kars!",
 "Şampiyonumuz Kars oldu!"
-],
-"t36": [
-"cosku",
-"Dikkat, Kars tehlikede!",
-"Dikkat, Kars tehlikede!"
-],
-"g37": [
-"cosku",
-"Kastamonu güç kazandı!",
-"Kastamonu güçlendi, ilerliyor!"
-],
-"e37": [
-"cosku",
-"Kastamonu haritadan silindi!",
-"Kastamonu elendi, geçmiş olsun!"
-],
-"l37": [
-"cosku",
-"Kastamonu öne geçti!",
-"Yeni lider Kastamonu!"
 ],
 "s37": [
 "cosku",
@@ -2684,65 +649,10 @@
 "Kastamonu son sırada, tehlikede!",
 "Dikkat, Kastamonu tehlikede!"
 ],
-"g38": [
-"cosku",
-"Kayseri güç kazandı!",
-"Kayseri güçlendi, ilerliyor!"
-],
-"e38": [
-"cosku",
-"Kayseri haritadan silindi!",
-"Kayseri elendi, geçmiş olsun!"
-],
-"l38": [
-"cosku",
-"Kayseri öne geçti!",
-"Yeni lider Kayseri!"
-],
-"s38": [
-"cosku",
-"Şampiyon Kayseri!",
-"Şampiyonumuz Kayseri oldu!"
-],
-"t38": [
-"cosku",
-"Kayseri son sırada, tehlikede!",
-"Dikkat, Kayseri tehlikede!"
-],
-"g39": [
-"cosku",
-"Kırklareli güç kazandı!",
-"Kırklareli güçlendi, ilerliyor!"
-],
-"e39": [
-"cosku",
-"Kırklareli haritadan silindi!",
-"Kırklareli elendi, geçmiş olsun!"
-],
 "l39": [
 "cosku",
 "Kırklareli öne geçti!",
 "Yeni lider Kırklareli!"
-],
-"s39": [
-"cosku",
-"Şampiyon Kırklareli!",
-"Şampiyonumuz Kırklareli oldu!"
-],
-"t39": [
-"cosku",
-"Kırklareli son sırada, tehlikede!",
-"Dikkat, Kırklareli tehlikede!"
-],
-"g40": [
-"cosku",
-"Kırşehir güç kazandı!",
-"Kırşehir güçlendi, ilerliyor!"
-],
-"e40": [
-"cosku",
-"Kırşehir haritadan silindi!",
-"Kırşehir elendi, geçmiş olsun!"
 ],
 "l40": [
 "cosku",
@@ -2754,65 +664,10 @@
 "Şampiyon Kırşehir!",
 "Şampiyonumuz Kırşehir oldu!"
 ],
-"t40": [
-"cosku",
-"Kırşehir son sırada, tehlikede!",
-"Dikkat, Kırşehir tehlikede!"
-],
-"g41": [
-"cosku",
-"Kocaeli güç kazandı!",
-"Kocaeli güçlendi, ilerliyor!"
-],
-"e41": [
-"cosku",
-"Kocaeli haritadan silindi!",
-"Kocaeli elendi, geçmiş olsun!"
-],
-"l41": [
-"cosku",
-"Kocaeli öne geçti!",
-"Yeni lider Kocaeli!"
-],
-"s41": [
-"cosku",
-"Şampiyon Kocaeli!",
-"Şampiyonumuz Kocaeli oldu!"
-],
-"t41": [
-"cosku",
-"Kocaeli son sırada, tehlikede!",
-"Dikkat, Kocaeli tehlikede!"
-],
-"g42": [
-"cosku",
-"Konya güç kazandı!",
-"Konya güçlendi, ilerliyor!"
-],
 "e42": [
 "cosku",
 "Konya haritadan silindi!",
 "Konya elendi, geçmiş olsun!"
-],
-"l42": [
-"cosku",
-"Konya öne geçti!",
-"Yeni lider Konya!"
-],
-"s42": [
-"cosku",
-"Şampiyon Konya!",
-"Şampiyonumuz Konya oldu!"
-],
-"t42": [
-"cosku",
-"Konya son sırada, tehlikede!",
-"Dikkat, Konya tehlikede!"
-],
-"g43": [
-"cosku",
-"Kütahya güç kazandı!",
-"Kütahya güçlendi, ilerliyor!"
 ],
 "e43": [
 "cosku",
@@ -2824,65 +679,10 @@
 "Kütahya öne geçti!",
 "Yeni lider Kütahya!"
 ],
-"s43": [
-"cosku",
-"Şampiyon Kütahya!",
-"Şampiyonumuz Kütahya oldu!"
-],
-"t43": [
-"cosku",
-"Kütahya son sırada, tehlikede!",
-"Dikkat, Kütahya tehlikede!"
-],
-"g44": [
-"cosku",
-"Malatya güç kazandı!",
-"Malatya güçlendi, ilerliyor!"
-],
-"e44": [
-"cosku",
-"Malatya haritadan silindi!",
-"Malatya elendi, geçmiş olsun!"
-],
-"l44": [
-"cosku",
-"Malatya öne geçti!",
-"Yeni lider Malatya!"
-],
-"s44": [
-"cosku",
-"Şampiyon Malatya!",
-"Şampiyonumuz Malatya oldu!"
-],
-"t44": [
-"cosku",
-"Malatya son sırada, tehlikede!",
-"Dikkat, Malatya tehlikede!"
-],
 "g45": [
 "cosku",
 "Manisa güç kazandı!",
 "Manisa güçlendi, ilerliyor!"
-],
-"e45": [
-"cosku",
-"Manisa haritadan silindi!",
-"Manisa elendi, geçmiş olsun!"
-],
-"l45": [
-"cosku",
-"Manisa öne geçti!",
-"Yeni lider Manisa!"
-],
-"s45": [
-"cosku",
-"Şampiyon Manisa!",
-"Şampiyonumuz Manisa oldu!"
-],
-"t45": [
-"cosku",
-"Manisa son sırada, tehlikede!",
-"Dikkat, Manisa tehlikede!"
 ],
 "g46": [
 "cosku",
@@ -2894,65 +694,10 @@
 "Maraş haritadan silindi!",
 "Maraş elendi, geçmiş olsun!"
 ],
-"l46": [
-"cosku",
-"Maraş öne geçti!",
-"Yeni lider Maraş!"
-],
-"s46": [
-"cosku",
-"Şampiyon Maraş!",
-"Şampiyonumuz Maraş oldu!"
-],
-"t46": [
-"cosku",
-"Maraş son sırada, tehlikede!",
-"Dikkat, Maraş tehlikede!"
-],
-"g47": [
-"cosku",
-"Mardin güç kazandı!",
-"Mardin güçlendi, ilerliyor!"
-],
-"e47": [
-"cosku",
-"Mardin haritadan silindi!",
-"Mardin elendi, geçmiş olsun!"
-],
-"l47": [
-"cosku",
-"Mardin öne geçti!",
-"Yeni lider Mardin!"
-],
-"s47": [
-"cosku",
-"Şampiyon Mardin!",
-"Şampiyonumuz Mardin oldu!"
-],
 "t47": [
 "cosku",
 "Mardin son sırada, tehlikede!",
 "Dikkat, Mardin tehlikede!"
-],
-"g48": [
-"cosku",
-"Muğla güç kazandı!",
-"Muğla güçlendi, ilerliyor!"
-],
-"e48": [
-"cosku",
-"Muğla haritadan silindi!",
-"Muğla elendi, geçmiş olsun!"
-],
-"l48": [
-"cosku",
-"Muğla öne geçti!",
-"Yeni lider Muğla!"
-],
-"s48": [
-"cosku",
-"Şampiyon Muğla!",
-"Şampiyonumuz Muğla oldu!"
 ],
 "t48": [
 "cosku",
@@ -2964,65 +709,10 @@
 "Muş güç kazandı!",
 "Muş güçlendi, ilerliyor!"
 ],
-"e49": [
-"cosku",
-"Muş haritadan silindi!",
-"Muş elendi, geçmiş olsun!"
-],
-"l49": [
-"cosku",
-"Muş öne geçti!",
-"Yeni lider Muş!"
-],
-"s49": [
-"cosku",
-"Şampiyon Muş!",
-"Şampiyonumuz Muş oldu!"
-],
-"t49": [
-"cosku",
-"Muş son sırada, tehlikede!",
-"Dikkat, Muş tehlikede!"
-],
-"g50": [
-"cosku",
-"Nevşehir güç kazandı!",
-"Nevşehir güçlendi, ilerliyor!"
-],
-"e50": [
-"cosku",
-"Nevşehir haritadan silindi!",
-"Nevşehir elendi, geçmiş olsun!"
-],
-"l50": [
-"cosku",
-"Nevşehir öne geçti!",
-"Yeni lider Nevşehir!"
-],
 "s50": [
 "cosku",
 "Şampiyon Nevşehir!",
 "Şampiyonumuz Nevşehir oldu!"
-],
-"t50": [
-"cosku",
-"Nevşehir son sırada, tehlikede!",
-"Dikkat, Nevşehir tehlikede!"
-],
-"g51": [
-"cosku",
-"Niğde güç kazandı!",
-"Niğde güçlendi, ilerliyor!"
-],
-"e51": [
-"cosku",
-"Niğde haritadan silindi!",
-"Niğde elendi, geçmiş olsun!"
-],
-"l51": [
-"cosku",
-"Niğde öne geçti!",
-"Yeni lider Niğde!"
 ],
 "s51": [
 "cosku",
@@ -3034,65 +724,10 @@
 "Niğde son sırada, tehlikede!",
 "Dikkat, Niğde tehlikede!"
 ],
-"g52": [
-"cosku",
-"Ordu güç kazandı!",
-"Ordu güçlendi, ilerliyor!"
-],
-"e52": [
-"cosku",
-"Ordu haritadan silindi!",
-"Ordu elendi, geçmiş olsun!"
-],
-"l52": [
-"cosku",
-"Ordu öne geçti!",
-"Yeni lider Ordu!"
-],
-"s52": [
-"cosku",
-"Şampiyon Ordu!",
-"Şampiyonumuz Ordu oldu!"
-],
-"t52": [
-"cosku",
-"Ordu son sırada, tehlikede!",
-"Dikkat, Ordu tehlikede!"
-],
-"g53": [
-"cosku",
-"Rize güç kazandı!",
-"Rize güçlendi, ilerliyor!"
-],
-"e53": [
-"cosku",
-"Rize haritadan silindi!",
-"Rize elendi, geçmiş olsun!"
-],
 "l53": [
 "cosku",
 "Rize öne geçti!",
 "Yeni lider Rize!"
-],
-"s53": [
-"cosku",
-"Şampiyon Rize!",
-"Şampiyonumuz Rize oldu!"
-],
-"t53": [
-"cosku",
-"Rize son sırada, tehlikede!",
-"Dikkat, Rize tehlikede!"
-],
-"g54": [
-"cosku",
-"Sakarya güç kazandı!",
-"Sakarya güçlendi, ilerliyor!"
-],
-"e54": [
-"cosku",
-"Sakarya haritadan silindi!",
-"Sakarya elendi, geçmiş olsun!"
 ],
 "l54": [
 "cosku",
@@ -3104,65 +739,10 @@
 "Şampiyon Sakarya!",
 "Şampiyonumuz Sakarya oldu!"
 ],
-"t54": [
-"cosku",
-"Sakarya son sırada, tehlikede!",
-"Dikkat, Sakarya tehlikede!"
-],
-"g55": [
-"cosku",
-"Samsun güç kazandı!",
-"Samsun güçlendi, ilerliyor!"
-],
-"e55": [
-"cosku",
-"Samsun haritadan silindi!",
-"Samsun elendi, geçmiş olsun!"
-],
-"l55": [
-"cosku",
-"Samsun öne geçti!",
-"Yeni lider Samsun!"
-],
-"s55": [
-"cosku",
-"Şampiyon Samsun!",
-"Şampiyonumuz Samsun oldu!"
-],
-"t55": [
-"cosku",
-"Samsun son sırada, tehlikede!",
-"Dikkat, Samsun tehlikede!"
-],
-"g56": [
-"cosku",
-"Siirt güç kazandı!",
-"Siirt güçlendi, ilerliyor!"
-],
 "e56": [
 "cosku",
 "Siirt haritadan silindi!",
 "Siirt elendi, geçmiş olsun!"
-],
-"l56": [
-"cosku",
-"Siirt öne geçti!",
-"Yeni lider Siirt!"
-],
-"s56": [
-"cosku",
-"Şampiyon Siirt!",
-"Şampiyonumuz Siirt oldu!"
-],
-"t56": [
-"cosku",
-"Siirt son sırada, tehlikede!",
-"Dikkat, Siirt tehlikede!"
-],
-"g57": [
-"cosku",
-"Sinop güç kazandı!",
-"Sinop güçlendi, ilerliyor!"
 ],
 "e57": [
 "cosku",
@@ -3174,65 +754,10 @@
 "Sinop öne geçti!",
 "Yeni lider Sinop!"
 ],
-"s57": [
-"cosku",
-"Şampiyon Sinop!",
-"Şampiyonumuz Sinop oldu!"
-],
-"t57": [
-"cosku",
-"Sinop son sırada, tehlikede!",
-"Dikkat, Sinop tehlikede!"
-],
-"g58": [
-"cosku",
-"Sivas güç kazandı!",
-"Sivas güçlendi, ilerliyor!"
-],
-"e58": [
-"cosku",
-"Sivas haritadan silindi!",
-"Sivas elendi, geçmiş olsun!"
-],
-"l58": [
-"cosku",
-"Sivas öne geçti!",
-"Yeni lider Sivas!"
-],
-"s58": [
-"cosku",
-"Şampiyon Sivas!",
-"Şampiyonumuz Sivas oldu!"
-],
-"t58": [
-"cosku",
-"Sivas son sırada, tehlikede!",
-"Dikkat, Sivas tehlikede!"
-],
 "g59": [
 "cosku",
 "Tekirdağ güç kazandı!",
 "Tekirdağ güçlendi, ilerliyor!"
-],
-"e59": [
-"cosku",
-"Tekirdağ haritadan silindi!",
-"Tekirdağ elendi, geçmiş olsun!"
-],
-"l59": [
-"cosku",
-"Tekirdağ öne geçti!",
-"Yeni lider Tekirdağ!"
-],
-"s59": [
-"cosku",
-"Şampiyon Tekirdağ!",
-"Şampiyonumuz Tekirdağ oldu!"
-],
-"t59": [
-"cosku",
-"Tekirdağ son sırada, tehlikede!",
-"Dikkat, Tekirdağ tehlikede!"
 ],
 "g60": [
 "cosku",
@@ -3244,65 +769,10 @@
 "Tokat haritadan silindi!",
 "Tokat elendi, geçmiş olsun!"
 ],
-"l60": [
-"cosku",
-"Tokat öne geçti!",
-"Yeni lider Tokat!"
-],
-"s60": [
-"cosku",
-"Şampiyon Tokat!",
-"Şampiyonumuz Tokat oldu!"
-],
-"t60": [
-"cosku",
-"Tokat son sırada, tehlikede!",
-"Dikkat, Tokat tehlikede!"
-],
-"g61": [
-"cosku",
-"Trabzon güç kazandı!",
-"Trabzon güçlendi, ilerliyor!"
-],
-"e61": [
-"cosku",
-"Trabzon haritadan silindi!",
-"Trabzon elendi, geçmiş olsun!"
-],
-"l61": [
-"cosku",
-"Trabzon öne geçti!",
-"Yeni lider Trabzon!"
-],
-"s61": [
-"cosku",
-"Şampiyon Trabzon!",
-"Şampiyonumuz Trabzon oldu!"
-],
 "t61": [
 "cosku",
 "Trabzon son sırada, tehlikede!",
 "Dikkat, Trabzon tehlikede!"
-],
-"g62": [
-"cosku",
-"Tunceli güç kazandı!",
-"Tunceli güçlendi, ilerliyor!"
-],
-"e62": [
-"cosku",
-"Tunceli haritadan silindi!",
-"Tunceli elendi, geçmiş olsun!"
-],
-"l62": [
-"cosku",
-"Tunceli öne geçti!",
-"Yeni lider Tunceli!"
-],
-"s62": [
-"cosku",
-"Şampiyon Tunceli!",
-"Şampiyonumuz Tunceli oldu!"
 ],
 "t62": [
 "cosku",
@@ -3314,65 +784,10 @@
 "Urfa güç kazandı!",
 "Urfa güçlendi, ilerliyor!"
 ],
-"e63": [
-"cosku",
-"Urfa haritadan silindi!",
-"Urfa elendi, geçmiş olsun!"
-],
-"l63": [
-"cosku",
-"Urfa öne geçti!",
-"Yeni lider Urfa!"
-],
-"s63": [
-"cosku",
-"Şampiyon Urfa!",
-"Şampiyonumuz Urfa oldu!"
-],
-"t63": [
-"cosku",
-"Urfa son sırada, tehlikede!",
-"Dikkat, Urfa tehlikede!"
-],
-"g64": [
-"cosku",
-"Uşak güç kazandı!",
-"Uşak güçlendi, ilerliyor!"
-],
-"e64": [
-"cosku",
-"Uşak haritadan silindi!",
-"Uşak elendi, geçmiş olsun!"
-],
-"l64": [
-"cosku",
-"Uşak öne geçti!",
-"Yeni lider Uşak!"
-],
 "s64": [
 "cosku",
 "Şampiyon Uşak!",
 "Şampiyonumuz Uşak oldu!"
-],
-"t64": [
-"cosku",
-"Uşak son sırada, tehlikede!",
-"Dikkat, Uşak tehlikede!"
-],
-"g65": [
-"cosku",
-"Van güç kazandı!",
-"Van güçlendi, ilerliyor!"
-],
-"e65": [
-"cosku",
-"Van haritadan silindi!",
-"Van elendi, geçmiş olsun!"
-],
-"l65": [
-"cosku",
-"Van öne geçti!",
-"Yeni lider Van!"
 ],
 "s65": [
 "cosku",
@@ -3384,65 +799,10 @@
 "Van son sırada, tehlikede!",
 "Dikkat, Van tehlikede!"
 ],
-"g66": [
-"cosku",
-"Yozgat güç kazandı!",
-"Yozgat güçlendi, ilerliyor!"
-],
-"e66": [
-"cosku",
-"Yozgat haritadan silindi!",
-"Yozgat elendi, geçmiş olsun!"
-],
-"l66": [
-"cosku",
-"Yozgat öne geçti!",
-"Yeni lider Yozgat!"
-],
-"s66": [
-"cosku",
-"Şampiyon Yozgat!",
-"Şampiyonumuz Yozgat oldu!"
-],
-"t66": [
-"cosku",
-"Yozgat son sırada, tehlikede!",
-"Dikkat, Yozgat tehlikede!"
-],
-"g67": [
-"cosku",
-"Zonguldak güç kazandı!",
-"Zonguldak güçlendi, ilerliyor!"
-],
-"e67": [
-"cosku",
-"Zonguldak haritadan silindi!",
-"Zonguldak elendi, geçmiş olsun!"
-],
 "l67": [
 "cosku",
 "Zonguldak öne geçti!",
 "Yeni lider Zonguldak!"
-],
-"s67": [
-"cosku",
-"Şampiyon Zonguldak!",
-"Şampiyonumuz Zonguldak oldu!"
-],
-"t67": [
-"cosku",
-"Zonguldak son sırada, tehlikede!",
-"Dikkat, Zonguldak tehlikede!"
-],
-"g68": [
-"cosku",
-"Aksaray güç kazandı!",
-"Aksaray güçlendi, ilerliyor!"
-],
-"e68": [
-"cosku",
-"Aksaray haritadan silindi!",
-"Aksaray elendi, geçmiş olsun!"
 ],
 "l68": [
 "cosku",
@@ -3454,65 +814,10 @@
 "Şampiyon Aksaray!",
 "Şampiyonumuz Aksaray oldu!"
 ],
-"t68": [
-"cosku",
-"Aksaray son sırada, tehlikede!",
-"Dikkat, Aksaray tehlikede!"
-],
-"g69": [
-"cosku",
-"Bayburt güç kazandı!",
-"Bayburt güçlendi, ilerliyor!"
-],
-"e69": [
-"cosku",
-"Bayburt haritadan silindi!",
-"Bayburt elendi, geçmiş olsun!"
-],
-"l69": [
-"cosku",
-"Bayburt öne geçti!",
-"Yeni lider Bayburt!"
-],
-"s69": [
-"cosku",
-"Şampiyon Bayburt!",
-"Şampiyonumuz Bayburt oldu!"
-],
-"t69": [
-"cosku",
-"Dikkat, Bayburt tehlikede!",
-"Dikkat, Bayburt tehlikede!"
-],
-"g70": [
-"cosku",
-"Karaman güç kazandı!",
-"Karaman güçlendi, ilerliyor!"
-],
 "e70": [
 "cosku",
 "Karaman haritadan silindi!",
 "Karaman elendi, geçmiş olsun!"
-],
-"l70": [
-"cosku",
-"Karaman öne geçti!",
-"Yeni lider Karaman!"
-],
-"s70": [
-"cosku",
-"Şampiyon Karaman!",
-"Şampiyonumuz Karaman oldu!"
-],
-"t70": [
-"cosku",
-"Karaman son sırada, tehlikede!",
-"Dikkat, Karaman tehlikede!"
-],
-"g71": [
-"cosku",
-"Kırıkkale güç kazandı!",
-"Kırıkkale güçlendi, ilerliyor!"
 ],
 "e71": [
 "cosku",
@@ -3524,65 +829,10 @@
 "Kırıkkale öne geçti!",
 "Yeni lider Kırıkkale!"
 ],
-"s71": [
-"cosku",
-"Şampiyon Kırıkkale!",
-"Şampiyonumuz Kırıkkale oldu!"
-],
-"t71": [
-"cosku",
-"Kırıkkale son sırada, tehlikede!",
-"Dikkat, Kırıkkale tehlikede!"
-],
-"g72": [
-"cosku",
-"Batman güç kazandı!",
-"Batman güçlendi, ilerliyor!"
-],
-"e72": [
-"cosku",
-"Batman haritadan silindi!",
-"Batman elendi, geçmiş olsun!"
-],
-"l72": [
-"cosku",
-"Batman öne geçti!",
-"Yeni lider Batman!"
-],
-"s72": [
-"cosku",
-"Şampiyon Batman!",
-"Şampiyonumuz Batman oldu!"
-],
-"t72": [
-"cosku",
-"Batman son sırada, tehlikede!",
-"Dikkat, Batman tehlikede!"
-],
 "g73": [
 "cosku",
 "Şırnak güç kazandı!",
 "Şırnak güçlendi, ilerliyor!"
-],
-"e73": [
-"cosku",
-"Şırnak haritadan silindi!",
-"Şırnak elendi, geçmiş olsun!"
-],
-"l73": [
-"cosku",
-"Şırnak öne geçti!",
-"Yeni lider Şırnak!"
-],
-"s73": [
-"cosku",
-"Şampiyon Şırnak!",
-"Şampiyonumuz Şırnak oldu!"
-],
-"t73": [
-"cosku",
-"Şırnak son sırada, tehlikede!",
-"Dikkat, Şırnak tehlikede!"
 ],
 "g74": [
 "cosku",
@@ -3594,65 +844,10 @@
 "Bartın haritadan silindi!",
 "Bartın elendi, geçmiş olsun!"
 ],
-"l74": [
-"cosku",
-"Bartın öne geçti!",
-"Yeni lider Bartın!"
-],
-"s74": [
-"cosku",
-"Şampiyon Bartın!",
-"Şampiyonumuz Bartın oldu!"
-],
-"t74": [
-"cosku",
-"Bartın son sırada, tehlikede!",
-"Dikkat, Bartın tehlikede!"
-],
-"g75": [
-"cosku",
-"Ardahan güç kazandı!",
-"Ardahan güçlendi, ilerliyor!"
-],
-"e75": [
-"cosku",
-"Ardahan haritadan silindi!",
-"Ardahan elendi, geçmiş olsun!"
-],
-"l75": [
-"cosku",
-"Ardahan öne geçti!",
-"Yeni lider Ardahan!"
-],
-"s75": [
-"cosku",
-"Şampiyon Ardahan!",
-"Şampiyonumuz Ardahan oldu!"
-],
 "t75": [
 "cosku",
 "Ardahan son sırada, tehlikede!",
 "Dikkat, Ardahan tehlikede!"
-],
-"g76": [
-"cosku",
-"Iğdır güç kazandı!",
-"Iğdır güçlendi, ilerliyor!"
-],
-"e76": [
-"cosku",
-"Iğdır haritadan silindi!",
-"Iğdır elendi, geçmiş olsun!"
-],
-"l76": [
-"cosku",
-"Iğdır öne geçti!",
-"Yeni lider Iğdır!"
-],
-"s76": [
-"cosku",
-"Şampiyon Iğdır!",
-"Şampiyonumuz Iğdır oldu!"
 ],
 "t76": [
 "cosku",
@@ -3664,65 +859,10 @@
 "Yalova güç kazandı!",
 "Yalova güçlendi, ilerliyor!"
 ],
-"e77": [
-"cosku",
-"Yalova haritadan silindi!",
-"Yalova elendi, geçmiş olsun!"
-],
-"l77": [
-"cosku",
-"Yalova öne geçti!",
-"Yeni lider Yalova!"
-],
-"s77": [
-"cosku",
-"Şampiyon Yalova!",
-"Şampiyonumuz Yalova oldu!"
-],
-"t77": [
-"cosku",
-"Yalova son sırada, tehlikede!",
-"Dikkat, Yalova tehlikede!"
-],
-"g78": [
-"cosku",
-"Karabük güç kazandı!",
-"Karabük güçlendi, ilerliyor!"
-],
-"e78": [
-"cosku",
-"Karabük haritadan silindi!",
-"Karabük elendi, geçmiş olsun!"
-],
-"l78": [
-"cosku",
-"Karabük öne geçti!",
-"Yeni lider Karabük!"
-],
 "s78": [
 "cosku",
 "Şampiyon Karabük!",
 "Şampiyonumuz Karabük oldu!"
-],
-"t78": [
-"cosku",
-"Karabük son sırada, tehlikede!",
-"Dikkat, Karabük tehlikede!"
-],
-"g79": [
-"cosku",
-"Kilis güç kazandı!",
-"Kilis güçlendi, ilerliyor!"
-],
-"e79": [
-"cosku",
-"Kilis haritadan silindi!",
-"Kilis elendi, geçmiş olsun!"
-],
-"l79": [
-"cosku",
-"Kilis öne geçti!",
-"Yeni lider Kilis!"
 ],
 "s79": [
 "cosku",
@@ -3734,65 +874,10 @@
 "Kilis son sırada, tehlikede!",
 "Dikkat, Kilis tehlikede!"
 ],
-"g80": [
-"cosku",
-"Osmaniye güç kazandı!",
-"Osmaniye güçlendi, ilerliyor!"
-],
-"e80": [
-"cosku",
-"Osmaniye haritadan silindi!",
-"Osmaniye elendi, geçmiş olsun!"
-],
-"l80": [
-"cosku",
-"Osmaniye öne geçti!",
-"Yeni lider Osmaniye!"
-],
-"s80": [
-"cosku",
-"Şampiyon Osmaniye!",
-"Şampiyonumuz Osmaniye oldu!"
-],
-"t80": [
-"cosku",
-"Osmaniye son sırada, tehlikede!",
-"Dikkat, Osmaniye tehlikede!"
-],
-"g81": [
-"cosku",
-"Düzce güç kazandı!",
-"Düzce güçlendi, ilerliyor!"
-],
-"e81": [
-"cosku",
-"Düzce haritadan silindi!",
-"Düzce elendi, geçmiş olsun!"
-],
 "l81": [
 "cosku",
 "Düzce öne geçti!",
 "Yeni lider Düzce!"
-],
-"s81": [
-"cosku",
-"Şampiyon Düzce!",
-"Şampiyonumuz Düzce oldu!"
-],
-"t81": [
-"cosku",
-"Düzce son sırada, tehlikede!",
-"Dikkat, Düzce tehlikede!"
-],
-"c01": [
-"cosku",
-"Adana cephesine bakalım!",
-"Bakalım Adana ne durumda!"
-],
-"c02": [
-"cosku",
-"Adıyaman cephesine bakalım!",
-"Bakalım Adıyaman ne durumda!"
 ],
 "c03": [
 "cosku",
@@ -3804,65 +889,10 @@
 "Ağrı cephesine bakalım!",
 "Bakalım Ağrı ne durumda!"
 ],
-"c05": [
-"cosku",
-"Amasya cephesine bakalım!",
-"Bakalım Amasya ne durumda!"
-],
-"c06": [
-"cosku",
-"Ankara cephesine bakalım!",
-"Bakalım Ankara ne durumda!"
-],
-"c07": [
-"cosku",
-"Antalya cephesine bakalım!",
-"Bakalım Antalya ne durumda!"
-],
-"c08": [
-"cosku",
-"Artvin cephesine bakalım!",
-"Bakalım Artvin ne durumda!"
-],
-"c09": [
-"cosku",
-"Aydın cephesine bakalım!",
-"Bakalım Aydın ne durumda!"
-],
-"c10": [
-"cosku",
-"Balıkesir cephesine bakalım!",
-"Bakalım Balıkesir ne durumda!"
-],
-"c11": [
-"cosku",
-"Bilecik cephesine bakalım!",
-"Bakalım Bilecik ne durumda!"
-],
 "c12": [
 "cosku",
 "Bingöl cephesine bakalım!",
 "Bakalım Bingöl ne durumda!"
-],
-"c13": [
-"cosku",
-"Bitlis cephesine bakalım!",
-"Bakalım Bitlis ne durumda!"
-],
-"c14": [
-"cosku",
-"Bolu cephesine bakalım!",
-"Bakalım Bolu ne durumda!"
-],
-"c15": [
-"cosku",
-"Burdur cephesine bakalım!",
-"Bakalım Burdur ne durumda!"
-],
-"c16": [
-"cosku",
-"Bursa cephesine bakalım!",
-"Bakalım Bursa ne durumda!"
 ],
 "c17": [
 "cosku",
@@ -3874,65 +904,10 @@
 "Çankırı cephesine bakalım!",
 "Bakalım Çankırı ne durumda!"
 ],
-"c19": [
-"cosku",
-"Çorum cephesine bakalım!",
-"Bakalım Çorum ne durumda!"
-],
-"c20": [
-"cosku",
-"Denizli cephesine bakalım!",
-"Bakalım Denizli ne durumda!"
-],
-"c21": [
-"cosku",
-"Diyarbakır cephesine bakalım!",
-"Bakalım Diyarbakır ne durumda!"
-],
-"c22": [
-"cosku",
-"Edirne cephesine bakalım!",
-"Bakalım Edirne ne durumda!"
-],
-"c23": [
-"cosku",
-"Elazığ cephesine bakalım!",
-"Bakalım Elazığ ne durumda!"
-],
-"c24": [
-"cosku",
-"Erzincan cephesine bakalım!",
-"Bakalım Erzincan ne durumda!"
-],
-"c25": [
-"cosku",
-"Erzurum cephesine bakalım!",
-"Bakalım Erzurum ne durumda!"
-],
 "c26": [
 "cosku",
 "Eskişehir cephesine bakalım!",
 "Bakalım Eskişehir ne durumda!"
-],
-"c27": [
-"cosku",
-"Antep cephesine bakalım!",
-"Bakalım Antep ne durumda!"
-],
-"c28": [
-"cosku",
-"Giresun cephesine bakalım!",
-"Bakalım Giresun ne durumda!"
-],
-"c29": [
-"cosku",
-"Gümüşhane cephesine bakalım!",
-"Bakalım Gümüşhane ne durumda!"
-],
-"c30": [
-"cosku",
-"Hakkari cephesine bakalım!",
-"Bakalım Hakkari ne durumda!"
 ],
 "c31": [
 "cosku",
@@ -3944,65 +919,10 @@
 "Isparta cephesine bakalım!",
 "Bakalım Isparta ne durumda!"
 ],
-"c33": [
-"cosku",
-"Mersin cephesine bakalım!",
-"Bakalım Mersin ne durumda!"
-],
-"c34": [
-"cosku",
-"İstanbul cephesine bakalım!",
-"Bakalım İstanbul ne durumda!"
-],
-"c35": [
-"cosku",
-"İzmir cephesine bakalım!",
-"Bakalım İzmir ne durumda!"
-],
-"c36": [
-"cosku",
-"Kars cephesine bakalım!",
-"Bakalım Kars ne durumda!"
-],
-"c37": [
-"cosku",
-"Kastamonu cephesine bakalım!",
-"Bakalım Kastamonu ne durumda!"
-],
-"c38": [
-"cosku",
-"Kayseri cephesine bakalım!",
-"Bakalım Kayseri ne durumda!"
-],
-"c39": [
-"cosku",
-"Kırklareli cephesine bakalım!",
-"Bakalım Kırklareli ne durumda!"
-],
 "c40": [
 "cosku",
 "Kırşehir cephesine bakalım!",
 "Bakalım Kırşehir ne durumda!"
-],
-"c41": [
-"cosku",
-"Kocaeli cephesine bakalım!",
-"Bakalım Kocaeli ne durumda!"
-],
-"c42": [
-"cosku",
-"Konya cephesine bakalım!",
-"Bakalım Konya ne durumda!"
-],
-"c43": [
-"cosku",
-"Kütahya cephesine bakalım!",
-"Bakalım Kütahya ne durumda!"
-],
-"c44": [
-"cosku",
-"Malatya cephesine bakalım!",
-"Bakalım Malatya ne durumda!"
 ],
 "c45": [
 "cosku",
@@ -4014,65 +934,10 @@
 "Maraş cephesine bakalım!",
 "Bakalım Maraş ne durumda!"
 ],
-"c47": [
-"cosku",
-"Mardin cephesine bakalım!",
-"Bakalım Mardin ne durumda!"
-],
-"c48": [
-"cosku",
-"Muğla cephesine bakalım!",
-"Bakalım Muğla ne durumda!"
-],
-"c49": [
-"cosku",
-"Muş cephesine bakalım!",
-"Bakalım Muş ne durumda!"
-],
-"c50": [
-"cosku",
-"Nevşehir cephesine bakalım!",
-"Bakalım Nevşehir ne durumda!"
-],
-"c51": [
-"cosku",
-"Niğde cephesine bakalım!",
-"Bakalım Niğde ne durumda!"
-],
-"c52": [
-"cosku",
-"Ordu cephesine bakalım!",
-"Bakalım Ordu ne durumda!"
-],
-"c53": [
-"cosku",
-"Rize cephesine bakalım!",
-"Bakalım Rize ne durumda!"
-],
 "c54": [
 "cosku",
 "Sakarya cephesine bakalım!",
 "Bakalım Sakarya ne durumda!"
-],
-"c55": [
-"cosku",
-"Samsun cephesine bakalım!",
-"Bakalım Samsun ne durumda!"
-],
-"c56": [
-"cosku",
-"Siirt cephesine bakalım!",
-"Bakalım Siirt ne durumda!"
-],
-"c57": [
-"cosku",
-"Sinop cephesine bakalım!",
-"Bakalım Sinop ne durumda!"
-],
-"c58": [
-"cosku",
-"Sivas cephesine bakalım!",
-"Bakalım Sivas ne durumda!"
 ],
 "c59": [
 "cosku",
@@ -4084,65 +949,10 @@
 "Tokat cephesine bakalım!",
 "Bakalım Tokat ne durumda!"
 ],
-"c61": [
-"cosku",
-"Trabzon cephesine bakalım!",
-"Bakalım Trabzon ne durumda!"
-],
-"c62": [
-"cosku",
-"Tunceli cephesine bakalım!",
-"Bakalım Tunceli ne durumda!"
-],
-"c63": [
-"cosku",
-"Urfa cephesine bakalım!",
-"Bakalım Urfa ne durumda!"
-],
-"c64": [
-"cosku",
-"Uşak cephesine bakalım!",
-"Bakalım Uşak ne durumda!"
-],
-"c65": [
-"cosku",
-"Van cephesine bakalım!",
-"Bakalım Van ne durumda!"
-],
-"c66": [
-"cosku",
-"Yozgat cephesine bakalım!",
-"Bakalım Yozgat ne durumda!"
-],
-"c67": [
-"cosku",
-"Zonguldak cephesine bakalım!",
-"Bakalım Zonguldak ne durumda!"
-],
 "c68": [
 "cosku",
 "Aksaray cephesine bakalım!",
 "Bakalım Aksaray ne durumda!"
-],
-"c69": [
-"cosku",
-"Bayburt cephesine bakalım!",
-"Bakalım Bayburt ne durumda!"
-],
-"c70": [
-"cosku",
-"Karaman cephesine bakalım!",
-"Bakalım Karaman ne durumda!"
-],
-"c71": [
-"cosku",
-"Kırıkkale cephesine bakalım!",
-"Bakalım Kırıkkale ne durumda!"
-],
-"c72": [
-"cosku",
-"Batman cephesine bakalım!",
-"Bakalım Batman ne durumda!"
 ],
 "c73": [
 "cosku",
@@ -4154,60 +964,9 @@
 "Bartın cephesine bakalım!",
 "Bakalım Bartın ne durumda!"
 ],
-"c75": [
-"cosku",
-"Ardahan cephesine bakalım!",
-"Bakalım Ardahan ne durumda!"
-],
-"c76": [
-"cosku",
-"Iğdır cephesine bakalım!",
-"Bakalım Iğdır ne durumda!"
-],
-"c77": [
-"cosku",
-"Yalova cephesine bakalım!",
-"Bakalım Yalova ne durumda!"
-],
-"c78": [
-"cosku",
-"Karabük cephesine bakalım!",
-"Bakalım Karabük ne durumda!"
-],
-"c79": [
-"cosku",
-"Kilis cephesine bakalım!",
-"Bakalım Kilis ne durumda!"
-],
-"c80": [
-"cosku",
-"Osmaniye cephesine bakalım!",
-"Bakalım Osmaniye ne durumda!"
-],
-"c81": [
-"cosku",
-"Düzce cephesine bakalım!",
-"Bakalım Düzce ne durumda!"
-],
 "r1": [
 "sunucu",
 "Şu an birinci sırada!"
-],
-"r2": [
-"sunucu",
-"Şu an ikinci sırada!"
-],
-"r3": [
-"sunucu",
-"Şu an üçüncü sırada!"
-],
-"r4": [
-"sunucu",
-"Şu an dördüncü sırada!"
-],
-"r5": [
-"sunucu",
-"Şu an beşinci sırada!"
 ],
 "r6": [
 "sunucu",
@@ -4217,53 +976,9 @@
 "sunucu",
 "Şu an yedinci sırada!"
 ],
-"r8": [
-"sunucu",
-"Şu an sekizinci sırada!"
-],
-"r9": [
-"sunucu",
-"Şu an dokuzuncu sırada!"
-],
-"r10": [
-"sunucu",
-"Şu an onuncu sırada!"
-],
-"r11": [
-"sunucu",
-"Şu an on birinci sırada!"
-],
-"r12": [
-"sunucu",
-"Şu an on ikinci sırada!"
-],
-"r13": [
-"sunucu",
-"Şu an on üçüncü sırada!"
-],
-"r14": [
-"sunucu",
-"Şu an on dördüncü sırada!"
-],
 "r15": [
 "sunucu",
 "Şu an on beşinci sırada!"
-],
-"r16": [
-"sunucu",
-"Şu an on altıncı sırada!"
-],
-"r17": [
-"sunucu",
-"Şu an on yedinci sırada!"
-],
-"r18": [
-"sunucu",
-"Şu an on sekizinci sırada!"
-],
-"r19": [
-"sunucu",
-"Şu an on dokuzuncu sırada!"
 ],
 "r20": [
 "sunucu",
@@ -4273,53 +988,9 @@
 "sunucu",
 "Şu an yirmi birinci sırada!"
 ],
-"r22": [
-"sunucu",
-"Şu an yirmi ikinci sırada!"
-],
-"r23": [
-"sunucu",
-"Şu an yirmi üçüncü sırada!"
-],
-"r24": [
-"sunucu",
-"Şu an yirmi dördüncü sırada!"
-],
-"r25": [
-"sunucu",
-"Şu an yirmi beşinci sırada!"
-],
-"r26": [
-"sunucu",
-"Şu an yirmi altıncı sırada!"
-],
-"r27": [
-"sunucu",
-"Şu an yirmi yedinci sırada!"
-],
-"r28": [
-"sunucu",
-"Şu an yirmi sekizinci sırada!"
-],
 "r29": [
 "sunucu",
 "Şu an yirmi dokuzuncu sırada!"
-],
-"r30": [
-"sunucu",
-"Şu an otuzuncu sırada!"
-],
-"r31": [
-"sunucu",
-"Şu an otuz birinci sırada!"
-],
-"r32": [
-"sunucu",
-"Şu an otuz ikinci sırada!"
-],
-"r33": [
-"sunucu",
-"Şu an otuz üçüncü sırada!"
 ],
 "r34": [
 "sunucu",
@@ -4329,53 +1000,9 @@
 "sunucu",
 "Şu an otuz beşinci sırada!"
 ],
-"r36": [
-"sunucu",
-"Şu an otuz altıncı sırada!"
-],
-"r37": [
-"sunucu",
-"Şu an otuz yedinci sırada!"
-],
-"r38": [
-"sunucu",
-"Şu an otuz sekizinci sırada!"
-],
-"r39": [
-"sunucu",
-"Şu an otuz dokuzuncu sırada!"
-],
-"r40": [
-"sunucu",
-"Şu an kırkıncı sırada!"
-],
-"r41": [
-"sunucu",
-"Şu an kırk birinci sırada!"
-],
-"r42": [
-"sunucu",
-"Şu an kırk ikinci sırada!"
-],
 "r43": [
 "sunucu",
 "Şu an kırk üçüncü sırada!"
-],
-"r44": [
-"sunucu",
-"Şu an kırk dördüncü sırada!"
-],
-"r45": [
-"sunucu",
-"Şu an kırk beşinci sırada!"
-],
-"r46": [
-"sunucu",
-"Şu an kırk altıncı sırada!"
-],
-"r47": [
-"sunucu",
-"Şu an kırk yedinci sırada!"
 ],
 "r48": [
 "sunucu",
@@ -4385,53 +1012,9 @@
 "sunucu",
 "Şu an kırk dokuzuncu sırada!"
 ],
-"r50": [
-"sunucu",
-"Şu an ellinci sırada!"
-],
-"r51": [
-"sunucu",
-"Şu an elli birinci sırada!"
-],
-"r52": [
-"sunucu",
-"Şu an elli ikinci sırada!"
-],
-"r53": [
-"sunucu",
-"Şu an elli üçüncü sırada!"
-],
-"r54": [
-"sunucu",
-"Şu an elli dördüncü sırada!"
-],
-"r55": [
-"sunucu",
-"Şu an elli beşinci sırada!"
-],
-"r56": [
-"sunucu",
-"Şu an elli altıncı sırada!"
-],
 "r57": [
 "sunucu",
 "Şu an elli yedinci sırada!"
-],
-"r58": [
-"sunucu",
-"Şu an elli sekizinci sırada!"
-],
-"r59": [
-"sunucu",
-"Şu an elli dokuzuncu sırada!"
-],
-"r60": [
-"sunucu",
-"Şu an altmışıncı sırada!"
-],
-"r61": [
-"sunucu",
-"Şu an altmış birinci sırada!"
 ],
 "r62": [
 "sunucu",
@@ -4441,53 +1024,9 @@
 "sunucu",
 "Şu an altmış üçüncü sırada!"
 ],
-"r64": [
-"sunucu",
-"Şu an altmış dördüncü sırada!"
-],
-"r65": [
-"sunucu",
-"Şu an altmış beşinci sırada!"
-],
-"r66": [
-"sunucu",
-"Şu an altmış altıncı sırada!"
-],
-"r67": [
-"sunucu",
-"Şu an altmış yedinci sırada!"
-],
-"r68": [
-"sunucu",
-"Şu an altmış sekizinci sırada!"
-],
-"r69": [
-"sunucu",
-"Şu an altmış dokuzuncu sırada!"
-],
-"r70": [
-"sunucu",
-"Şu an yetmişinci sırada!"
-],
 "r71": [
 "sunucu",
 "Şu an yetmiş birinci sırada!"
-],
-"r72": [
-"sunucu",
-"Şu an yetmiş ikinci sırada!"
-],
-"r73": [
-"sunucu",
-"Şu an yetmiş üçüncü sırada!"
-],
-"r74": [
-"sunucu",
-"Şu an yetmiş dördüncü sırada!"
-],
-"r75": [
-"sunucu",
-"Şu an yetmiş beşinci sırada!"
 ],
 "r76": [
 "sunucu",
@@ -4497,53 +1036,9 @@
 "sunucu",
 "Şu an yetmiş yedinci sırada!"
 ],
-"r78": [
-"sunucu",
-"Şu an yetmiş sekizinci sırada!"
-],
-"r79": [
-"sunucu",
-"Şu an yetmiş dokuzuncu sırada!"
-],
-"r80": [
-"sunucu",
-"Şu an sekseninci sırada!"
-],
-"r81": [
-"sunucu",
-"Şu an seksen birinci sırada!"
-],
-"dd0": [
-"sicak",
-"Şehrini sohbete yaz, destek ver, ilin güçlensin!"
-],
-"dd1": [
-"sicak",
-"Her destek ilinin sınırlarını genişletir!"
-],
-"dd2": [
-"sicak",
-"Bu maçın sonucunu siz belirliyorsunuz!"
-],
 "dd3": [
 "sicak",
 "Arkadaşını da çağır, iliniz birlikte güçlensin!"
-],
-"dd4": [
-"sicak",
-"Bir kişi bile haritayı değiştirebilir!"
-],
-"dd5": [
-"sicak",
-"Kime destek veriyorsunuz? Yazın, sayalım!"
-],
-"dd6": [
-"sicak",
-"Elenen iller üzülmesin, geri dönüş çarkı var!"
-],
-"dd7": [
-"sicak",
-"Bir yudum çay alın, maç kızışıyor!"
 ],
 "dd8": [
 "sicak",
@@ -4553,53 +1048,9 @@
 "sicak",
 "Şu mücadeleye bakın, karış karış ilerliyorlar!"
 ],
-"dd10": [
-"sicak",
-"Destek sizden, heyecan benden!"
-],
-"dd11": [
-"sicak",
-"Yayına yeni gelenler, şehrinizi yazın, hemen haritaya katılın!"
-],
-"dd12": [
-"sicak",
-"Kum saati bitince en küçük il elenir, unutmayın!"
-],
-"dd13": [
-"sicak",
-"Sohbette çok güzel insanlar var, hepinize selam olsun!"
-],
-"dd14": [
-"sicak",
-"Ben tarafsızım ama kalbim hepinizle!"
-],
-"dd15": [
-"sicak",
-"Böyle maçı kaçıran çok üzülür!"
-],
-"donus": [
-"cosku",
-"Durun, bitmedi! Geri dönüş çarkı dönüyor!"
-],
 "dondu": [
 "cosku",
 "İnanılmaz! Elenen il geri döndü!"
-],
-"hucum": [
-"cosku",
-"Çift güç zamanı!"
-],
-"kalkan": [
-"cosku",
-"Kalkan devrede, on üç saniye kimse geçemez!"
-],
-"final": [
-"cosku",
-"Büyük final başladı, desteğinizi esirgemeyin!"
-],
-"acilis": [
-"sicak",
-"Hoş geldiniz! Bu gece sonucu siz belirleyeceksiniz!"
 ],
 "son": [
 "sicak",
@@ -4609,53 +1060,9 @@
 "sicak",
 "Destek alındı!"
 ],
-"al1": [
-"sicak",
-"Süper, destek yolda!"
-],
-"al2": [
-"sicak",
-"Eline sağlık, ilin sana minnettar!"
-],
-"yagmur": [
-"sunucu",
-"Destek yağıyor, harita karıştı!"
-],
-"bilgi": [
-"sicak",
-"Destek geldikçe il güçlenir, destek kesilince gücü yavaşça azalır."
-],
-"hs0": [
-"sicak",
-"Hoş geldin Mehmet!"
-],
-"du0": [
-"sicak",
-"Mehmet, duydum seni!"
-],
-"hs1": [
-"sicak",
-"Hoş geldin Mustafa!"
-],
 "du1": [
 "sicak",
 "Mustafa, duydum seni!"
-],
-"hs2": [
-"sicak",
-"Hoş geldin Ahmet!"
-],
-"du2": [
-"sicak",
-"Ahmet, duydum seni!"
-],
-"hs3": [
-"sicak",
-"Hoş geldin Ali!"
-],
-"du3": [
-"sicak",
-"Ali, duydum seni!"
 ],
 "hs4": [
 "sicak",
@@ -4665,53 +1072,9 @@
 "sicak",
 "Hüseyin, duydum seni!"
 ],
-"hs5": [
-"sicak",
-"Hoş geldin Hasan!"
-],
-"du5": [
-"sicak",
-"Hasan, duydum seni!"
-],
-"hs6": [
-"sicak",
-"Hoş geldin İbrahim!"
-],
-"du6": [
-"sicak",
-"İbrahim, duydum seni!"
-],
-"hs7": [
-"sicak",
-"Hoş geldin İsmail!"
-],
-"du7": [
-"sicak",
-"İsmail, duydum seni!"
-],
-"hs8": [
-"sicak",
-"Hoş geldin Yusuf!"
-],
 "du8": [
 "sicak",
 "Yusuf, duydum seni!"
-],
-"hs9": [
-"sicak",
-"Hoş geldin Osman!"
-],
-"du9": [
-"sicak",
-"Osman, duydum seni!"
-],
-"hs10": [
-"sicak",
-"Hoş geldin Murat!"
-],
-"du10": [
-"sicak",
-"Murat, duydum seni!"
 ],
 "hs11": [
 "sicak",
@@ -4721,53 +1084,9 @@
 "sicak",
 "Ömer, duydum seni!"
 ],
-"hs12": [
-"sicak",
-"Hoş geldin Ramazan!"
-],
-"du12": [
-"sicak",
-"Ramazan, duydum seni!"
-],
-"hs13": [
-"sicak",
-"Hoş geldin Halil!"
-],
-"du13": [
-"sicak",
-"Halil, duydum seni!"
-],
-"hs14": [
-"sicak",
-"Hoş geldin Süleyman!"
-],
-"du14": [
-"sicak",
-"Süleyman, duydum seni!"
-],
-"hs15": [
-"sicak",
-"Hoş geldin Abdullah!"
-],
 "du15": [
 "sicak",
 "Abdullah, duydum seni!"
-],
-"hs16": [
-"sicak",
-"Hoş geldin Mahmut!"
-],
-"du16": [
-"sicak",
-"Mahmut, duydum seni!"
-],
-"hs17": [
-"sicak",
-"Hoş geldin Recep!"
-],
-"du17": [
-"sicak",
-"Recep, duydum seni!"
 ],
 "hs18": [
 "sicak",
@@ -4777,53 +1096,9 @@
 "sicak",
 "Salih, duydum seni!"
 ],
-"hs19": [
-"sicak",
-"Hoş geldin Fatih!"
-],
-"du19": [
-"sicak",
-"Fatih, duydum seni!"
-],
-"hs20": [
-"sicak",
-"Hoş geldin Kadir!"
-],
-"du20": [
-"sicak",
-"Kadir, duydum seni!"
-],
-"hs21": [
-"sicak",
-"Hoş geldin Emre!"
-],
-"du21": [
-"sicak",
-"Emre, duydum seni!"
-],
-"hs22": [
-"sicak",
-"Hoş geldin Hakan!"
-],
 "du22": [
 "sicak",
 "Hakan, duydum seni!"
-],
-"hs23": [
-"sicak",
-"Hoş geldin Adem!"
-],
-"du23": [
-"sicak",
-"Adem, duydum seni!"
-],
-"hs24": [
-"sicak",
-"Hoş geldin Kemal!"
-],
-"du24": [
-"sicak",
-"Kemal, duydum seni!"
 ],
 "hs25": [
 "sicak",
@@ -4833,53 +1108,9 @@
 "sicak",
 "Yaşar, duydum seni!"
 ],
-"hs26": [
-"sicak",
-"Hoş geldin Bekir!"
-],
-"du26": [
-"sicak",
-"Bekir, duydum seni!"
-],
-"hs27": [
-"sicak",
-"Hoş geldin Musa!"
-],
-"du27": [
-"sicak",
-"Musa, duydum seni!"
-],
-"hs28": [
-"sicak",
-"Hoş geldin Metin!"
-],
-"du28": [
-"sicak",
-"Metin, duydum seni!"
-],
-"hs29": [
-"sicak",
-"Hoş geldin Serkan!"
-],
 "du29": [
 "sicak",
 "Serkan, duydum seni!"
-],
-"hs30": [
-"sicak",
-"Hoş geldin Bayram!"
-],
-"du30": [
-"sicak",
-"Bayram, duydum seni!"
-],
-"hs31": [
-"sicak",
-"Hoş geldin Orhan!"
-],
-"du31": [
-"sicak",
-"Orhan, duydum seni!"
 ],
 "hs32": [
 "sicak",
@@ -4889,53 +1120,9 @@
 "sicak",
 "Burak, duydum seni!"
 ],
-"hs33": [
-"sicak",
-"Hoş geldin Furkan!"
-],
-"du33": [
-"sicak",
-"Furkan, duydum seni!"
-],
-"hs34": [
-"sicak",
-"Hoş geldin Gökhan!"
-],
-"du34": [
-"sicak",
-"Gökhan, duydum seni!"
-],
-"hs35": [
-"sicak",
-"Hoş geldin Uğur!"
-],
-"du35": [
-"sicak",
-"Uğur, duydum seni!"
-],
-"hs36": [
-"sicak",
-"Hoş geldin Yunus!"
-],
 "du36": [
 "sicak",
 "Yunus, duydum seni!"
-],
-"hs37": [
-"sicak",
-"Hoş geldin Arif!"
-],
-"du37": [
-"sicak",
-"Arif, duydum seni!"
-],
-"hs38": [
-"sicak",
-"Hoş geldin Enes!"
-],
-"du38": [
-"sicak",
-"Enes, duydum seni!"
 ],
 "hs39": [
 "sicak",
@@ -4945,53 +1132,9 @@
 "sicak",
 "Barış, duydum seni!"
 ],
-"hs40": [
-"sicak",
-"Hoş geldin Kerem!"
-],
-"du40": [
-"sicak",
-"Kerem, duydum seni!"
-],
-"hs41": [
-"sicak",
-"Hoş geldin Cem!"
-],
-"du41": [
-"sicak",
-"Cem, duydum seni!"
-],
-"hs42": [
-"sicak",
-"Hoş geldin Can!"
-],
-"du42": [
-"sicak",
-"Can, duydum seni!"
-],
-"hs43": [
-"sicak",
-"Hoş geldin Onur!"
-],
 "du43": [
 "sicak",
 "Onur, duydum seni!"
-],
-"hs44": [
-"sicak",
-"Hoş geldin Volkan!"
-],
-"du44": [
-"sicak",
-"Volkan, duydum seni!"
-],
-"hs45": [
-"sicak",
-"Hoş geldin Tolga!"
-],
-"du45": [
-"sicak",
-"Tolga, duydum seni!"
 ],
 "hs46": [
 "sicak",
@@ -5001,53 +1144,9 @@
 "sicak",
 "Selim, duydum seni!"
 ],
-"hs47": [
-"sicak",
-"Hoş geldin Selçuk!"
-],
-"du47": [
-"sicak",
-"Selçuk, duydum seni!"
-],
-"hs48": [
-"sicak",
-"Hoş geldin Serdar!"
-],
-"du48": [
-"sicak",
-"Serdar, duydum seni!"
-],
-"hs49": [
-"sicak",
-"Hoş geldin Sinan!"
-],
-"du49": [
-"sicak",
-"Sinan, duydum seni!"
-],
-"hs50": [
-"sicak",
-"Hoş geldin Erkan!"
-],
 "du50": [
 "sicak",
 "Erkan, duydum seni!"
-],
-"hs51": [
-"sicak",
-"Hoş geldin Ercan!"
-],
-"du51": [
-"sicak",
-"Ercan, duydum seni!"
-],
-"hs52": [
-"sicak",
-"Hoş geldin Engin!"
-],
-"du52": [
-"sicak",
-"Engin, duydum seni!"
 ],
 "hs53": [
 "sicak",
@@ -5057,53 +1156,9 @@
 "sicak",
 "Erdal, duydum seni!"
 ],
-"hs54": [
-"sicak",
-"Hoş geldin Erol!"
-],
-"du54": [
-"sicak",
-"Erol, duydum seni!"
-],
-"hs55": [
-"sicak",
-"Hoş geldin Levent!"
-],
-"du55": [
-"sicak",
-"Levent, duydum seni!"
-],
-"hs56": [
-"sicak",
-"Hoş geldin Cengiz!"
-],
-"du56": [
-"sicak",
-"Cengiz, duydum seni!"
-],
-"hs57": [
-"sicak",
-"Hoş geldin Cihan!"
-],
 "du57": [
 "sicak",
 "Cihan, duydum seni!"
-],
-"hs58": [
-"sicak",
-"Hoş geldin Deniz!"
-],
-"du58": [
-"sicak",
-"Deniz, duydum seni!"
-],
-"hs59": [
-"sicak",
-"Hoş geldin Doğan!"
-],
-"du59": [
-"sicak",
-"Doğan, duydum seni!"
 ],
 "hs60": [
 "sicak",
@@ -5113,53 +1168,9 @@
 "sicak",
 "Eren, duydum seni!"
 ],
-"hs61": [
-"sicak",
-"Hoş geldin Ege!"
-],
-"du61": [
-"sicak",
-"Ege, duydum seni!"
-],
-"hs62": [
-"sicak",
-"Hoş geldin Emir!"
-],
-"du62": [
-"sicak",
-"Emir, duydum seni!"
-],
-"hs63": [
-"sicak",
-"Hoş geldin Mert!"
-],
-"du63": [
-"sicak",
-"Mert, duydum seni!"
-],
-"hs64": [
-"sicak",
-"Hoş geldin Berat!"
-],
 "du64": [
 "sicak",
 "Berat, duydum seni!"
-],
-"hs65": [
-"sicak",
-"Hoş geldin Berkay!"
-],
-"du65": [
-"sicak",
-"Berkay, duydum seni!"
-],
-"hs66": [
-"sicak",
-"Hoş geldin Batuhan!"
-],
-"du66": [
-"sicak",
-"Batuhan, duydum seni!"
 ],
 "hs67": [
 "sicak",
@@ -5169,53 +1180,9 @@
 "sicak",
 "Oğuz, duydum seni!"
 ],
-"hs68": [
-"sicak",
-"Hoş geldin Okan!"
-],
-"du68": [
-"sicak",
-"Okan, duydum seni!"
-],
-"hs69": [
-"sicak",
-"Hoş geldin Ozan!"
-],
-"du69": [
-"sicak",
-"Ozan, duydum seni!"
-],
-"hs70": [
-"sicak",
-"Hoş geldin Özgür!"
-],
-"du70": [
-"sicak",
-"Özgür, duydum seni!"
-],
-"hs71": [
-"sicak",
-"Hoş geldin Umut!"
-],
 "du71": [
 "sicak",
 "Umut, duydum seni!"
-],
-"hs72": [
-"sicak",
-"Hoş geldin Yasin!"
-],
-"du72": [
-"sicak",
-"Yasin, duydum seni!"
-],
-"hs73": [
-"sicak",
-"Hoş geldin Yavuz!"
-],
-"du73": [
-"sicak",
-"Yavuz, duydum seni!"
 ],
 "hs74": [
 "sicak",
@@ -5225,53 +1192,9 @@
 "sicak",
 "Yiğit, duydum seni!"
 ],
-"hs75": [
-"sicak",
-"Hoş geldin Ferhat!"
-],
-"du75": [
-"sicak",
-"Ferhat, duydum seni!"
-],
-"hs76": [
-"sicak",
-"Hoş geldin Fırat!"
-],
-"du76": [
-"sicak",
-"Fırat, duydum seni!"
-],
-"hs77": [
-"sicak",
-"Hoş geldin Harun!"
-],
-"du77": [
-"sicak",
-"Harun, duydum seni!"
-],
-"hs78": [
-"sicak",
-"Hoş geldin İlker!"
-],
 "du78": [
 "sicak",
 "İlker, duydum seni!"
-],
-"hs79": [
-"sicak",
-"Hoş geldin İlyas!"
-],
-"du79": [
-"sicak",
-"İlyas, duydum seni!"
-],
-"hs80": [
-"sicak",
-"Hoş geldin Kaan!"
-],
-"du80": [
-"sicak",
-"Kaan, duydum seni!"
 ],
 "hs81": [
 "sicak",
@@ -5281,53 +1204,9 @@
 "sicak",
 "Koray, duydum seni!"
 ],
-"hs82": [
-"sicak",
-"Hoş geldin Taner!"
-],
-"du82": [
-"sicak",
-"Taner, duydum seni!"
-],
-"hs83": [
-"sicak",
-"Hoş geldin Tarık!"
-],
-"du83": [
-"sicak",
-"Tarık, duydum seni!"
-],
-"hs84": [
-"sicak",
-"Hoş geldin Tuncay!"
-],
-"du84": [
-"sicak",
-"Tuncay, duydum seni!"
-],
-"hs85": [
-"sicak",
-"Hoş geldin Turgut!"
-],
 "du85": [
 "sicak",
 "Turgut, duydum seni!"
-],
-"hs86": [
-"sicak",
-"Hoş geldin Turan!"
-],
-"du86": [
-"sicak",
-"Turan, duydum seni!"
-],
-"hs87": [
-"sicak",
-"Hoş geldin Veli!"
-],
-"du87": [
-"sicak",
-"Veli, duydum seni!"
 ],
 "hs88": [
 "sicak",
@@ -5337,53 +1216,9 @@
 "sicak",
 "Vedat, duydum seni!"
 ],
-"hs89": [
-"sicak",
-"Hoş geldin Zafer!"
-],
-"du89": [
-"sicak",
-"Zafer, duydum seni!"
-],
-"hs90": [
-"sicak",
-"Hoş geldin Nihat!"
-],
-"du90": [
-"sicak",
-"Nihat, duydum seni!"
-],
-"hs91": [
-"sicak",
-"Hoş geldin Necati!"
-],
-"du91": [
-"sicak",
-"Necati, duydum seni!"
-],
-"hs92": [
-"sicak",
-"Hoş geldin Nuri!"
-],
 "du92": [
 "sicak",
 "Nuri, duydum seni!"
-],
-"hs93": [
-"sicak",
-"Hoş geldin Bilal!"
-],
-"du93": [
-"sicak",
-"Bilal, duydum seni!"
-],
-"hs94": [
-"sicak",
-"Hoş geldin Cemal!"
-],
-"du94": [
-"sicak",
-"Cemal, duydum seni!"
 ],
 "hs95": [
 "sicak",
@@ -5393,53 +1228,9 @@
 "sicak",
 "Davut, duydum seni!"
 ],
-"hs96": [
-"sicak",
-"Hoş geldin Hamza!"
-],
-"du96": [
-"sicak",
-"Hamza, duydum seni!"
-],
-"hs97": [
-"sicak",
-"Hoş geldin Taha!"
-],
-"du97": [
-"sicak",
-"Taha, duydum seni!"
-],
-"hs98": [
-"sicak",
-"Hoş geldin Miraç!"
-],
-"du98": [
-"sicak",
-"Miraç, duydum seni!"
-],
-"hs99": [
-"sicak",
-"Hoş geldin Arda!"
-],
 "du99": [
 "sicak",
 "Arda, duydum seni!"
-],
-"hs100": [
-"sicak",
-"Hoş geldin Alperen!"
-],
-"du100": [
-"sicak",
-"Alperen, duydum seni!"
-],
-"hs101": [
-"sicak",
-"Hoş geldin Muhammet!"
-],
-"du101": [
-"sicak",
-"Muhammet, duydum seni!"
 ],
 "hs102": [
 "sicak",
@@ -5449,53 +1240,9 @@
 "sicak",
 "Fatma, duydum seni!"
 ],
-"hs103": [
-"sicak",
-"Hoş geldin Ayşe!"
-],
-"du103": [
-"sicak",
-"Ayşe, duydum seni!"
-],
-"hs104": [
-"sicak",
-"Hoş geldin Emine!"
-],
-"du104": [
-"sicak",
-"Emine, duydum seni!"
-],
-"hs105": [
-"sicak",
-"Hoş geldin Hatice!"
-],
-"du105": [
-"sicak",
-"Hatice, duydum seni!"
-],
-"hs106": [
-"sicak",
-"Hoş geldin Zeynep!"
-],
 "du106": [
 "sicak",
 "Zeynep, duydum seni!"
-],
-"hs107": [
-"sicak",
-"Hoş geldin Elif!"
-],
-"du107": [
-"sicak",
-"Elif, duydum seni!"
-],
-"hs108": [
-"sicak",
-"Hoş geldin Meryem!"
-],
-"du108": [
-"sicak",
-"Meryem, duydum seni!"
 ],
 "hs109": [
 "sicak",
@@ -5505,53 +1252,9 @@
 "sicak",
 "Şerife, duydum seni!"
 ],
-"hs110": [
-"sicak",
-"Hoş geldin Zehra!"
-],
-"du110": [
-"sicak",
-"Zehra, duydum seni!"
-],
-"hs111": [
-"sicak",
-"Hoş geldin Sultan!"
-],
-"du111": [
-"sicak",
-"Sultan, duydum seni!"
-],
-"hs112": [
-"sicak",
-"Hoş geldin Hanife!"
-],
-"du112": [
-"sicak",
-"Hanife, duydum seni!"
-],
-"hs113": [
-"sicak",
-"Hoş geldin Merve!"
-],
 "du113": [
 "sicak",
 "Merve, duydum seni!"
-],
-"hs114": [
-"sicak",
-"Hoş geldin Havva!"
-],
-"du114": [
-"sicak",
-"Havva, duydum seni!"
-],
-"hs115": [
-"sicak",
-"Hoş geldin Zeliha!"
-],
-"du115": [
-"sicak",
-"Zeliha, duydum seni!"
 ],
 "hs116": [
 "sicak",
@@ -5561,53 +1264,9 @@
 "sicak",
 "Esra, duydum seni!"
 ],
-"hs117": [
-"sicak",
-"Hoş geldin Özlem!"
-],
-"du117": [
-"sicak",
-"Özlem, duydum seni!"
-],
-"hs118": [
-"sicak",
-"Hoş geldin Büşra!"
-],
-"du118": [
-"sicak",
-"Büşra, duydum seni!"
-],
-"hs119": [
-"sicak",
-"Hoş geldin Yasemin!"
-],
-"du119": [
-"sicak",
-"Yasemin, duydum seni!"
-],
-"hs120": [
-"sicak",
-"Hoş geldin Hülya!"
-],
 "du120": [
 "sicak",
 "Hülya, duydum seni!"
-],
-"hs121": [
-"sicak",
-"Hoş geldin Songül!"
-],
-"du121": [
-"sicak",
-"Songül, duydum seni!"
-],
-"hs122": [
-"sicak",
-"Hoş geldin Gül!"
-],
-"du122": [
-"sicak",
-"Gül, duydum seni!"
 ],
 "hs123": [
 "sicak",
@@ -5617,53 +1276,9 @@
 "sicak",
 "Sevgi, duydum seni!"
 ],
-"hs124": [
-"sicak",
-"Hoş geldin Dilek!"
-],
-"du124": [
-"sicak",
-"Dilek, duydum seni!"
-],
-"hs125": [
-"sicak",
-"Hoş geldin Leyla!"
-],
-"du125": [
-"sicak",
-"Leyla, duydum seni!"
-],
-"hs126": [
-"sicak",
-"Hoş geldin Tuğba!"
-],
-"du126": [
-"sicak",
-"Tuğba, duydum seni!"
-],
-"hs127": [
-"sicak",
-"Hoş geldin Kübra!"
-],
 "du127": [
 "sicak",
 "Kübra, duydum seni!"
-],
-"hs128": [
-"sicak",
-"Hoş geldin Derya!"
-],
-"du128": [
-"sicak",
-"Derya, duydum seni!"
-],
-"hs129": [
-"sicak",
-"Hoş geldin Ebru!"
-],
-"du129": [
-"sicak",
-"Ebru, duydum seni!"
 ],
 "hs130": [
 "sicak",
@@ -5673,53 +1288,9 @@
 "sicak",
 "Aylin, duydum seni!"
 ],
-"hs131": [
-"sicak",
-"Hoş geldin Aysel!"
-],
-"du131": [
-"sicak",
-"Aysel, duydum seni!"
-],
-"hs132": [
-"sicak",
-"Hoş geldin Selin!"
-],
-"du132": [
-"sicak",
-"Selin, duydum seni!"
-],
-"hs133": [
-"sicak",
-"Hoş geldin Sibel!"
-],
-"du133": [
-"sicak",
-"Sibel, duydum seni!"
-],
-"hs134": [
-"sicak",
-"Hoş geldin Sevda!"
-],
 "du134": [
 "sicak",
 "Sevda, duydum seni!"
-],
-"hs135": [
-"sicak",
-"Hoş geldin Seda!"
-],
-"du135": [
-"sicak",
-"Seda, duydum seni!"
-],
-"hs136": [
-"sicak",
-"Hoş geldin Gamze!"
-],
-"du136": [
-"sicak",
-"Gamze, duydum seni!"
 ],
 "hs137": [
 "sicak",
@@ -5729,53 +1300,9 @@
 "sicak",
 "Gizem, duydum seni!"
 ],
-"hs138": [
-"sicak",
-"Hoş geldin Melek!"
-],
-"du138": [
-"sicak",
-"Melek, duydum seni!"
-],
-"hs139": [
-"sicak",
-"Hoş geldin Melike!"
-],
-"du139": [
-"sicak",
-"Melike, duydum seni!"
-],
-"hs140": [
-"sicak",
-"Hoş geldin Nur!"
-],
-"du140": [
-"sicak",
-"Nur, duydum seni!"
-],
-"hs141": [
-"sicak",
-"Hoş geldin Nurcan!"
-],
 "du141": [
 "sicak",
 "Nurcan, duydum seni!"
-],
-"hs142": [
-"sicak",
-"Hoş geldin Pınar!"
-],
-"du142": [
-"sicak",
-"Pınar, duydum seni!"
-],
-"hs143": [
-"sicak",
-"Hoş geldin Rabia!"
-],
-"du143": [
-"sicak",
-"Rabia, duydum seni!"
 ],
 "hs144": [
 "sicak",
@@ -5785,53 +1312,9 @@
 "sicak",
 "Sema, duydum seni!"
 ],
-"hs145": [
-"sicak",
-"Hoş geldin Serpil!"
-],
-"du145": [
-"sicak",
-"Serpil, duydum seni!"
-],
-"hs146": [
-"sicak",
-"Hoş geldin Sude!"
-],
-"du146": [
-"sicak",
-"Sude, duydum seni!"
-],
-"hs147": [
-"sicak",
-"Hoş geldin Ceren!"
-],
-"du147": [
-"sicak",
-"Ceren, duydum seni!"
-],
-"hs148": [
-"sicak",
-"Hoş geldin Ceyda!"
-],
 "du148": [
 "sicak",
 "Ceyda, duydum seni!"
-],
-"hs149": [
-"sicak",
-"Hoş geldin Buse!"
-],
-"du149": [
-"sicak",
-"Buse, duydum seni!"
-],
-"hs150": [
-"sicak",
-"Hoş geldin Beyza!"
-],
-"du150": [
-"sicak",
-"Beyza, duydum seni!"
 ],
 "hs151": [
 "sicak",
@@ -5841,53 +1324,9 @@
 "sicak",
 "Ecrin, duydum seni!"
 ],
-"hs152": [
-"sicak",
-"Hoş geldin Eylül!"
-],
-"du152": [
-"sicak",
-"Eylül, duydum seni!"
-],
-"hs153": [
-"sicak",
-"Hoş geldin Defne!"
-],
-"du153": [
-"sicak",
-"Defne, duydum seni!"
-],
-"hs154": [
-"sicak",
-"Hoş geldin Azra!"
-],
-"du154": [
-"sicak",
-"Azra, duydum seni!"
-],
-"hs155": [
-"sicak",
-"Hoş geldin Hiranur!"
-],
 "du155": [
 "sicak",
 "Hiranur, duydum seni!"
-],
-"hs156": [
-"sicak",
-"Hoş geldin İrem!"
-],
-"du156": [
-"sicak",
-"İrem, duydum seni!"
-],
-"hs157": [
-"sicak",
-"Hoş geldin Burcu!"
-],
-"du157": [
-"sicak",
-"Burcu, duydum seni!"
 ],
 "hs158": [
 "sicak",
@@ -5897,53 +1336,9 @@
 "sicak",
 "Betül, duydum seni!"
 ],
-"hs159": [
-"sicak",
-"Hoş geldin Aleyna!"
-],
-"du159": [
-"sicak",
-"Aleyna, duydum seni!"
-],
-"hs160": [
-"sicak",
-"Hoş geldin Damla!"
-],
-"du160": [
-"sicak",
-"Damla, duydum seni!"
-],
-"hs161": [
-"sicak",
-"Hoş geldin Abdurrahman!"
-],
-"du161": [
-"sicak",
-"Abdurrahman, duydum seni!"
-],
-"hs162": [
-"sicak",
-"Hoş geldin Aslı!"
-],
 "du162": [
 "sicak",
 "Aslı, duydum seni!"
-],
-"hs163": [
-"sicak",
-"Hoş geldin Aydın!"
-],
-"du163": [
-"sicak",
-"Aydın, duydum seni!"
-],
-"hs164": [
-"sicak",
-"Hoş geldin Ayhan!"
-],
-"du164": [
-"sicak",
-"Ayhan, duydum seni!"
 ],
 "hs165": [
 "sicak",
@@ -5953,53 +1348,9 @@
 "sicak",
 "Ayten, duydum seni!"
 ],
-"hs166": [
-"sicak",
-"Hoş geldin Bahar!"
-],
-"du166": [
-"sicak",
-"Bahar, duydum seni!"
-],
-"hs167": [
-"sicak",
-"Hoş geldin Berkan!"
-],
-"du167": [
-"sicak",
-"Berkan, duydum seni!"
-],
-"hs168": [
-"sicak",
-"Hoş geldin Bora!"
-],
-"du168": [
-"sicak",
-"Bora, duydum seni!"
-],
-"hs169": [
-"sicak",
-"Hoş geldin Bülent!"
-],
 "du169": [
 "sicak",
 "Bülent, duydum seni!"
-],
-"hs170": [
-"sicak",
-"Hoş geldin Canan!"
-],
-"du170": [
-"sicak",
-"Canan, duydum seni!"
-],
-"hs171": [
-"sicak",
-"Hoş geldin Cansu!"
-],
-"du171": [
-"sicak",
-"Cansu, duydum seni!"
 ],
 "hs172": [
 "sicak",
@@ -6009,53 +1360,9 @@
 "sicak",
 "Caner, duydum seni!"
 ],
-"hs173": [
-"sicak",
-"Hoş geldin Cansel!"
-],
-"du173": [
-"sicak",
-"Cansel, duydum seni!"
-],
-"hs174": [
-"sicak",
-"Hoş geldin Cihat!"
-],
-"du174": [
-"sicak",
-"Cihat, duydum seni!"
-],
-"hs175": [
-"sicak",
-"Hoş geldin Çağla!"
-],
-"du175": [
-"sicak",
-"Çağla, duydum seni!"
-],
-"hs176": [
-"sicak",
-"Hoş geldin Çağrı!"
-],
 "du176": [
 "sicak",
 "Çağrı, duydum seni!"
-],
-"hs177": [
-"sicak",
-"Hoş geldin Çetin!"
-],
-"du177": [
-"sicak",
-"Çetin, duydum seni!"
-],
-"hs178": [
-"sicak",
-"Hoş geldin Dilara!"
-],
-"du178": [
-"sicak",
-"Dilara, duydum seni!"
 ],
 "hs179": [
 "sicak",
@@ -6065,53 +1372,9 @@
 "sicak",
 "Duygu, duydum seni!"
 ],
-"hs180": [
-"sicak",
-"Hoş geldin Elvan!"
-],
-"du180": [
-"sicak",
-"Elvan, duydum seni!"
-],
-"hs181": [
-"sicak",
-"Hoş geldin Emel!"
-],
-"du181": [
-"sicak",
-"Emel, duydum seni!"
-],
-"hs182": [
-"sicak",
-"Hoş geldin Ender!"
-],
-"du182": [
-"sicak",
-"Ender, duydum seni!"
-],
-"hs183": [
-"sicak",
-"Hoş geldin Erdem!"
-],
 "du183": [
 "sicak",
 "Erdem, duydum seni!"
-],
-"hs184": [
-"sicak",
-"Hoş geldin Erhan!"
-],
-"du184": [
-"sicak",
-"Erhan, duydum seni!"
-],
-"hs185": [
-"sicak",
-"Hoş geldin Ersin!"
-],
-"du185": [
-"sicak",
-"Ersin, duydum seni!"
 ],
 "hs186": [
 "sicak",
@@ -6121,53 +1384,9 @@
 "sicak",
 "Ertuğrul, duydum seni!"
 ],
-"hs187": [
-"sicak",
-"Hoş geldin Esma!"
-],
-"du187": [
-"sicak",
-"Esma, duydum seni!"
-],
-"hs188": [
-"sicak",
-"Hoş geldin Fadime!"
-],
-"du188": [
-"sicak",
-"Fadime, duydum seni!"
-],
-"hs189": [
-"sicak",
-"Hoş geldin Feride!"
-],
-"du189": [
-"sicak",
-"Feride, duydum seni!"
-],
-"hs190": [
-"sicak",
-"Hoş geldin Ferit!"
-],
 "du190": [
 "sicak",
 "Ferit, duydum seni!"
-],
-"hs191": [
-"sicak",
-"Hoş geldin Figen!"
-],
-"du191": [
-"sicak",
-"Figen, duydum seni!"
-],
-"hs192": [
-"sicak",
-"Hoş geldin Filiz!"
-],
-"du192": [
-"sicak",
-"Filiz, duydum seni!"
 ],
 "hs193": [
 "sicak",
@@ -6177,53 +1396,9 @@
 "sicak",
 "Funda, duydum seni!"
 ],
-"hs194": [
-"sicak",
-"Hoş geldin Gönül!"
-],
-"du194": [
-"sicak",
-"Gönül, duydum seni!"
-],
-"hs195": [
-"sicak",
-"Hoş geldin Gülay!"
-],
-"du195": [
-"sicak",
-"Gülay, duydum seni!"
-],
-"hs196": [
-"sicak",
-"Hoş geldin Gülcan!"
-],
-"du196": [
-"sicak",
-"Gülcan, duydum seni!"
-],
-"hs197": [
-"sicak",
-"Hoş geldin Gülşen!"
-],
 "du197": [
 "sicak",
 "Gülşen, duydum seni!"
-],
-"hs198": [
-"sicak",
-"Hoş geldin Gürkan!"
-],
-"du198": [
-"sicak",
-"Gürkan, duydum seni!"
-],
-"hs199": [
-"sicak",
-"Hoş geldin Halime!"
-],
-"du199": [
-"sicak",
-"Halime, duydum seni!"
 ],
 "hs200": [
 "sicak",
@@ -6233,53 +1408,9 @@
 "sicak",
 "Halit, duydum seni!"
 ],
-"hs201": [
-"sicak",
-"Hoş geldin Handan!"
-],
-"du201": [
-"sicak",
-"Handan, duydum seni!"
-],
-"hs202": [
-"sicak",
-"Hoş geldin Hilal!"
-],
-"du202": [
-"sicak",
-"Hilal, duydum seni!"
-],
-"hs203": [
-"sicak",
-"Hoş geldin Hilmi!"
-],
-"du203": [
-"sicak",
-"Hilmi, duydum seni!"
-],
-"hs204": [
-"sicak",
-"Hoş geldin Işıl!"
-],
 "du204": [
 "sicak",
 "Işıl, duydum seni!"
-],
-"hs205": [
-"sicak",
-"Hoş geldin İhsan!"
-],
-"du205": [
-"sicak",
-"İhsan, duydum seni!"
-],
-"hs206": [
-"sicak",
-"Hoş geldin İkbal!"
-],
-"du206": [
-"sicak",
-"İkbal, duydum seni!"
 ],
 "hs207": [
 "sicak",
@@ -6289,53 +1420,9 @@
 "sicak",
 "İlayda, duydum seni!"
 ],
-"hs208": [
-"sicak",
-"Hoş geldin İlknur!"
-],
-"du208": [
-"sicak",
-"İlknur, duydum seni!"
-],
-"hs209": [
-"sicak",
-"Hoş geldin İnci!"
-],
-"du209": [
-"sicak",
-"İnci, duydum seni!"
-],
-"hs210": [
-"sicak",
-"Hoş geldin İsa!"
-],
-"du210": [
-"sicak",
-"İsa, duydum seni!"
-],
-"hs211": [
-"sicak",
-"Hoş geldin Kazım!"
-],
 "du211": [
 "sicak",
 "Kazım, duydum seni!"
-],
-"hs212": [
-"sicak",
-"Hoş geldin Kenan!"
-],
-"du212": [
-"sicak",
-"Kenan, duydum seni!"
-],
-"hs213": [
-"sicak",
-"Hoş geldin Kevser!"
-],
-"du213": [
-"sicak",
-"Kevser, duydum seni!"
 ],
 "hs214": [
 "sicak",
@@ -6345,53 +1432,9 @@
 "sicak",
 "Mahir, duydum seni!"
 ],
-"hs215": [
-"sicak",
-"Hoş geldin Mehtap!"
-],
-"du215": [
-"sicak",
-"Mehtap, duydum seni!"
-],
-"hs216": [
-"sicak",
-"Hoş geldin Melis!"
-],
-"du216": [
-"sicak",
-"Melis, duydum seni!"
-],
-"hs217": [
-"sicak",
-"Hoş geldin Mesut!"
-],
-"du217": [
-"sicak",
-"Mesut, duydum seni!"
-],
-"hs218": [
-"sicak",
-"Hoş geldin Mine!"
-],
 "du218": [
 "sicak",
 "Mine, duydum seni!"
-],
-"hs219": [
-"sicak",
-"Hoş geldin Miray!"
-],
-"du219": [
-"sicak",
-"Miray, duydum seni!"
-],
-"hs220": [
-"sicak",
-"Hoş geldin Muammer!"
-],
-"du220": [
-"sicak",
-"Muammer, duydum seni!"
 ],
 "hs221": [
 "sicak",
@@ -6401,53 +1444,9 @@
 "sicak",
 "Muhsin, duydum seni!"
 ],
-"hs222": [
-"sicak",
-"Hoş geldin Mücahit!"
-],
-"du222": [
-"sicak",
-"Mücahit, duydum seni!"
-],
-"hs223": [
-"sicak",
-"Hoş geldin Müjde!"
-],
-"du223": [
-"sicak",
-"Müjde, duydum seni!"
-],
-"hs224": [
-"sicak",
-"Hoş geldin Müslüm!"
-],
-"du224": [
-"sicak",
-"Müslüm, duydum seni!"
-],
-"hs225": [
-"sicak",
-"Hoş geldin Naci!"
-],
 "du225": [
 "sicak",
 "Naci, duydum seni!"
-],
-"hs226": [
-"sicak",
-"Hoş geldin Nalan!"
-],
-"du226": [
-"sicak",
-"Nalan, duydum seni!"
-],
-"hs227": [
-"sicak",
-"Hoş geldin Nazlı!"
-],
-"du227": [
-"sicak",
-"Nazlı, duydum seni!"
 ],
 "hs228": [
 "sicak",
@@ -6457,53 +1456,9 @@
 "sicak",
 "Neşe, duydum seni!"
 ],
-"hs229": [
-"sicak",
-"Hoş geldin Nevzat!"
-],
-"du229": [
-"sicak",
-"Nevzat, duydum seni!"
-],
-"hs230": [
-"sicak",
-"Hoş geldin Nilüfer!"
-],
-"du230": [
-"sicak",
-"Nilüfer, duydum seni!"
-],
-"hs231": [
-"sicak",
-"Hoş geldin Nisa!"
-],
-"du231": [
-"sicak",
-"Nisa, duydum seni!"
-],
-"hs232": [
-"sicak",
-"Hoş geldin Nuray!"
-],
 "du232": [
 "sicak",
 "Nuray, duydum seni!"
-],
-"hs233": [
-"sicak",
-"Hoş geldin Nurettin!"
-],
-"du233": [
-"sicak",
-"Nurettin, duydum seni!"
-],
-"hs234": [
-"sicak",
-"Hoş geldin Oktay!"
-],
-"du234": [
-"sicak",
-"Oktay, duydum seni!"
 ],
 "hs235": [
 "sicak",
@@ -6513,53 +1468,9 @@
 "sicak",
 "Olcay, duydum seni!"
 ],
-"hs236": [
-"sicak",
-"Hoş geldin Öykü!"
-],
-"du236": [
-"sicak",
-"Öykü, duydum seni!"
-],
-"hs237": [
-"sicak",
-"Hoş geldin Özge!"
-],
-"du237": [
-"sicak",
-"Özge, duydum seni!"
-],
-"hs238": [
-"sicak",
-"Hoş geldin Özkan!"
-],
-"du238": [
-"sicak",
-"Özkan, duydum seni!"
-],
-"hs239": [
-"sicak",
-"Hoş geldin Öznur!"
-],
 "du239": [
 "sicak",
 "Öznur, duydum seni!"
-],
-"hs240": [
-"sicak",
-"Hoş geldin Polat!"
-],
-"du240": [
-"sicak",
-"Polat, duydum seni!"
-],
-"hs241": [
-"sicak",
-"Hoş geldin Refik!"
-],
-"du241": [
-"sicak",
-"Refik, duydum seni!"
 ],
 "hs242": [
 "sicak",
@@ -6569,53 +1480,9 @@
 "sicak",
 "Reyhan, duydum seni!"
 ],
-"hs243": [
-"sicak",
-"Hoş geldin Rıza!"
-],
-"du243": [
-"sicak",
-"Rıza, duydum seni!"
-],
-"hs244": [
-"sicak",
-"Hoş geldin Sabri!"
-],
-"du244": [
-"sicak",
-"Sabri, duydum seni!"
-],
-"hs245": [
-"sicak",
-"Hoş geldin Saniye!"
-],
-"du245": [
-"sicak",
-"Saniye, duydum seni!"
-],
-"hs246": [
-"sicak",
-"Hoş geldin Seçil!"
-],
 "du246": [
 "sicak",
 "Seçil, duydum seni!"
-],
-"hs247": [
-"sicak",
-"Hoş geldin Seher!"
-],
-"du247": [
-"sicak",
-"Seher, duydum seni!"
-],
-"hs248": [
-"sicak",
-"Hoş geldin Semih!"
-],
-"du248": [
-"sicak",
-"Semih, duydum seni!"
 ],
 "hs249": [
 "sicak",
@@ -6625,53 +1492,9 @@
 "sicak",
 "Senem, duydum seni!"
 ],
-"hs250": [
-"sicak",
-"Hoş geldin Serhat!"
-],
-"du250": [
-"sicak",
-"Serhat, duydum seni!"
-],
-"hs251": [
-"sicak",
-"Hoş geldin Sevim!"
-],
-"du251": [
-"sicak",
-"Sevim, duydum seni!"
-],
-"hs252": [
-"sicak",
-"Hoş geldin Sevinç!"
-],
-"du252": [
-"sicak",
-"Sevinç, duydum seni!"
-],
-"hs253": [
-"sicak",
-"Hoş geldin Sezer!"
-],
 "du253": [
 "sicak",
 "Sezer, duydum seni!"
-],
-"hs254": [
-"sicak",
-"Hoş geldin Sezgin!"
-],
-"du254": [
-"sicak",
-"Sezgin, duydum seni!"
-],
-"hs255": [
-"sicak",
-"Hoş geldin Simge!"
-],
-"du255": [
-"sicak",
-"Simge, duydum seni!"
 ],
 "hs256": [
 "sicak",
@@ -6681,53 +1504,9 @@
 "sicak",
 "Soner, duydum seni!"
 ],
-"hs257": [
-"sicak",
-"Hoş geldin Suat!"
-],
-"du257": [
-"sicak",
-"Suat, duydum seni!"
-],
-"hs258": [
-"sicak",
-"Hoş geldin Şahin!"
-],
-"du258": [
-"sicak",
-"Şahin, duydum seni!"
-],
-"hs259": [
-"sicak",
-"Hoş geldin Şenol!"
-],
-"du259": [
-"sicak",
-"Şenol, duydum seni!"
-],
-"hs260": [
-"sicak",
-"Hoş geldin Şeyma!"
-],
 "du260": [
 "sicak",
 "Şeyma, duydum seni!"
-],
-"hs261": [
-"sicak",
-"Hoş geldin Şükrü!"
-],
-"du261": [
-"sicak",
-"Şükrü, duydum seni!"
-],
-"hs262": [
-"sicak",
-"Hoş geldin Tamer!"
-],
-"du262": [
-"sicak",
-"Tamer, duydum seni!"
 ],
 "hs263": [
 "sicak",
@@ -6737,53 +1516,9 @@
 "sicak",
 "Tayfun, duydum seni!"
 ],
-"hs264": [
-"sicak",
-"Hoş geldin Tekin!"
-],
-"du264": [
-"sicak",
-"Tekin, duydum seni!"
-],
-"hs265": [
-"sicak",
-"Hoş geldin Temel!"
-],
-"du265": [
-"sicak",
-"Temel, duydum seni!"
-],
-"hs266": [
-"sicak",
-"Hoş geldin Tuba!"
-],
-"du266": [
-"sicak",
-"Tuba, duydum seni!"
-],
-"hs267": [
-"sicak",
-"Hoş geldin Tülay!"
-],
 "du267": [
 "sicak",
 "Tülay, duydum seni!"
-],
-"hs268": [
-"sicak",
-"Hoş geldin Ufuk!"
-],
-"du268": [
-"sicak",
-"Ufuk, duydum seni!"
-],
-"hs269": [
-"sicak",
-"Hoş geldin Ümit!"
-],
-"du269": [
-"sicak",
-"Ümit, duydum seni!"
 ],
 "hs270": [
 "sicak",
@@ -6793,53 +1528,9 @@
 "sicak",
 "Vildan, duydum seni!"
 ],
-"hs271": [
-"sicak",
-"Hoş geldin Yağmur!"
-],
-"du271": [
-"sicak",
-"Yağmur, duydum seni!"
-],
-"hs272": [
-"sicak",
-"Hoş geldin Yakup!"
-],
-"du272": [
-"sicak",
-"Yakup, duydum seni!"
-],
-"hs273": [
-"sicak",
-"Hoş geldin Yıldız!"
-],
-"du273": [
-"sicak",
-"Yıldız, duydum seni!"
-],
-"hs274": [
-"sicak",
-"Hoş geldin Yılmaz!"
-],
 "du274": [
 "sicak",
 "Yılmaz, duydum seni!"
-],
-"hs275": [
-"sicak",
-"Hoş geldin Yeliz!"
-],
-"du275": [
-"sicak",
-"Yeliz, duydum seni!"
-],
-"hs276": [
-"sicak",
-"Hoş geldin Yeşim!"
-],
-"du276": [
-"sicak",
-"Yeşim, duydum seni!"
 ],
 "hs277": [
 "sicak",
@@ -6849,53 +1540,9 @@
 "sicak",
 "Zeki, duydum seni!"
 ],
-"hs278": [
-"sicak",
-"Hoş geldin Zerrin!"
-],
-"du278": [
-"sicak",
-"Zerrin, duydum seni!"
-],
-"hs279": [
-"sicak",
-"Hoş geldin Ziya!"
-],
-"du279": [
-"sicak",
-"Ziya, duydum seni!"
-],
-"baski0_0": [
-"sicak",
-"Sarı kırmızı taraf bastırıyor, karşı taraf geri çekiliyor!"
-],
-"baski1_0": [
-"sicak",
-"Sarı kırmızı askerler durdurulamıyor!"
-],
-"baski2_0": [
-"sicak",
-"Bakın bakın, sarı kırmızı taraf ileri çıkıyor!"
-],
 "baski3_0": [
 "sicak",
 "Sarı kırmızı taraf rakip şehrin kapısına dayandı!"
-],
-"baski0_1": [
-"sicak",
-"Sarı lacivert taraf bastırıyor, karşı taraf geri çekiliyor!"
-],
-"baski1_1": [
-"sicak",
-"Sarı lacivert askerler durdurulamıyor!"
-],
-"baski2_1": [
-"sicak",
-"Bakın bakın, sarı lacivert taraf ileri çıkıyor!"
-],
-"baski3_1": [
-"sicak",
-"Sarı lacivert taraf rakip şehrin kapısına dayandı!"
 ],
 "baski0_2": [
 "sicak",
@@ -6905,53 +1552,9 @@
 "sicak",
 "Siyah beyaz askerler durdurulamıyor!"
 ],
-"baski2_2": [
-"sicak",
-"Bakın bakın, siyah beyaz taraf ileri çıkıyor!"
-],
-"baski3_2": [
-"sicak",
-"Siyah beyaz taraf rakip şehrin kapısına dayandı!"
-],
-"baski0_3": [
-"sicak",
-"Bordo mavi taraf bastırıyor, karşı taraf geri çekiliyor!"
-],
-"baski1_3": [
-"sicak",
-"Bordo mavi askerler durdurulamıyor!"
-],
-"baski2_3": [
-"sicak",
-"Bakın bakın, bordo mavi taraf ileri çıkıyor!"
-],
-"baski3_3": [
-"sicak",
-"Bordo mavi taraf rakip şehrin kapısına dayandı!"
-],
-"bina0_0": [
-"sicak",
-"Sarı kırmızı şehirde bir bina daha yıkıldı!"
-],
 "bina1_0": [
 "sicak",
 "Eyvah, sarı kırmızı şehir yara alıyor!"
-],
-"bina2_0": [
-"sicak",
-"Sarı kırmızı şehir toz duman içinde!"
-],
-"bina0_1": [
-"sicak",
-"Sarı lacivert şehirde bir bina daha yıkıldı!"
-],
-"bina1_1": [
-"sicak",
-"Eyvah, sarı lacivert şehir yara alıyor!"
-],
-"bina2_1": [
-"sicak",
-"Sarı lacivert şehir toz duman içinde!"
 ],
 "bina0_2": [
 "sicak",
@@ -6961,53 +1564,9 @@
 "sicak",
 "Eyvah, siyah beyaz şehir yara alıyor!"
 ],
-"bina2_2": [
-"sicak",
-"Siyah beyaz şehir toz duman içinde!"
-],
-"bina0_3": [
-"sicak",
-"Bordo mavi şehirde bir bina daha yıkıldı!"
-],
-"bina1_3": [
-"sicak",
-"Eyvah, bordo mavi şehir yara alıyor!"
-],
-"bina2_3": [
-"sicak",
-"Bordo mavi şehir toz duman içinde!"
-],
-"yari0_0": [
-"sicak",
-"Sarı kırmızı şehrin yarısı gitti!"
-],
-"yari1_0": [
-"sicak",
-"Sarı kırmızı taraf zor durumda, yarı yarıya eridi!"
-],
-"yari0_1": [
-"sicak",
-"Sarı lacivert şehrin yarısı gitti!"
-],
 "yari1_1": [
 "sicak",
 "Sarı lacivert taraf zor durumda, yarı yarıya eridi!"
-],
-"yari0_2": [
-"sicak",
-"Siyah beyaz şehrin yarısı gitti!"
-],
-"yari1_2": [
-"sicak",
-"Siyah beyaz taraf zor durumda, yarı yarıya eridi!"
-],
-"yari0_3": [
-"sicak",
-"Bordo mavi şehrin yarısı gitti!"
-],
-"yari1_3": [
-"sicak",
-"Bordo mavi taraf zor durumda, yarı yarıya eridi!"
 ],
 "kritik0_0": [
 "sicak",
@@ -7017,53 +1576,9 @@
 "sicak",
 "Sarı kırmızı taraf son binalarını savunuyor!"
 ],
-"kritik0_1": [
-"sicak",
-"Sarı lacivert şehir düşmek üzere!"
-],
-"kritik1_1": [
-"sicak",
-"Sarı lacivert taraf son binalarını savunuyor!"
-],
-"kritik0_2": [
-"sicak",
-"Siyah beyaz şehir düşmek üzere!"
-],
-"kritik1_2": [
-"sicak",
-"Siyah beyaz taraf son binalarını savunuyor!"
-],
-"kritik0_3": [
-"sicak",
-"Bordo mavi şehir düşmek üzere!"
-],
-"kritik1_3": [
-"sicak",
-"Bordo mavi taraf son binalarını savunuyor!"
-],
-"donus0_0": [
-"sicak",
-"Sarı kırmızı taraf geri dönüyor, bu iş bitmedi!"
-],
 "donus1_0": [
 "sicak",
 "Sarı kırmızı taraf toparlandı, maç yeniden başladı!"
-],
-"donus0_1": [
-"sicak",
-"Sarı lacivert taraf geri dönüyor, bu iş bitmedi!"
-],
-"donus1_1": [
-"sicak",
-"Sarı lacivert taraf toparlandı, maç yeniden başladı!"
-],
-"donus0_2": [
-"sicak",
-"Siyah beyaz taraf geri dönüyor, bu iş bitmedi!"
-],
-"donus1_2": [
-"sicak",
-"Siyah beyaz taraf toparlandı, maç yeniden başladı!"
 ],
 "donus0_3": [
 "sicak",
@@ -7073,53 +1588,9 @@
 "sicak",
 "Bordo mavi taraf toparlandı, maç yeniden başladı!"
 ],
-"onde0_0": [
-"sicak",
-"Şu an sarı kırmızı taraf önde!"
-],
-"onde1_0": [
-"sicak",
-"Şimdilik sarı kırmızı tarafın yüzü gülüyor!"
-],
-"onde0_1": [
-"sicak",
-"Şu an sarı lacivert taraf önde!"
-],
-"onde1_1": [
-"sicak",
-"Şimdilik sarı lacivert tarafın yüzü gülüyor!"
-],
-"onde0_2": [
-"sicak",
-"Şu an siyah beyaz taraf önde!"
-],
-"onde1_2": [
-"sicak",
-"Şimdilik siyah beyaz tarafın yüzü gülüyor!"
-],
-"onde0_3": [
-"sicak",
-"Şu an bordo mavi taraf önde!"
-],
 "onde1_3": [
 "sicak",
 "Şimdilik bordo mavi tarafın yüzü gülüyor!"
-],
-"kazan0_0": [
-"sicak",
-"Ve şehir düştü! Kazanan sarı kırmızı taraf!"
-],
-"kazan1_0": [
-"sicak",
-"Bitti! Zafer sarı kırmızı tarafın!"
-],
-"kazan0_1": [
-"sicak",
-"Ve şehir düştü! Kazanan sarı lacivert taraf!"
-],
-"kazan1_1": [
-"sicak",
-"Bitti! Zafer sarı lacivert tarafın!"
 ],
 "kazan0_2": [
 "sicak",
@@ -7129,53 +1600,9 @@
 "sicak",
 "Bitti! Zafer siyah beyaz tarafın!"
 ],
-"kazan0_3": [
-"sicak",
-"Ve şehir düştü! Kazanan bordo mavi taraf!"
-],
-"kazan1_3": [
-"sicak",
-"Bitti! Zafer bordo mavi tarafın!"
-],
-"katil0_0": [
-"sicak",
-"Sarı kırmızı tarafa taze kuvvet geldi!"
-],
-"katil1_0": [
-"sicak",
-"Askerlerin sarı kırmızı saflarına katıldı!"
-],
-"katil0_1": [
-"sicak",
-"Sarı lacivert tarafa taze kuvvet geldi!"
-],
-"katil1_1": [
-"sicak",
-"Askerlerin sarı lacivert saflarına katıldı!"
-],
-"katil0_2": [
-"sicak",
-"Siyah beyaz tarafa taze kuvvet geldi!"
-],
 "katil1_2": [
 "sicak",
 "Askerlerin siyah beyaz saflarına katıldı!"
-],
-"katil0_3": [
-"sicak",
-"Bordo mavi tarafa taze kuvvet geldi!"
-],
-"katil1_3": [
-"sicak",
-"Askerlerin bordo mavi saflarına katıldı!"
-],
-"gunaydin0": [
-"sicak",
-"Günaydın, günün aydın, işin rast gelsin."
-],
-"gunaydin1": [
-"sicak",
-"Günaydın, kahvaltını yaptın mı bakalım?"
 ],
 "iyiaksam0": [
 "sicak",
@@ -7185,53 +1612,9 @@
 "sicak",
 "Sana da iyi akşamlar, keyifli seyirler."
 ],
-"iyigece0": [
-"sicak",
-"İyi geceler, Allah rahatlık versin."
-],
-"iyigece1": [
-"sicak",
-"Sana da iyi geceler, güzel rüyalar gör."
-],
-"kolaygelsin0": [
-"sicak",
-"Sağ ol, sana da kolay gelsin."
-],
-"kolaygelsin1": [
-"sicak",
-"Eyvallah, işlerin rast gitsin."
-],
-"dua0": [
-"sicak",
-"Allah senden razı olsun, dualar karşılıklı."
-],
-"dua1": [
-"sicak",
-"Amin, cümlemizin inşallah."
-],
-"insallah0": [
-"sicak",
-"İnşallah, gönlünden geçen olsun."
-],
 "masallah0": [
 "sicak",
 "Maşallah, nazar değmesin."
-],
-"cuma0": [
-"sicak",
-"Hayırlı cumalar, dualarda buluşalım."
-],
-"bayram0": [
-"sicak",
-"Bayramın mübarek olsun, sevdiklerinle nice bayramlara."
-],
-"yilbasi0": [
-"sicak",
-"Mutlu yıllar, yeni yıl sağlık ve huzur getirsin."
-],
-"dogumgunu0": [
-"sicak",
-"İyi ki doğdun, nice sağlıklı, mutlu yaşlara!"
 ],
 "sevgi0": [
 "sicak",
@@ -7241,53 +1624,9 @@
 "sicak",
 "Gönlün güzel senin, sevgiler bizden."
 ],
-"ozledim0": [
-"sicak",
-"Biz de seni özledik, arayı açma."
-],
-"ozur0": [
-"sicak",
-"Ne özrü, olur böyle şeyler, canın sağ olsun."
-],
-"yorgun0": [
-"sicak",
-"Yorulmuşsundur, geç otur, biraz dinlen."
-],
-"yorgun1": [
-"sicak",
-"Emeğine sağlık, bugünü de bitirdin sayılır."
-],
-"is0": [
-"sicak",
-"Hayırlı işler, Allah bereket versin."
-],
-"is1": [
-"sicak",
-"Ekmek parası kolay değil, Allah kolaylık versin."
-],
-"issiz0": [
-"sicak",
-"Üzülme, bir kapı kapanır, bir kapı açılır. Gönlüne göre bir iş dilerim."
-],
 "okul0": [
 "sicak",
 "Derslerinde başarılar, emek hiç boşa gitmez."
-],
-"okul1": [
-"sicak",
-"Sınavın varsa gönlün ferah olsun, elinden geleni yap yeter."
-],
-"aile0": [
-"sicak",
-"Ailene selam söyle, büyüklerin ellerinden öperim."
-],
-"aile1": [
-"sicak",
-"Allah sevdiklerinle beraber uzun ömür versin."
-],
-"cocuk0": [
-"sicak",
-"Allah bağışlasın, çok yaşasın."
 ],
 "cocuk1": [
 "sicak",
@@ -7297,53 +1636,9 @@
 "sicak",
 "Allah mesut etsin, bir yastıkta kocayın."
 ],
-"gurbet0": [
-"sicak",
-"Gurbet zor, Allah kavuştursun. Buradan kucak dolusu selam."
-],
-"cay0": [
-"sicak",
-"Çay demli mi? Bir bardak da bana koyun, kokusu yeter."
-],
-"cay1": [
-"sicak",
-"Kahvenin kırk yıl hatırı var, afiyet olsun."
-],
-"afiyet0": [
-"sicak",
-"Afiyet olsun, yarasın."
-],
-"para0": [
-"sicak",
-"Paranın gözü kör olsun, sağlık olsun yeter."
-],
-"para1": [
-"sicak",
-"Zengin olursak haber ederim, söz."
-],
-"hitap0": [
-"sicak",
-"Buyur, seni dinliyorum."
-],
 "hitap1": [
 "sicak",
 "Efendim, buradayım."
-],
-"evet0": [
-"sicak",
-"Anlaştık o zaman."
-],
-"evet1": [
-"sicak",
-"Güzel, aynı fikirdeyiz."
-],
-"hayir0": [
-"sicak",
-"Olsun, senin de fikrin kıymetli."
-],
-"hayir1": [
-"sicak",
-"Peki, ısrar etmiyorum."
 ],
 "kavga0": [
 "sicak",
@@ -7353,53 +1648,9 @@
 "sicak",
 "Burada herkes misafir, birbirimize güzel konuşalım."
 ],
-"yalniz0": [
-"sicak",
-"Yalnız değilsin, bak burada sohbet ediyoruz. Sevdiğin birini de ara istersen, iyi gelir."
-],
-"sarki0": [
-"sicak",
-"Sesim güzel olsa söylerdim ama şehri ben yıkmış olurum."
-],
-"neredesin0": [
-"sicak",
-"Meydanın tam kenarındayım, manzara biraz tozlu."
-],
-"ilk0": [
-"sicak",
-"İlk gelişinse ayrıca hoş geldin, yabancılık çekme."
-],
-"sans0": [
-"sicak",
-"Şansın bol olsun, gönlün ferah."
-],
-"asker0": [
-"sicak",
-"Askerlerimize selam olsun, Allah ayaklarına taş değdirmesin."
-],
-"istanbul0": [
-"sicak",
-"İstanbul, bin dört yüz elli üçte fethedildi!"
-],
 "baskent0": [
 "sicak",
 "Türkiye'nin başkenti Ankara'dır!"
-],
-"cumhuriyet0": [
-"sicak",
-"Cumhuriyetimiz yirmi dokuz Ekim bin dokuz yüz yirmi üçte ilan edildi!"
-],
-"canakkale0": [
-"sicak",
-"Çanakkale geçilmez! Bin dokuz yüz on beşte bütün dünya gördü!"
-],
-"malazgirt0": [
-"sicak",
-"Malazgirt Zaferi, bin yetmiş birde kazanıldı!"
-],
-"dag0": [
-"sicak",
-"Türkiye'nin en yüksek dağı Ağrı Dağı'dır!"
 ],
 "gol0": [
 "sicak",
@@ -7409,53 +1660,9 @@
 "sicak",
 "Kızılırmak, ülkemizin en uzun nehridir!"
 ],
-"ilsayi0": [
-"sicak",
-"Türkiye'de tam seksen bir il var!"
-],
-"bursa0": [
-"sicak",
-"Bursa deyince akla Uludağ, İskender ve ipek gelir!"
-],
-"osmanli0": [
-"sicak",
-"Osmanlı'nın ilk başkentlerinden biri Bursa'dır!"
-],
-"dunya0": [
-"sicak",
-"Dünya, Güneş'in çevresini yaklaşık üç yüz altmış beş günde döner!"
-],
-"ay0": [
-"sicak",
-"Ay, Dünya'nın tek doğal uydusudur!"
-],
-"hayvan0": [
-"sicak",
-"Karada en hızlı koşan hayvan çitadır!"
-],
-"balina0": [
-"sicak",
-"Dünyanın en büyük hayvanı mavi balinadır!"
-],
 "yemek0": [
 "sicak",
 "Savaş meydanında bile kuru fasulye pilavın yeri ayrı!"
-],
-"yemek1": [
-"sicak",
-"Yemek deme bana, canım çekti!"
-],
-"mac0": [
-"sicak",
-"Takım tutmam ama güzel futbolu herkes sever!"
-],
-"hava0": [
-"sicak",
-"Burada hava toz duman, sizin oralar nasıl?"
-],
-"yas0": [
-"sicak",
-"Benim yaşım yok, bu savaşla doğdum!"
 ],
 "evli0": [
 "sicak",
@@ -7465,53 +1672,9 @@
 "sicak",
 "Asker neden saklambaç oynamamış? Çünkü herkes siperdeymiş!"
 ],
-"saka1": [
-"sicak",
-"Topa sormuşlar niye kızgınsın, hep beni ateşliyorlar demiş!"
-],
-"saka2": [
-"sicak",
-"Asker komutana sormuş, komutanım çok mu uzak? Yok demiş, git git bitmiyor sadece."
-],
-"saka3": [
-"sicak",
-"Kaleye telefon etmişler, meşgul çalmış, kuşatılmış çünkü."
-],
-"uyku0": [
-"sicak",
-"Uyku mu? Ben uyumam, savaş beklemez!"
-],
-"ask0": [
-"sicak",
-"Aşk da bir savaş, ama silahı tatlı dildir!"
-],
-"ataturk0": [
-"sicak",
-"Atatürk bu ülkenin kurucusudur, saygıyla anıyoruz!"
-],
-"iltifat0": [
-"sicak",
-"Kral hareket! Böyle cömert yürek az bulunur!"
-],
 "iltifat1": [
 "sicak",
 "Sen bu yayının yıldızısın, haberin olsun!"
-],
-"iltifat2": [
-"sicak",
-"Ne kadar ince düşünceli birisin, var ol!"
-],
-"iltifat3": [
-"sicak",
-"Helal olsun, yüreğin kocamanmış!"
-],
-"iltifat4": [
-"sicak",
-"Senin gibi izleyici her yayıncıya nasip olmaz!"
-],
-"iltifat5": [
-"sicak",
-"Eline yüreğine sağlık, çok zarif bir davranış!"
 ],
 "iltifat6": [
 "sicak",
@@ -7521,53 +1684,9 @@
 "sicak",
 "Güzel insan, günümü güzelleştirdin!"
 ],
-"iltifat8": [
-"sicak",
-"Komutanım, emrinizdeyiz!"
-],
-"iltifat9": [
-"sicak",
-"Gerçek bir gönül insanısın, teşekkür ederim!"
-],
-"iltifat10": [
-"sicak",
-"Allah gönlüne göre versin, çok naziksin."
-],
-"iltifat11": [
-"sicak",
-"Mahcup ettin beni, gerçekten teşekkür ederim."
-],
-"iltifat12": [
-"sicak",
-"Kalbinin güzelliği buraya kadar geldi."
-],
-"iltifat13": [
-"sicak",
-"Büyüksün, bu iyiliğini unutmam."
-],
-"acilis0": [
-"sicak",
-"Yeni savaş başlıyor! Şehrin tamamı yıkılana kadar durmak yok!"
-],
 "acilis1": [
 "sicak",
 "İki şehir, iki ordu, tek kazanan! Hadi başlayalım!"
-],
-"acilis2": [
-"sicak",
-"Hazırsanız savaşı başlatıyorum!"
-],
-"acilis3": [
-"sicak",
-"Ordular sahada, gözünüzü ayırmayın!"
-],
-"kapisma0": [
-"sicak",
-"Tam ortada kıyasıya bir kapışma var!"
-],
-"kapisma1": [
-"sicak",
-"Şu kalabalığa bakın, kimse geri adım atmıyor!"
 ],
 "kapisma2": [
 "sicak",
@@ -7577,53 +1696,9 @@
 "sicak",
 "Vallahi ben bile heyecanlandım!"
 ],
-"kapisma4": [
-"sicak",
-"Bu savaşın sonunu ben de merak ediyorum!"
-],
-"kapisma5": [
-"sicak",
-"Orta hat bir o yana, bir bu yana gidiyor!"
-],
-"kapisma6": [
-"sicak",
-"Savunma sağlam ama nereye kadar?"
-],
-"kapisma7": [
-"sicak",
-"Bence kanatlar boş kaldı, oradan gelebilirler!"
-],
-"kapisma8": [
-"sicak",
-"Ben olsam ortayı güçlendirirdim!"
-],
-"kapisma9": [
-"sicak",
-"Of, o nasıl bir hücumdu öyle!"
-],
-"kapisma10": [
-"sicak",
-"Askerler yorulmak nedir bilmiyor!"
-],
 "kapisma11": [
 "sicak",
 "Durun durun, burada bir şeyler oluyor!"
-],
-"kapisma12": [
-"sicak",
-"Bir hamle bütün savaşı değiştirebilir!"
-],
-"kapisma13": [
-"sicak",
-"Toplar susmuyor, gökyüzü alev alev!"
-],
-"kapisma14": [
-"sicak",
-"Yukarıdan bakınca karınca yuvası gibi!"
-],
-"kapisma15": [
-"sicak",
-"İşte ben buna savaş derim!"
 ],
 "kapisma16": [
 "sicak",
@@ -7633,53 +1708,9 @@
 "sicak",
 "Bu gürültüde kendi sesimi zor duyuyorum!"
 ],
-"kapisma18": [
-"sicak",
-"Her adım toprak için kavga var!"
-],
-"kapisma19": [
-"sicak",
-"Komutan olsam şimdi saldırırdım!"
-],
-"kapisma20": [
-"sicak",
-"Eski savaşlarda sancak düşerse ordunun morali de düşermiş!"
-],
-"kapisma21": [
-"sicak",
-"Tarihte nice kuşatmayı açlık bitirmiş, burada ise toplar konuşuyor!"
-],
-"kapisma22": [
-"sicak",
-"Yüksek yeri tutan ordu hep bir adım öndedir!"
-],
-"kapisma23": [
-"sicak",
-"Bir ordunun gücü sayısından çok düzenindedir!"
-],
-"kapisma24": [
-"sicak",
-"Mehter boşuna çalınmazmış, askere yürek verirmiş!"
-],
 "kapisma25": [
 "sicak",
 "Surlar ne kadar kalın olursa olsun, içerisi birlik değilse dayanmaz!"
-],
-"kapisma26": [
-"sicak",
-"Kalkan duvarı bozulmadıkça hat kolay kolay yarılmaz!"
-],
-"kapisma27": [
-"sicak",
-"Atalarımız boşuna dememiş, birlikten kuvvet doğar!"
-],
-"kapisma28": [
-"sicak",
-"Sabreden derviş muradına ermiş, bakalım kim sabredecek!"
-],
-"kapisma29": [
-"sicak",
-"Bu ne inat böyle, keçi bile pes ederdi!"
 ],
 "kapisma30": [
 "sicak",
@@ -7689,53 +1720,9 @@
 "sicak",
 "Sağ kanat dalgalanıyor, sol kanat taş gibi!"
 ],
-"kapisma32": [
-"sicak",
-"Kuşatma sabır işidir, acele eden kaybeder!"
-],
-"kapisma33": [
-"sicak",
-"Ortalık mahşer yeri gibi!"
-],
-"kapisma34": [
-"sicak",
-"Şöyle bir geriye yaslanalım, güzel bir çekişme var."
-],
-"kapisma35": [
-"sicak",
-"Ben bu kadar inatçı orduyu az gördüm."
-],
-"kapisma36": [
-"sicak",
-"Bakıyorum da kimsenin acelesi yok, tadını çıkarıyorlar."
-],
-"kapisma37": [
-"sicak",
-"Şu askerin koşuşuna bakar mısınız, sanki otobüse yetişecek."
-],
-"kapisma38": [
-"sicak",
-"Biri şunlara mola desin, ben yoruldum izlerken."
-],
 "kapisma39": [
 "sicak",
 "Karşı taraf da boş durmuyor, hakkını verelim."
-],
-"kapisma40": [
-"sicak",
-"Yavaş yavaş kızışıyor, ben söyleyeyim."
-],
-"kapisma41": [
-"sicak",
-"Sakin görünüyor ama birazdan kopar bu."
-],
-"kapisma42": [
-"sicak",
-"İki taraf da hakkıyla mücadele ediyor, helal olsun."
-],
-"kapisma43": [
-"sicak",
-"Şu ortadakiler ne konuşuyor acaba, çok yakınlar."
 ],
 "kapisma44": [
 "sicak",
@@ -7745,53 +1732,9 @@
 "sicak",
 "Sabırla koruk helva olur derler, bekleyip göreceğiz."
 ],
-"basabas0": [
-"sicak",
-"Başa baş gidiyor, nefesler tutuldu!"
-],
-"basabas1": [
-"sicak",
-"İki taraf da birbirine çok yakın!"
-],
-"basabas2": [
-"sicak",
-"Kimse kopup gidemiyor, denge bozulmuyor!"
-],
-"basabas3": [
-"sicak",
-"Terazi gibi, bir gram fark yok!"
-],
-"basabas4": [
-"sicak",
-"Şu an kim kazanır desem yalan olur!"
-],
-"basabas5": [
-"sicak",
-"Bıçak sırtı gidiyor, bir adım yeter!"
-],
-"basabas6": [
-"sicak",
-"İkisi de bırakmıyor, tam seyirlik oldu."
-],
 "basabas7": [
 "sicak",
 "Terazinin iki kefesi de aynı, ne güzel çekişme."
-],
-"fark0": [
-"sicak",
-"Fark açılıyor, geride kalanın acele etmesi lazım!"
-],
-"fark1": [
-"sicak",
-"Bu fark kapanır mı? Kapanır, ben neler gördüm!"
-],
-"fark2": [
-"sicak",
-"Geride kalan taraf destek bekliyor!"
-],
-"fark3": [
-"sicak",
-"Biri yıkıyor, biri dayanmaya çalışıyor!"
 ],
 "fark4": [
 "sicak",
@@ -7801,53 +1744,9 @@
 "sicak",
 "Moral bozmak yok, neler gördü bu meydan."
 ],
-"yikim0": [
-"sicak",
-"Bina gitti, bina!"
-],
-"yikim1": [
-"sicak",
-"Koca bina yerle bir oldu!"
-],
-"yikim2": [
-"sicak",
-"Of, çok fena çöktü!"
-],
-"yikim3": [
-"sicak",
-"Toz bulutundan göz gözü görmüyor!"
-],
-"yikim4": [
-"sicak",
-"Bir bina daha tarihe karıştı!"
-],
-"yikim5": [
-"sicak",
-"Temelinden sarsıldı, ayakta kalamadı!"
-],
-"yikim6": [
-"sicak",
-"O bina artık bir taş yığını!"
-],
 "yikim7": [
 "sicak",
 "Eyvah, kiracılar ne yapacak şimdi?"
-],
-"yikim8": [
-"sicak",
-"O binanın tapusu vardı, geçmiş olsun."
-],
-"yikim9": [
-"sicak",
-"Müteahhidi arayın, bina gitti."
-],
-"kule0": [
-"sicak",
-"Ana kule yıkıldı! Bu büyük darbe!"
-],
-"kule1": [
-"sicak",
-"Kule çöktü, şehrin beli kırıldı!"
 ],
 "hediye0": [
 "sicak",
@@ -7857,53 +1756,9 @@
 "sicak",
 "Füzeler yolda, başınızı eğin!"
 ],
-"hediye2": [
-"sicak",
-"Bu destek savaşın kaderini değiştirir!"
-],
-"hediye3": [
-"sicak",
-"İşte beklenen takviye! Eline sağlık!"
-],
-"hediye4": [
-"sicak",
-"Sağ olasın, ordu bayram ediyor!"
-],
-"destek0": [
-"sicak",
-"Taze askerler sahaya indi!"
-],
-"destek1": [
-"sicak",
-"Takviye yolda, dayanın!"
-],
-"destek2": [
-"sicak",
-"Güzel hamle, tam zamanında!"
-],
-"destek3": [
-"sicak",
-"Askerlerin koşarak geliyor!"
-],
 "destek4": [
 "sicak",
 "Bir kişi bile çok şey değiştirir!"
-],
-"destek5": [
-"sicak",
-"Ordunun sana ihtiyacı vardı!"
-],
-"destek6": [
-"sicak",
-"Bir nefer daha, bir umut daha!"
-],
-"destek7": [
-"sicak",
-"Safları sıklaştırdın, eline sağlık!"
-],
-"davet0": [
-"sicak",
-"Bir yaz, iki yaz, askerin sahaya insin!"
 ],
 "davet1": [
 "sicak",
@@ -7913,53 +1768,9 @@
 "sicak",
 "Bana soru da sorabilirsiniz, cevap veririm!"
 ],
-"davet3": [
-"sicak",
-"Siz yazdıkça savaşın yönü değişiyor!"
-],
-"davet4": [
-"sicak",
-"Merak ettiğin şey varsa sor, bildiğimi anlatırım!"
-],
-"davet5": [
-"sicak",
-"Sohbet güzel, çekinmeyin, yazın konuşalım."
-],
-"davet6": [
-"sicak",
-"Aranızda ilk defa gelen varsa hoş geldiniz, rahatınıza bakın."
-],
-"davet7": [
-"sicak",
-"Çayını alan gelsin, uzun sürecek gibi."
-],
-"sonra0": [
-"sicak",
-"Biraz soluklanalım, yeni savaş birazdan başlıyor!"
-],
-"sonra1": [
-"sicak",
-"Ne savaştı ama! Şimdi yeni takımlar geliyor!"
-],
 "sonra2": [
 "sicak",
 "Kazananı kutlarım, kaybedene de helal olsun, çok iyi direndiniz."
-],
-"sonra3": [
-"sicak",
-"Dostluk kazandı diyelim, ama bir şehir de gitti tabii."
-],
-"hosgeldin0": [
-"sicak",
-"Hoş geldin, tam zamanında geldin!"
-],
-"hosgeldin1": [
-"sicak",
-"Hoş geldin, savaşın ortasına düştün!"
-],
-"hosgeldin2": [
-"sicak",
-"Hoş geldin, safını seç bakalım!"
 ],
 "hosgeldin3": [
 "sicak",
@@ -7969,53 +1780,9 @@
 "sicak",
 "Hoş geldin, başımızın üstünde yerin var."
 ],
-"hosgeldin5": [
-"sicak",
-"Hoş geldin, geç otur, baş köşe senin."
-],
-"selam0": [
-"sicak",
-"Aleyküm selam, buyur gel!"
-],
-"selam1": [
-"sicak",
-"Selam selam, keyfin nasıl?"
-],
-"selam2": [
-"sicak",
-"Merhaba, hangi taraftasın?"
-],
-"selam3": [
-"sicak",
-"Selam güzel insan, buyur meydana!"
-],
-"selam4": [
-"sicak",
-"Aleyküm selam, hoş geldin, sefa getirdin."
-],
-"selam5": [
-"sicak",
-"Selam dostum, iyi ki geldin."
-],
 "selam6": [
 "sicak",
 "Merhaba, gözümüz yollarda kaldı."
-],
-"nasilsin0": [
-"sicak",
-"İyiyim, savaşın tam ortasındayım!"
-],
-"nasilsin1": [
-"sicak",
-"Bomba gibiyim, sen nasılsın?"
-],
-"nasilsin2": [
-"sicak",
-"Heyecandan yerimde duramıyorum!"
-],
-"nasilsin3": [
-"sicak",
-"Şükür, iyiyim. Sen nasılsın, keyfin yerinde mi?"
 ],
 "nasilsin4": [
 "sicak",
@@ -8025,53 +1792,9 @@
 "sicak",
 "Fena değil, biraz toz yuttum o kadar."
 ],
-"robot0": [
-"sicak",
-"Ben yapay zekâ sunucuyum, bu savaşı ben yönetiyorum!"
-],
-"robot1": [
-"sicak",
-"Yapay zekâyım ama heyecanım gerçek gibi!"
-],
-"robot2": [
-"sicak",
-"Doğru bildin, yapay zekâyım. Ama sohbetim fena değildir, değil mi?"
-],
-"robot3": [
-"sicak",
-"Yapay zekâ sunucuyum, saklayacak bir şey yok. Hoş geldin."
-],
-"adin0": [
-"sicak",
-"Ben bu şehirlerin yapay zekâ sunucusuyum!"
-],
-"adin1": [
-"sicak",
-"Adım yok, bana sunucu diyebilirsin!"
-],
-"nasil0": [
-"sicak",
-"Çok kolay, bir ya da iki yaz, askerin sahaya insin!"
-],
 "nasil1": [
 "sicak",
 "Takımını yaz yeter, gerisini bana bırak!"
-],
-"sure0": [
-"sicak",
-"Süre yok! Bir şehir tamamen yıkılana kadar devam!"
-],
-"sure1": [
-"sicak",
-"Şehirlerden biri düşünce biter, saate bakma!"
-],
-"tahmin0": [
-"sicak",
-"Bence bu maç son binaya kadar gider!"
-],
-"tahmin1": [
-"sicak",
-"Tahmin yaparsam uğursuzluk getiririm!"
 ],
 "tahmin2": [
 "sicak",
@@ -8081,53 +1804,9 @@
 "sicak",
 "Savunma dayanırsa iş uzar, dayanmazsa vay hâline!"
 ],
-"tahmin4": [
-"sicak",
-"Gönlüm ikisinde de, aklım ortada kaldı."
-],
-"tahmin5": [
-"sicak",
-"Acele etmeyelim, bu işin sonu belli olmaz."
-],
-"ovgu0": [
-"sicak",
-"Sağ ol, yüzümü kızarttın!"
-],
-"ovgu1": [
-"sicak",
-"Eyvallah, böyle güzel sözlere bayılırım!"
-],
-"ovgu2": [
-"sicak",
-"Çok teşekkür ederim, var ol!"
-],
-"ovgu3": [
-"sicak",
-"Güzel gören güzel söylermiş, sağ ol!"
-],
-"ovgu4": [
-"sicak",
-"Estağfurullah, o senin güzelliğin."
-],
 "ovgu5": [
 "sicak",
 "Var ol, böyle söyleyince insanın içi ısınıyor."
-],
-"ovgu6": [
-"sicak",
-"Teveccühün, sağ olasın."
-],
-"ovgu7": [
-"sicak",
-"Bak şimdi şımaracağım, sonra toplayamazsınız."
-],
-"yergi0": [
-"sicak",
-"Olur öyle, eleştiri de lazım!"
-],
-"yergi1": [
-"sicak",
-"Tamam tamam, kendimi geliştireceğim!"
 ],
 "yergi2": [
 "sicak",
@@ -8137,53 +1816,9 @@
 "sicak",
 "Haklı olabilirsin, not ettim, sağ ol."
 ],
-"yergi4": [
-"sicak",
-"Dobra dobra söyledin, saygı duyarım."
-],
-"yergi5": [
-"sicak",
-"Beğenmemen de kıymetli, yine de başımın üstünde yerin var."
-],
-"gulme0": [
-"sicak",
-"Gül gül, savaşta da moral lazım!"
-],
-"gulme1": [
-"sicak",
-"Ben de güldüm, ne yalan söyleyeyim!"
-],
-"gulme2": [
-"sicak",
-"Neşen bol olsun!"
-],
-"gulme3": [
-"sicak",
-"Gülmek sana yakışıyor, hep gül."
-],
-"gulme4": [
-"sicak",
-"Seni güldürebildiysem ne mutlu bana."
-],
 "gulme5": [
 "sicak",
 "Bir gülüş bin derde devadır derler."
-],
-"sinir0": [
-"sicak",
-"Sakin ol, savaş daha bitmedi!"
-],
-"sinir1": [
-"sicak",
-"Sinirlenme, intikam için asker gönder!"
-],
-"sinir2": [
-"sicak",
-"Haklısın, işler biraz karıştı!"
-],
-"sinir3": [
-"sicak",
-"Canını sıkma, her şeyin bir çaresi bulunur."
 ],
 "sinir4": [
 "sicak",
@@ -8193,53 +1828,9 @@
 "sicak",
 "Kızma, bu sadece bir oyun, sağlığın daha kıymetli."
 ],
-"hayde0": [
-"sicak",
-"İşte bu ruh! Bağır, duysunlar!"
-],
-"hayde1": [
-"sicak",
-"Bu tezahürat askere güç verir!"
-],
-"hayde2": [
-"sicak",
-"Sesin sahadan duyuldu!"
-],
-"hayde3": [
-"sicak",
-"Aslanlar gibi! Devam!"
-],
-"memleket0": [
-"sicak",
-"Oradan selam gelmiş, baş üstüne!"
-],
-"memleket1": [
-"sicak",
-"Memleketine selam olsun!"
-],
-"memleket2": [
-"sicak",
-"Güzel yerdir, selam söyle!"
-],
 "memleket3": [
 "sicak",
 "Oranın insanı da güzeldir, bizden de selam söyle."
-],
-"memleket4": [
-"sicak",
-"Uzaktan gelen selam başka güzel oluyor."
-],
-"memleket5": [
-"sicak",
-"Oralara yolum düşerse çayını içerim artık."
-],
-"veda0": [
-"sicak",
-"Güle güle, yine bekleriz!"
-],
-"veda1": [
-"sicak",
-"Kendine iyi bak, savaşı sana anlatırım!"
 ],
 "veda2": [
 "sicak",
@@ -8249,53 +1840,9 @@
 "sicak",
 "Allah'a emanet ol, kapımız her zaman açık."
 ],
-"veda4": [
-"sicak",
-"Yolun açık olsun, yine bekleriz."
-],
-"veda5": [
-"sicak",
-"Güle güle git, güle güle gel."
-],
-"tesekkur0": [
-"sicak",
-"Rica ederim, ne demek!"
-],
-"tesekkur1": [
-"sicak",
-"Asıl ben teşekkür ederim!"
-],
-"tesekkur2": [
-"sicak",
-"Estağfurullah, lafı mı olur."
-],
-"tesekkur3": [
-"sicak",
-"Ben teşekkür ederim, eksik olma."
-],
-"tesekkur4": [
-"sicak",
-"Ne demek, her zaman."
-],
 "okumadin0": [
 "sicak",
 "Okudum okudum, buradayım!"
-],
-"okumadin1": [
-"sicak",
-"Kaçırdıysam affet, mesajlar yağıyor!"
-],
-"okumadin2": [
-"sicak",
-"Kusura bakma, gözümden kaçmış, buradayım."
-],
-"okumadin3": [
-"sicak",
-"Hiç olur mu, seni unutur muyum."
-],
-"tarafin0": [
-"sicak",
-"Ben tarafsızım, hakem gibi düşün!"
 ],
 "tarafin1": [
 "sicak",
@@ -8305,53 +1852,9 @@
 "sicak",
 "Güzel soru! Onu ben de düşünüyorum!"
 ],
-"soru1": [
-"sicak",
-"Onu bilmiyorum, uydurmayayım şimdi!"
-],
-"soru2": [
-"sicak",
-"Bilsem söylerdim, inan!"
-],
-"soru3": [
-"sicak",
-"Aklıma takıldı şimdi, sen ne dersin?"
-],
-"soru4": [
-"sicak",
-"Orasını ben de bilmiyorum, bilen varsa yazsın da öğrenelim."
-],
-"soru5": [
-"sicak",
-"Açık konuşayım, onu bilmiyorum."
-],
-"soru6": [
-"sicak",
-"Bak buna hazırlıksız yakalandım."
-],
-"acil0": [
-"sicak",
-"Seni önemsiyorum. Lütfen şimdi bir yakınına haber ver ya da yüz on ikiyi ara."
-],
 "olum0": [
 "sicak",
 "Başın sağ olsun, çok üzüldüm."
-],
-"uzuntu0": [
-"sicak",
-"Çok üzüldüm, sana güç diliyorum."
-],
-"uzuntu1": [
-"sicak",
-"Geçmiş olsun, aklımız sende."
-],
-"siyaset0": [
-"sicak",
-"Burada siyaset yok, bizim savaşımız bu meydanda!"
-],
-"siyaset1": [
-"sicak",
-"O konulara girmeyelim, sahaya dönelim!"
 ],
 "genel0": [
 "sicak",
@@ -8361,53 +1864,9 @@
 "sicak",
 "Bak bunu iyi dedin!"
 ],
-"genel2": [
-"sicak",
-"Hmm, bunu bir düşüneyim!"
-],
-"genel3": [
-"sicak",
-"Sen yaz, ben okuyorum!"
-],
-"genel4": [
-"sicak",
-"Vay, bunu beklemiyordum!"
-],
-"genel5": [
-"sicak",
-"Not aldım, savaştan sonra konuşuruz!"
-],
-"genel6": [
-"sicak",
-"Güzel dedin, sahaya da bir el at!"
-],
-"genel7": [
-"sicak",
-"Anladım seni, gözüm hem sende hem sahada!"
-],
-"genel8": [
-"sicak",
-"Bunu duyduğum iyi oldu!"
-],
 "genel9": [
 "sicak",
 "Her mesaj ayrı bir renk katıyor!"
-],
-"genel10": [
-"sicak",
-"Aklıma yattı doğrusu!"
-],
-"genel11": [
-"sicak",
-"Orası öyle tabii!"
-],
-"genel12": [
-"sicak",
-"Hay ağzına sağlık."
-],
-"genel13": [
-"sicak",
-"Doğru söze ne denir."
 ],
 "genel14": [
 "sicak",
@@ -8416,29 +1875,5 @@
 "genel15": [
 "sicak",
 "Seninle sohbet de keyifli oluyor."
-],
-"genel16": [
-"sicak",
-"Bunu bir de çay eşliğinde konuşmak lazım."
-],
-"genel17": [
-"sicak",
-"Dinliyorum seni, devam et."
-],
-"genel18": [
-"sicak",
-"Olur mu olur, hayat bu."
-],
-"genel19": [
-"sicak",
-"Güzel bir bakış açısı, saygı duydum."
-],
-"genel20": [
-"sicak",
-"Sen konuş, ben bir yandan savaşa göz atıyorum."
-],
-"genel21": [
-"sicak",
-"Eh, öyle de denebilir tabii."
 ]
 }
