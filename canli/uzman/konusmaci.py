@@ -131,7 +131,7 @@ def main():
         for ad, v in L:
             j = json.loads(v); t = time.time(); en = (-1, None); ok = ses.okunus(j["m"])
             for d in range(2):
-                a_ = time.time(); U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); b_ = time.time(); x = ses.uclar(K.dalga(U, j["t"])); c_ = time.time(); su = len(x) / ses.SR
+                a_ = time.time(); U, tam = K.birim(ok, j["t"], tohum=j["n"] * 10 + d); b_ = time.time(); x = ses.uclar(K.dalga(U, j["t"])); x = ses.kirp.temizle(x, ok, ses.SR)[0] if len(x) > 2400 else x; c_ = time.time(); su = len(x) / ses.SR
                 if su < .3: continue
                 y = Q.duy(x); r, kay = ses.Kulak.puan(j["m"], y); q = r - .12 * len(kay)
                 if q > en[0]: en = (q, x)

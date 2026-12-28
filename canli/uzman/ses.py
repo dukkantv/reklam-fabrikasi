@@ -10,7 +10,8 @@ Burada: üretim döngüsü kendi denetimimizle yürür, uçlar gerçek ses enerj
 """
 import copy, difflib, json, os, re, subprocess, sys, time
 import numpy as np
-BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [KOK]
+BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [BURA, KOK]
+import kirp
 SR = 24000
 # tarz: (kayıt, duygu, metne bağlılık, sıcaklık)
 TARZ = {"sunucu": ("spiker", .55, .45, .65), "cosku": ("spiker", .75, .38, .70), "sakin": ("belgesel", .45, .50, .65), "sicak": ("neseli", .50, .45, .65)}
@@ -78,7 +79,7 @@ class Klon:
                 z = t.speech_head(h)[:, -1]; q = z[0] + bag * (z[0] - z[1]); q = T.where(gor, T.where(q > 0, q / 2., q * 2.), q) / sic
                 if bit is None and S > 5: q[eos] = -1e9
                 if U and tekrar >= 11: q[U[-1]] = -1e9      # yarım saniyeden uzun aynı ses: takılmayı kır (cümleyi KESME)
-                if bit is not None and (kuyruk > 11 or geri > 7): break
+                if bit is not None and (kuyruk > 11 or geri > 7 or f - bit > 22): break      # yazı biteli 0,9 sn oldu: gerisi soluk ve uğultu olur (28 Ara 2026)
                 r = T.softmax(q, -1); r = T.where(r < .05 * r.max(), 0., r); y = int(T.multinomial(r, 1)); 
                 if y == eos: break
                 tekrar = tekrar + 1 if U and U[-1] == y else 0; U.append(y); gor[y] = True; e = t.speech_emb(T.tensor([[y]])) + t.speech_pos_emb.get_fixed_embedding(f + 1); o = s.L(inputs_embeds=T.cat([e, e]).to(s.tip), past_key_values=gec, use_cache=True); gec = o.past_key_values; h = o[0][:, -1:].float()
@@ -133,7 +134,7 @@ def iyi_uret(K, Q, metin, tarz="sunucu", deneme=4, esik=.93, kay_=0):
     for d in range(deneme):
         U, tam = K.birim(ok, tarz, sic=TARZ[tarz][3] - .05 * (d > 1), tohum=1000 * d + len(ok) * 7 + 3 + kay_)
         if len(U) < 6: continue
-        x = uclar(K.dalga(U, tarz)); 
+        x = uclar(K.dalga(U, tarz)); x = kirp.temizle(x, metin, SR)[0] if len(x) > 2400 else x
         if len(x) < 2400: continue
         y = Q.duy(x); r, kay = Q.puan(metin, y); su = len(x) / SR; hz = su / max(6, len(sade(ok).replace(" ", ""))); p = r - .12 * len(kay) - (.2 if not tam else 0) - (.25 if hz > .135 or hz < .042 else 0) - (.15 if kesik(x) > -20 else 0)
         if p > en[0]: en = (p, x, {"puan": round(r, 3), "kayip": kay, "tam": tam, "sure": round(su, 2), "duyulan": y, "deneme": d + 1, "kesik": round(kesik(x), 1)})
@@ -177,6 +178,16 @@ def paket(sozler, no, kac, klasor):
         print(f"{n + 1}/{len(L)} {k} %{en[1]['puan'] * 100:.0f} {en[1]['kayip'] or ''} {en[1]['sure']} sn d{en[1]['deneme']} · {en[1]['metin'][:70]} → {en[1]['duyulan'][:70] if en[1]['puan'] < .97 else 'tam'}   [{(time.time() - t0) / (n + 1):.0f} sn/söz]", flush=True)
 
 
+def denetle(no, kac, H, klasor):
+    """hazır paketi baştan dinler: kırpılan sözlerde kelime kaybı var mı → klasor/denetim-<no>.json"""
+    J = json.load(open(H + ".json")); B = open(H + ".bin", "rb").read(); R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ses_rapor.json"), encoding="utf-8")); Q = Kulak(); D = {}; os.makedirs(klasor, exist_ok=True); t0 = time.time()
+    for n, k in enumerate(sorted(k for k in J if k in R)[no::kac]):
+        a, b = J[k]; x = kirp.coz(B[a:a + b], 16000); y = Q.duy(x, 16000); r, kay = Q.puan(R[k]["metin"], y); D[k] = {"puan": round(r, 3), "kayip": kay, "duyulan": y}; json.dump(D, open(f"{klasor}/denetim-{no}.json", "w"), ensure_ascii=False)
+        if r < .93 or kay: print(f"{k} %{R[k]['puan'] * 100:.0f} → %{r * 100:.0f} {kay or ''} {R[k]['metin'][:60]} → {y[:60]}", flush=True)
+    print("bitti", len(D), round(time.time() - t0), "sn")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "olc": olc()
+    if sys.argv[1] == "denetle": denetle(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5])
+    elif sys.argv[1] == "olc": olc()
     elif sys.argv[1] == "paket": paket(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])

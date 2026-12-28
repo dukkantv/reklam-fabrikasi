@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       is:
-        description: "olc: ses ölçümü · paket: ses üretimi · birlestir: sesleri paketle · rakip: rakip yayın incelemesi"
+        description: "olc: ses ölçümü · paket: ses üretimi · denetle: hazır paketi baştan dinle · birlestir: sesleri paketle · rakip: rakip yayın incelemesi"
         type: choice
-        options: [olc, paket, birlestir, rakip]
+        options: [olc, paket, denetle, birlestir, rakip]
         default: rakip
       makine: {description: "çalışacağı makineler (JSON)", default: '["ubuntu-latest"]'}
       sozler: {description: "paket: söz dosyası", default: ''}
@@ -24,9 +24,9 @@ jobs:
     steps:
       - id: x
         env: {IS: "${{ inputs.is }}", KAC: "${{ inputs.kac }}"}
-        run: python3 -c "import json,os; print('p='+json.dumps(list(range(int(os.environ['KAC']) if os.environ['IS']=='paket' else 1))))" >> $GITHUB_OUTPUT
+        run: python3 -c "import json,os; print('p='+json.dumps(list(range(int(os.environ['KAC']) if os.environ['IS'] in ('paket','denetle') else 1))))" >> $GITHUB_OUTPUT
   ses:
-    if: inputs.is == 'olc' || inputs.is == 'paket'
+    if: inputs.is == 'olc' || inputs.is == 'paket' || inputs.is == 'denetle'
     needs: plan
     runs-on: ${{ matrix.os }}
     timeout-minutes: 330
@@ -49,7 +49,7 @@ jobs:
           pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
       - env: {IS: "${{ inputs.is }}", SOZ: "${{ inputs.sozler }}", KAC: "${{ inputs.kac }}", DUZEN: "${{ inputs.is == 'olc' && inputs.sozler || '' }}"}
         run: |
-          if [ "$IS" = olc ]; then case "$SOZ" in *.py) python "canli/uzman/$SOZ";; *) python canli/uzman/ses.py olc;; esac; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
+          if [ "$IS" = olc ]; then case "$SOZ" in *.py) python "canli/uzman/$SOZ";; *) python canli/uzman/ses.py olc;; esac; elif [ "$IS" = denetle ]; then python canli/uzman/ses.py denetle ${{ matrix.p }} "$KAC" canli/sunucu/uzman_ses sesout; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "ses-${{ matrix.os }}-${{ matrix.p }}", path: "olc/*.ogg\nsesout/*", retention-days: 7}
