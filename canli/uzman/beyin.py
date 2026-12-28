@@ -25,9 +25,10 @@ class Kisi:
     def __init__(s, id, ad, t): s.id, s.ad, s.gor = id, ad, goster(ad); s.sehir = None; s.ilk = s.son = t; s.n = s.destek = s.dogru = s.hediye = 0; s.izin = False; s.yayin = 1; s.sonlar = collections.deque(maxlen=3); s.selam = False; s.anma = -999.; s.cevap = -999.; s.olay = -999.
 
 
+KISA = set("ada ali alp asu ata can cem ece eda efe ege ela gul ida isa ira lal mia naz nil nur oya tan".split())      # üç harfli gerçek adlar kısaltma sayılmasın
 def goster(ad):
     """@mehmet-yilmaz34 → Mehmet Yilmaz (ekranda ve seste kullanılacak kısa hâl)"""
-    import unicodedata; a = re.sub(r"^@", "", unicodedata.normalize("NFKC", ad or "")); a = re.sub(r"(?<=[a-zçğıöşü]{2})(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü]{2})", " ", a); a = re.sub(r"[-_.]+|\d+", " ", a); w = [x for x in re.sub(r"[^\w ]", " ", a).split() if len(x) > 1 and not re.fullmatch(r"[a-z]{1,3}", x)]; w = w or [x for x in a.split() if x] or [ad[:14] or "dostum"]
+    import unicodedata; a = re.sub(r"^@", "", unicodedata.normalize("NFKC", ad or "")); a = re.sub(r"(?<=[a-zçğıöşü]{2})(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü]{2})", " ", a); a = re.sub(r"[-_.]+|\d+", " ", a); w = [x for x in re.sub(r"[^\w ]", " ", a).split() if len(x) > 1 and (not re.fullmatch(r"[a-z]{1,3}", x) or kat(x) in KISA)]; w = w or [x for x in a.split() if x] or [ad[:14] or "dostum"]
     if kat(w[0]) in ("user", "kullanici", "misafir", "youtube"): return "Dostum"
     w = [x[0] + x[1:].replace("I", "ı").replace("İ", "i").lower() if len(x) > 2 and (x.isupper() or len(re.findall(r"(?<=[a-zçğıöşü])[A-ZÇĞİÖŞÜ]", x)) > 1) else x for x in w]      # AMİNE → Amine
     y = " ".join({"i": "İ", "ı": "I"}.get(x[0], x[0].upper()) + x[1:] for x in w[:2]); return y if len(y) <= 16 else y.split()[0][:16]
