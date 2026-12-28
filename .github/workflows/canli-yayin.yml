@@ -1,19 +1,19 @@
 name: Canlı Yayın (İller Savaşı, buluttan)
-run-name: ${{ (inputs.mod == 'planla' || inputs.mod == 'tazele') && 'prova yayın planı' || inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
+run-name: ${{ (inputs.mod == 'planla' || inputs.mod == 'tazele' || inputs.mod == 'prova') && 'prova yayın planı' || inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
 
 # 23 Ara 2026: hazır maçları (kuyruk sürümündeki canli-*.mp4) YouTube'a canlı gönderir. Yalnız Levent'in onayladığı plan.json ya da elle.
 # Varsayılan: gizli deneme. Herkese açık yayın için gün ve saati Levent onaylar.
 on:
-  schedule:      # planlı yayın günü yedek başlatıcılar (asıl: uretim_nobet.py 16:30); plan yoksa ya da yayın bittiyse hemen çıkar
-    - cron: "17 14 * * 5,0"
-    - cron: "11 15 * * 5,0"
-    - cron: "3 16 * * 5,0"
+  schedule:      # planlı yayın günü yedek başlatıcılar (asıl: uretim_nobet.py 18:30; iş en çok 6 saat sürebildiği için geç başlar, salon doluysa rövanşa yer kalır); plan yoksa ya da yayın bittiyse hemen çıkar
+    - cron: "47 15 * * 5,0"
+    - cron: "11 16 * * 5,0"
+    - cron: "34 16 * * 5,0"
   workflow_dispatch:
     inputs:
       mod:
-        description: "yayin: hemen/deneme · planla: duyurulu yayın oluştur · planli: plan.json'daki yayını yap"
+        description: "yayin: hemen/deneme · planla: duyurulu yayın oluştur · planli: plan.json'daki yayını yap · tazele: duyurulan yayının yazılarını yenile · prova: YouTube'suz tam prova"
         type: choice
-        options: [yayin, planla, planli, tazele]
+        options: [yayin, planla, planli, tazele, prova]
         default: yayin
       gizlilik:
         type: choice
@@ -79,7 +79,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null; pip install -q requests cryptography numpy opencv-python-headless cairocffi pillow
           mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
       - name: Maçlar
-        if: ${{ inputs.mod != 'planla' && inputs.mod != 'tazele' && (inputs.mod == 'yayin' || hashFiles('canli/plan.json') != '') }}
+        if: ${{ inputs.mod != 'planla' && inputs.mod != 'tazele' && inputs.mod != 'prova' && (inputs.mod == 'yayin' || hashFiles('canli/plan.json') != '') }}
         run: |
           mkdir -p canli/maclar && python3 kasa.py gh release download kuyruk -p "canli-*.mp4" -D canli/maclar --clobber -R ${{ github.repository }}
           ls -la canli/maclar
@@ -89,7 +89,13 @@ jobs:
           mkdir -p /tmp/uzman; python3 kasa.py gh release download kuyruk -p "canli-hafiza.json" -p "canli-dersler.json" -p "canli-lig.json" -D /tmp/uzman --clobber -R ${{ github.repository }} 2>/dev/null || echo "henüz kayıt yok"
           for a in dersler lig; do [ -s /tmp/uzman/canli-$a.json ] && cp /tmp/uzman/canli-$a.json canli/uzman/$a.json; done; ls /tmp/uzman
       - name: Yayın
+        if: ${{ inputs.mod != 'prova' }}
         run: python3 canli/bulut.py
+      - name: Prova (YouTube'suz)
+        if: ${{ inputs.mod == 'prova' }}
+        run: |
+          pip install -q faster-whisper "av==12.3.0" scipy; python3 canli/uzman/prova.py "${{ inputs.boz || '360' }}"
+          rm -f canli/uzman/dersler.json canli/uzman/lig.json
       - name: Hafızayı ve dersleri sakla (yalnız gerçek yayın)
         if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
         run: |
@@ -105,12 +111,12 @@ jobs:
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           git add -f canli/kare && git commit -qm "Gizli yayın denemesi kareleri" && git pull -q --rebase origin dev-geliyor-ses && git push -q origin HEAD:dev-geliyor-ses || true
       - name: Sıradaki yayını duyur (Cuma ve Pazar 20.00)
-        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'planla' && inputs.mod != 'yayin' }}
+        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'planla' && inputs.mod != 'yayin' && inputs.mod != 'prova' }}
         env: {MOD: planla, ONAY: yayinla, BASLANGIC: ""}
         run: |
           git fetch -q origin main && git checkout -q origin/main -- canli/plan.json && python3 canli/bulut.py
       - name: Planı kaydet
-        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'yayin' }}
+        if: ${{ always() && github.ref_name == 'main' && inputs.mod != 'yayin' && inputs.mod != 'prova' }}
         run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           git add canli/plan.json; git diff --cached --quiet && exit 0; git commit -qm "Canlı yayın planlandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
@@ -120,10 +126,11 @@ jobs:
           curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode text="⚠️ Canlı yayın sorunsuz tamamlanmadı, Claude'a söyle baksın." >/dev/null
   # Sunucunun o an uydurduğu cümleleri Levent'in klon sesiyle söyleyen makineler (28 Ara 2026). Çalışmazsa yayın hazır sözlerle sürer.
   konusmaci:
-    if: ${{ (inputs.uzman || github.event_name == 'schedule') && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
+    if: ${{ (inputs.uzman || inputs.mod == 'prova' || github.event_name == 'schedule') && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     continue-on-error: true
+    permissions: {contents: write, actions: read}
     strategy:
       fail-fast: false
       matrix: {no: [0, 1, 2]}

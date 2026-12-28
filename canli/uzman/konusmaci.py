@@ -19,12 +19,20 @@ class Posta:
         if ham is not None: b["Content-Type"] = "application/octet-stream"
         r = urllib.request.Request(u, method=yontem, headers=b, data=ham if ham is not None else json.dumps(govde).encode() if govde is not None else None)
         with urllib.request.urlopen(r, timeout=zaman) as c: d = c.read(); s.son_ust = c.headers; return json.loads(d) if kabul.endswith("json") and d else d
+    def is_bitti(s):
+        """aynı koşudaki yayın işi bitmişse (ör. planlı yayın yok) konuşmacı boşuna beklemesin"""
+        try: J = s._is("GET", f"repos/{DEPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}/jobs?per_page=30")["jobs"]; return any(j["name"] == "yayin" and j["status"] == "completed" for j in J)
+        except Exception as e: yaz("  iş durumu okunamadı:", str(e)[:80]); return False
     def bul(s, bekle=600):
         """yayın işinin açtığı kutuyu bekler"""
-        t = time.time()
+        t = time.time(); n = 0
         while time.time() - t < bekle:
-            for r in s._is("GET", f"repos/{DEPO}/releases?per_page=20"):
-                if r["tag_name"] == ETIKET: s.id = r["id"]; return True
+            try:
+                for r in s._is("GET", f"repos/{DEPO}/releases?per_page=20"):
+                    if r["tag_name"] == ETIKET: s.id = r["id"]; return True
+            except Exception as e: yaz("  kutu aranıyor:", str(e)[:80])
+            n += 1
+            if n % 3 == 0 and s.is_bitti(): return False
             time.sleep(20 if time.time() - t > 120 else 5)
         return False
     def koy(s, ad, veri): s.say += 1; return s._is("POST", f"https://uploads.github.com/repos/{DEPO}/releases/{s.id}/assets?name={ad}", ham=s.kasa.sifrele_bayt(ad, veri))

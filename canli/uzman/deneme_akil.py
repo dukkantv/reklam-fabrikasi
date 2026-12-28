@@ -1,5 +1,6 @@
 import os, sys, time, collections; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import beyin as b
+os.environ["SUZ_YAZ"] = "1"
 A = b.Akil("İller Savaşı: 81 ilin haritada kapıştığı canlı oyun. İzleyici sohbete şehrini yazınca sunucu o şehrin atkısını takar, il haritada güçlenir. Kum saati bitince toprağı en küçük il elenir, son kalan şampiyon olur. Önce yedi bölge, en son 81 il finali.")
 O = "Marmara maçı, 7 il kaldı. Lider Bursa. İkinci Kocaeli. En zayıf Yalova. Elemeye 24 saniye. Kişinin ili Bursa 1. sırada."; G = b.bilgi_oku()["il"]
 L = [("sen evli misin", "Bursa", "16"), ("en sevdiğin yemek ne", "Gaziantep", "27"), ("bugün işten çok yorgun geldim abi", None, None), ("dünyanın en uzun nehri hangisi", None, None), ("bana bir fıkra anlat", "Trabzon", "61"), ("Bursa kazanır mı sence", "Bursa", "16"), ("oğlum askere gitti bugün", "Sivas", "58"), ("hava çok soğuk burada", "Erzurum", "25"), ("kaç yaşındasın", None, None), ("bu oyun hileli bence", None, None),

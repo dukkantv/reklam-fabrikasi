@@ -67,7 +67,11 @@ class Mac:
     def an(s, t): p = s.pay[int(cl(t, 0, len(s.pay) - 1))]; return p, [int(i) for i in np.argsort(-p) if p[i] > 0]
 
 
-KOTU = re.compile(r"(https?:|www\.|\.com|\.net|t\.me|\b(am[kqı]|amına|aq|oç|sik|sık(ey|er)|piç|orospu|yavşak|göt|ibne|kahpe|pezevenk|sikt)\w*)", re.I)
+class _Kotu:
+    """küfür ve bağlantı süzgeci. Eski düzen i/ı harflerini bir saydığı için "amin", "Amine", "sıkıldım", "götür" gibi temiz sözleri de siliyordu (28 Ara 2026)."""
+    D = re.compile(r"(https?:|www\.|\.com\b|\.net\b|t\.me/|\b(amk\w*|amq\w*|am[ıi]na\w*|am[ıi]nı\w*|aq+|oç|oçlar\w*|sik(e\w*|i[kmşy]\w*|ti\w*|ler\w*)?|sıktır(?!ma)\w*|piç\w*|orospu\w*|yavşak\w*|göt(ün\w*|üm\w*|ü|e|ten|ler\w*|veren\w*|lek\w*)?|ibne\w*|kahpe\w*|pezevenk\w*)\b)")
+    def search(s, m): return s.D.search((m or "").replace("İ", "i").replace("I", "ı").lower())
+KOTU = _Kotu()
 OLMAZ = re.compile(r"asker|ordu|takım|\bbina|kule|taraf|füze|bir ya da iki|saf(ın|lar)|orta hat|kanat|topa|\btop|şehirlerden biri|bu şehirlerin|kaleye|çayını alan|meydan|savunma|sahaya|toz yuttum|şehir tamamen|savaştan sonra|gözüm hem|savaşa göz|yönetiyorum", re.I); SERBEST = {"mac", "tarafin", "siyaset", "asker", "yemek", "saka", "ozledim"}
 DUZ = {"skor", "encok"}
 class Beyin:
