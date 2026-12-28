@@ -45,12 +45,14 @@ function suz(c) {
 }
 const yan = (o, k, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": k, "vary": "Origin" } });
 const dus = {}; let zam = {}, gun = "", say = 0;
+let kod = "";
 async function gemini(env, g, y) {
+  kod = "";
   for (const m of MODEL) for (let d = dus[m] || 0; d < DUS.length; d++) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(2900), headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI }, body: JSON.stringify({ systemInstruction: { parts: [{ text: SIS(y) }] }, contents: [{ role: "user", parts: [{ text: JSON.stringify(g) }] }], generationConfig: { temperature: 1, maxOutputTokens: 1200, responseMimeType: "application/json", ...(DUS[d] ? { thinkingConfig: DUS[d] } : {}) } }) }).catch(() => null);
     if (r && r.status == 400) { dus[m] = d + 1; continue }
-    if (!r || !r.ok) { console.log("model", m, r && r.status); break }
-    try { const t = (await r.json()).candidates[0].content.parts.map(p => p.text || "").join(""), j = JSON.parse(t.replace(/^```(json)?|```$/g, "").trim()); return Array.isArray(j) ? j[0] : j } catch { break }
+    if (!r || !r.ok) { kod += (r ? r.status : "sure") + " "; break }
+    try { const t = (await r.json()).candidates[0].content.parts.map(p => p.text || "").join(""), j = JSON.parse(t.replace(/^```(json)?|```$/g, "").trim()); return Array.isArray(j) ? j[0] : j } catch { kod += "bicim "; break }
   }
   return null;
 }
@@ -69,7 +71,7 @@ export default { async fetch(q, env) {
     const b = new Date().toISOString().slice(0, 10); if (b != gun) { gun = b; say = +(await env.KV.get("cy:say:" + b) || 0) } if (++say > 1200) return yan({ yok: true, neden: "gunluk" }, k); if (say % 20 == 0) await env.KV.put("cy:say:" + b, String(say), { expirationTtl: 172800 });
     const m = String(g.mesaj || "").slice(0, 160); if (m.length < 3 || !OYUN[g.oyun]) return yan({ yok: true }, k);
     const j = await gemini(env, { MESAJ: m, KISI: { sehri: String(g.sehir || "").slice(0, 20) || null, once_yazdiklari: (g.once || []).slice(-2).map(x => String(x).slice(0, 90)) }, OYUN: String(g.durum || "").slice(0, 400), SON_SOZLER: (g.son || []).slice(-6).map(x => String(x).slice(0, 130)) }, OYUN[g.oyun]);
-    if (!j) return yan({ yok: true, neden: "model" }, k); if (j.gec) return yan({ gec: true }, k); let c = suz(j.cevap);
+    if (!j) return yan({ yok: true, neden: "model " + kod.trim() }, k); if (j.gec) return yan({ gec: true }, k); let c = suz(j.cevap);
     if (c && /\binsan mi|\brobot|yapay zeka|gercek mi(sin)?\b/.test(kat(m)) && !/yapay zek/i.test(c)) c = "Ben yapay zekâyım; elim çay tutmaz ama sohbetim demlidir!";
     return yan(c ? { cevap: c } : { yok: true, neden: "suzgec" }, k);
   }
