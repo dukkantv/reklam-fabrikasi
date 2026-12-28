@@ -64,3 +64,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: rakip-kapak, path: rakip_kapak/, retention-days: 3}
+  birlestir:
+    if: inputs.is == 'birlestir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, actions: read}
+    env: {GH_TOKEN: "${{ github.token }}", KOSU: "${{ inputs.kosu }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          D=""; for k in $(echo "$KOSU" | tr -c '0-9\n' ' '); do gh run download "$k" -D "parca/$k" -p 'ses-*'; D="$D parca/$k"; done
+          python3 canli/uzman/birlestir.py $D
+          rm -rf parca; git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add canli/sunucu/uzman_ses.bin canli/sunucu/uzman_ses.json canli/uzman/ses_rapor.json canli/uzman/yeniden.json
+          git commit -qm "Canlı yayın sesleri: paket güncellendi" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

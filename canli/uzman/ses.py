@@ -127,11 +127,11 @@ def duzey(x):
 def ogg(x, yol, sr=SR): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "48000", "-c:a", "libopus", "-b:a", "40k", "-application", "audio", yol], input=x.astype("<f4").tobytes(), check=True)
 
 
-def iyi_uret(K, Q, metin, tarz="sunucu", deneme=4, esik=.93):
+def iyi_uret(K, Q, metin, tarz="sunucu", deneme=4, esik=.93, kay_=0):
     """eksiksiz çıkana kadar okutur, en iyisini verir → (ses, bilgi)"""
     ok = okunus(metin); ipucu = None; en = (-9, None, {})
     for d in range(deneme):
-        U, tam = K.birim(ok, tarz, sic=TARZ[tarz][3] - .05 * (d > 1), tohum=1000 * d + len(ok) * 7 + 3)
+        U, tam = K.birim(ok, tarz, sic=TARZ[tarz][3] - .05 * (d > 1), tohum=1000 * d + len(ok) * 7 + 3 + kay_)
         if len(U) < 6: continue
         x = uclar(K.dalga(U, tarz)); 
         if len(x) < 2400: continue
@@ -164,12 +164,12 @@ def olc():
 def paket(sozler, no, kac, klasor):
     """{anahtar: metin | [tarz, metin] | [tarz, metin, seçenek2...]} → klasor/<anahtar>.ogg + rapor-<no>.json"""
     # 28 Ara 2026 ölçümü: hızlı çözücü %99,9 anlaşılma, doğallık 4,42 (ağır çözücü 4,36)
-    J = json.load(open(sozler, encoding="utf-8")); L = list(J.items())[no::kac]; os.makedirs(klasor, exist_ok=True); K, Q = Klon(hizli=True, nicem=os.environ.get("NICEM") == "1"), Kulak(); R = {}; t0 = time.time()
+    J = json.load(open(sozler, encoding="utf-8")); L = list(J.items())[no::kac]; os.makedirs(klasor, exist_ok=True); K, Q = Klon(hizli=True, nicem=os.environ.get("NICEM") == "1"), Kulak(); R = {}; t0 = time.time(); yine = "yeniden" in sozler; ko = int(os.environ.get("GITHUB_RUN_ID", "0")) % 9973 if yine else 0      # yeniden okumada başka tohumlar
     for n, (k, v) in enumerate(L):
         if os.path.exists(f"{klasor}/{k}.ogg"): continue
         tz, S = (v[0], v[1:]) if isinstance(v, list) else ("sunucu", [v]); en = (None, {"puan": -1, "kayip": ["?"] * 9}); 
         for m in S:
-            x, b = iyi_uret(K, Q, m, tz); b["metin"] = m
+            x, b = iyi_uret(K, Q, m, tz, deneme=9 if yine else 4, kay_=ko); b["metin"] = m
             if x is not None and b["puan"] - .12 * len(b["kayip"]) > en[1]["puan"] - .12 * len(en[1]["kayip"]): en = (x, b)
             if en[1]["puan"] >= .93 and not en[1]["kayip"]: break
         if en[0] is None: print("ÇIKMADI", k, S, flush=True); continue
