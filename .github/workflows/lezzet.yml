@@ -5,8 +5,8 @@ name: Lezzet Savaşı (İller Savaşı yemek turnuvası)
 # Lansman 23 Ara 20:47 · seçimler 24-27 Ara · çeyrek 28-31 Ara · yarı 1-2 Oca · final 3 Oca, hepsi 16:00. Takvim bitince kendiliğinden durur.
 on:
   schedule:
-    - cron: "17 7 * * *"      # 10:17 TR (asıl başlatan uretim_nobet.py 10:05; bunlar yedek)
-    - cron: "37 8 * * *"
+    - cron: "27 8 * * *"      # 11:27 TR (asıl başlatan uretim_nobet.py 11:12, YouTube kotası 11:00de sıfırlanır; bunlar yedek)
+    - cron: "17 9 * * *"
     - cron: "7 10 * * *"
   workflow_dispatch:
     inputs:

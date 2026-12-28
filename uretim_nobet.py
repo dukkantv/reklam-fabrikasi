@@ -38,8 +38,8 @@ ISLER = {
     # 30 Kas 2026: küresel YouTube kanalları (History Maps + Ring Out Race); Pazar 30 dk render ~1 saat sürer
     "kuresel.yml": (["09:10"], {}),
     # 15 Ara 2026: GitHub cron'u bu işi 8–15 saat geç başlatıyordu (8 Ara 20:10, 10 Ara 00:20) → buradan başlatılır.
-    # 23 Ara 2026: Lezzet Savaşı (yemek turnuvası). Oylar 10:00'da kapanır, video 16:00'da yayında
-    "lezzet.yml": (["10:05"], {}),
+    # 23 Ara 2026: Lezzet Savaşı (yemek turnuvası). Oylar 10:00'da kapanır, video 16:00'da yayında; YouTube günlük okuma kotası 11:00’de (Pasifik gece yarısı) sıfırlandığı için sayım 11:12’de (28 Ara 10:07 sayımı kota dolu diye düşmüştü). 10:00’dan sonraki yorumlar yine sayılmaz
+    "lezzet.yml": (["11:12"], {}),
     # 23 Ara 2026: ilk canlı yayın (Levent onayladı: 27 Aralık Pazar 20:00). İş 18:30'da başlar, 20:00'yi bekler (28 Ara 2026: iş en çok 6 saat sürer, geç başlayınca rövanşa yer kalıyor).
     "canli-yayin.yml": (["18:30"], {"mod": "planli"}),
     "dedektif-uzun.yml": (["08:40"], {}),      # Kasa Kurgu uzun Dedektif Dosyası (yalnız Salı + Perşembe, 20:43 yayın)
