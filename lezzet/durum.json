@@ -6,6 +6,38 @@
   "secim2": "20261226-101930-ilturnuva",
   "secim3": "20261227-101817-ilturnuva"
  },
- "secilen": {},
- "kazanan": {}
+ "secilen": {
+  "adana": 1,
+  "urfa": 0
+ },
+ "kazanan": {},
+ "mac": {
+  "ceyrek0": {
+   "il": [
+    "adana",
+    "urfa"
+   ],
+   "oy": [
+    0,
+    2
+   ],
+   "secim": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "kura": [
+    true,
+    false
+   ],
+   "tohum": 557786940
+  }
+ }
 }
