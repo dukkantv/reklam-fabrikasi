@@ -66,10 +66,16 @@ class Ressam(ds.Ressam):
         if f > s.gor: K[HRY:HRY + KY, 0:KX] = np.frombuffer(s.B[j].buf, np.uint8, KX * KY * 3).reshape(KY, KX, 3); s.gor = f; s.cizilen += 1
 
 
+CIZILMEZ = re.compile("[^\\u0020-\\u024F\\u1E00-\\u1EFF\\u2010-\\u2027\\u2030-\\u205E\\u20A0-\\u20BF\\u2190-\\u21FF]+")
+def cizilir(m):
+    """yazı tipinde olmayan harfler (emoji, süslü alfabe) kutu gibi çıkmasın: süslü harf düz harfe çevrilir, emoji atılır"""
+    import unicodedata; m = str(m); y = unicodedata.normalize("NFKC", m) if CIZILMEZ.search(m) else m; return re.sub(r"\s{2,}", " ", CIZILMEZ.sub("", y)).strip() if CIZILMEZ.search(y) else y
 class Kalem:
     """küçük yüzeylere çizer; her bölge ayrı ayrı yenilenir"""
     def __init__(s, w, h, alfa=False): s.w, s.h = w, h; s.sf = cairo.ImageSurface(cairo.FORMAT_ARGB32 if alfa else cairo.FORMAT_RGB24, w, h); s.c = cairo.Context(s.sf)
-    tw = sy.Yazici.tw; yaz = sy.Yazici.yaz; kut = sy.Yazici.kut; sar = sy.Yazici.sar
+    tw = sy.Yazici.tw; kut = sy.Yazici.kut
+    def yaz(s, m, *a, **k): return sy.Yazici.yaz(s, cizilir(m), *a, **k)
+    def sar(s, m, *a, **k): return sy.Yazici.sar(s, cizilir(m), *a, **k)
     def zemin(s, a=KOYU, b=None):
         g = cairo.LinearGradient(0, 0, 0, s.h); g.add_color_stop_rgb(0, *a); g.add_color_stop_rgb(1, *(b or a)); s.c.set_source(g); s.c.rectangle(0, 0, s.w, s.h); s.c.fill()
     def al(s): s.sf.flush(); return np.frombuffer(s.sf.get_data(), np.uint8).reshape(s.h, s.w, 4)[..., :3]
@@ -204,7 +210,7 @@ class UzmanYayin(ds.DestekYayin):
     def mesaj(s, ad, m, kid=None, sahip=False):
         s.sayac["mesaj"] += 1
         if sy.KOTU.search(m) or sy.KOTU.search(ad) or not m.strip(): s.sayac["süzülen"] += 1; return
-        with s.kl: s.soh.append((by.goster(ad), m[:90])); s.gelen.append((ad, m[:200], kid or ad, sahip))
+        with s.kl: s.soh.append((by.goster(ad), cizilir(m)[:90] or ":)")); s.gelen.append((ad, m[:200], kid or ad, sahip))
     def hediye_geldi(s, ad, kid, tur, tutar=0, kademe=1, yazi=""):
         """hediye, süper sohbet, üyelik: adıyla teşekkür + iltifat. Oyunda üstünlük SAĞLAMAZ (kural: parayla avantaj yok)."""
         if sy.KOTU.search(ad): ad = "Dostum"
