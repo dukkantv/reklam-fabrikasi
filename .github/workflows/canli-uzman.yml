@@ -49,7 +49,7 @@ jobs:
           pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
       - env: {IS: "${{ inputs.is }}", SOZ: "${{ inputs.sozler }}", KAC: "${{ inputs.kac }}", DUZEN: "${{ inputs.is == 'olc' && inputs.sozler || '' }}"}
         run: |
-          if [ "$IS" = olc ]; then python canli/uzman/ses.py olc; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
+          if [ "$IS" = olc ]; then case "$SOZ" in *.py) python "canli/uzman/$SOZ";; *) python canli/uzman/ses.py olc;; esac; else python canli/uzman/ses.py paket "$SOZ" ${{ matrix.p }} "$KAC" sesout; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "ses-${{ matrix.os }}-${{ matrix.p }}", path: "olc/*.ogg\nsesout/*", retention-days: 7}
