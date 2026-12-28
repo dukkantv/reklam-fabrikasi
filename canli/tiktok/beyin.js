@@ -59,7 +59,7 @@ const BEYIN={L:[],
    if(["acil","olum","uzuntu"].includes(t)){yeni=false;on=3}}
   if(il&&tur!="hediye"&&!/\?|kazan|onde|yener/.test(s)&&k<0||il&&yeni&&p.length<2&&n){const v=(R()<.5?"b":"y")+il;if(!KON.klon||S.ix2[v]){p=[{k:v,m:RP.m[v]}];on=2.5}}
   if(don>1){p=[soz("yine")];ek=`${don}. yayınında yine beraberiz!`+(ek?" "+ek:"")}else if(!yeni&&kk.n%9==8&&z-kk.g>3e5&&tur!="hediye"&&on<3){kk.g=z;p=[soz("gedikli")]}
-  const h=yeni||tur=="hediye"||R()<.6?this.kisi(ad,yeni&&!don):null;if(tur!="hediye"&&yeni&&!h&&KON.klon&&p[0]&&!/^(selam|uzuntu|olum|acil)/.test(p[0].k))p=[soz("hosgeldin")];
+  const h=yeni||tur=="hediye"||R()<.6?this.kisi(ad,yeni&&!don):null;if(tur!="hediye"&&yeni&&!h&&KON.klon&&p[0]&&!/^(selam|uzuntu|olum|acil)/.test(p[0].k))p=/^[by]\d\d$/.test(p[0].k)?[soz("hosgeldin"),p[0]]:[soz("hosgeldin")];
   c=(yeni?`Hoş geldin ${ad}! `:`${ad}, `)+(q=>yeni?q.replace(/^Hoş geldin,\s*(.)/,(_,h)=>h.toLocaleUpperCase("tr")):/^(Allah|Türkiye|İstanbul|Cumhuriyet|Çanakkale|Malazgirt|Kızılırmak|Bursa|Osmanlı|Atatürk|Dünya|Ay,|Burada)/.test(q)?q:q[0].toLocaleLowerCase("tr")+q.slice(1))(p.map(x=>x.m).join(" "))+(ek?" "+ek:"");
   if(n){asker(k,n,ad);say(n)}this.L.push({ad,m:tur=="hediye"?"hediye gönderdi":m,c,k:k>=0?k:es??-1});this.L=this.L.slice(-7);this.ciz();SN.tepki(n?"guc":"bak",1.2);KON.de([h,...p],on,0,n?"k10":"hos")},gor:new Set(),
  cevapla(ad,m,p,k){const c=`${ad}, `+p.map(x=>x.m[0].toLocaleLowerCase("tr")+x.m.slice(1)).join(" ");this.L.push({ad,m,c,k});this.L=this.L.slice(-7);this.ciz();SN.tepki("bak",1);KON.de([this.kisi(ad,false),...p],3,0,"hos")},

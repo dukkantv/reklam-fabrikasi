@@ -6,7 +6,7 @@ U, R, C = sys.argv[1:4]; J = json.load(open(U + ".json")); B = open(U + ".bin", 
 K = sorted(set(M["m"]) | set(E) | {f"{t}{i}" for i in range(len(M["ad"])) for t in ("hs", "du")}); yok = [k for k in K if k not in J]
 def kucult(k):
     if k not in J: a, n = E[k]; return k, EB[a:a + n]                # yeni pakette yoksa eskisi kalır
-    a, n = J[k]; return k, subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "28k", "-application", "audio", "-map_metadata", "-1", "-f", "ogg", "pipe:1"], input=B[a:a + n], stdout=subprocess.PIPE, check=True).stdout
+    a, n = J[k]; return k, subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "24k", "-application", "audio", "-map_metadata", "-1", "-f", "ogg", "pipe:1"], input=B[a:a + n], stdout=subprocess.PIPE, check=True).stdout
 with cf.ThreadPoolExecutor(os.cpu_count()) as h: S = dict(h.map(kucult, [k for k in K if k in J or k in E]))
 D, y = {}, 0
 with open(f"{C}/ses2.bin", "wb") as f:

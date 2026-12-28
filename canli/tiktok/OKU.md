@@ -15,6 +15,6 @@ Yayındaki sayfa: `dukkantv/dukkantv.github.io` deposunda `sehir-savasi/` klasö
 Çalışma düzeni: `calisma/arac` (bu dosyalar), `calisma/yayin` (yayındaki klasörün kopyası), `calisma/uc` (`npm i three@0.188 esbuild`). Betikler `/home/claude/ornek` yolunu kullanır; başka yerde çalışıyorsan yolu değiştir.
 Sıra: `replik3.py` → `duzelt3.py` → `yayinkur.sh` → sınama → yayındaki klasöre kopyala, `?v=` sayısını artır.
 
-Sesler: `canli/sunucu/uzman_ses.*` paketinden seçilip 28k opus olarak `ses2.bin` / `ses2.json` yapılır (`sespaket.py`).
+Sesler: `canli/sunucu/uzman_ses.*` paketinden seçilip 24k opus olarak `ses2.bin` / `ses2.json` yapılır (`sespaket.py`).
 
 Kurallar: Euler anahtarı hiçbir dosyaya yazılmaz (Levent sayfada kendisi girer, yalnız telefonunda durur). "Beni hatırla" kaydı yalnız o telefonda, en çok 30 gün. Hediye isteme en çok 16 dakikada bir.
