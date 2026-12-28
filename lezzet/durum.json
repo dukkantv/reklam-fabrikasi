@@ -4,13 +4,16 @@
   "secim0": "20261223-074859-ilturnuva",
   "secim1": "20261225-102032-ilturnuva",
   "secim2": "20261226-101930-ilturnuva",
-  "secim3": "20261227-101817-ilturnuva"
+  "secim3": "20261227-101817-ilturnuva",
+  "ceyrek0": "20261228-112016-ilturnuva"
  },
  "secilen": {
   "adana": 1,
   "urfa": 0
  },
- "kazanan": {},
+ "kazanan": {
+  "ceyrek0": "urfa"
+ },
  "mac": {
   "ceyrek0": {
    "il": [
