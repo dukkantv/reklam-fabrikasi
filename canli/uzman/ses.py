@@ -67,7 +67,8 @@ class Klon:
         if tohum is not None: T.manual_seed(tohum)
         if duygu is not None and abs(float(c.t3.emotion_adv[0, 0, 0]) - duygu) > 1e-3: c = copy.copy(c); c.t3 = type(c.t3)(speaker_emb=c.t3.speaker_emb, cond_prompt_speech_tokens=c.t3.cond_prompt_speech_tokens, emotion_adv=duygu * T.ones(1, 1, 1))
         with T.inference_mode():
-            x = s.m.tokenizer.text_to_tokens(punc_norm(metin), language_id="tr"); x = T.cat([x, x]); x = F.pad(F.pad(x, (1, 0), value=t.hp.start_text_token), (0, 1), value=t.hp.stop_text_token)
+            # model yazıyı küçültürken I harfini i yapıyordu: Iğdır "iydir", Isparta "isparta" okunuyordu (28 Ara 2026)
+            x = s.m.tokenizer.text_to_tokens(punc_norm(metin).replace("I", "ı"), language_id="tr"); x = T.cat([x, x]); x = F.pad(F.pad(x, (1, 0), value=t.hp.start_text_token), (0, 1), value=t.hp.stop_text_token)
             bos = t.hp.start_speech_token * T.ones_like(x[:, :1]); g, kl = t.prepare_input_embeds(t3_cond=c.t3, text_tokens=x, speech_tokens=bos, cfg_weight=bag); i, j = kl, kl + x.shape[1]; S = j - i
             be = t.speech_emb(T.tensor([[t.hp.start_speech_token]])) + t.speech_pos_emb.get_fixed_embedding(0); g = T.cat([g, T.cat([be, be])], 1); n = g.shape[1]; mk = T.full((n, n), float("-inf"), dtype=s.tip).triu(1)[None, None]
             o = s.L(inputs_embeds=g.to(s.tip), attention_mask=mk.expand(2, 1, n, n), use_cache=True); gec = o.past_key_values; h = o[0][:, -1:].float(); U = []; yer = 0; bit = None; tekrar = 0; eos = t.hp.stop_speech_token; gor = T.zeros(t.speech_head.out_features, dtype=T.bool); kuyruk = 0.; geri = 0.; en = int(25 * (1.6 + .125 * len(metin)))
