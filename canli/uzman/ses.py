@@ -109,8 +109,8 @@ def kesik(x, sr=SR):
 class Kulak:
     """dinler ve kelime kelime ölçer"""
     def __init__(s, model=None): from faster_whisper import WhisperModel; s.M = WhisperModel(model or os.environ.get("KULAK", "large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("IPLIK", os.cpu_count() or 4)))
-    def duy(s, x, sr=SR, ipucu=None):
-        from scipy.signal import resample_poly; y = resample_poly(x, 2, 3).astype(np.float32) if sr == 24000 else x; y = np.concatenate([np.zeros(4800, np.float32), y, np.zeros(6400, np.float32)]); return " ".join(q.text.strip() for q in s.M.transcribe(y, language="tr", beam_size=5, condition_on_previous_text=False, initial_prompt=ipucu)[0])
+    def duy(s, x, sr=SR, ipucu=None, pencere=None, isin=5):
+        from scipy.signal import resample_poly; y = resample_poly(x, 2, 3).astype(np.float32) if sr == 24000 else x; y = np.concatenate([np.zeros(4800, np.float32), y, np.zeros(6400, np.float32)]); return " ".join(q.text.strip() for q in s.M.transcribe(y, language="tr", beam_size=isin, condition_on_previous_text=False, initial_prompt=ipucu, **({"chunk_length": pencere} if pencere else {}))[0])
     @staticmethod
     def puan(metin, duyulan):
         """→ (harf benzerliği, kaybolan kelimeler). Kelime, duyulan yazıda benzeriyle yoksa kayıptır."""

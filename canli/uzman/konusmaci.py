@@ -35,6 +35,11 @@ class Posta:
             if n % 3 == 0 and s.is_bitti(): return False
             time.sleep(20 if time.time() - t > 120 else 5)
         return False
+    def koy_ayri(s, ad, veri): threading.Thread(target=s._koy_dene, args=(ad, veri), daemon=True).start()      # iki parça aynı anda yola çıksın
+    def _koy_dene(s, ad, veri):
+        for i in range(3):
+            try: return s.koy(ad, veri)
+            except Exception as e: yaz("  mektup gönderilemedi:", ad, str(e)[:80]); time.sleep(.6)
     def koy(s, ad, veri): s.say += 1; return s._is("POST", f"https://uploads.github.com/repos/{DEPO}/releases/{s.id}/assets?name={ad}", ham=s.kasa.sifrele_bayt(ad, veri))
     def yeni(s, onek):
         """onek ile başlayan yeni mektuplar → [(ad, veri)]. Değişiklik yoksa sorgu hakkı harcanmaz (ETag)."""
@@ -90,9 +95,9 @@ class Istek:
         son = 0
         while not s.dur:
             try:
-                try: n, i, m, tz = s.q.get(timeout=.25); s.sir += 1; w = sorted(s.hazir)[s.sir % len(s.hazir)] if s.hazir else 0; s.p.koy(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
+                try: n, i, m, tz = s.q.get(timeout=.25); s.sir += 1; w = sorted(s.hazir)[s.sir % len(s.hazir)] if s.hazir else 0; s.p.koy_ayri(f"i{w}-{n:05d}{i}", json.dumps({"n": n * 10 + i, "ad": f"{n:05d}{i}", "m": m, "t": tz}, ensure_ascii=False).encode())
                 except queue.Empty: pass
-                if time.time() - son > (.9 if s.bek else 6):
+                if time.time() - son > (.6 if s.bek else 6):
                     son = time.time()
                     for ad, v in s.p.yeni("c"):
                         if ad.startswith("c-hazir"): s.hazir.add(int(ad[7:])); yaz("  canlı ses hazır, konuşmacı", ad[7:]); continue
@@ -139,6 +144,6 @@ def main():
             g = en[1] is not None and en[0] > .72; b = json.dumps({"ok": bool(g), "p": round(en[0], 2), "s": round(time.time() - t, 1)}).encode().ljust(300)
             if g: ses.ogg(ses.duzey(en[1]), "/tmp/c.ogg"); b += open("/tmp/c.ogg", "rb").read()
             p.koy(f"c-{j['ad']}", b); n_ += 1; yaz(f"{n_}. cümle: puan {en[0]:.2f}, {time.time() - t:.1f} sn · {su:.1f} sn ses: birim {b_ - a_:.1f}, dalga {c_ - b_:.1f}, kulak {time.time() - c_:.1f}")
-        time.sleep(.8 if L else 1.3)
+        time.sleep(.5 if L else .8)
     yaz("konuşmacı bitti:", n_, "cümle")
 if __name__ == "__main__": main()
