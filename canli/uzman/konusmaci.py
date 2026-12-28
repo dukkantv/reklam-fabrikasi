@@ -83,7 +83,7 @@ class Istek:
 
 
 def main():
-    no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem=True); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); K.dalga(K.birim("Merhaba, hoş geldiniz!", "sicak")[0], "sicak"); yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn")
+    no = int(sys.argv[1]); import ses; t0 = time.time(); K = ses.Klon(hizli=True, nicem="kanal"); [K.ses(z) for z in ("sunucu", "sicak", "cosku")]; Q = ses.Kulak(os.environ.get("KULAK_CANLI", "small")); K.dalga(K.birim("Merhaba, hoş geldiniz!", "sicak")[0], "sicak"); yaz(f"konuşmacı {no} hazır, {time.time() - t0:.0f} sn")
     p = Posta(); 
     if not p.bul(5 * 3600): yaz("yayın kutusu bulunamadı"); return
     p.koy(f"c-hazir{no}", b"."); yaz("yayına bağlandı"); bas = time.time(); bos = time.time(); n_ = 0; son_kontrol = time.time()
