@@ -29,7 +29,7 @@ Soru sor, sesli cevap versin. Memleketinden bir şey anlatsın.
 
 🗺️ Önce 7 bölge, en sonda 81 il finali. Kum saati bitince toprağı en küçük il elenir, son kalan şampiyon olur.
 ⚡ Ortak hedef dolunca ALTIN DAKİKA: bütün destekler iki kat.
-❓ Bilgi soruları: doğru bilenin ili güçlenir.
+❓ Bilgi yarışı: cevabı sohbete yaz, sıralamaya gir; doğru bilenin ili güçlenir.
 📅 Her Cuma ve Pazar 20:00
 
 Herkesin desteği eşittir ve ücretsizdir; aynı kişinin desteği 25 saniyede bir tam sayılır. Bu bir oyundur, ödül yoktur; sonuçlar şans ve sohbetteki desteklerle oluşur.
