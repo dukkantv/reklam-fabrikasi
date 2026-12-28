@@ -43,7 +43,13 @@ class Klon:
         for k in (9, 12, 13):      # metin–ses hizasını yalnız bu üç katman gösterir; ötekiler hızlı dikkat kullanır
             a = s.L.layers[k].self_attn; a.config = copy.copy(a.config); a.config._attn_implementation = "eager"; a.register_forward_hook(lambda mod, g_, c, k=k: s.bak.__setitem__(k, c[1]) if isinstance(c, tuple) and len(c) > 1 and c[1] is not None else None)
         s.L.config._attn_implementation = "sdpa"
-        if nicem: s.t3.tfmr = s.L = torch.ao.quantization.quantize_dynamic(s.L, {torch.nn.Linear}, dtype=torch.qint8)
+        s.tip = torch.float32; ozellik = open("/proc/cpuinfo").read() if os.path.exists("/proc/cpuinfo") else ""
+        if nicem == "oto": nicem = "bf16" if "avx512_bf16" in ozellik else "kanal"      # işlemci destekliyorsa kayıpsıza yakın bf16
+        if nicem == "bf16": s.L.to(torch.bfloat16); s.tip = torch.bfloat16
+        elif nicem:      # kanal kanal sekiz bit: tek ölçekli olandan çok daha az bozar
+            from torch.ao.quantization import QConfig, MinMaxObserver, PlaceholderObserver, PerChannelMinMaxObserver; dar = "avx512_vnni" not in ozellik and "avx_vnni" not in ozellik
+            qc = QConfig(activation=PlaceholderObserver.with_args(dtype=torch.quint8, quant_min=0, quant_max=127 if dar else 255, is_dynamic=True), weight=PerChannelMinMaxObserver.with_args(dtype=torch.qint8, qscheme=torch.per_channel_symmetric)) if nicem == "kanal" else torch.ao.quantization.default_dynamic_qconfig; s.t3.tfmr = s.L = torch.ao.quantization.quantize_dynamic(s.L, {torch.nn.Linear: qc})
+        s.nicem = nicem
 
     def ses(s, tarz):
         """tarzın kaydı bir kez hazırlanır"""
@@ -62,10 +68,10 @@ class Klon:
         with T.inference_mode():
             x = s.m.tokenizer.text_to_tokens(punc_norm(metin), language_id="tr"); x = T.cat([x, x]); x = F.pad(F.pad(x, (1, 0), value=t.hp.start_text_token), (0, 1), value=t.hp.stop_text_token)
             bos = t.hp.start_speech_token * T.ones_like(x[:, :1]); g, kl = t.prepare_input_embeds(t3_cond=c.t3, text_tokens=x, speech_tokens=bos, cfg_weight=bag); i, j = kl, kl + x.shape[1]; S = j - i
-            be = t.speech_emb(T.tensor([[t.hp.start_speech_token]])) + t.speech_pos_emb.get_fixed_embedding(0); g = T.cat([g, T.cat([be, be])], 1); n = g.shape[1]; mk = T.full((n, n), float("-inf")).triu(1)[None, None]
-            o = s.L(inputs_embeds=g, attention_mask=mk.expand(2, 1, n, n), use_cache=True); gec = o.past_key_values; h = o[0][:, -1:]; U = []; yer = 0; bit = None; tekrar = 0; eos = t.hp.stop_speech_token; gor = T.zeros(t.speech_head.out_features, dtype=T.bool); kuyruk = 0.; geri = 0.; en = int(25 * (1.6 + .125 * len(metin)))
+            be = t.speech_emb(T.tensor([[t.hp.start_speech_token]])) + t.speech_pos_emb.get_fixed_embedding(0); g = T.cat([g, T.cat([be, be])], 1); n = g.shape[1]; mk = T.full((n, n), float("-inf"), dtype=s.tip).triu(1)[None, None]
+            o = s.L(inputs_embeds=g.to(s.tip), attention_mask=mk.expand(2, 1, n, n), use_cache=True); gec = o.past_key_values; h = o[0][:, -1:].float(); U = []; yer = 0; bit = None; tekrar = 0; eos = t.hp.stop_speech_token; gor = T.zeros(t.speech_head.out_features, dtype=T.bool); kuyruk = 0.; geri = 0.; en = int(25 * (1.6 + .125 * len(metin)))
             for f in range(en):
-                a = T.stack([s.bak[12][0, 15], s.bak[13][0, 11], s.bak[9][0, 2]]).mean(0)[-1, i:j]; p = int(a.argmax())
+                a = T.stack([s.bak[12][0, 15], s.bak[13][0, 11], s.bak[9][0, 2]]).float().mean(0)[-1, i:j]; p = int(a.argmax())
                 if -4 < p - yer < 9: yer = p
                 if bit is None and yer >= S - 3: bit = f
                 if bit is not None: kuyruk = max(kuyruk, 0) + float(a[-3:].max()); geri += float(a[:-5].max()) if S > 6 else 0
@@ -75,7 +81,7 @@ class Klon:
                 if bit is not None and (kuyruk > 11 or geri > 7): break
                 r = T.softmax(q, -1); r = T.where(r < .05 * r.max(), 0., r); y = int(T.multinomial(r, 1)); 
                 if y == eos: break
-                tekrar = tekrar + 1 if U and U[-1] == y else 0; U.append(y); gor[y] = True; e = t.speech_emb(T.tensor([[y]])) + t.speech_pos_emb.get_fixed_embedding(f + 1); o = s.L(inputs_embeds=T.cat([e, e]), past_key_values=gec, use_cache=True); gec = o.past_key_values; h = o[0][:, -1:]
+                tekrar = tekrar + 1 if U and U[-1] == y else 0; U.append(y); gor[y] = True; e = t.speech_emb(T.tensor([[y]])) + t.speech_pos_emb.get_fixed_embedding(f + 1); o = s.L(inputs_embeds=T.cat([e, e]).to(s.tip), past_key_values=gec, use_cache=True); gec = o.past_key_values; h = o[0][:, -1:].float()
             return [u for u in U if u < 6561], bit is not None
 
     def dalga(s, U, tarz):
