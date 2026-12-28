@@ -27,10 +27,14 @@ def okunus(m):
 
 
 class Klon:
-    def __init__(s, hizli=False, nicem=False, tur=None):
+    def __init__(s, hizli=False, nicem=False, surum=None, adim=None):
+        """hizli: az adımlı ses çözücü · nicem: sekiz bitlik hesap (hız) · surum: "v3" yeni ağırlıklar · adim: çözücü adımı"""
         import torch; s.T = torch; yuk = torch.load; torch.load = lambda *a, **k: yuk(*a, **{**k, "map_location": torch.device("cpu")})
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-        torch.set_num_threads(int(os.environ.get("IPLIK", os.cpu_count() or 4))); s.m = ChatterboxMultilingualTTS.from_pretrained("cpu"); s.K = {}; s.hizli = hizli
+        torch.set_num_threads(int(os.environ.get("IPLIK", os.cpu_count() or 4))); s.m = ChatterboxMultilingualTTS.from_pretrained("cpu"); s.K = {}; s.hizli = hizli; s.adim = adim; surum = surum if surum is not None else os.environ.get("SES_SURUM", ""); s.surum = surum
+        if surum == "v3":
+            from huggingface_hub import hf_hub_download; from safetensors.torch import load_file; st = load_file(hf_hub_download("ResembleAI/chatterbox", "t3_mtl23ls_v3.safetensors")); st = st["model"][0] if "model" in st else st; s.m.t3.load_state_dict(st); s.m.t3.eval()
+            if not hizli: s.m.s3gen.load_state_dict(load_file(hf_hub_download("ResembleAI/chatterbox", "s3gen_v3.safetensors")), strict=False); s.m.s3gen.eval()
         if hizli:
             from huggingface_hub import hf_hub_download; from safetensors.torch import load_file; from chatterbox.models.s3gen import S3Gen
             g = S3Gen(meanflow=True); g.load_state_dict(load_file(hf_hub_download("ResembleAI/chatterbox-turbo", "s3gen_meanflow.safetensors")), strict=True); s.g = g.eval()
@@ -76,7 +80,7 @@ class Klon:
 
     def dalga(s, U, tarz):
         T = s.T
-        with T.inference_mode(): w, _ = s.g.inference(speech_tokens=T.tensor(U), ref_dict=s.ses(tarz).gen); w = w.squeeze(0).cpu().numpy(); return s.m.watermarker.apply_watermark(w, sample_rate=SR).astype(np.float32)
+        with T.inference_mode(): w, _ = s.g.inference(speech_tokens=T.tensor(U), ref_dict=s.ses(tarz).gen, n_cfm_timesteps=s.adim); w = w.squeeze(0).cpu().numpy(); return s.m.watermarker.apply_watermark(w, sample_rate=SR).astype(np.float32)
 
 
 def uclar(x, sr=SR, on=.06, arka=.16):
@@ -134,23 +138,21 @@ def iyi_uret(K, Q, metin, tarz="sunucu", deneme=4, esik=.93):
 DENEME = ["Hoş geldin Ayşe, hangi şehirden izliyorsun?", "Boğazım kurudu, şuradan bir çay söyleyen olsa da içsek!", "Afyonkarahisar liderliği kaptırdı, Kütahya farkı kapatıyor!", "Şanlıurfa'dan Göbeklitepe, yaklaşık on iki bin yıllık bir tarih demek.",
           "Mehmet, geçen yayında da buradaydın, seni unutmadım!", "Çanakkale, Tekirdağ, Kırklareli, Edirne; Trakya bu akşam çok güçlü.", "Yüz yirmi üç kişi olduk, maşallah, ev sahibi gibi oturun.", "Zonguldak deyince aklıma kömür gelir, ama Ereğli'nin çileği de meşhurdur."]
 def olc():
-    import platform, resource; T0 = time.time()
-    try: from huggingface_hub import list_repo_files; print("DEPO", [f for f in list_repo_files("ResembleAI/chatterbox") if f.endswith((".safetensors", ".pt"))])
-    except Exception as e: print("depo listesi yok", e)
-    print("MAKINE", platform.machine(), os.cpu_count(), subprocess.run("grep -m1 'model name' /proc/cpuinfo; grep -m1 -o 'avx512[a-z_]*\\|amx[a-z_]*\\|i8mm\\|bf16' /proc/cpuinfo", shell=True, capture_output=True, text=True).stdout.split("\n"))
-    Q = Kulak(); import torch; os.makedirs("olc", exist_ok=True)
-    def spk(K, x): import librosa; e = torch.from_numpy(K.m.ve.embeds_from_wavs([librosa.resample(x, orig_sr=SR, target_sr=16000)], sample_rate=16000)).mean(0); r = K.m.conds.t3.speaker_emb[0]; return float(torch.nn.functional.cosine_similarity(e, r.flatten(), 0))
-    for ad, kw in (("eski", None), ("yeni", {}), ("yeni_nicem", {"nicem": True}), ("hizli_nicem", {"hizli": True, "nicem": True})):
-        K = Klon(**(kw or {})); son = []
-        for n, m in enumerate(DENEME):
-            t = time.time(); ok = okunus(m)
-            if kw is None:
-                import ucretsiz_ses as u; ref, _ = u.referans("spiker"); K2 = K; from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C
-                if n == 0: K.asil = C.from_pretrained("cpu")
-                t = time.time(); x = K.asil.generate(ok, language_id="tr", audio_prompt_path=ref, exaggeration=.8, cfg_weight=.3, temperature=.8).squeeze(0).numpy(); K.m.conds = K.asil.conds; tt = time.time() - t; tb = 0; U = [0]
-            else: K.ses("sunucu"); t = time.time(); U, tam = K.birim(ok, "sunucu", tohum=n); tb = time.time() - t; x = K.dalga(U, "sunucu"); tt = time.time() - t; K.m.conds = K.K["sunucu"]
-            t1 = time.time(); x = uclar(x); y = Q.duy(x); td = time.time() - t1; r, kay = Q.puan(m, y); su = len(x) / SR; son.append((r, len(kay), tt / su, tb / su)); print(f"  {ad} {n} puan %{r * 100:.0f} kayıp {kay} ses {su:.1f} sn üretim {tt:.1f} (birim {tb:.1f}) dinleme {td:.1f} kimlik {spk(K, x):.2f} kesik {kesik(x):.0f} | {y}", flush=True); ogg(duzey(x), f"olc/{ad}-{n}.ogg")
-        print("SONUC", ad, "ortalama %", round(100 * float(np.mean([q[0] for q in son])), 1), "kayıp kelime", sum(q[1] for q in son), "üretim/ses", round(float(np.mean([q[2] for q in son])), 2), "birim/ses", round(float(np.mean([q[3] for q in son])), 2), "bellek MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, "geçen", round(time.time() - T0), flush=True); del K; import gc; gc.collect()
+    """düzenleri karşılaştırır: anlaşılırlık (kelime), doğallık puanı (torchaudio SQUIM, 1-5), kimlik benzerliği, hız"""
+    import librosa, torch; from torchaudio.pipelines import SQUIM_SUBJECTIVE; T0 = time.time(); Q = Kulak(); os.makedirs("olc", exist_ok=True); mos = SQUIM_SUBJECTIVE.get_model().eval()
+    C = DENEME + ["Bursa haritadan silindi, geçmiş olsun!", "Şampiyon Kahramanmaraş! Tebrikler!", "Dikkat, Gümüşhane tehlikede!", "Hoş geldin Zeynep!", "Teşekkür ederim Şükrü, ellerine sağlık!", "Bu maçın sonu karışacak gibi duruyor, çayları tazeleyin!"]
+    import ucretsiz_ses as u
+    for ad, kw in json.loads(os.environ.get("DUZEN") or '[["v2", {}], ["v2_hizli", {"hizli": true}], ["v3", {"surum": "v3"}], ["v3_hizli", {"surum": "v3", "hizli": true}], ["v3_nicem_hizli", {"surum": "v3", "hizli": true, "nicem": true}], ["v2_nicem_hizli", {"hizli": true, "nicem": true}]]'):
+        try: K = Klon(**kw)
+        except Exception as e: print("SONUC", ad, "yüklenemedi", str(e)[:300], flush=True); continue
+        for tz in ("sunucu", "sicak"):
+            son = []; K.ses(tz); r0 = K.K[tz].t3.speaker_emb.flatten(); rf = torch.from_numpy(librosa.load(u.referans({"spiker": "spiker", "neseli": "neseli", "belgesel": "belgesel"}[TARZ[tz][0]])[0], sr=16000)[0][:16000 * 6])[None]
+            for n, m in enumerate(C if tz == "sunucu" else C[:6]):
+                t = time.time(); U, tam = K.birim(okunus(m), tz, tohum=n + 11); tb = time.time() - t; x = K.dalga(U, tz); tt = time.time() - t; x = uclar(x); y = Q.duy(x); r, kay = Q.puan(m, y); su = len(x) / SR; z = librosa.resample(x, orig_sr=SR, target_sr=16000); e = torch.from_numpy(K.m.ve.embeds_from_wavs([z], sample_rate=16000)).mean(0); kim = float(torch.nn.functional.cosine_similarity(e, r0, 0))
+                with torch.inference_mode(): mo = float(mos(torch.from_numpy(z)[None], rf))
+                son.append((r, len(kay), mo, kim, tt / su, tb / su, kesik(x) > -20, su / len(sade(m)))); ogg(duzey(x), f"olc/{ad}-{tz}-{n}.ogg"); print(f"  {ad} {tz} {n} %{r * 100:.0f} {kay or ''} doğallık {mo:.2f} kimlik {kim:.2f} ses {su:.1f} üretim {tt:.1f} | {y}", flush=True)
+            a = np.array(son, float); print(f"SONUC {ad:16s} {tz:7s} anlaşılma %{a[:, 0].mean() * 100:.1f} en kötü %{a[:, 0].min() * 100:.0f} kayıp {int(a[:, 1].sum())} DOĞALLIK {a[:, 2].mean():.2f} (en az {a[:, 2].min():.2f}) kimlik {a[:, 3].mean():.3f} üretim/ses {a[:, 4].mean():.2f} birim/ses {a[:, 5].mean():.2f} kesik {int(a[:, 6].sum())} harf başına {a[:, 7].mean():.3f} sn | geçen {time.time() - T0:.0f}", flush=True)
+        del K; import gc; gc.collect()
 
 
 def paket(sozler, no, kac, klasor):
