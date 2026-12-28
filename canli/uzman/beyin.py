@@ -70,27 +70,30 @@ KURALLAR
 - Adı yerine {{AD}} yazabilirsin (her cevapta şart değil). SON_SOZLER'deki cümleleri ve kalıplarını tekrar etme.
 Yalnız JSON döndür: {{"cevap": "..."}} ya da {{"gec": true}}"""
 class Akil:
-    MODEL = ("gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite")
-    def __init__(s, yayin, anahtar=None, sinir=600): s.a = (anahtar if anahtar is not None else os.environ.get("GEMINI_API_KEY", "")).strip(); s.sis = SISTEM.format(yayin=yayin); s.kapali = 0.; s.n = 0; s.sinir = sinir; s.son = collections.deque(maxlen=14); s.say = collections.Counter(); s.zam = collections.deque(maxlen=12); s.mi = 0
+    MODEL = ("gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"); DUS = ({"thinkingBudget": 0}, {"thinkingLevel": "low"}, None)      # düşünme ayarı sürüme göre değişiyor; reddedilirse sıradaki denenir
+    def __init__(s, yayin, anahtar=None, sinir=600): s.a = (anahtar if anahtar is not None else os.environ.get("GEMINI_API_KEY", "")).strip(); s.sis = SISTEM.format(yayin=yayin); s.kapali = 0.; s.n = 0; s.sinir = sinir; s.son = collections.deque(maxlen=14); s.say = collections.Counter(); s.zam = collections.deque(maxlen=12); s.mi = 0; s.di = 0
     def acik(s): return bool(s.a) and time.time() > s.kapali and s.n < s.sinir and not (len(s.zam) == 12 and time.time() - s.zam[0] < 60)
     def sor(s, mesaj, sehir=None, onceki=(), oyun="", gercek="", ilk=False, donen=False, zaman=6.):
         """→ süzülmüş cümle ya da None"""
         if not s.acik(): return None
         s.n += 1; s.zam.append(time.time()); g = {"MESAJ": mesaj[:160], "KISI": {"sehri": sehir, "ilk_mesaji": ilk, "onceki_yayindan_tanidik": donen, "once_yazdiklari": list(onceki)[-2:]}, "OYUN": oyun, "GERCEKLER": gercek, "SON_SOZLER": list(s.son)[-6:]}
-        for d in range(2):
-            m = s.MODEL[(s.mi + d) % len(s.MODEL)]
+        for d in range(4):
+            m = s.MODEL[s.mi % len(s.MODEL)]; dus = s.DUS[s.di]
             try:
-                r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"Content-Type": "application/json", "x-goog-api-key": s.a}, data=json.dumps({"systemInstruction": {"parts": [{"text": s.sis}]}, "contents": [{"role": "user", "parts": [{"text": json.dumps(g, ensure_ascii=False)}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 400, "responseMimeType": "application/json", **({"thinkingConfig": {"thinkingBudget": 0}} if "lite" in m else {})}}).encode())
+                r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"Content-Type": "application/json", "x-goog-api-key": s.a}, data=json.dumps({"systemInstruction": {"parts": [{"text": s.sis}]}, "contents": [{"role": "user", "parts": [{"text": json.dumps(g, ensure_ascii=False)}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 1200, "responseMimeType": "application/json", **({"thinkingConfig": dus} if dus else {})}}).encode())
                 y = json.loads(urllib.request.urlopen(r, timeout=zaman).read()); y = y["candidates"][0]["content"]["parts"][0]["text"]; j = json.loads(re.sub(r"^```(json)?|```$", "", y.strip()).strip()); j = j[0] if isinstance(j, list) else j
                 if j.get("gec"): s.say["konu değişti"] += 1; return "GEC"
-                c = suz(j.get("cevap", ""))
+                c = suz(j.get("cevap", "")); s.ard = 0
                 if c: s.son.append(c); s.say["cevap"] += 1; return c
                 s.say["süzgeç"] += 1; return None
             except Exception as e:
-                k = getattr(e, "code", None); s.say[f"hata {k or type(e).__name__}"] += 1
-                if k == 429: s.mi = (s.mi + 1) % len(s.MODEL); s.kapali = time.time() + (20 if d == 0 else 90)
-                elif k in (400, 401, 403): s.kapali = time.time() + 600; yaz("  doğaçlama kapandı:", k); return None
-        return None
+                k = getattr(e, "code", None); s.say[f"hata {k or type(e).__name__}"] += 1; g_ = e.read()[:300].decode("utf-8", "ignore") if hasattr(e, "read") else str(e)[:120]
+                if s.say["hata yazıldı"] < 6: s.say["hata yazıldı"] += 1; yaz("  doğaçlama hatası:", m, k, re.sub(r"\s+", " ", g_)[:220])
+                if k == 400 and s.di < len(s.DUS) - 1: s.di += 1; continue
+                if k in (429, 404, 503, 500): s.mi += 1; s.say["model değişti"] += 1
+                elif k in (400, 401, 403): s.kapali = time.time() + 600; return None
+                if d >= 2: break
+        s.ard = getattr(s, "ard", 0) + 1; s.kapali = time.time() + min(120, 15 * s.ard); return None
 def suz(c):
     """yapay zekâ cümlesi yayına uygun mu"""
     c = re.sub(r"[\"“”*_#]|[\U0001F000-\U0001FAFF☀-➿️]", "", str(c)).strip(); c = re.sub(r"\s+", " ", c)
