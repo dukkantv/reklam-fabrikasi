@@ -120,7 +120,7 @@ def suz(c):
 # ---------------------------------------------------------------- yönetmen
 class Yonetmen:
     """tür → (en az aralık sn, temel ağırlık). Ağırlıklar her yayından sonra derslerle değişir."""
-    TUR = {"merak": (95, 1.), "davet": (110, 1.), "sohbet": (75, 1.1), "bilgi": (70, 1.), "rakip": (170, 1.), "soru": (300, 1.6), "begeni": (380, .9), "hatirla": (520, .9), "abone": (780, .7), "lig": (700, .5), "hediye": (900, .9), "kisi": (150, 1.2)}
+    TUR = {"merak": (95, 1.), "davet": (110, 1.), "sohbet": (75, 1.1), "bilgi": (70, 1.), "rakip": (170, 1.), "soru": (210, 1.7), "bilge": (420, .8), "begeni": (380, .9), "hatirla": (520, .9), "abone": (780, .7), "lig": (700, .5), "hediye": (900, .9), "kisi": (150, 1.2)}
     def __init__(s, bilgi, platform="youtube", dersler=None, kapali=()): s.B = bilgi; s.P = PLATFORM[platform]; s.son = {k: -random.uniform(.2, .8) * v[0] for k, v in s.TUR.items()}; s.kul = collections.deque(maxlen=70); s.D = dersler or {}; s.kapali = set(kapali) | (set() if s.P["hediye"] else {"hediye"}); s.gecmis = []
     def agirlik(s, tur): return s.TUR[tur][1] * max(.35, min(2.2, s.D.get("tur", {}).get(tur, {}).get("w", 1.)))
     def soz_agir(s, k): return max(.3, min(2.5, s.D.get("soz", {}).get(k, {}).get("w", 1.)))

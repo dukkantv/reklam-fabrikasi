@@ -127,7 +127,7 @@ def sohbet_dene(y):
 
 def destekli(L, deneme, sira=None):
     if UZMAN:
-        sys.path.insert(0, os.path.join(BURA, "uzman")); import sahne; d = sahne.UzmanYayin(sira or (["marmara", "karadeniz", "turkiye"] if deneme else None), hedef=110 if deneme else None, sayim=None if sira else 45 if deneme else 180, konusan=int(os.environ.get("KONUSAN") or 0)); d.uzun = {a: s for a, _, s in L}; return d
+        sys.path.insert(0, os.path.join(BURA, "uzman")); import sahne; d = sahne.UzmanYayin(sira or (["marmara", "karadeniz", "turkiye"] if deneme else None), hedef=110 if deneme else None, sayim=None if sira else 45 if deneme else 180, konusan=int(os.environ.get("KONUSAN") or 0)); d.uzun = {a: s for a, _, s in L}; d.son_an = float(os.environ.get("IS_BAS") or time.time()) + 328 * 60; return d
     import destek; d = destek.DestekYayin(sira or (["marmara", "karadeniz", "turkiye"] if deneme else None), hedef=110 if deneme else None, bekleme=None if sira else next(((y, t) for a, y, t in L if a == "bekleme"), None)); d.uzun = {a: s for a, _, s in L}; return d
 
 

@@ -71,6 +71,7 @@ jobs:
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
       KARE: ${{ inputs.gizlilik == 'private' && 'canli/kare' || '' }}
     steps:
+      - run: echo "IS_BAS=$(date +%s)" >> "$GITHUB_ENV"      # iş en çok 350 dk sürebilir: rövanş buna göre oynatılır
       - uses: actions/checkout@v4
       - name: Araçlar
         run: |

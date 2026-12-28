@@ -172,6 +172,7 @@ class UzmanYayin(ds.DestekYayin):
         s.H = by.Hafiza(platform, os.environ.get("HAFIZA_DOSYA")); s.Y2 = by.Yonetmen(s.C, platform, s.ders); s.DF = by.Defter(); s.P = by.PLATFORM[platform]; s.kanal = kanal
         s.A = by.Akil(f"{kanal}: 81 ilin haritada kapıştığı canlı oyun. İzleyici sohbete şehrini yazınca sunucu o şehrin atkısını takar, il haritada güçlenir. Kum saati bitince toprağı en küçük il elenir, son kalan şampiyon olur. Önce yedi bölge, en son 81 il finali.")
         s.yuz = sy.Yuz(SUW, SUH); s.atk = Atki(); s.agz = sy.Agiz(); s.soh = collections.deque(maxlen=6); s.kl = threading.Lock(); s.dur = threading.Event(); s.sayac = collections.Counter(); s.gelen = collections.deque(); s.K = ds.Karisim(); s.oz = {}; s.kuy = []; s.birikim = collections.Counter(); s.S = None; s.cagir = None; s.id = None; s.okur = []; s.t_yayin = 0.; s.B.mac = None; s.lig = collections.Counter(); s.ad = s.sira[0]; s.no = 0
+        s.sira = list(s.sira); s.asil = len(s.sira); s.rovans = 0; s.son_an = 0.; s.bil = {}; s.bil_lider = None
         s.t = s.z = 0.; s.soz_son = 0.; s.bal = None; s.bal_bit = 0.; s.bal_en = 0.; s.bal_k = None; s.sr = None; s.srk = set(); s.hd = {"n": 0, "top": 10, "altin": -1., "bas": 0., "uyar": False}; s.anilan = collections.deque(maxlen=26); s.sonra = []; s.akq = collections.deque(); s.dusunen = {}; s.canli = None; s.konusan = konusan; s.kc = {}; s.kb = Kalem(360, SUH); s.ks = Kalem(W, SRH); s.ka = Kalem(W, H - ALY); s.kc_ = Kalem(W, 54, True); s.kh = Kalem(W, SUY); s.sinama = sinama; s.izl = 0; s.ip = 0; s.son_tepki = -99.; s.hizli = collections.defaultdict(lambda: collections.deque(maxlen=6)); s.kapanis = False
         for k in [f"dd{i}" for i in range(16)] + [f"k{i}" for i in range(1, 13)]: s.ses_al([k])
     # --- yardımcılar
@@ -203,7 +204,7 @@ class UzmanYayin(ds.DestekYayin):
     def hediye_geldi(s, ad, kid, tur, tutar=0, kademe=1, yazi=""):
         """hediye, süper sohbet, üyelik: adıyla teşekkür + iltifat. Oyunda üstünlük SAĞLAMAZ (kural: parayla avantaj yok)."""
         if sy.KOTU.search(ad): ad = "Dostum"
-        k = s.H.kisi(kid, ad, s.z); k.hediye += 1; k.son = s.z; s.sayac["hediye"] += 1; b = 3 if kademe >= 5 else 2 if kademe >= 3 else 1; P = s.adses(k, "du") + s.birini({1: ["tk1", "tk2", "tk3", "tk4"], 2: ["to1", "to2", "to3"], 3: ["tb1", "tb2"]}[b]); T = s.C["tepki"]; s.K.efekt("ding", 0, .5); b > 1 and s.K.efekt("alkis", .1, .5); s.soyle(11, P, 60, serit=lambda: T.get(P[-1], "Çok teşekkür ederim!") if P else "Çok teşekkür ederim!", kim=k, bas=f"{buy(k.gor)} · {buy(tur)}")
+        k = s.H.kisi(kid, ad, s.z); k.hediye += 1; k.son = s.z; s.sayac["hediye"] += 1; s.Y2.son["hediye"] = s.z; b = 3 if kademe >= 5 else 2 if kademe >= 3 else 1; P = s.adses(k, "du") + s.birini({1: [f"tk{i}" for i in range(1, 9)], 2: [f"to{i}" for i in range(1, 6)], 3: ["tb1", "tb2", "tb3"]}[b]); T = s.C["tepki"]; s.K.efekt("ding", 0, .5); b > 1 and s.K.efekt("alkis", .1, .5); s.soyle(11, P, 60, serit=lambda: T.get(P[-1], "Çok teşekkür ederim!") if P else "Çok teşekkür ederim!", kim=k, bas=f"{buy(k.gor)} · {buy(tur)}")
         if yazi and not sy.KOTU.search(yazi): s.gelen.append((ad, yazi, kid, False))
     def isle(s):
         while s.akq: s.akil_geldi(*s.akq.popleft())
@@ -293,9 +294,20 @@ class UzmanYayin(ds.DestekYayin):
         if k in s.sr["dogru"]: return
         s.sr["dogru"].append(k); k.dogru += 1; n = len(s.sr["dogru"]); s.sayac["doğru cevap"] += 1; u = k.sehir; s.hedefe()
         if u: s.atki(u); x = s.B.mac.uye.index(u) if s.B.mac and u in s.B.mac.uye else None; s.S is not None and x is not None and s.S.ver(k.id + ":s", x, 1.5) or s.birikim.update({u: 1})
+        o = s.bil.setdefault(k.id, [k, 0, 0.]); o[1] += {1: 3, 2: 2}.get(n, 1); o[2] = s.z; L = s.bilgeler()      # ilk bilen 3, ikinci 2, sonrakiler 1 puan
+        if L[0][0].id != s.bil_lider and (len(L) < 2 or L[0][1] > L[1][1]):
+            if s.bil_lider and L[0][0] is k: s.soyle(6, s.adses(k, "du") + s.birini(["bl2"]), 30, serit=f"Bilgi sıralamasında yeni lider sensin: {o[1]} puan!", kim=k)
+            s.bil_lider = L[0][0].id
+        if k.dogru in (3, 6, 10, 15): s.soyle(5, s.adses(k, "du") + s.birini(["bl4"]), 30, serit=f"{k.dogru}. doğru cevabın! Bugün hiç şaşmıyorsun!", kim=k)
         if n <= 3: s.soyle(7, s.adses(k, "du") + ["sr2" if n == 1 else "sr4"], 25, serit="DOĞRU! " + ("İlk bilen sen oldun, maşallah!" if n == 1 else f"{n}. bilen sensin!") + (f" {s.G(u)} güç kazandı!" if u else " Şehrini de yaz, ilin güç kazansın!"), kim=k, bas=f"{buy(k.gor)} BİLDİ")
     def soru_bit(s):
-        q, s.sr = s.sr, None; n = len(q["dogru"]); s.soyle(8, ([] if n else ["sr3"]) + [f"a{q['i']}"], 25, q["c"], bas=f"{n} KİŞİ BİLDİ" if n else "CEVAP")
+        q, s.sr = s.sr, None; n = len(q["dogru"]); s.soyle(8, ([] if n else ["sr3"]) + [f"a{q['i']}"], 25, q["c"], bas=f"{n} KİŞİ BİLDİ" if n else "CEVAP", alt2=s.ilk3())
+    def bilgeler(s): return sorted(s.bil.values(), key=lambda z: (-z[1], z[2]))
+    def ilk3(s): L = s.bilgeler()[:3]; return "SIRALAMA  " + "  ".join(f"{i + 1}. {k.gor.split()[0]} {p}" for i, (k, p, _) in enumerate(L)) if L else None
+    def uzat(s):
+        """büyük final bitti, salon hâlâ doluysa dağılma: rövanş oynat (rakip incelemesi: uzun yayın daha çok öneriliyor)"""
+        if s.rovans >= int(os.environ.get("ROVANS_EN", "2")) or s.sira[-1] != "turkiye" or (s.hedef and os.environ.get("ROVANS") != "1") or (s.son_an and time.time() + 28 * 60 > s.son_an): return False
+        return os.environ.get("ROVANS") == "1" and s.rovans < 1 or sum(s.z - k.son < 600 for k in s.H.K.values()) >= 2 or s.izl >= 4
     # --- anlatım
     def taraftar(s, u): return sorted([k for k in s.H.K.values() if k.sehir == u and s.z - k.son < 900], key=lambda k: (k.olay, -k.destek))
     def kisisel(s, u, tepki, m, on=6):
@@ -325,14 +337,18 @@ class UzmanYayin(ds.DestekYayin):
         elif tip == "dondu": K.efekt("thud", 0, .8); s.soyle(9, ["dondu"], 5, f"İnanılmaz! {G(x)} geri döndü!"); s.atki(U[x][1])
         elif tip == "sampiyon":
             s.kuy = [q for q in s.kuy if q["on"] in (3, 4, 5) and q["cevap"]]; K.efekt("thud", 0, 1.); K.efekt("alkis", .1, .55); [K.efekt(K.nota(z), .13 * j, .8) for j, z in enumerate((69, 73, 76, 81))]; s.atki(U[x][1]); s.soyle(10, [f"s{pl(x)}", "tebrik"], 6, f"ŞAMPİYON {buy(G(x))}! Tebrikler!", bas="ŞAMPİYON"); s.kisisel(U[x][1], "sampiyonum", f"{G(x)} şampiyon oldu, bu gece rahat uyu!", 9)
-            if s.no < len(s.sira) - 1: s.soyle(8, ["bekle"], 15, f"Sırada {ds.ADI[s.sira[s.no + 1]]} var! Ayrılmayın!")
+            if s.no == len(s.sira) - 1 and s.uzat(): s.rovans += 1; s.sira.append("turkiye"); s.sayac["rövanş"] += 1; s.soyle(8, s.birini(["rv2"]), 20, "Siz gitmeyince ben de gidemiyorum: RÖVANŞ geliyor!", bas="RÖVANŞ")
+            elif s.no < len(s.sira) - 1: s.soyle(8, ["bekle"], 15, f"Sırada {ds.ADI[s.sira[s.no + 1]]} var! Ayrılmayın!")
             s.sampiyon = getattr(s, "sampiyon", []) + [U[x][1]]
     def bosluk(s):
         """söyleyecek olay yokken yönetmenin hamlesi"""
         S = s.S; p = S.pay[-1]; r = [int(i) for i in np.argsort(-p) if p[i] > 0]; t = max(1, p.sum()); U = s.V[s.ad].h.uye; n = len(r); kl = S.saat[-1][1] - s.t if S.saat else 99; yak = n > 1 and (p[r[0]] - p[r[1]]) / t < .03; akt = [k for k in s.H.K.values() if s.z - k.son < 600 and k.n >= 3 and s.z - k.anma > 420 and k.sehir]
-        tur = s.Y2.sec(s.z, {"soru": s.sr is None and kl > 14 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "abone": s.z > 300, "begeni": s.z > 150, "hatirla": s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
+        tur = s.Y2.sec(s.z, {"soru": s.sr is None and kl > 14 and n > 2 and s.z > 90, "rakip": n > 2, "kisi": bool(akt), "lig": sum(s.lig.values()) > 5, "bilge": bool(s.bil) and s.sr is None, "abone": s.z > 300, "begeni": s.z > 150, "hatirla": s.z > 260 and len(s.H.K) > 0, "hediye": s.z > 600}); s.DF.hamle(s.z, tur or "anlatım")
         if tur == "soru" and s.soru_bas(): return
         if tur == "kisi": k = random.choice(akt); k.anma = s.z; s.atki(k.sehir); s.soyle(2, s.adses(k, "du") + s.birini(["kal1", "kal2"]), 6, serit=f"{s.G(k.sehir)} için {k.destek} destek verdin; bu masanın gediklisi oldun!", kim=k); return
+        if tur == "bilge":
+            h = s.Y2.soz("bilge", lambda x: s.var(x["k"]))
+            if h: s.soyle(1, [h["k"]], 5, s.ilk3(), bas="BİLGİ YARIŞI", alt2="Sıradaki soruyu bil, sıralamaya gir!"); return
         if tur == "bilgi":
             Z = [k.sehir for k in s.H.K.values() if k.sehir and s.z - k.son < 900]; A = [U[i][1] for i in r]; u = random.choice(Z) if Z and random.random() < .5 else random.choice(A); b = random.choice("by"); pl = s.plaka[u]; ka = f"{b}{pl}"
             if s.var(ka) and ka not in s.anilan: s.anilan.append(ka); s.atki(u); s.soyle(1, [ka], 4, s.C["il"][pl][b], bas=buy(s.G(u))); return
@@ -383,7 +399,7 @@ class UzmanYayin(ds.DestekYayin):
         K = s.kh; K.zemin((.10, .13, .26), (.05, .06, .12)); K.yaz("81 İL CANLI", W / 2, 40, 34, ALT, F, an=.5); K.yaz("ŞEHRİNİ YAZ, SUNUCU ATKISINI TAKSIN", W / 2, 74, 24, BEY, F2, an=.5, mx=W - 30); return K.al()
     def ciz_cip(s):
         """haritanın üstündeki yarı saydam bilgi: maç adı, kalan il, ortak hedef"""
-        K = s.kc_; c = K.c; c.save(); c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.restore(); ad = buy(s.V[s.ad].temiz) if s.ad != "turkiye" else "81 İL FİNALİ"; ad = ad.replace(" BÖLGESİ", ""); maci = s.S is not None and not s.kapanis; n = int((s.S.pay[-1] > 0).sum()) if s.S is not None and s.S.pay else 0; b = 23
+        K = s.kc_; c = K.c; c.save(); c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.restore(); ad = buy(s.V[s.ad].temiz) if s.ad != "turkiye" else "RÖVANŞ" if s.no >= s.asil else "81 İL FİNALİ"; ad = ad.replace(" BÖLGESİ", ""); maci = s.S is not None and not s.kapanis; n = int((s.S.pay[-1] > 0).sum()) if s.S is not None and s.S.pay else 0; b = 23
         if maci: g = K.tw(ad, b, F) + 24; K.kut(8, 8, g, 38, 10, (.05, .06, .12), .88); K.yaz(ad, 20, 35, b, BEY); m = f"KALAN {n}/{len(s.V[s.ad].h.uye)}"; g2 = K.tw(m, 20, F) + 20; K.kut(14 + g, 8, g2, 38, 10, KIR, .95); K.yaz(m, 24 + g, 34, 20, BEY)
         if s.kapanis: return K.al4().copy()
         h = s.hd; al = s.z < h["altin"]; m = f"ALTIN DAKİKA {int(h['altin'] - s.z)} sn · İKİ KAT" if al else f"HEDEF {h['n']}/{h['top']}"; g = max(150, K.tw(m, 20, F) + 24); x = W - g - 8; K.kut(x, 8, g, 38, 10, (.62, .44, .04) if al else (.05, .06, .12), .92); o = 1. if al else h["n"] / h["top"]; o > .02 and not al and K.kut(x, 38, max(10, g * o), 8, 4, ALT); K.yaz(m, x + g / 2, 33, 20, BEY, an=.5); return K.al4().copy()
@@ -396,8 +412,9 @@ class UzmanYayin(ds.DestekYayin):
         return K.al()
     def ciz_alt(s):
         """telefonda bu bölgenin üstüne YouTube sohbeti biner; büyük ekranda bilgi verir"""
-        K = s.ka; K.zemin((.05, .065, .13), (.02, .025, .05)); K.yaz("ŞEHRİNİ YAZ!", W / 2, 62, 60, BEY, an=.5); K.yaz("Atkısını takayım, ilin güçlensin · Soru sor, cevap vereyim", W / 2, 98, 23, ALT, F2, an=.5, mx=W - 30); y = 116; K.kut(12, y, 336, 232, 18, (.08, .10, .20)); K.yaz("BU GECE EN ÇOK DESTEK", 28, y + 32, 20, ALT); L = s.lig.most_common(5); top = L[0][1] if L else 1
-        for j, (u, n) in enumerate(L): yy = y + 44 + j * 37; K.kut(28, yy, max(14, 304 * n / top), 30, 8, s.renk(u)); K.yaz(f"{j + 1}. {s.G(u)}", 38, yy + 22, 19, BEY, F); K.yaz(str(n), 326, yy + 22, 19, BEY, F, an=1)
+        K = s.ka; K.zemin((.05, .065, .13), (.02, .025, .05)); K.yaz("ŞEHRİNİ YAZ!", W / 2, 62, 60, BEY, an=.5); K.yaz("Atkısını takayım, ilin güçlensin · Soru sor, cevap vereyim", W / 2, 98, 23, ALT, F2, an=.5, mx=W - 30); y = 116; K.kut(12, y, 336, 232, 18, (.08, .10, .20)); bg = bool(s.bil) and (s.sr is not None or int(s.z / 14) % 2 == 1)      # şehir desteği ile bilgi sıralaması dönüşümlü
+        L = [(k.gor, p, (.16, .36, .62)) for k, p, _ in s.bilgeler()[:5]] if bg else [(s.G(u), n, s.renk(u)) for u, n in s.lig.most_common(5)]; K.yaz("BİLGİ SIRALAMASI" if bg else "BU GECE EN ÇOK DESTEK", 28, y + 32, 20, ALT); top = max(1, L[0][1]) if L else 1
+        for j, (u, n, r) in enumerate(L): yy = y + 44 + j * 37; K.kut(28, yy, max(14, 304 * n / top), 30, 8, r); K.yaz(f"{j + 1}. {u}", 38, yy + 22, 19, BEY, F, 236); K.yaz(str(n), 326, yy + 22, 19, BEY, F, an=1)
         if not L: K.yaz("İlk destek senden gelsin!", 180, y + 130, 24, BEY, F2, an=.5, mx=300)
         K.kut(360, y, 348, 232, 18, (.08, .10, .20)); K.yaz("SOHBET", 376, y + 32, 20, ALT); yy = y + 222
         with s.kl: M = list(s.soh)
@@ -471,7 +488,8 @@ class UzmanYayin(ds.DestekYayin):
                     if time.time() - b0 > 60: raise RuntimeError("çizer hazırlanamadı")
                 import datetime as dt; gn = s.C.get("gun", {}).get((dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).strftime("%m-%d"), [])
                 if gn and s.no % 2 == 0: g_ = gn[(s.no // 2) % len(gn)]; s.sonra.append((26., "gun", g_))
-                s.soyle(8, [s.ad, "basla"], 12, {"turkiye": "BÜYÜK FİNAL! Türkiye'nin 81 ili kapışıyor!"}.get(s.ad, f"{s.V[s.ad].temiz} kapışıyor! Son kalan il şampiyon!")); s.sonra.append((13., "kural", None)); bos_t = 18.
+                if s.no >= s.asil: s.soyle(8, s.birini(["rv1"]), 12, "RÖVANŞ! 81 il yeniden sahada!")
+                else: s.soyle(8, [s.ad, "basla"], 12, {"turkiye": "BÜYÜK FİNAL! Türkiye'nin 81 ili kapışıyor!"}.get(s.ad, f"{s.V[s.ad].temiz} kapışıyor! Son kalan il şampiyon!")); s.sonra.append((13., "kural", None)); bos_t = 18.
                 while (a := S.adim()) is not None:
                     s.t = t = S.f / FPS; s.isle(); yo = ys = None
                     if len(S.olay) != oi:
@@ -497,6 +515,7 @@ class UzmanYayin(ds.DestekYayin):
             # kapanış: gecenin yıldızları
             s.kapanis = True; Y = sorted([k for k in s.H.K.values() if k.destek], key=lambda k: -k.destek)[:5]; L = s.lig.most_common(1); s.soyle(9, ["yild"], 30, "Gecenin yıldızları ekranda! Destek veren herkese koca bir alkış!")
             if L: s.soyle(8, ["birinci", f"g{s.plaka[L[0][0]]}"], 30, f"Bu gece en çok desteği {s.G(L[0][0])} aldı: {L[0][1]} destek!", bas="GECENİN ŞEHRİ"); s.atki(L[0][0])
+            if (Z := s.bilgeler()[:1]): s.soyle(7, s.birini(["bl3"]), 30, f"Gecenin bilgesi {Z[0][0].gor}: {Z[0][1]} puan! Kocaman bir alkış!", bas="GECENİN BİLGESİ")
             s.soyle(3, ["ab3" if s.kanal == "İller Savaşı" else "ab2"], 40, "Her Cuma ve Pazar 20:00'de buradayız, yerini ayırıyorum!" if s.kanal == "İller Savaşı" else "Zili açın, yeni yayında kapınızı ben çalayım!"); s.soyle(2, ["son"], 40, "Yayınımızın sonuna geldik. Destek veren herkese teşekkürler!"); K[HRY:HRY + KY] = ekran("GECENİN YILDIZLARI", [f"{i + 1}. {k.gor}" + (f" · {s.G(k.sehir)}" if k.sehir else "") + f" · {k.destek} destek" for i, k in enumerate(Y)] or ["Bir dahaki yayında ilk yıldız sen ol!"], None); f = 0; s.K.efekt("alkis", 0, .5)
             while f < 26 * FPS:
                 if f % 58 == 0: s.K.olcu(f // 58, 0, 0)
@@ -526,4 +545,4 @@ class UzmanYayin(ds.DestekYayin):
     def birak(s): sy.Yayin.birak(s)
     def devral(s, eski):
         """hata sonrası yeniden başlarken kişileri, destekleri ve günlüğü korur"""
-        s.H, s.lig, s.DF, s.sayac, s.srk, s.canli, s.A = eski.H, eski.lig, eski.DF, eski.sayac, eski.srk, eski.canli, eski.A; s.soh = eski.soh; s.sampiyon = getattr(eski, "sampiyon", []); s.z_ek = eski.z + getattr(eski, "z_ek", 0.)
+        s.H, s.lig, s.DF, s.sayac, s.srk, s.canli, s.A = eski.H, eski.lig, eski.DF, eski.sayac, eski.srk, eski.canli, eski.A; s.soh = eski.soh; s.sampiyon = getattr(eski, "sampiyon", []); s.bil, s.bil_lider, s.rovans, s.son_an = eski.bil, eski.bil_lider, eski.rovans, eski.son_an; s.z_ek = eski.z + getattr(eski, "z_ek", 0.)
