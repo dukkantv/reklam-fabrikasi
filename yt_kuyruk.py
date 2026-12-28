@@ -1006,10 +1006,17 @@ def youtube_yukle(kayit):
         return onceki
     yerel = os.path.join("/tmp", kayit["dosya"])
     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
-    boyut = os.path.getsize(yerel)
     zaman = zaman_sec(kayit)
     dil = "en" if kayit["kanal"] in INGILIZCE_KANALLAR else "tr"
     aciklama = kayit["aciklama"] if dil == "en" else urunlu_aciklama(kayit["aciklama"])
+    if kayit.get("uzun"):      # 28 Ara 2026 (Levent): uzun videonun ortasına kendi uygulamamızın tanıtımı + Play Store linki
+        try:
+            import ara_reklam
+            _ffmpeg_hazir()
+            yerel, aciklama = ara_reklam.hazirla(kayit, yerel, aciklama)
+        except Exception as e:
+            print("Ara reklam atlandı:", str(e)[:200])
+    boyut = os.path.getsize(yerel)
     aciklama = siteli_aciklama(aciklama, dil)
     ust = {"snippet": {"title": kayit["baslik"], "description": aciklama, "tags": kayit["etiketler"],
                        "categoryId": kayit.get("kategori") or "24", "defaultLanguage": dil, "defaultAudioLanguage": dil},
@@ -1414,6 +1421,10 @@ def yorumlar(gun=14):
             pid, liste = eslesen
             metin = YORUM_SABLON[k["kanal"]].format(link=f"https://www.youtube.com/playlist?list={pid}")
             metin = seri_satiri(k["baslik"], liste["ad"]) + "\n" + metin
+            if k.get("uzun"):      # 28 Ara 2026: uzun videonun yorumunda da uygulama linki (Shorts'ta tıklanmıyor)
+                import ara_reklam
+                app = k.get("ara_reklam") or ara_reklam.sec(k["kanal"], k["id"])
+                metin += "\n\n" + ara_reklam.satir(app) if app in ara_reklam.UYGULAMA else ""
             tok = erisim_anahtari(k["kanal"])
             kod, _, v = istek("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", method="POST",
                               headers={"Authorization": f"Bearer {tok}"},
