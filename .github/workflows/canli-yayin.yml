@@ -96,6 +96,7 @@ jobs:
         run: |
           pip install -q faster-whisper scipy || echo "dinleme olmayacak"; python3 canli/uzman/prova.py "${{ inputs.boz || '360' }}"
           rm -f canli/uzman/dersler.json canli/uzman/lig.json
+          mkdir -p /tmp/pv && cp canli/kare/prova.mp4 /tmp/pv/canli-prova.mp4 && cp canli/kare/prova.txt /tmp/pv/canli-prova.txt && python3 kasa.py gh release upload deneme /tmp/pv/canli-prova.mp4 /tmp/pv/canli-prova.txt --clobber -R ${{ github.repository }}
       - name: Hafızayı ve dersleri sakla (yalnız gerçek yayın)
         if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
         run: |
