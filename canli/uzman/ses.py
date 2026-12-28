@@ -163,7 +163,8 @@ def olc():
 
 def paket(sozler, no, kac, klasor):
     """{anahtar: metin | [tarz, metin] | [tarz, metin, seçenek2...]} → klasor/<anahtar>.ogg + rapor-<no>.json"""
-    J = json.load(open(sozler, encoding="utf-8")); L = list(J.items())[no::kac]; os.makedirs(klasor, exist_ok=True); K, Q = Klon(hizli=True, nicem=os.environ.get("NICEM") == "1"), Kulak()      # 28 Ara 2026 ölçümü: hızlı çözücü %99,9 anlaşılma, doğallık 4,42 (ağır çözücü 4,36); R = {}; t0 = time.time()
+    # 28 Ara 2026 ölçümü: hızlı çözücü %99,9 anlaşılma, doğallık 4,42 (ağır çözücü 4,36)
+    J = json.load(open(sozler, encoding="utf-8")); L = list(J.items())[no::kac]; os.makedirs(klasor, exist_ok=True); K, Q = Klon(hizli=True, nicem=os.environ.get("NICEM") == "1"), Kulak(); R = {}; t0 = time.time()
     for n, (k, v) in enumerate(L):
         if os.path.exists(f"{klasor}/{k}.ogg"): continue
         tz, S = (v[0], v[1:]) if isinstance(v, list) else ("sunucu", [v]); en = (None, {"puan": -1, "kayip": ["?"] * 9}); 
