@@ -1,5 +1,5 @@
 name: Canlı Yayın (İller Savaşı, buluttan)
-run-name: ${{ inputs.mod == 'planla' && 'prova yayın planı' || inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
+run-name: ${{ (inputs.mod == 'planla' || inputs.mod == 'tazele') && 'prova yayın planı' || inputs.gizlilik == 'private' && inputs.mod == 'yayin' && 'deneme canlı yayın' || 'Canlı yayın' }}      # nöbet, denemeleri günün yayını saymasın (27 Ara 2026)
 
 # 23 Ara 2026: hazır maçları (kuyruk sürümündeki canli-*.mp4) YouTube'a canlı gönderir. Yalnız Levent'in onayladığı plan.json ya da elle.
 # Varsayılan: gizli deneme. Herkese açık yayın için gün ve saati Levent onaylar.
@@ -13,7 +13,7 @@ on:
       mod:
         description: "yayin: hemen/deneme · planla: duyurulu yayın oluştur · planli: plan.json'daki yayını yap"
         type: choice
-        options: [yayin, planla, planli]
+        options: [yayin, planla, planli, tazele]
         default: yayin
       gizlilik:
         type: choice
@@ -30,6 +30,10 @@ on:
         description: "Destekli canlı maç: sohbete yazılan şehir güçlenir"
         type: boolean
         default: false
+      uzman:
+        description: "Dikey sahne + şehir atkısı + kişileri tanıyan, canlı konuşan uzman sunucu"
+        type: boolean
+        default: true
       boz:
         description: "Yalnız gizli deneme: şu saniyede bilerek hata çıkar"
         default: ""
@@ -58,6 +62,10 @@ jobs:
       ONAY: ${{ inputs.onay }}
       SUNUCU: "1"
       DESTEK: ${{ (inputs.destek || inputs.mod != 'yayin') && '1' || '' }}
+      UZMAN: ${{ (inputs.uzman || github.event_name == 'schedule') && '1' || '' }}
+      KONUSAN: "2"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      HAFIZA_DOSYA: /tmp/uzman/canli-hafiza.json
       BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
       SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
@@ -70,12 +78,26 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null; pip install -q requests cryptography numpy opencv-python-headless cairocffi pillow
           mkdir -p ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
       - name: Maçlar
-        if: ${{ inputs.mod != 'planla' && (inputs.mod == 'yayin' || hashFiles('canli/plan.json') != '') }}
+        if: ${{ inputs.mod != 'planla' && inputs.mod != 'tazele' && (inputs.mod == 'yayin' || hashFiles('canli/plan.json') != '') }}
         run: |
           mkdir -p canli/maclar && python3 kasa.py gh release download kuyruk -p "canli-*.mp4" -D canli/maclar --clobber -R ${{ github.repository }}
           ls -la canli/maclar
+      - name: Uzmanın hafızası ve dersleri (şifreli)
+        if: ${{ inputs.mod != 'planla' && inputs.mod != 'tazele' }}
+        run: |
+          mkdir -p /tmp/uzman; python3 kasa.py gh release download kuyruk -p "canli-hafiza.json" -p "canli-dersler.json" -p "canli-lig.json" -D /tmp/uzman --clobber -R ${{ github.repository }} 2>/dev/null || echo "henüz kayıt yok"
+          for a in dersler lig; do [ -s /tmp/uzman/canli-$a.json ] && cp /tmp/uzman/canli-$a.json canli/uzman/$a.json; done; ls /tmp/uzman
       - name: Yayın
         run: python3 canli/bulut.py
+      - name: Hafızayı ve dersleri sakla (yalnız gerçek yayın)
+        if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
+        run: |
+          mkdir -p /tmp/uzman; for a in dersler lig; do [ -s canli/uzman/$a.json ] && cp canli/uzman/$a.json /tmp/uzman/canli-$a.json; done
+          cd /tmp/uzman && L=$(ls canli-*.json 2>/dev/null) && [ -n "$L" ] && python3 $GITHUB_WORKSPACE/kasa.py gh release upload kuyruk $L --clobber -R ${{ github.repository }} || true
+      - name: Canlı ses kutusunu kaldır
+        if: always()
+        run: |
+          for i in $(gh api "repos/${{ github.repository }}/releases?per_page=30" --jq '.[]|select(.draft and .tag_name=="canli-ses-${{ github.run_id }}")|.id'); do gh api -X DELETE "repos/${{ github.repository }}/releases/$i" || true; done
       - name: Deneme kareleri (yalnız deneme dalı)
         if: always() && github.ref_name == 'dev-geliyor-ses' && inputs.gizlilik == 'private'
         run: |
@@ -95,3 +117,25 @@ jobs:
         if: failure() && inputs.gizlilik != 'private'
         run: |
           curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode text="⚠️ Canlı yayın sorunsuz tamamlanmadı, Claude'a söyle baksın." >/dev/null
+  # Sunucunun o an uydurduğu cümleleri Levent'in klon sesiyle söyleyen makineler (28 Ara 2026). Çalışmazsa yayın hazır sözlerle sürer.
+  konusmaci:
+    if: ${{ (inputs.uzman || github.event_name == 'schedule') && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix: {no: [0, 1]}
+    env: {GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", HF_HUB_DISABLE_PROGRESS_BARS: "1", TQDM_DISABLE: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: "uzman-ses-v1"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 faster-whisper "av==12.3.0" scipy
+      - run: python canli/uzman/konusmaci.py ${{ matrix.no }} 2

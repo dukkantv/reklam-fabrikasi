@@ -406,12 +406,12 @@ class UzmanYayin(ds.DestekYayin):
         return K.al()
     # --- ana döngü
     def calistir(s, key, adres, gercek=True, rapor=10, bitis=None, kum=0.):
-        p, sq, vq = s._yolla(key, adres); s.Kr = K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); kop = 0; sonkop = -9999; son = t0; gec = 0.; ist = collections.Counter(); s.hd["bas"] = 0.; K[0:SUY] = s.ciz_ust(); K[SRY:ALY] = s.ciz_sira(); K[ALY:H] = s.ciz_alt(); s.et = s.etiket(); cip = None; alfa = None
+        p, sq, vq = s._yolla(key, adres); s.Kr = K = np.zeros((H, W, 3), np.uint8); n = 0; t0 = time.time(); kop = 0; sonkop = -9999; son = t0; gec = 0.; ist = collections.Counter(); s.hd["bas"] = s.z = getattr(s, 'z_ek', 0.); s.soz_son = s.bal_en = s.bal_bit = s.z; s.Y2.son = {k: v + s.z for k, v in s.Y2.son.items()}; K[0:SUY] = s.ciz_ust(); K[SRY:ALY] = s.ciz_sira(); K[ALY:H] = s.ciz_alt(); s.et = s.etiket(); cip = None; alfa = None
         if s.konusan and not s.canli:
             import konusmaci; s.canli = konusmaci.Istek(s.konusan)
         def gonder():
             nonlocal p, sq, vq, n, t0, kop, sonkop, son, gec, cip, alfa
-            s.z = n / FPS; x, z = s.K.al(); o, tip = s.agz(z) if z is not None and len(z) else (0., 0)
+            s.z = getattr(s, 'z_ek', 0.) + n / FPS; x, z = s.K.al(); o, tip = s.agz(z) if z is not None and len(z) else (0., 0)
             if n % 2 == 0:
                 s.yuz.atki = s.atk.al(2 / FPS); K[SUY:HRY, 0:SUW] = s.yuz.ciz(o, tip, 2 / FPS, z is not None); e = s.et; yy = HRY - e.shape[0] - 5; q = K[yy:yy + e.shape[0], 6:6 + e.shape[1]]; mk = e.max(2) > 3; q[mk] = e[mk]
             if s.bal is not None and s.z > s.bal_bit: s.bal = None; s.ip += 1
@@ -517,4 +517,7 @@ class UzmanYayin(ds.DestekYayin):
             for u in getattr(s, "sampiyon", []): J["sampiyon"][u] = J["sampiyon"].get(u, 0) + 1
             json.dump(J, open(f"{BURA}/lig.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); yaz(f"  hafızada izinli {n} kişi; dersler ve şehir ligi yazıldı; yapay zekâ: {dict(s.A.say)}")
         except Exception as e: import traceback; traceback.print_exc()
-    def birak(s): sy.Yayin.birak(s); s.canli and s.canli.kapat()
+    def birak(s): sy.Yayin.birak(s)
+    def devral(s, eski):
+        """hata sonrası yeniden başlarken kişileri, destekleri ve günlüğü korur"""
+        s.H, s.lig, s.DF, s.sayac, s.srk, s.canli, s.A = eski.H, eski.lig, eski.DF, eski.sayac, eski.srk, eski.canli, eski.A; s.soh = eski.soh; s.sampiyon = getattr(eski, "sampiyon", []); s.z_ek = eski.z + getattr(eski, "z_ek", 0.)
