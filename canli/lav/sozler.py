@@ -32,8 +32,11 @@ G = {
 "lhed": (S, ["Lavın üstüne kar yağdı, içimiz ferahladı!", "Bir serinlik geldi, eline sağlık!", "Lav bile söndü bu incelik karşısında!"]),
 "lbeg": (S, ["Beğeniler geldikçe içim serinliyor, sağ olun!", "Bir beğeni atın, şu lav biraz soğusun!"]),
 "lkim": (S, ["Kimin düşeceğini ben de bilmiyorum, heyecan orada!", "Cevabı söylersem lav bana kızar!"]),
+"lsiy": (S, ["Bu kulede siyaset yok, bizim derdimiz lav!"]),
+"lsak": (S, ["Lava sormuşlar neden kızgınsın, içim yanıyor demiş!", "Merdiven asansöre ne demiş? Sen çıkarsın, ben basılırım!", "Kuleye niye merdiven yapmamışlar? Lav da çıkmasın diye!"]),
+"lhay": (C, ["Kulede böyle bir coşku görülmedi! Devam!", "Haydi bakalım, lav duysun sesinizi!"]),
 }
 if __name__ == "__main__":
     T = {f"{g}{i}": [t, m] for g, (t, L) in G.items() for i, m in enumerate(L)}
     assert all(len(m) <= 90 for _, m in T.values()), [m for _, m in T.values() if len(m) > 90]
-    json.dump(T, open(os.path.join(os.path.dirname(__file__), "uzman/lav.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0); print(len(T), "söz")
+    json.dump(T, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../uzman/lav.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0); print(len(T), "söz")
