@@ -4,7 +4,7 @@
 const BEN=Object.assign(kisiYap("YAYINCI",false),{can:3,altin:0,yerde:0,ko:0,zb:0,ser:0,bk:.5,oto:0,rek:0,bit:0});BEN.rk={g:0xffc21a,p:0x7a1420,t:0xe2ab80,s:0x2a1a12};
 const JOY={x:0,z:0,id:null,t:{}},ALT=[],TOP=[];let altM,topM,halka=[],altS=0,topS=2.5;const ATS=new Map();
 const herkes=()=>OYNA?[BEN,...KL]:KL;
-function oynaHazir(){if(!OYNA)return;document.body.classList.add("oyna");SURE.soru=20;KON.de=()=>{};KON.sira=async()=>{};SN.tepki=()=>{};SN.ciz=()=>{};UZ.sor=async()=>null;$("kr").textContent="Yayıncıyı geçebilir misin?";if(deneme&&!oku("ss_an"))$("dm").textContent="Yorumlar bağlı değil. Tek başına deneyebilirsin; yayından önce \"Yorumları bağla\"ya dokun.";
+function oynaHazir(){if(!OYNA)return;document.body.classList.add("oyna");SURE.soru=20;ayM=false;/* 30 Ara 2026: kendi içinde dönen müzik "kopya içerik" şüphesi doğurabilir; efektler açık */KON.de=()=>{};KON.sira=async()=>{};SN.tepki=()=>{};SN.ciz=()=>{};UZ.sor=async()=>null;$("kr").textContent="Yayıncıyı geçebilir misin?";if(deneme&&!oku("ss_an"))$("dm").textContent="Yorumlar bağlı değil. Tek başına deneyebilirsin; yayından önce \"Yorumları bağla\"ya dokun.";
  KON.yukle=async()=>{RP=await fetch("replik.json?v=15").then(r=>r.json());RP.ad.forEach((a,i)=>ADI.set(kat(a),i))};
  BEYIN.son_=function(ad,m,h,p,ek,yeni){this.L.push({ad,m,c:ek||"",k:KS.get(ad)?.s??-1});this.L=this.L.slice(-7);this.ciz();return this.L[this.L.length-1]};
  const es=BEYIN.mesaj;BEYIN.mesaj=function(ad,m,...q){es.call(this,ad,m,...q);const a=String(ad).slice(0,18);if(/\bates\b/.test(kat(String(m||"")))&&!KOTU.test(m)&&!KOTU.test(a)&&G.asama=="soru"&&G.t-(ATS.get(a)??-99)>8){ATS.set(a,G.t);topAt(BEN.p.x,BEN.p.z,a);const e=this.L[this.L.length-1];if(e&&e.ad==a){e.c="Ateş topun yolda!";this.ciz()}}};
