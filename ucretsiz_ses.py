@@ -55,6 +55,7 @@ def model():
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         torch.set_num_threads(os.cpu_count() or 4)
         _model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        import turkce_sozluk; turkce_sozluk.modele_tak()      # Türkçe büyük/küçük harf: Isparta "isparta" okunmasın (29 Ara 2026)
     return _model
 
 
@@ -71,8 +72,20 @@ def referans(tarz):
 
 
 def cumleler(metin, sinir=220):
+    """Sesin tek nefeste okuyacağı parçalar. Çok uzun cümle virgülden bölünür; tek başına kalan kısacık son söz öncekine eklenir
+    (model en çok çok kısa ve çok uzun parçalarda şaşırıyor)."""
     parca, son = [], ""
+    L = []
     for c in re.split(r"(?<=[.!?…])\s+", metin.strip()):
+        while len(c) > max(sinir, 60) * 1.2:
+            k = max(c.rfind(", ", 40, max(sinir, 60)), c.rfind("; ", 40, max(sinir, 60)))
+            if k < 0:
+                break
+            L.append(c[:k + 1]); c = c[k + 2:]
+        L.append(c)
+    if sinir > 60 and len(L) > 1 and len(L[-1]) < 25:
+        L[-2:] = [L[-2] + " " + L[-1]]
+    for c in L:
         if son and len(son) + len(c) > sinir:
             parca.append(son); son = c
         else:
