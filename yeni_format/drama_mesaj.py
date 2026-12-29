@@ -220,7 +220,7 @@ if not HK.get("cizim"):
     HK["cizim"] = f"close portrait of {_t} holding a phone, very emotional eyes looking at the viewer, warm cozy home interior at evening"
 ACILIS = _cizim(HK.get("cizim"))
 KAPANIS = (_cizim(HK.get("cizim_son")) if HK.get("cizim_son") else None) or ACILIS
-FOTO = {int(k) - 1: f for k, f in ((k, _foto(v)) for k, v in HK.get("fotolar", {}).items()) if f is not None}
+FOTO = {int(k) - 1: f for k, f in ((k, _foto(v)) for k, v in HK.get("fotolar", {}).items()) if f is not None and 1 <= int(k) <= len(MSGS)}   # 29 Ara 2026: "0" numaralı fotoğraf videoyu durduruyordu
 AVATAR = next((a for a in (c.avatar() for c in (ACILIS, KAPANIS) if c) if a is not None), None) if HK.get("avatar", True) else None
 ARA = {int(k) - 1: v for k, v in HK.get("ara", {}).items()}
 

@@ -189,6 +189,7 @@ Kurallar:
 - Her slaytta 1 ile 2 paragraf olsun. Vurucu cumleler "k": true (kalin) olsun.
 - Her slaytta EN FAZLA BIR cumle icin "v": true (vurgu rengi) kullan, en onemli cumle olsun.
 - Gercek kisi, marka veya siyaset kullanma. Siddet, cinsellik, nefret yok.
+- Hicbir metinde yildiz (**) gibi bicim isareti kullanma. Esyalarin markasini yazma ("Grundig radyo" degil "eski radyo").
 - Hikaye tamamen kurgu olsun.
 - Butun metinleri (slayt metinleri, baslik, aciklama, hashtagler, soru, ozet) su dilde yaz: {DIL_ADI}. Konu Turkce verilmis olabilir, hikayeyi yine de bu dilde yaz.
 - "duygu" alani icin hikayeye en uygun olani sec: "huzun" (kayip, pismanlik, ayrilik), "nostalji" (aile, cocukluk, anilar), "umut" (dostluk, af, yeni baslangic) veya "gizem" (yalnizlik, supheli, ters kose).
@@ -210,6 +211,17 @@ SADECE su JSON bicimini dondur, baska hicbir sey yazma:
   "aciklama": "paylasim icin 1-2 cumlelik aciklama",
   "hashtagler": ["#hikaye", "#duygusal"]
 }}"""
+
+
+def yildiz_temizle(x):
+    """Metinlerdeki markdown işaretlerini (**kalın**, __kalın__) siler."""
+    if isinstance(x, str):
+        return re.sub(r"\*+|__+", "", x)
+    if isinstance(x, list):
+        return [yildiz_temizle(y) for y in x]
+    if isinstance(x, dict):
+        return {k: yildiz_temizle(v) for k, v in x.items()}
+    return x
 
 
 # ====================== GEMINI ======================
@@ -898,6 +910,7 @@ def main():
 
     prompt = prompt_olustur(konu, BICIMLER[bicim_ad], FINALLER[final_ad], KANCALAR[kanca_ad], seri, OZET)
     veri = gemini_hikaye(prompt)
+    veri = yildiz_temizle(veri)   # 29 Ara 2026: Gemini'nin **kalın** işaretleri ekranda aynen görünüyordu
     slaytlar = veri["slaytlar"][:7]
     duygu = str(veri.get("duygu", "huzun")).strip().lower()
     if duygu not in STILLER:
