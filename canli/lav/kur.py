@@ -12,7 +12,7 @@ by = oku(TT + "/beyin.js"); J = oku(B + "/lav.js")
 beyin = al("let RP=null", "/* savaşı izler", by) + al("const NIYET=[", "/* bilgi yarışı", by) + oku(B + "/beyin_lav.js")
 beyin = re.sub(r"\?v=15", "?v=4", beyin).replace("const e=this.q.shift();if(!e)return;", "const kd=G.asama=='bek'||G.asama=='dus'&&G.at<2.4||G.asama=='soru'&&SURE.soru-G.at<2.2,ix=this.q.findIndex(e=>!kd||e.on>=4);if(ix<0)return;const e=this.q.splice(ix,1)[0];")
 assert "findIndex(e=>!kd" in beyin
-for a, b in (("const kac_=0;/*KAC*/", re.search(r"const kac=s=>.*", s).group(0)), ("/*PARCACIK*/", al("const PN=900", "/* ---------- şehir")), ("/*BEYIN*/", beyin), ("/*BAGLAN*/", al("let deneme=true", "/* anahtar yokken")), ("/*KAL*/", al("const KAL=", "/* ---------- çizim")), ("/*ANAHTAR*/", al("const oku=k", '$("git").onclick'))):
+for a, b in (("const kac_=0;/*KAC*/", re.search(r"const kac=s=>.*", s).group(0)), ("/*PARCACIK*/", al("const PN=900", "/* ---------- şehir")), ("/*BEYIN*/", beyin), ("/*BAGLAN*/", al("let deneme=true", "/* anahtar yokken")), ("/*OYNA*/", oku(B + "/oyna.js")), ("/*KAL*/", al("const KAL=", "/* ---------- çizim")), ("/*ANAHTAR*/", al("const oku=k", '$("git").onclick'))):
     assert J.count(a) == 1, a; J = J.replace(a, b)
 os.makedirs(UC + "/src", exist_ok=True); open(UC + "/src/lav.js", "w", encoding="utf-8").write(J)
 subprocess.run(["npx", "esbuild", "src/lav.js", "--bundle", "--minify", "--format=esm", f"--outfile={C}/lav.js", "--log-level=warning"], cwd=UC, check=True)
