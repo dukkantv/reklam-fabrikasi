@@ -13,11 +13,12 @@ C = [("belgesel", "Isparta'da ışıklar söndü, Iğdır'dan Irak sınırına k
      ("belgesel", "Anlatamadıklarını, gösteremediklerini, hatta düşünmekten bile korktuklarını o küçücük deftere yazmıştı."), ("neseli", "Bir gün, bir adam, bir kapının önünde durdu ve zile bastı.")]
 if sys.argv[1] == "son": C = [("neseli", "BDDK'nın, SGK'nın ve TÜİK'in yeni kararı SMS'le duyuruldu."), ("neseli", "VPN'i kapat, QR kodu okut, sonra ATM'den 250 TL çek."), ("neseli", "iPhone'da Bluetooth'u kapat, iCloud yedeğini Gmail'e bağla."), ("neseli", "Shorts videon neden izlenmiyor? ChatGPT'ye sordum."),
      ("belgesel", "GPS'e göre köy 5 km uzaktaydı; saat 19.30'da kapıya vardı."), ("belgesel", "Nizam-ı Cedid ordusu, III. Selim'in 1793'te kurduğu orduydu."), ("belgesel", "ABD'nin haritasında nüfusun 1/3'ü bu kıyıda yaşıyordu.")]
+if sys.argv[1] == "son2": C = [("neseli", "VPN'i kapat, sonra yeniden bağlan."), ("neseli", "Önce ay klaud yedeğini aç, sonra telefonu kapat."), ("neseli", "Önce aykılaud yedeğini aç, sonra telefonu kapat."), ("neseli", "Önce iCloud yedeğini aç, sonra Bluetooth'u kapat.")]
 ad = sys.argv[1]; T0 = time.time(); os.makedirs("olc", exist_ok=True); yazi = lambda m: ts.duzelt(m)
 esk = types.ModuleType("eski_sayi"); esk.__dict__["__name__"] = "eski_sayi"; exec(open(os.path.join(BURA, "eski_sayi.py"), encoding="utf-8").read(), esk.__dict__)
 m = u.model(); K = None
 if ad == "eski": import chatterbox.mtl_tts as cb; exec(open(os.path.join(BURA, "eski_punc.py"), encoding="utf-8").read(), cb.__dict__); yazi = esk.duzelt
-elif ad in ("metin", "son"): pass
+elif ad in ("metin", "son", "son2"): pass
 else: K = z.Klon(model=m, surum="v3" if ad == "v3" else "")
 if ad == "sapkasiz": sz.SAPKA = False
 s = m.tokenizer.text_to_tokens("hâlâ kâğıt î û ığ şü.", language_id="tr"); print("BİRİMLER", s.tolist(), "→", m.tokenizer.decode(s[0]) , "bilinmeyen:", m.tokenizer.tokenizer.token_to_id("[UNK]"), flush=True)

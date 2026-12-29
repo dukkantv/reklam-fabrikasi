@@ -22,7 +22,7 @@ SOZLUK = {
     "louis": "lui", "catherine": "katerin", "elizabeth": "elizabet", "busbecq": "busbek", "gerlach": "gerlah", "dernschwam": "dernşvam", "angiolello": "ancolello",
     "hapgood": "hepgud", "mcintosh": "mekintoş", "wilhelm": "vilhelm", "charles": "çarls", "shakespeare": "şekspir", "washington": "vaşington", "new": "nü", "york": "york", "michigan": "mişıgın",
     # büyük harfli kısaltmalar: yerleşik söylenişi harf harf okunuşundan farklı olanlar
-    "vpn": "ve pe ne", "gps": "ci pi es", "usb": "u se be", "ip": "ay pi", "cv": "si vi", "vip": "vi ay pi", "dm": "di em", "hr": "eyç ar", "id": "ay di", "fbi": "ef bi ay", "cia": "si ay ey",
+    "vpn": "vi pi en", "gps": "ci pi es", "usb": "u se be", "ip": "ay pi", "cv": "si vi", "vip": "vi ay pi", "dm": "di em", "hr": "eyç ar", "id": "ay di", "fbi": "ef bi ay", "cia": "si ay ey",
     "nasa": "nasa", "qr": "kü ar", "faq": "ef ey kü", "imei": "imey", "lcd": "el ce de", "led": "led", "oled": "oled", "sms": "es em es", "pdf": "pe de fe", "ai": "ey ay", "pc": "pi si", "tv": "te ve",
     "ftc": "ef ti si", "nist": "nist", "wpa": "ve pe a", "wps": "ve pe se", "wep": "vep", "asus": "asus", "iban": "iban", "pin": "pin", "sim": "sim", "ram": "ram", "pos": "pos", "nfc": "en ef si", "atm": "a te me",
     "sgk": "se ge ka", "abd": "a be de", "tir": "tır", "aipa": "ay pa", "umsl": "yu em es el", "bbc": "bi bi si", "cnn": "si en en", "ufo": "ufo", "dna": "de ne a", "gb": "gigabayt", "mb": "megabayt",
