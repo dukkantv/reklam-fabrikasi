@@ -23,13 +23,13 @@ SOZLUK = {
     "hapgood": "hepgud", "mcintosh": "mekintoş", "wilhelm": "vilhelm", "charles": "çarls", "shakespeare": "şekspir", "washington": "vaşington", "new": "nü", "york": "york", "michigan": "mişıgın",
     # büyük harfli kısaltmalar: yerleşik söylenişi harf harf okunuşundan farklı olanlar
     "vpn": "ve pe ne", "gps": "ci pi es", "usb": "u se be", "ip": "ay pi", "cv": "si vi", "vip": "vi ay pi", "dm": "di em", "hr": "eyç ar", "id": "ay di", "fbi": "ef bi ay", "cia": "si ay ey",
-    "nasa": "nasa", "qr": "kü ar", "faq": "ef ey kü", "imei": "imey", "lcd": "el ce de", "led": "led", "oled": "oled", "sms": "se me se", "pdf": "pe de fe", "ai": "ey ay", "pc": "pi si", "tv": "te ve",
+    "nasa": "nasa", "qr": "kü ar", "faq": "ef ey kü", "imei": "imey", "lcd": "el ce de", "led": "led", "oled": "oled", "sms": "es em es", "pdf": "pe de fe", "ai": "ey ay", "pc": "pi si", "tv": "te ve",
     "ftc": "ef ti si", "nist": "nist", "wpa": "ve pe a", "wps": "ve pe se", "wep": "vep", "asus": "asus", "iban": "iban", "pin": "pin", "sim": "sim", "ram": "ram", "pos": "pos", "nfc": "en ef si", "atm": "a te me",
     "sgk": "se ge ka", "abd": "a be de", "tir": "tır", "aipa": "ay pa", "umsl": "yu em es el", "bbc": "bi bi si", "cnn": "si en en", "ufo": "ufo", "dna": "de ne a", "gb": "gigabayt", "mb": "megabayt",
 }
 # yalnız büyük harfle yazılınca kısaltma sayılanlar (küçük yazılınca Türkçe ya da başka bir kelime olabilir)
 YALNIZ_BUYUK = {"ip", "id", "hr", "dm", "ai", "tir", "pos", "sim", "pin", "ram", "led", "wep", "nist", "pc", "gb", "mb"}
-HARF_ADI = dict(zip("ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ", ["a", "be", "ce", "çe", "de", "e", "fe", "ge", "yumuşak ge", "he", "ı", "i", "je", "ke", "le", "me", "ne", "o", "ö",
+HARF_ADI = dict(zip("ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ", ["a", "be", "ce", "çe", "de", "e", "fe", "ge", "yumuşak ge", "he", "ı", "i", "je", "ka", "le", "me", "ne", "o", "ö",
                 "pe", "kü", "re", "se", "şe", "te", "u", "ü", "ve", "dabılyu", "iks", "ye", "ze"]))
 IKI_HARFLI = set("VE NE BU ŞU DE DA Kİ EN AÇ AL EV İŞ ON İL AT AZ ÇÖ İÇ İP ET SU AY OY OL ÖL ÜÇ YA HA EL AĞ AK İN UN OK AŞ EŞ IŞ UÇ ÖN ÖZ TA Mİ MI MU MÜ BE HE Sİ".split())
 NOKTALI = [(r"\bHz\.", "Hazreti"), (r"\bDr\.", "Doktor"), (r"\bProf\.", "Profesör"), (r"\bDoç\.", "Doçent"), (r"\bAv\.(?=\s+[A-ZÇĞİÖŞÜ])", "Avukat"), (r"\bSn\.(?=\s+[A-ZÇĞİÖŞÜ])", "Sayın"),
@@ -95,7 +95,7 @@ def _kelime(m):
     if buyuk and not _okunur(k):
         return ekle(" ".join(HARF_ADI.get(c, c) for c in k), ek)
     if len(k) == 1 and k in "BCÇDFGHJKLMNPRSŞTVYZQWX":
-        return ekle("ka" if k == "K" else HARF_ADI[k], ek)
+        return ekle(HARF_ADI[k], ek)
     return k + ek
 
 
@@ -150,9 +150,9 @@ if __name__ == "__main__":
     H = 0
     for a, b in [("29 Mayıs 1453'te II. Mehmet", "yirmi dokuz Mayıs bin dört yüz elli üçte İkinci Mehmet"), ("29.10.1923 günü", "yirmi dokuz Ekim bin dokuz yüz yirmi üç günü"),
                  ("Saat 19.30'da ve 20:00'de", "Saat on dokuz otuzda ve yirmide"), ("500 TL'ye 10 GB'lık", "beş yüz liraya on gigabaytlık"), ("5 km'lik yol", "beş kilometrelik yol"), ("1,5 milyon", "bir buçuk milyon"), ("%40'ı", "yüzde kırkı"),
-                 ("1934'ü", "bin dokuz yüz otuz dördü"), ("4'üncü", "dördüncü"), ("WhatsApp'ı ve YouTube'un", "vatsapı ve yutubun"), ("IBAN'ına, BDDK'nın, TÜİK'e", "ibanına, be de de kenin, TÜİKe"), ("Hz. Ali vb. kişiler", "Hazreti Ali ve benzeri kişiler"),
+                 ("1934'ü", "bin dokuz yüz otuz dördü"), ("4'üncü", "dördüncü"), ("WhatsApp'ı ve YouTube'un", "vatsapı ve yutubun"), ("IBAN'ına, BDDK'nın, TÜİK'e", "ibanına, be de de kanın, TÜİKe"), ("Hz. Ali vb. kişiler", "Hazreti Ali ve benzeri kişiler"),
                  ("M.Ö. 2560 yılında", "milattan önce iki bin beş yüz altmış yılında"), ("ÇOK DİKKAT KRİTİK SOL", "ÇOK DİKKAT KRİTİK SOL"), ("sıcaklık -5°C oldu", "sıcaklık eksi beş derece oldu"), ("Wi-Fi'ye", "vayfaya"), ("90 km/sa", "saatte doksan kilometre"),
-                 ("1914-1918", "bin dokuz yüz on dört ile bin dokuz yüz on sekiz"), ("İstanbul'un", "İstanbulun"), ("5G ve 4K", "beş ge ve dört ka"), ("1/3'ü", "üçte biri"), ("0,5 puan", "sıfır virgül beş puan"), ("ABD'nin SMS'leri", "a be denin se me seleri"),
+                 ("1914-1918", "bin dokuz yüz on dört ile bin dokuz yüz on sekiz"), ("İstanbul'un", "İstanbulun"), ("5G ve 4K", "beş ge ve dört ka"), ("1/3'ü", "üçte biri"), ("0,5 puan", "sıfır virgül beş puan"), ("ABD'nin SMS'leri", "a be denin es em esleri"),
                  ("Kapıyı aç, pin düştü, sim siyah", "Kapıyı aç, pin düştü, sim siyah"), ("19. yüzyılda 3. Selim", "on dokuzuncu yüzyılda Üçüncü Selim"), ("1.500.000 TL", "bir milyon beş yüz bin lira"), ("3,25", "üç virgül yirmi beş"), ("[excited] Nizam-ı Cedid *tek* yol", "Nizamı Cedid tek yol")]:
         s = duzelt(a); ok = s == b; H += not ok; print("  " if ok else "HATA", a, "→", s, "" if ok else f"(beklenen: {b})")
         assert duzelt(s) == s, ("ikinci geçişte değişiyor", s, duzelt(s))

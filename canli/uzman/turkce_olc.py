@@ -11,11 +11,13 @@ C = [("belgesel", "Isparta'da ışıklar söndü, Iğdır'dan Irak sınırına k
      ("spiker", "Çanakkale, Kütahya, Gümüşhane, Kırklareli; dört şehir de elendi!"), ("belgesel", "BDDK'nın 15.12.2026 tarihli kararına göre 500 TL'ye kadar olan işlemlerde ücret alınmayacak."),
      ("gizemli", "Hizmetkârlar, hünkârın rüyasını duyunca birbirlerinin yüzüne bakakaldı."), ("belgesel", "Yağmur dindi. Herkes sustu. Çünkü artık söylenecek hiçbir şey kalmamıştı."),
      ("belgesel", "Anlatamadıklarını, gösteremediklerini, hatta düşünmekten bile korktuklarını o küçücük deftere yazmıştı."), ("neseli", "Bir gün, bir adam, bir kapının önünde durdu ve zile bastı.")]
+if sys.argv[1] == "son": C = [("neseli", "BDDK'nın, SGK'nın ve TÜİK'in yeni kararı SMS'le duyuruldu."), ("neseli", "VPN'i kapat, QR kodu okut, sonra ATM'den 250 TL çek."), ("neseli", "iPhone'da Bluetooth'u kapat, iCloud yedeğini Gmail'e bağla."), ("neseli", "Shorts videon neden izlenmiyor? ChatGPT'ye sordum."),
+     ("belgesel", "GPS'e göre köy 5 km uzaktaydı; saat 19.30'da kapıya vardı."), ("belgesel", "Nizam-ı Cedid ordusu, III. Selim'in 1793'te kurduğu orduydu."), ("belgesel", "ABD'nin haritasında nüfusun 1/3'ü bu kıyıda yaşıyordu.")]
 ad = sys.argv[1]; T0 = time.time(); os.makedirs("olc", exist_ok=True); yazi = lambda m: ts.duzelt(m)
 esk = types.ModuleType("eski_sayi"); esk.__dict__["__name__"] = "eski_sayi"; exec(open(os.path.join(BURA, "eski_sayi.py"), encoding="utf-8").read(), esk.__dict__)
 m = u.model(); K = None
 if ad == "eski": import chatterbox.mtl_tts as cb; exec(open(os.path.join(BURA, "eski_punc.py"), encoding="utf-8").read(), cb.__dict__); yazi = esk.duzelt
-elif ad == "metin": pass
+elif ad in ("metin", "son"): pass
 else: K = z.Klon(model=m, surum="v3" if ad == "v3" else "")
 if ad == "sapkasiz": sz.SAPKA = False
 s = m.tokenizer.text_to_tokens("hâlâ kâğıt î û ığ şü.", language_id="tr"); print("BİRİMLER", s.tolist(), "→", m.tokenizer.decode(s[0]) , "bilinmeyen:", m.tokenizer.tokenizer.token_to_id("[UNK]"), flush=True)
@@ -36,4 +38,4 @@ a = np.array(R); print(f"SONUC {ad:9s} anlaşılma %{a[:, 0].mean() * 100:.2f} e
 if K is not None:      # yeni döngü kurulduktan sonra modelin kendi üretimi de çalışıyor mu (kıssa karakter sesleri onu kullanıyor)
     try: x = m.generate(ts.duzelt("Kapıyı açtım, içeride kimse yoktu."), language_id="tr", audio_prompt_path=u.referans("belgesel")[0]).squeeze(0).numpy(); print("KENDİ ÜRETİMİ:", round(len(x) / z.SR, 1), "sn", Q.duy(x), flush=True)
     except Exception as e: print("KENDİ ÜRETİMİ BOZUK:", repr(e)[:400], flush=True)
-    os.environ["KULAK_KONTROL"] = "1"; u.oku("belgesel", "Mayıs 1481. Dünyanın en korkulan hükümdarı sefere çıkıyor. Hedefini kimse bilmiyor.", "/tmp/oku.wav"); w = librosa.load("/tmp/oku.wav", sr=z.SR)[0]; print("OKU:", u._motor not in (None, False), round(len(w) / z.SR, 1), "sn", Q.duy(w), flush=True)
+os.environ["KULAK_KONTROL"] = "1"; u.oku("belgesel", "Mayıs 1481. Dünyanın en korkulan hükümdarı sefere çıkıyor. Hedefini kimse bilmiyor. Isparta'da mı, Iğdır'da mı?", "/tmp/oku.wav"); w = librosa.load("/tmp/oku.wav", sr=z.SR)[0]; print("OKU:", round(len(w) / z.SR, 1), "sn", Q.duy(w), flush=True)

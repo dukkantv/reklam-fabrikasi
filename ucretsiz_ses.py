@@ -177,47 +177,12 @@ def oku(tarz, metin, cikti):
     from turkce_sayi import duzelt  # klon rakam okuyamaz: "1453" -> "bin dört yüz elli üç" (28 Kas 2026)
     metin = duzelt(metin)
     parcalar = []
-    uret = _uretici(tarz, ref, ex, cfg, sic)
+    uret = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
     for c in cumleler(metin):
         w = _denetimli(uret, m.sr, c)[1] if os.environ.get("KULAK_KONTROL") == "1" else uret(c)
         parcalar += [w, torch.zeros(1, int(m.sr * 0.25))]
     ta.save(cikti, torch.cat(parcalar[:-1], dim=1), m.sr)
     return cikti
-
-
-_motor = None
-
-
-def _uretici(tarz, ref, ex, cfg, sic):
-    """Cümle okuyan işlev. Canlı yayın sunucusunun üretim döngüsü (canli/uzman/ses.py): yazı bitmeden susmaz, kelime yutmaz, uçları temiz
-    keser. Kurulamazsa Chatterbox'ın kendi üretimi kullanılır (KLON_MOTOR=eski ile de seçilir)."""
-    global _motor
-    m = model()
-    eski = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
-    if _motor is None and os.environ.get("KLON_MOTOR") != "eski":
-        try:
-            sys.path.append(os.path.join(KOK, "canli", "uzman"))
-            import ses as uzman
-            _motor = (uzman, uzman.Klon(model=m))
-        except Exception as e:
-            print("Yeni üretim döngüsü kurulamadı, eskisi kullanılıyor:", str(e)[:200], flush=True)
-            _motor = False
-    if not _motor:
-        return eski
-    uzman, K = _motor
-    ad = "video_" + tarz
-    uzman.TARZ[ad] = (TARZLAR[tarz][0], ex, cfg, sic)
-
-    def yeni(c):
-        try:
-            U, _ = K.birim(c, ad)
-            x = uzman.uclar(K.dalga(U, ad)) if len(U) > 5 else []
-            if len(x) > 2400:
-                return torch.from_numpy(x).unsqueeze(0)
-        except Exception as e:
-            print("Yeni döngü bu cümlede takıldı:", str(e)[:200], flush=True)
-        return eski(c)
-    return yeni
 
 
 def telegram(dosya, yazi):
