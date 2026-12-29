@@ -9,6 +9,8 @@
 import re
 import sys
 
+from turkce_sozluk import ekle, once, sonra      # yabancı söz, kısaltma, ek uyumu (29 Ara 2026)
+
 BIRLER = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 ONLAR = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
 BUYUK = [(10 ** 12, "trilyon"), (10 ** 9, "milyar"), (10 ** 6, "milyon"), (1000, "bin")]
@@ -24,7 +26,8 @@ ROMA = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
 BIRIM = {"km": "kilometre", "kg": "kilogram", "cm": "santimetre", "mm": "milimetre", "m²": "metrekare",
          "m2": "metrekare", "km²": "kilometrekare", "gb": "gigabayt", "mb": "megabayt", "tb": "terabayt",
          "mah": "miliamper saat", "°c": "derece", "°": "derece", "tl": "lira", "₺": "lira", "$": "dolar",
-         "€": "avro", "dk": "dakika", "sn": "saniye", "km/sa": "kilometre", "km/s": "kilometre"}
+         "€": "avro", "dk": "dakika", "sn": "saniye", "kwh": "kilovatsaat", "kw": "kilovat", "mbps": "megabit", "ghz": "gigahertz",
+         "mhz": "megahertz", "hz": "hertz", "lt": "litre", "ml": "mililitre", "gr": "gram"}
 
 
 def _yuzler(n):
@@ -93,6 +96,8 @@ def _sayi_oku(s):
         return _tam(s)
     if "," in s:
         a, b = s.split(",")
+        if b == "5" and a != "0":
+            return _tam(a) + " buçuk"
         return f"{_tam(a)} virgül {_tam(b) if not b.startswith('0') else _rakam_dizisi(b)}"
     if "." in s:
         a, b = s.split(".")
@@ -106,7 +111,7 @@ def _ek_birlestir(m):
 
 
 def duzelt(metin):
-    t = metin
+    t = once(metin)
     # Kısaltmalar
     t = re.sub(r"\bM\.\s?Ö\.?", "milattan önce", t)
     t = re.sub(r"\bM\.\s?S\.?(?=\s*\d)", "milattan sonra", t)
@@ -116,12 +121,19 @@ def duzelt(metin):
     t = re.sub(r"\b([IVXLCDM]{1,6})\.(?=\s+\w)",
                lambda m: _ilk_buyuk(sira(_roma(m.group(1)))) if re.fullmatch(
                    r"M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})", m.group(1)) else m.group(0), t)
+    # "2.5 milyon" -> "iki buçuk milyon"
+    t = re.sub(r"\b([1-9]\d?)\.5(?=\s+(?:trilyon|milyar|milyon|bin|kat|saat|yıl|ay|metre|kilo|lira)\b)", r"\1,5", t)
     # Yüzde
     t = re.sub(r"%\s?(" + SAYI + ")", lambda m: "yüzde " + _sayi_oku(m.group(1)), t)
     t = re.sub(r"(" + SAYI + r")\s?%", lambda m: "yüzde " + _sayi_oku(m.group(1)), t)
+    t = re.sub(r"(yüzde [a-zçğıöşü ]+)'([a-zçğıöşü]+)", lambda m: ekle(m.group(1), m.group(2)), t)
     # Saat: 19:30, 16.33'te gibi "saat" ile kullanılanlar
     t = re.sub(r"\b(\d{1,2}):(\d{2})\b(?:['’]([a-zçğıöşü]+))?",
-               lambda m: sayi(int(m.group(1))) + ("" if m.group(2) == "00" else " " + _tam(m.group(2))) + (m.group(3) or ""), t)
+               lambda m: sayi(int(m.group(1))) + ("" if m.group(2) == "00" else " " + _tam(m.group(2))) + "\0" + (m.group(3) or ""), t)
+    t = re.sub(r"(\w+)\0([a-zçğıöşü]*)", lambda m: ekle(m.group(1), m.group(2)), t)
+    # Kesir ve hız: "1/3" -> "üçte bir", "90 km/sa" -> "saatte doksan kilometre"
+    t = re.sub(r"\b([1-9])/([2-9]|10)\b(?!/)(?:['’]([a-zçğıöşü]+))?", lambda m: ekle(ekle(sayi(m.group(2)), "de") + " " + sayi(m.group(1)), m.group(3)), t)
+    t = re.sub(r"(?i)(saatte\s+)?(" + SAYI + r")\s?km/(?:sa|s|h)\b", lambda m: (m.group(1) or "saatte ") + m.group(2) + " km", t)
     # Aralık: 1914-1918 (yıl) -> "ile", 2-3 -> "iki üç"
     t = re.sub(r"\b(\d{3,4})\s?[-–]\s?(\d{2,4})\b",
                lambda m: f"{_tam(m.group(1))} ile {_tam(m.group(2))}", t)
@@ -137,14 +149,16 @@ def duzelt(metin):
     t = re.sub(r"([$€₺])\s?(" + SAYI + ")", lambda m: _sayi_oku(m.group(2)) + " " + BIRIM[m.group(1)], t)
     # Sayı + birim: "500 TL", "42 km", "6000 mAh", "35°C"
     birimler = "|".join(sorted((re.escape(b) for b in BIRIM if b not in "$€₺"), key=len, reverse=True))
-    t = re.sub(r"(" + SAYI + r")\s?(" + birimler + r")(?![a-zçğıöşü])",
-               lambda m: _sayi_oku(m.group(1)) + " " + BIRIM[m.group(2).lower()], t, flags=re.I)
+    t = re.sub(r"(" + SAYI + r")\s?(" + birimler + r")(?![a-zçğıöşü])(?:['’]([a-zçğıöşü]+))?",
+               lambda m: _sayi_oku(m.group(1)) + " " + ekle(BIRIM[m.group(2).lower()], m.group(3)), t, flags=re.I)
+    t = re.sub(r"(" + SAYI + r")\s?(m|g|W)(?![\w²])(?:['’]([a-zçğıöşü]+))?",
+               lambda m: _sayi_oku(m.group(1)) + " " + ekle({"m": "metre", "g": "gram", "W": "vat"}[m.group(2)], m.group(3)), t)
     # Kalan bütün sayılar (ekleriyle): "1453'te", "1920'lerde", "GTA6"
     t = re.sub(r"(" + SAYI + r")(?:['’]([a-zçğıöşü]+))?",
-               lambda m: _sayi_oku(m.group(1)) + (m.group(2) or ""), t)
+               lambda m: ekle(_sayi_oku(m.group(1)), m.group(2)), t)
     # Okunuşta sorun çıkaran işaretler
     t = t.replace("&", " ve ").replace("+", " artı ")
-    return re.sub(r"\s{2,}", " ", t).strip()
+    return sonra(t)
 
 
 def _ilk_buyuk(s):

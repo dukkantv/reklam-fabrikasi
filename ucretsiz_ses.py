@@ -55,6 +55,7 @@ def model():
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         torch.set_num_threads(os.cpu_count() or 4)
         _model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        import turkce_sozluk; turkce_sozluk.modele_tak()      # Türkçe büyük/küçük harf: Isparta "isparta" okunmasın (29 Ara 2026)
     return _model
 
 
@@ -71,8 +72,20 @@ def referans(tarz):
 
 
 def cumleler(metin, sinir=220):
+    """Sesin tek nefeste okuyacağı parçalar. Çok uzun cümle virgülden bölünür; tek başına kalan kısacık son söz öncekine eklenir
+    (model en çok çok kısa ve çok uzun parçalarda şaşırıyor)."""
     parca, son = [], ""
+    L = []
     for c in re.split(r"(?<=[.!?…])\s+", metin.strip()):
+        while len(c) > max(sinir, 60) * 1.2:
+            k = max(c.rfind(", ", 40, max(sinir, 60)), c.rfind("; ", 40, max(sinir, 60)))
+            if k < 0:
+                break
+            L.append(c[:k + 1]); c = c[k + 2:]
+        L.append(c)
+    if sinir > 60 and len(L) > 1 and len(L[-1]) < 25:
+        L[-2:] = [L[-2] + " " + L[-1]]
+    for c in L:
         if son and len(son) + len(c) > sinir:
             parca.append(son); son = c
         else:
@@ -164,12 +177,47 @@ def oku(tarz, metin, cikti):
     from turkce_sayi import duzelt  # klon rakam okuyamaz: "1453" -> "bin dört yüz elli üç" (28 Kas 2026)
     metin = duzelt(metin)
     parcalar = []
-    uret = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
+    uret = _uretici(tarz, ref, ex, cfg, sic)
     for c in cumleler(metin):
         w = _denetimli(uret, m.sr, c)[1] if os.environ.get("KULAK_KONTROL") == "1" else uret(c)
         parcalar += [w, torch.zeros(1, int(m.sr * 0.25))]
     ta.save(cikti, torch.cat(parcalar[:-1], dim=1), m.sr)
     return cikti
+
+
+_motor = None
+
+
+def _uretici(tarz, ref, ex, cfg, sic):
+    """Cümle okuyan işlev. Canlı yayın sunucusunun üretim döngüsü (canli/uzman/ses.py): yazı bitmeden susmaz, kelime yutmaz, uçları temiz
+    keser. Kurulamazsa Chatterbox'ın kendi üretimi kullanılır (KLON_MOTOR=eski ile de seçilir)."""
+    global _motor
+    m = model()
+    eski = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
+    if _motor is None and os.environ.get("KLON_MOTOR") != "eski":
+        try:
+            sys.path.append(os.path.join(KOK, "canli", "uzman"))
+            import ses as uzman
+            _motor = (uzman, uzman.Klon(model=m))
+        except Exception as e:
+            print("Yeni üretim döngüsü kurulamadı, eskisi kullanılıyor:", str(e)[:200], flush=True)
+            _motor = False
+    if not _motor:
+        return eski
+    uzman, K = _motor
+    ad = "video_" + tarz
+    uzman.TARZ[ad] = (TARZLAR[tarz][0], ex, cfg, sic)
+
+    def yeni(c):
+        try:
+            U, _ = K.birim(c, ad)
+            x = uzman.uclar(K.dalga(U, ad)) if len(U) > 5 else []
+            if len(x) > 2400:
+                return torch.from_numpy(x).unsqueeze(0)
+        except Exception as e:
+            print("Yeni döngü bu cümlede takıldı:", str(e)[:200], flush=True)
+        return eski(c)
+    return yeni
 
 
 def telegram(dosya, yazi):
