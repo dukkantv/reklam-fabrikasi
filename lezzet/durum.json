@@ -5,7 +5,8 @@
   "secim1": "20261225-102032-ilturnuva",
   "secim2": "20261226-101930-ilturnuva",
   "secim3": "20261227-101817-ilturnuva",
-  "ceyrek0": "20261228-112016-ilturnuva"
+  "ceyrek0": "20261228-112016-ilturnuva",
+  "ceyrek1": "20261229-112455-ilturnuva"
  },
  "secilen": {
   "adana": 1,
@@ -14,7 +15,8 @@
   "hatay": 1
  },
  "kazanan": {
-  "ceyrek0": "urfa"
+  "ceyrek0": "urfa",
+  "ceyrek1": "antep"
  },
  "mac": {
   "ceyrek0": {
