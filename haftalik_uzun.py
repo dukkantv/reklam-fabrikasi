@@ -7,6 +7,7 @@
 # Kaynak: Onur Naci Öztürkler, "YouTube'a başlamadan önce bilmek istediğim 10 şey" (Shorts + yatay video karışımı).
 # Sonuç: cikti/haftalik/yayin.json (+ video, kapak). Yayın kuyruğuna ekleme iş akışında yapılır.
 import datetime as dt
+import glob
 import json
 import os
 import re
