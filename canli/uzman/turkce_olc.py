@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Türkçe okuma sınavı: düzenleri aynı zor cümlelerle karşılaştırır (29 Ara 2026).  python canli/uzman/turkce_olc.py <düzen>"""
-import json, os, subprocess, sys, time, types
+import json, os, subprocess, sys, time
 import numpy as np, torch
 BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [BURA, KOK]
 import ses as z, ucretsiz_ses as u, turkce_sozluk as sz, turkce_sayi as ts
@@ -15,10 +15,8 @@ if sys.argv[1] == "son": C = [("neseli", "BDDK'nın, SGK'nın ve TÜİK'in yeni 
      ("belgesel", "GPS'e göre köy 5 km uzaktaydı; saat 19.30'da kapıya vardı."), ("belgesel", "Nizam-ı Cedid ordusu, III. Selim'in 1793'te kurduğu orduydu."), ("belgesel", "ABD'nin haritasında nüfusun 1/3'ü bu kıyıda yaşıyordu.")]
 if sys.argv[1] == "son2": C = [("neseli", "VPN'i kapat, sonra yeniden bağlan."), ("neseli", "Önce ay klaud yedeğini aç, sonra telefonu kapat."), ("neseli", "Önce aykılaud yedeğini aç, sonra telefonu kapat."), ("neseli", "Önce iCloud yedeğini aç, sonra Bluetooth'u kapat.")]
 ad = sys.argv[1]; T0 = time.time(); os.makedirs("olc", exist_ok=True); yazi = lambda m: ts.duzelt(m)
-esk = types.ModuleType("eski_sayi"); esk.__dict__["__name__"] = "eski_sayi"; exec(open(os.path.join(BURA, "eski_sayi.py"), encoding="utf-8").read(), esk.__dict__)
 m = u.model(); K = None
-if ad == "eski": import chatterbox.mtl_tts as cb; exec(open(os.path.join(BURA, "eski_punc.py"), encoding="utf-8").read(), cb.__dict__); yazi = esk.duzelt
-elif ad in ("metin", "son", "son2"): pass
+if ad in ("metin", "son", "son2"): pass
 else: K = z.Klon(model=m, surum="v3" if ad == "v3" else "")
 if ad == "sapkasiz": sz.SAPKA = False
 s = m.tokenizer.text_to_tokens("hâlâ kâğıt î û ığ şü.", language_id="tr"); print("BİRİMLER", s.tolist(), "→", m.tokenizer.decode(s[0]) , "bilinmeyen:", m.tokenizer.tokenizer.token_to_id("[UNK]"), flush=True)
