@@ -17,11 +17,11 @@ SAYI = re.compile(r"\b(yüz|bin|milyon|milyar|yüzde|yılında|yüzyıl)")
 def yon(c, ilk=False):
     """cümle → (duygu farkı, hız, sonraki susma sn)"""
     t = kucuk(c.strip()); n = len(t)
-    if t.endswith("?"): y = (.12, .97, .65)                    # soru: merak uyandırır, cevaptan önce bekler
+    if t.endswith("?"): y = (.12, .97, .60)                    # soru: merak uyandırır, cevaptan önce bekler
     elif t.endswith("!"): y = (.15, 1.02, .40)
     elif t.startswith(DONUS): y = (.12, .97, .50)              # dönüş noktası
-    elif n < 45: y = (.05, .95, .60)                           # kısa vurucu cümle: ağır söylenir, ardından susulur
-    elif SAYI.search(t): y = (.0, .96, .45)                    # tarih/rakam: öğretmen gibi ağır ve net
+    elif n < 45: y = (.05, .95, .50)                           # kısa vurucu cümle: ağır söylenir, ardından susulur
+    elif SAYI.search(t): y = (.0, .96, .42)                    # tarih/rakam: öğretmen gibi ağır ve net
     else: y = (.03, 1.0, .35)
     return (y[0] + .06, y[1], y[2]) if ilk else y
 
@@ -54,10 +54,21 @@ def birlestir(L, sr):
     """[(dalga, susma)] → tek dalga: parçaların düzeyi yaklaştırılır, uçları yumuşar"""
     rms = [float(np.sqrt((x[np.abs(x) > .01] ** 2).mean())) if (np.abs(x) > .01).any() else .05 for x, _ in L]; h = float(np.median(rms)); Y = []
     for (x, s), r in zip(L, rms):
-        x = x * np.clip(h / r, .75, 1.33); k = min(len(x) // 2, int(.012 * sr)); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
-        v = np.where(np.abs(x) > .006)[0]; son = min(len(x), v[-1] + int(.08 * sr)) if len(v) else len(x)      # uzun sessiz kuyruk susma payına eklenmesin
-        Y += [x[:son], np.zeros(int(s * sr), np.float32)]
-    y = np.concatenate(Y[:-1]).astype(np.float32); t = np.abs(y).max(); return y * (.95 / t) if t > .95 else y
+        x = x * np.clip(h / r, .75, 1.33); f = sr // 100; n = len(x) // f
+        E = np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1)) if n else np.zeros(1); v = np.where(E > max(.003, np.percentile(E, 95) * .02))[0]
+        if len(v): x = x[max(0, v[0] - 5) * f:min(len(x), (v[-1] + 14) * f)].copy()      # modelin kendi sessiz kuyruğu susma payına eklenmesin
+        k = min(len(x) // 2, int(.05 * sr)); x[:k // 4] *= np.linspace(0, 1, k // 4); x[len(x) - k:] *= np.linspace(1, 0, k) ** 1.4
+        Y += [x, np.zeros(int(s * sr), np.float32)]
+    y = np.concatenate(Y[:-1]).astype(np.float32); t = np.abs(y).max(); y = y * (.95 / t) if t > .95 else y
+    return y + oda(len(y), sr) if ODA else y
+
+
+ODA = True
+
+
+def oda(n, sr, db=-66):
+    """çok hafif, kesintisiz oda sesi: cümle araları dijital boşluk gibi durmaz, geçişler yumuşar (ölçüm: doğallık puanı bundan düşüyordu)"""
+    g = np.random.default_rng(7).standard_normal(n + 64); c = np.convolve(g, np.hanning(9) / np.hanning(9).sum(), "same")[:n]; return (c / c.std() * 10 ** (db / 20)).astype(np.float32)
 
 
 def acik(tarz): return tarz in RENK and os.environ.get("ANLATIM_YONETMEN", "1") != "0"
