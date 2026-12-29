@@ -2,7 +2,7 @@
 import hashlib
 from cizgi import *
 
-KADIN = set("""ece nil hülya gizem aslı selma pelin aylin suna nermin leyla handan elvan rezzan seçil oya pınar ayşe fatma zeynep elif
+KADIN = set("""ece emine nil hülya gizem aslı selma pelin aylin suna nermin leyla handan elvan rezzan seçil oya pınar ayşe fatma zeynep elif
 merve esra derya sevgi sevim gül gülay nur nuran melek meltem ebru burcu canan ceren defne deniz dilek duygu emel feride figen filiz gonca
 hale hande hatice ilknur inci ipek irem jale lale mine müge naz nazan nesrin neslihan nilay nilgün özge özlem perihan rana reyhan sanem seda
 selin sema serpil sibel songül şule tuba tülay yasemin yeliz yıldız zehra zerrin buse cansu damla ela gamze belgin beril bahar aysel aynur
