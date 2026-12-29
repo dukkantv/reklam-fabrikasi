@@ -95,10 +95,21 @@ def arsivden_al(kanal, gun=7, filtre=None):
         print("Arşiv sürümü yok.")
         return []
     sinir = dt.datetime.now(TR) - dt.timedelta(days=gun)
+    # 29 Ara 2026: düzeltilmiş kopyası çıkan hatalı video derlemeye girmesin
+    eskiler = set()
+    for p in glob.glob(os.path.join(KOK, "kuyruk", "*.json")) + glob.glob(os.path.join(KOK, "kuyruk", "arsiv", "*.json")):
+        try:
+            k = json.load(open(p, encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(k, dict) and (k.get("yerine_gecen") or k.get("yerine_gecti")):
+            eskiler.add(k.get("dosya"))
     secilen = []
     for a in veri.get("assets", []):
         ad = a["name"]
         if not ad.endswith(f"-{kanal}.mp4"):
+            continue
+        if ad in eskiler:
             continue
         try:
             z = dt.datetime.strptime(ad[:15], "%Y%m%d-%H%M%S").replace(tzinfo=TR)
