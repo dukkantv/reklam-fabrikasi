@@ -9,7 +9,9 @@
  },
  "secilen": {
   "adana": 1,
-  "urfa": 0
+  "urfa": 0,
+  "antep": 1,
+  "hatay": 1
  },
  "kazanan": {
   "ceyrek0": "urfa"
@@ -41,6 +43,33 @@
     false
    ],
    "tohum": 557786940
+  },
+  "ceyrek1": {
+   "il": [
+    "antep",
+    "hatay"
+   ],
+   "oy": [
+    1,
+    0
+   ],
+   "secim": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "kura": [
+    true,
+    true
+   ],
+   "tohum": 72760368
   }
  }
 }
