@@ -14,7 +14,11 @@ def sec():
     return L[i], i, D, no
 def kare(V, SL, DUR, T):
     S = next((s for s in reversed(SL) if s["bas"] <= T + 1e-6), SL[0]); return motor.ciz_kare(V, S, T - S["bas"], T, DUR)
-def kapak(V, SL, v, yol):
+def kapak(V, SL, v, yol, no=0):
+    """29 Ara 2026 (Levent): renkli eski Kasa Kurgu kapağı; olmazsa videonun sahnesinden siyah-beyaz kapak"""
+    try: import kapak_renkli; return kapak_renkli.kisa(v, SL[0], no, yol)
+    except Exception as e: print("renkli kapak olmadı, Gölge kapağı kullanılıyor:", str(e)[:200]); kapak_golge(V, SL, v, yol)
+def kapak_golge(V, SL, v, yol):
     """videonun kendi sahnesinden kapak: 3 şüpheli + vakanın nesnesi + konu (16 Ara 2026 kuralı: kapak konuyu göstersin)"""
     from motor import C, mekan, birles, supheli, nesne, zemin_kapat, text, KAG, AMB, KIR, harf, W
     g = v.get("golge") or {}; cv = C(); ana = g.get("kapak_nesne") or (SL[0].get("nesne") or [[senaryo.bul(v)]])[0][0]
@@ -28,9 +32,9 @@ def main():
     DUR, oran = film.seslendir(SL, "/tmp/golge_ses"); print(f"Vaka {i + 1}: {v['baslik']} · {DUR:.1f} sn · " + " ".join(f"{S['s']}@{S['bas']:.1f}" for S in SL)); ciz = functools.partial(kare, V, SL, DUR)
     if len(sys.argv) > 1 and sys.argv[1] == "kare":
         for t in map(float, sys.argv[2:]): cv2.imwrite(f"{OUT}/k_{t:05.1f}.jpg", ciz(t), [1, 88])
-        kapak(V, SL, v, f"{OUT}/kapak.jpg"); return
+        kapak(V, SL, v, f"{OUT}/kapak.jpg", i); return
     if sum(oran) / len(oran) < .6: sys.exit("Ses metinle uyuşmuyor, yayınlanmıyor")
-    film.karistir(SL, DUR, f"{OUT}/a.wav"); hedef = os.path.join(DED, "gunun_vakasi.mp4"); film.render(ciz, SL, W, H, f"{OUT}/a.wav", hedef, f"{OUT}/p"); kp = os.path.join(DED, "gunun_kapagi.jpg"); kapak(V, SL, v, kp)
+    film.karistir(SL, DUR, f"{OUT}/a.wav"); hedef = os.path.join(DED, "gunun_vakasi.mp4"); film.render(ciz, SL, W, H, f"{OUT}/a.wav", hedef, f"{OUT}/p"); kp = os.path.join(DED, "gunun_kapagi.jpg"); kapak(V, SL, v, kp, i)
     s1 = {"katil": "Katil Kim?", "hirsiz": "Hırsız Kim?"}.get(v.get("tur"), "Suçlu Kim?")
     json.dump({"video": hedef, "kapak": kp, "baslik": (v.get("yt_baslik") or f"{v['baslik']}: {s1} 🕵️ #shorts")[:100],
                "aciklama": f"Dedektif Gölge · Dosya #{i + 1}: {v['baslik']}\n\nÜç şüpheli, bir yalan. Cevabı Dedektif Gölge'den önce bulabildin mi? Kaç saniyede çözdüğünü yoruma yaz 👇\n\n📂 Çok vakalı uzun bölümler her Salı ve Perşembe kanalda.\n\nBu hikâye kurgudur. 🕵️\n\n#katilkim #dedektif #gizem #shorts",

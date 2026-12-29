@@ -80,6 +80,10 @@ def bolum(ep):
     SL.append(dict(s="dedektif", m="Üç vakadan *kaçını çözdün? | Yorumlara yaz. | Ben *Dedektif *Gölge. | Karanlıkta *görüşürüz.", yazi=[["KAÇINI ÇÖZDÜN?", "", "s"], ["BEN GÖLGE", "ben"]]))
     return VL, SL
 def kapak(VL, ep, yol):
+    """29 Ara 2026 (Levent): renkli eski Kasa Kurgu kapağı; olmazsa siyah-beyaz Gölge kapağı"""
+    try: import kapak_renkli; return kapak_renkli.uzun(ep, yol)
+    except Exception as e: print("renkli kapak olmadı, Gölge kapağı kullanılıyor:", str(e)[:200]); kapak_golge(VL, ep, yol)
+def kapak_golge(VL, ep, yol):
     cv = CY(); V = VL[-1]
     for i, x in enumerate((880, 1260, 1640)): supheli(cv, V.k[i], x, 800, 1.75, 1.3, bx=-.9, kas=-.7, goz=1.15)
     box(cv, 0, 985, WW, 100, 0, (.03, .03, .05)); dedektif(cv, 330, 1010, 1.62, 1.3, 0, bx=.8); text(cv, "3 VAKA, 3 YALAN", 1230, 170, 176, AMB, isik=.6, ol=18, maxw=1250); text(cv, buyuk(ep["vakalar"][-1]["baslik"]), 1230, 360, 104, KAG, ol=15, maxw=1200)
