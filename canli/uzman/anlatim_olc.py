@@ -7,9 +7,8 @@ ad = sys.argv[1]; os.environ["ANLATIM_YONETMEN"] = "0" if ad == "duz" else "1"
 import ses as z, ucretsiz_ses as u, anlatim as an, librosa
 M = {"tarih": ("belgesel", "Mayıs 1481. Dünyanın en korkulan hükümdarı, ordusunun başında sefere çıkıyor. Hedefini kimse bilmiyor. Vezirler bile sormaya cesaret edemiyor. Peki Fatih nereye gidiyordu? Üsküdar'dan yola çıkan ordu, Gebze yakınlarında durdu. Çünkü padişah hastaydı. Hekimler çadıra girip çıkıyor, ama kimse konuşmuyordu. Ve 3 Mayıs günü, kırk dokuz yaşında, sessizce öldü."),
      "hikaye": ("hikaye", "Yaşlı adam her sabah aynı banka oturur, yanına bir simit bırakırdı. Simidi hiç yemezdi. Bir gün küçük bir çocuk dayanamadı ve sordu. Amca, bu simit kimin? Adam uzun uzun denize baktı. Oğlumun, dedi. Ama oğlu yirmi yıl önce o denize açılmış, bir daha dönmemişti.")}
-# düzenler: duz (yönetmensiz) · ritim (kullanılan) · ritim+gizem / duz+<kayıt adı>: başka referans kaydıyla (sesler/klon/<ad>.flac)
+# düzenler: duz (kullanılan) · ritim (susma paylı, kapalı) · ritim+gizem / duz+<kayıt adı>: başka referans kaydıyla (sesler/klon/<ad>.flac)
 OZ = ad.split("+")
-if "duz" in OZ: os.environ["ANLATIM_YONETMEN"] = "0"
 for k in OZ[1:]: k = "gizemli" if k == "gizem" else k; u.TARZLAR["belgesel"] = (k, .40, .5, .65); u.TARZLAR["hikaye"] = (k, .45, .5, .65)
 from torchaudio.pipelines import SQUIM_SUBJECTIVE
 Q = z.Kulak(); mos = SQUIM_SUBJECTIVE.get_model().eval(); os.makedirs("olc", exist_ok=True); w0 = librosa.load(u.referans("neseli")[0], sr=16000)[0]; rf = torch.from_numpy(librosa.load(u.referans("belgesel")[0], sr=16000)[0][:96000])[None]

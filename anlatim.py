@@ -3,11 +3,12 @@
 Başkasının sesi kopyalanmaz; yalnız anlatım tekniği alınır: soru sorup beklemek, vurucu cümleden sonra susmak, tarih/rakamı sindirtmek.
 Ses tek, kayıt tek kalır (Levent 26 Kas'ta kayıt değiştiren çok tonlu anlatımı beğenmemişti).
 
-ÖLÇÜM (12 düzen, 72 okuma; doğallık 1–5): düz okuma 4,43 · yalnız susma payı 4,37 (6 okumanın 5'i 4,43+) ← kullanılan.
+ÖLÇÜM (12 düzen, 72 okuma; doğallık 1–5): düz okuma 4,43 · yalnız susma payı 4,37 (6 okumanın 5'i 4,43+) (Levent beğenmedi).
 Zarar verenler, YENİDEN EKLEME: hız değiştirme + tonlama süzgeci 3,43 · sesi sonradan kalınlaştırma 3,94 ve benzerlik %92 → %87 · aralara oda sesi 4,30 ·
 duygu ayarını artırmak ses iniş çıkışını açmıyor. İniş çıkışı ve kalınlığı asıl belirleyen Levent'in KAYDI: gizemli kayıtla iniş çıkış 8,7 → 10.
 İyi tarih anlatıcıları: 104–122 Hz, iniş çıkış 13–16 yarım ses, duraklama ortalama 0,4–0,5 sn, en uzunu ~1 sn (rapor/anlatim_olcum.json).
-ANLATIM_YONETMEN=0 → eski düz okuma."""
+LEVENT'İN KARARI (30 Ara 2026): üç örneği dinledi (düz · susma paylı · gizemli kayıtla), "ilk ses daha güzel" dedi. Bu yüzden KAPALI; kullanılan
+anlatım düz okumadır. Ona sormadan yeniden açma. Denemek için ANLATIM_YONETMEN=1."""
 import os, re
 import numpy as np
 from turkce_sozluk import kucuk
@@ -46,4 +47,4 @@ def birlestir(L, sr):
     y = np.concatenate(Y[:-1]).astype(np.float32); t = np.abs(y).max(); return y * (.95 / t) if t > .95 else y
 
 
-def acik(tarz): return tarz in TARZLAR and os.environ.get("ANLATIM_YONETMEN", "1") != "0"
+def acik(tarz): return tarz in TARZLAR and os.environ.get("ANLATIM_YONETMEN", "0") == "1"
