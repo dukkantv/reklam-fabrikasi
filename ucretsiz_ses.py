@@ -178,6 +178,16 @@ def oku(tarz, metin, cikti):
     metin = duzelt(metin)
     parcalar = []
     uret = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
+    import anlatim
+    if anlatim.acik(tarz):      # öğretmen edası: soru, dönüş noktası ve vurucu cümleden sonra susar (anlatim.py)
+        L = []
+        for c, sus in anlatim.parcala(metin):
+            alt = cumleler(c)
+            for i, a in enumerate(alt):
+                w = _denetimli(uret, m.sr, a)[1] if os.environ.get("KULAK_KONTROL") == "1" else uret(a)
+                L.append((w.squeeze(0).cpu().numpy(), sus if i == len(alt) - 1 else 0.2))
+        ta.save(cikti, torch.from_numpy(anlatim.birlestir(L, m.sr)).unsqueeze(0), m.sr)
+        return cikti
     for c in cumleler(metin):
         w = _denetimli(uret, m.sr, c)[1] if os.environ.get("KULAK_KONTROL") == "1" else uret(c)
         parcalar += [w, torch.zeros(1, int(m.sr * 0.25))]
