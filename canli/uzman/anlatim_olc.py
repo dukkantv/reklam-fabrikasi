@@ -3,7 +3,7 @@
 import json, os, subprocess, sys
 import numpy as np, torch
 BURA = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BURA)); sys.path[:0] = [BURA, KOK]
-ad = sys.argv[1]; os.environ["ANLATIM_YONETMEN"] = "0" if ad == "duz" else "1"
+ad = sys.argv[1]; os.environ["ANLATIM_YONETMEN"] = "0" if ad.startswith("duz") else "1"
 import ses as z, ucretsiz_ses as u, anlatim as an, librosa
 M = {"tarih": ("belgesel", "Mayıs 1481. Dünyanın en korkulan hükümdarı, ordusunun başında sefere çıkıyor. Hedefini kimse bilmiyor. Vezirler bile sormaya cesaret edemiyor. Peki Fatih nereye gidiyordu? Üsküdar'dan yola çıkan ordu, Gebze yakınlarında durdu. Çünkü padişah hastaydı. Hekimler çadıra girip çıkıyor, ama kimse konuşmuyordu. Ve 3 Mayıs günü, kırk dokuz yaşında, sessizce öldü."),
      "hikaye": ("hikaye", "Yaşlı adam her sabah aynı banka oturur, yanına bir simit bırakırdı. Simidi hiç yemezdi. Bir gün küçük bir çocuk dayanamadı ve sordu. Amca, bu simit kimin? Adam uzun uzun denize baktı. Oğlumun, dedi. Ama oğlu yirmi yıl önce o denize açılmış, bir daha dönmemişti.")}
