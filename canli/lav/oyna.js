@@ -8,6 +8,7 @@ function oynaHazir(){if(!OYNA)return;document.body.classList.add("oyna");SURE.so
  KON.yukle=async()=>{RP=await fetch("replik.json?v=15").then(r=>r.json());RP.ad.forEach((a,i)=>ADI.set(kat(a),i))};
  BEYIN.son_=function(ad,m,h,p,ek,yeni){this.L.push({ad,m,c:ek||"",k:KS.get(ad)?.s??-1});this.L=this.L.slice(-7);this.ciz();return this.L[this.L.length-1]};
  const es=BEYIN.mesaj;BEYIN.mesaj=function(ad,m,...q){es.call(this,ad,m,...q);const a=String(ad).slice(0,18);if(/\bates\b/.test(kat(String(m||"")))&&!KOTU.test(m)&&!KOTU.test(a)&&G.asama=="soru"&&G.t-(ATS.get(a)??-99)>8){ATS.set(a,G.t);topAt(BEN.p.x,BEN.p.z,a);const e=this.L[this.L.length-1];if(e&&e.ad==a){e.c="Ateş topun yolda!";this.ciz()}}};
+ if(oku("ss_an")){const k=$("akp");k.style.display="";k.onclick=async()=>{try{await navigator.clipboard.writeText(oku("ss_an"));k.textContent="Kopyalandı, oyunda yapıştır"}catch{k.textContent="Kopyalanamadı"}}}
  try{BEN.rek=+localStorage.getItem("lk_rekor")||0}catch{}
  const j=$("joy"),i=$("jt"),n=e=>{const b=j.getBoundingClientRect(),r=b.width/2;let x=(e.clientX-b.left-r)/r,y=(e.clientY-b.top-r)/r;const u=Math.hypot(x,y);if(u>1){x/=u;y/=u}JOY.x=u<.16?0:x;JOY.z=u<.16?0:y;i.style.transform=`translate(${x*r*.55}px,${y*r*.55}px)`},b=e=>{if(e.pointerId!==JOY.id)return;JOY.id=null;JOY.x=JOY.z=0;i.style.transform=""};
  j.onpointerdown=e=>{e.preventDefault();JOY.id=e.pointerId;j.setPointerCapture(e.pointerId);n(e)};j.onpointermove=e=>e.pointerId===JOY.id&&n(e);j.onpointerup=j.onpointercancel=b;$("zp").onpointerdown=e=>{e.preventDefault();BEN.zb=.16};
