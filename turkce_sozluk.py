@@ -18,15 +18,22 @@ SOZLUK = {
     "hacker": "hekır", "hack": "hek", "deepfake": "dipfeyk", "phishing": "fişing", "spam": "sıpem", "hashtag": "heştek", "online": "onlayn", "offline": "oflayn",
     "email": "imeyl", "mail": "meyl", "link": "link", "like": "layk", "live": "layv", "story": "sıtori", "scooter": "skutır", "watt": "vat", "full": "ful", "show": "şov", "esim": "i sim",
     "update": "apdeyt", "backup": "bekap", "cookie": "kuki", "cloud": "klaud", "screenshot": "sıkrinşot", "bluescreen": "bluskrin", "powerbank": "pavırbenk", "laptop": "leptop", "web": "veb", "website": "vebsayt",
+    "wat": "vat", "play": "pley", "store": "stor", "studio": "stüdyo", "analytics": "enelitiks", "protect": "protekt", "pixel": "piksel", "photoshop": "fotoşop", "face": "feys", "magic": "mecik", "editor": "editör",
+    "passkey": "peski", "passwords": "pesvördz", "history": "hıstori", "maps": "meps", "out": "aut", "race": "reys", "wikipedia": "vikipedi",
     # tarih ve yabancı kişi/yer adları
     "louis": "lui", "catherine": "katerin", "elizabeth": "elizabet", "busbecq": "busbek", "gerlach": "gerlah", "dernschwam": "dernşvam", "angiolello": "ancolello",
     "hapgood": "hepgud", "mcintosh": "mekintoş", "wilhelm": "vilhelm", "charles": "çarls", "shakespeare": "şekspir", "washington": "vaşington", "new": "nü", "york": "york", "michigan": "mişıgın",
+    "einstein": "aynştayn", "thomas": "tomas", "jonathan": "conıtın", "ohio": "ohayo", "purdue": "pördü", "northeastern": "nortistırn", "ever": "evır", "given": "givın", "stonehenge": "stonhenc", "voynich": "voyniç",
+    "schliemann": "şliman", "kangxi": "kangşi", "medici": "mediçi", "bordeaux": "bordo",
     # büyük harfli kısaltmalar: yerleşik söylenişi harf harf okunuşundan farklı olanlar
     "vpn": "vi pi en", "gps": "ci pi es", "usb": "u se be", "ip": "ay pi", "cv": "si vi", "vip": "vi ay pi", "dm": "di em", "hr": "eyç ar", "id": "ay di", "fbi": "ef bi ay", "cia": "si ay ey",
     "nasa": "nasa", "qr": "kü ar", "faq": "ef ey kü", "imei": "imey", "lcd": "el ce de", "led": "led", "oled": "oled", "sms": "es em es", "pdf": "pe de fe", "ai": "ey ay", "pc": "pi si", "tv": "te ve",
     "ftc": "ef ti si", "nist": "nist", "wpa": "ve pe a", "wps": "ve pe se", "wep": "vep", "asus": "asus", "iban": "iban", "pin": "pin", "sim": "sim", "ram": "ram", "pos": "pos", "nfc": "en ef si", "atm": "a te me",
-    "sgk": "se ge ka", "abd": "a be de", "tir": "tır", "aipa": "ay pa", "umsl": "yu em es el", "bbc": "bi bi si", "cnn": "si en en", "ufo": "ufo", "dna": "de ne a", "gb": "gigabayt", "mb": "megabayt",
+    "sgk": "se ge ka", "abd": "a be de", "tir": "tır", "aipa": "ay pa", "umsl": "yu em es el", "fcc": "ef si si", "nsa": "en es ey", "cisa": "siza", "bbc": "bi bi si", "cnn": "si en en", "ufo": "ufo", "dna": "de ne a", "gb": "gigabayt", "mb": "megabayt",
 }
+# kesme işaretsiz ek alınca da tanınanlar: hashtagleri → heştekleri, laptopun → leptopun, watlık → vatlık (30 Ara 2026)
+EKLI = re.compile(r"(hashtag|laptop|watt?|spam|hacker|hack|shorts|scooter|email|mail|backup|screenshot|powerbank|deepfake|youtuber|website|passkey)"
+                  r"((?:l[ae]|l[ıiuü]|s[ıiuü]|[dt][ae]|[ıiuü]|[ae](?![a-zçğıöşü])|y[aeıiuü]|c[ıiuü])[a-zçğıöşü]*)")
 # yalnız büyük harfle yazılınca kısaltma sayılanlar (küçük yazılınca Türkçe ya da başka bir kelime olabilir)
 YALNIZ_BUYUK = {"ip", "id", "hr", "dm", "ai", "tir", "pos", "sim", "pin", "ram", "led", "wep", "nist", "pc", "gb", "mb"}
 HARF_ADI = dict(zip("ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ", ["a", "be", "ce", "çe", "de", "e", "fe", "ge", "yumuşak ge", "he", "ı", "i", "je", "ka", "le", "me", "ne", "o", "ö",
@@ -72,7 +79,7 @@ def ekle(kelime, ek):
             son = c
         y += c
     if y[0] in UNLU:      # sert ünsüz yumuşaması
-        kelime = re.sub(r"dört$", "dörd", kelime); kelime = re.sub(r"(?i)yutup$", "yutub", kelime)
+        kelime = re.sub(r"dört$", "dörd", kelime); kelime = re.sub(r"(?i)yutup$", "yutub", kelime); kelime = re.sub(r"heştek$", "heşteg", kelime)
     return kelime + y + ("ki" if ki else "")
 
 
@@ -92,6 +99,9 @@ def _kelime(m):
     k, ek = m.group(1), m.group(2) or ""; a = k.lower().replace("i̇", "i").replace("ı", "i"); buyuk = len(k) > 1 and k == k.upper() and k != k.lower()
     if a in SOZLUK and (buyuk or a not in YALNIZ_BUYUK) and not re.search("[çğöşüâîûÇĞÖŞÜ]", k):
         return ekle(SOZLUK[a], ek)
+    e = None if buyuk or ek else EKLI.fullmatch(kucuk(k))
+    if e:
+        return ekle(SOZLUK[e.group(1)], e.group(2))
     if buyuk and not _okunur(k):
         return ekle(" ".join(HARF_ADI.get(c, c) for c in k), ek)
     if len(k) == 1 and k in "BCÇDFGHJKLMNPRSŞTVYZQWX":
@@ -153,7 +163,8 @@ if __name__ == "__main__":
                  ("1934'ü", "bin dokuz yüz otuz dördü"), ("4'üncü", "dördüncü"), ("WhatsApp'ı ve YouTube'un", "vatsapı ve yutubun"), ("IBAN'ına, BDDK'nın, TÜİK'e", "ibanına, be de de kanın, TÜİKe"), ("Hz. Ali vb. kişiler", "Hazreti Ali ve benzeri kişiler"),
                  ("M.Ö. 2560 yılında", "milattan önce iki bin beş yüz altmış yılında"), ("ÇOK DİKKAT KRİTİK SOL", "ÇOK DİKKAT KRİTİK SOL"), ("sıcaklık -5°C oldu", "sıcaklık eksi beş derece oldu"), ("Wi-Fi'ye", "vayfaya"), ("90 km/sa", "saatte doksan kilometre"),
                  ("1914-1918", "bin dokuz yüz on dört ile bin dokuz yüz on sekiz"), ("İstanbul'un", "İstanbulun"), ("5G ve 4K", "beş ge ve dört ka"), ("1/3'ü", "üçte biri"), ("0,5 puan", "sıfır virgül beş puan"), ("ABD'nin SMS'leri", "a be denin es em esleri"),
-                 ("Kapıyı aç, pin düştü, sim siyah", "Kapıyı aç, pin düştü, sim siyah"), ("19. yüzyılda 3. Selim", "on dokuzuncu yüzyılda Üçüncü Selim"), ("1.500.000 TL", "bir milyon beş yüz bin lira"), ("3,25", "üç virgül yirmi beş"), ("[excited] Nizam-ı Cedid *tek* yol", "Nizamı Cedid tek yol")]:
+                 ("Kapıyı aç, pin düştü, sim siyah", "Kapıyı aç, pin düştü, sim siyah"), ("19. yüzyılda 3. Selim", "on dokuzuncu yüzyılda Üçüncü Selim"), ("1.500.000 TL", "bir milyon beş yüz bin lira"), ("3,25", "üç virgül yirmi beş"), ("Aynı hashtagi, hashtagleri ve laptopun yüz watlık aleti", "Aynı heştegi, heştekleri ve leptopun yüz vatlık aleti"), ("hacklendi, maile bak, Mailini aç", "heklendi, meyle bak, meylini aç"),
+                 ("Play Store'da, YouTube Studio'nun", "pley storda, yutup stüdyonun"), ("Einstein'ın, Face ID'ye", "aynştaynın, feys ay diye"), ("[excited] Nizam-ı Cedid *tek* yol", "Nizamı Cedid tek yol")]:
         s = duzelt(a); ok = s == b; H += not ok; print("  " if ok else "HATA", a, "→", s, "" if ok else f"(beklenen: {b})")
         assert duzelt(s) == s, ("ikinci geçişte değişiyor", s, duzelt(s))
     for a, b in [("Isparta", "ısparta."), ("iki İzmir IŞIK", "iki izmir ışık."), ("Peki ya sonra…", "peki ya sonra.")]:
