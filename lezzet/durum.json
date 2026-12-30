@@ -12,7 +12,9 @@
   "adana": 1,
   "urfa": 0,
   "antep": 1,
-  "hatay": 1
+  "hatay": 1,
+  "bursa": 1,
+  "kayseri": 2
  },
  "kazanan": {
   "ceyrek0": "urfa",
@@ -72,6 +74,33 @@
     true
    ],
    "tohum": 72760368
+  },
+  "ceyrek2": {
+   "il": [
+    "bursa",
+    "kayseri"
+   ],
+   "oy": [
+    3,
+    5
+   ],
+   "secim": [
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "kura": [
+    true,
+    false
+   ],
+   "tohum": 3024814116
   }
  }
 }
