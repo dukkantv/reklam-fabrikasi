@@ -178,7 +178,8 @@ def oku(tarz, metin, cikti):
     metin = duzelt(metin)
     parcalar = []
     uret = lambda c: m.generate(c, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg, temperature=sic)
-    import anlatim
+    import importlib.util as _iu      # kökteki anlatim.py (savas/anlatim.py ile karışmasın: lezzet/savas sys.path'e savas/ ekliyor — 31 Ara 2026)
+    _sp = _iu.spec_from_file_location("anlatim_kok", os.path.join(os.path.dirname(os.path.abspath(__file__)), "anlatim.py")); anlatim = _iu.module_from_spec(_sp); _sp.loader.exec_module(anlatim)
     if anlatim.acik(tarz):      # öğretmen edası: soru, dönüş noktası ve vurucu cümleden sonra susar (anlatim.py)
         L = []
         for c, sus in anlatim.parcala(metin):
