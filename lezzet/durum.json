@@ -14,7 +14,9 @@
   "antep": 1,
   "hatay": 1,
   "bursa": 1,
-  "kayseri": 2
+  "kayseri": 2,
+  "trabzon": 1,
+  "rize": 0
  },
  "kazanan": {
   "ceyrek0": "urfa",
@@ -101,6 +103,33 @@
     false
    ],
    "tohum": 3024814116
+  },
+  "ceyrek3": {
+   "il": [
+    "trabzon",
+    "rize"
+   ],
+   "oy": [
+    6,
+    1
+   ],
+   "secim": [
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "kura": [
+    false,
+    true
+   ],
+   "tohum": 1122169301
   }
  }
 }
