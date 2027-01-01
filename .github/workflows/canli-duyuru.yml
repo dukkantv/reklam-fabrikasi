@@ -53,9 +53,9 @@ jobs:
           pip install -q requests; mkdir -p canli/out && python3 kasa.py gh release download kuyruk -p "duyuru-destek*" -D canli/out --clobber -R ${{ github.repository }}
           python3 - <<'PY'
           import json, os, subprocess
-          u = "\n\n🔔 Hatırlatma kur: https://youtube.com/live/" + json.load(open("canli/plan.json"))["id"]
-          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "ilturnuva", "canli/out/duyuru-destek.mp4", "Şehrini Yaz, İlin Güçlensin! Cuma ve Pazar 20:00 CANLI 🔴 İller Savaşı #shorts",
-              "Her Cuma ve Pazar saat 20:00'de canlı yayındayız! Sohbete şehrini yaz, ilin haritada güçlensin. 7 bölge ve 81 il finali, tek şampiyon. Hangi şehirdensin? Yoruma yaz 👇" + u + "\n\nBu bir oyundur; destek ücretsizdir ve herkesin desteği eşittir.\n\n#illersavasi #81il #canlıyayın #shorts",
+          u = "\n\n🔔 Hatırlatma kur: https://youtube.com/live/" + json.load(open("canli/plan.json"))["id"]; a = json.load(open("canli/duyuru_ayar.json", encoding="utf-8"))
+          subprocess.run(["python3", "yt_kuyruk.py", "ekle", "ilturnuva", "canli/out/duyuru-destek.mp4", a["baslik"],
+              a["aciklama"] + u + "\n\nBu bir oyundur; destek ücretsizdir ve herkesin desteği eşittir.\n\n#illersavasi #81il #canlıyayın #shorts",
               "iller savaşı,81 il,canlı yayın,şehir savaşı,türkiye haritası,81 il kapışıyor", "", "", "24"], check=True)
           PY
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
