@@ -994,6 +994,11 @@ def _yt_onceki(token, baslik, gun=7):
     return None
 
 
+# 1 Oca 2027: gerçekçi yapay zekâ çizimi ve klon ses kullanan kanallarda YouTube'un "değiştirilmiş veya yapay içerik" beyanı açık yüklenir.
+# Hiçbir videoda açık değildi (rapor/dagitim.json "yapay": null); para kazanma başvurusunda şeffaflık eksiği sayılabilirdi. Erişimi düşürmez.
+YAPAY_BEYAN = {"gizlitarih", "dramabite", "kasakurgu"}
+
+
 def youtube_yukle(kayit):
     token = erisim_anahtari(kayit["kanal"])
     try:
@@ -1022,6 +1027,8 @@ def youtube_yukle(kayit):
                        "categoryId": kayit.get("kategori") or "24", "defaultLanguage": dil, "defaultAudioLanguage": dil},
            "status": {"privacyStatus": "private", "publishAt": zaman.astimezone(dt.timezone.utc).isoformat()
                       .replace("+00:00", "Z"), "selfDeclaredMadeForKids": False}}
+    if kayit["kanal"] in YAPAY_BEYAN:
+        ust["status"]["containsSyntheticMedia"] = True
     kod, bas, veri = istek(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
         method="POST", json_govde=ust,
