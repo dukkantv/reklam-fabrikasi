@@ -89,7 +89,7 @@ jobs:
         if: env.BELGESEL_SES_MOTOR == 'klon'
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
+          pip install -q chatterbox-tts faster-whisper "av<19"
       - name: Yedek yerel çizim ortamı (Cloudflare kotası biterse)
         if: contains(inputs.cizim, 'yerel')
         continue-on-error: true

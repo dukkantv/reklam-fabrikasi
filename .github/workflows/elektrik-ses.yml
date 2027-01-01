@@ -35,7 +35,7 @@ jobs:
           key: chatterbox-mtl-v1
       - run: python elektrik/seslendir.py
       - name: Kontrol (yazıya dökme)
-        run: pip install -q faster-whisper && python elektrik/kontrol.py
+        run: pip install -q faster-whisper "av<19" && python elektrik/kontrol.py
       - name: Sesleri kaydet
         run: |
           git config user.name "Dükkan TV Bot"; git config user.email "dukkan.tvstudio@gmail.com"

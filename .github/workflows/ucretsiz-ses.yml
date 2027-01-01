@@ -42,7 +42,7 @@ jobs:
       - name: Kulak kontrolü (sesi yazıya döküp ne okunduğunu gösterir)
         if: ${{ inputs.ornek != '' }}
         run: |
-          pip install -q faster-whisper
+          pip install -q faster-whisper "av<19"
           python - <<'PY'
           import glob
           from faster_whisper import WhisperModel

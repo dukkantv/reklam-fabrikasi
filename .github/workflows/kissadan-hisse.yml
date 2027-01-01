@@ -83,7 +83,7 @@ jobs:
           pip install -q cairocffi pillow numpy requests opencv-python-headless
           if [ "${MOD#onizlemeyi_}" = "$MOD" ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-            pip install -q chatterbox-tts faster-whisper edge-tts
+            pip install -q chatterbox-tts faster-whisper "av<19" edge-tts
           fi
       - name: Model önbelleği
         if: ${{ !startsWith(env.MOD, 'onizlemeyi_') }}

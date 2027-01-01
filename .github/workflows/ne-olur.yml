@@ -70,7 +70,7 @@ jobs:
         if: steps.is.outputs.uret == 'evet' && steps.is.outputs.hazir != 'evet'
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
+          pip install -q chatterbox-tts faster-whisper "av<19"
       - name: Model önbelleği
         if: steps.is.outputs.uret == 'evet' && steps.is.outputs.hazir != 'evet'
         uses: actions/cache@v4

@@ -38,7 +38,7 @@ jobs:
           pip install -q requests pillow numpy edge-tts cairocffi opencv-python-headless
           mkdir -p ~/.pkuseg ~/.fonts && cp yeni_format/fontlar/* ~/.fonts/ && fc-cache -f
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts faster-whisper
+          pip install -q chatterbox-tts faster-whisper "av<19"
           mkdir -p canli/maclar && for a in turkiye marmara; do python3 kasa.py gh release download kuyruk -p "canli-$a.mp4" -D canli/maclar --clobber -R ${{ github.repository }}; done
           python canli/duyuru.py
           mkdir -p /tmp/s && cp canli/out/yayin-kapak.jpg /tmp/s/duyuru-destek-yatay.jpg && cp canli/out/duyuru.mp4 /tmp/s/duyuru-destek.mp4 && cp canli/out/duyuru-kapak.jpg /tmp/s/duyuru-destek-kapak.jpg
