@@ -62,6 +62,15 @@
    "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.wonderpost"
   },
   {
+   "ad": "Cosmocade",
+   "paket": "tv.dukkan.cosmocade",
+   "dil": "en+tr",
+   "durum": "kapali_test",
+   "test_baslangic": "2026-12-31",
+   "katil": "https://play.google.com/apps/testing/tv.dukkan.cosmocade",
+   "magaza": "https://play.google.com/store/apps/details?id=tv.dukkan.cosmocade"
+  },
+  {
    "ad": "Akıl Var Mı?: Bulmaca Oyunu",
    "paket": "tv.dukkan.akilvarmi",
    "dil": "tr",
