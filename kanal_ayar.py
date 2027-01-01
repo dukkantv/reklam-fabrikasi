@@ -496,6 +496,19 @@ def bozuk_baslik(kanal="gizlitarih", ara="raliçeden"):
                     print("BAŞLIK DÜZELTİLDİ →", yeni)
 
 
+def baslik_yaz():
+    """Yayındaki tek bir videonun başlığını değiştirir. TEK_KANAL="kanal:video_id", YENI_BASLIK="..." (boşsa yalnız gösterir)."""
+    kanal, vid = os.environ["TEK_KANAL"].split(":", 1)
+    v = yt_get(kanal, "videos?part=snippet&id=" + vid)["items"][0]["snippet"]
+    print("ŞİMDİKİ:", v["title"])
+    yeni = os.environ.get("YENI_BASLIK")
+    if yeni:
+        sn = {k: v[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in v}
+        sn["title"] = yeni
+        yt_post(kanal, "videos?part=snippet", {"id": vid, "snippet": sn}, method="PUT")
+        print("BAŞLIK DÜZELTİLDİ →", yeni)
+
+
 def tanitim():
     """Her kanalın en çok izlenen herkese açık videosunu kanal sayfasının tanıtım videosu (abone olmayanlara
     gösterilen) yapar. Daha iyi bir video öne geçerse tekrar çalıştırmak yeterli."""
@@ -643,4 +656,4 @@ if __name__ == "__main__":
     {"dil_duzelt": dil_duzelt, "yt_gizle": yt_gizle, "denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
-     "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web}[sys.argv[1]]()
+     "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web, "baslik_yaz": baslik_yaz}[sys.argv[1]]()

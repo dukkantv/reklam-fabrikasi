@@ -198,6 +198,42 @@ def ozel_ad(b):
                   lambda m: m.group(1) + " " + m.group(2).capitalize(), b)
 
 
+_KORPUS = None
+
+
+def yazim(b):
+    """1 Oca 2027: yapay zekâ bazen Türkçe harfi düşürüyor ("mesaji", 1 Ocak'ta böyle yayınlandı). Kendi açıklama ve senaryolarımızda
+    aynı kelimenin Türkçe harfli yazımı çok daha sık geçiyorsa (en az 15 kez ve 15 katı) o yazım kullanılır. Yalnız eksik harfi tamamlar."""
+    global _KORPUS
+    import collections, glob
+    kat = lambda w: w.translate(str.maketrans("çğıöşü", "cgiosu")); ozel = lambda w: sum(c in "çğıöşü" for c in w)
+    if _KORPUS is None:
+        C, kok = collections.Counter(), os.path.dirname(os.path.abspath(__file__))
+        for d in ("kuyruk/*.json", "kuyruk/arsiv/*.json", "senaryolar/*.json", "neolur/*.json", "yeni_format/**/*.json"):
+            for f in glob.glob(os.path.join(kok, d), recursive=True):
+                try:
+                    t = open(f, encoding="utf-8").read()
+                    if d.startswith("kuyruk"):
+                        t = json.loads(t).get("aciklama") or ""
+                    C.update(alt(w) for w in re.findall(r"[^\W\d_]+", t))
+                except Exception:
+                    continue
+        G = collections.defaultdict(list)
+        for w, n in C.items():
+            G[kat(w)].append((n, w))
+        _KORPUS = (C, G)
+    C, G = _KORPUS
+
+    def duz(m):
+        w = m.group(0); d = alt(w)
+        n, v = max(G.get(kat(d), [(0, d)]))
+        if len(d) < 4 or v == d or ozel(v) <= ozel(d) or n < 15 or C[d] * 15 > n:
+            return w
+        print(f"kapak_seo: yazım düzeltildi {w} → {v}")
+        return ust(v) if w == ust(d) else (ust(v[0]) + v[1:] if w[0] == ust(d[0]) else v)
+    return re.sub(r"(?<![#\w])[^\W\d_]+", duz, b)
+
+
 def baslik_gecerli(yeni, eski, kisa):
     if not yeni or not (20 <= len(yeni) <= 100):
         return False
@@ -404,7 +440,7 @@ def paket(kanal, baslik, aciklama="", kisa=True, mevcut_etiketler=()):
         yeni = re.sub(r"\s*#shorts\b", "", str(g.get("baslik", "")), flags=re.I).strip().strip('"')
         if kisa and yeni:
             yeni = (yeni[:90] + " #shorts") if "#shorts" in baslik.lower() else yeni[:100]
-        yeni = ozel_ad(yeni)
+        yeni = ozel_ad(yazim(yeni))
         if baslik_gecerli(yeni, baslik, kisa):
             sonuc["baslik"] = yeni
         else:

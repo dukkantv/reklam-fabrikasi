@@ -1,0 +1,77 @@
+{
+ "baslik_tr": "Kartaca İmparatorluğu",
+ "baslik_en": "Carthaginian Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Carthaginian Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Carthaginian Empire",
+  "Carthage"
+ ],
+ "vasallar": true,
+ "renk": [
+  150,
+  90,
+  190
+ ],
+ "vasal_renk": [
+  190,
+  150,
+  215
+ ],
+ "bolge": [
+  -11,
+  21,
+  26,
+  47
+ ],
+ "yil_bas": -500,
+ "yil_son": -146,
+ "sure_sn": 28,
+ "yillar": [
+  -500,
+  -400,
+  -323,
+  -300,
+  -200,
+  -100
+ ],
+ "olaylar": [
+  {
+   "yil": -480,
+   "tr": "Himera Savaşı",
+   "en": "Battle of Himera",
+   "lon": 13.82,
+   "lat": 37.97
+  },
+  {
+   "yil": -264,
+   "tr": "Birinci Pön Savaşı",
+   "en": "First Punic War begins",
+   "lon": 15.55,
+   "lat": 38.19
+  },
+  {
+   "yil": -218,
+   "tr": "Hannibal Alpleri aşıyor",
+   "en": "Hannibal crosses the Alps",
+   "lon": 7.0,
+   "lat": 45.2
+  },
+  {
+   "yil": -202,
+   "tr": "Zama Savaşı",
+   "en": "Battle of Zama",
+   "lon": 9.4,
+   "lat": 36.3
+  },
+  {
+   "yil": -146,
+   "tr": "Kartaca yıkıldı",
+   "en": "Carthage destroyed",
+   "lon": 10.32,
+   "lat": 36.85
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "1 Oca 2027: tarihler World History Encyclopedia + Wikipedia/Met Museum ile doğrulandı."
+}

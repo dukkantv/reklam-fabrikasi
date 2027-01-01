@@ -1,0 +1,82 @@
+{
+ "baslik_tr": "Lehistan-Litvanya Birliği",
+ "baslik_en": "Poland–Lithuania · Every Year",
+ "kisa_en": "Rise and Fall of Poland–Lithuania",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Poland-Lithuania",
+  "Polish–Lithuanian Commonwealth",
+  "Poland"
+ ],
+ "vasallar": true,
+ "renk": [
+  205,
+  70,
+  90
+ ],
+ "vasal_renk": [
+  230,
+  140,
+  150
+ ],
+ "bolge": [
+  9,
+  43,
+  43,
+  61
+ ],
+ "yil_bas": 1385,
+ "yil_son": 1795,
+ "sure_sn": 28,
+ "yillar": [
+  1400,
+  1492,
+  1500,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783,
+  1800
+ ],
+ "olaylar": [
+  {
+   "yil": 1385,
+   "tr": "Krewo Birliği",
+   "en": "Union of Krewo",
+   "lon": 26.29,
+   "lat": 54.31
+  },
+  {
+   "yil": 1410,
+   "tr": "Grunwald Savaşı",
+   "en": "Battle of Grunwald",
+   "lon": 20.12,
+   "lat": 53.49
+  },
+  {
+   "yil": 1569,
+   "tr": "Lublin Birliği",
+   "en": "Union of Lublin",
+   "lon": 22.57,
+   "lat": 51.25
+  },
+  {
+   "yil": 1772,
+   "tr": "Birinci paylaşım",
+   "en": "First Partition",
+   "lon": 21.01,
+   "lat": 52.23
+  },
+  {
+   "yil": 1795,
+   "tr": "Devlet haritadan silindi",
+   "en": "Third Partition",
+   "lon": 21.01,
+   "lat": 52.23
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "1 Oca 2027: tarihler Wikipedia + British Academy (R. Frost) + encyclopedia.com ile doğrulandı."
+}

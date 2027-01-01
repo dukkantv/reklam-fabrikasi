@@ -996,6 +996,21 @@ def _yt_onceki(token, baslik, gun=7):
 
 # 1 Oca 2027: gerçekçi yapay zekâ çizimi ve klon ses kullanan kanallarda YouTube'un "değiştirilmiş veya yapay içerik" beyanı açık yüklenir.
 # Hiçbir videoda açık değildi (rapor/dagitim.json "yapay": null); para kazanma başvurusunda şeffaflık eksiği sayılabilirdi. Erişimi düşürmez.
+DOGRULAMA = ("kanalda telefon doğrulaması yok; YouTube 15 dakikadan uzun videoyu kabul etmiyor. "
+             "Kanala geçip youtube.com/verify sayfasından doğrulanınca video kendiliğinden yüklenir")
+
+
+def uzun_yuklenir(token):
+    """1 Oca 2027: 15 dk'dan uzun video yalnız telefonla doğrulanmış kanala yüklenir. Ring Out Race'in 13 ve 20 Aralık turnuvaları (30 dk)
+    bu yüzden "Video kullanılamıyor" kalmıştı. Kontrol çalışmazsa yüklemeye engel olmaz."""
+    try:
+        kod, _, v = istek("https://www.googleapis.com/youtube/v3/channels?part=status&mine=true", headers={"Authorization": f"Bearer {token}"})
+        return kod != 200 or v["items"][0]["status"].get("longUploadsStatus") == "allowed"
+    except Exception as e:
+        print("Doğrulama durumu okunamadı:", str(e)[:120])
+        return True
+
+
 YAPAY_BEYAN = {"gizlitarih", "dramabite", "kasakurgu"}
 
 
@@ -1009,8 +1024,20 @@ def youtube_yukle(kayit):
     if onceki:
         print(f"{kayit['id']}: bu başlık zaten yüklü ({onceki[0]}), tekrar yüklenmiyor")
         return onceki
+    if kayit.get("dogrulama_bekle") and not uzun_yuklenir(token):      # videoyu boşuna indirme
+        raise RuntimeError(DOGRULAMA)
     yerel = os.path.join("/tmp", kayit["dosya"])
     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
+    if kayit.get("uzun"):
+        try:
+            _ffmpeg_hazir()
+            sn = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", yerel],
+                                      capture_output=True, text=True).stdout.strip() or 0)
+        except Exception as e:
+            print("Süre ölçülemedi:", str(e)[:120]); sn = 0
+        if sn > 895 and not uzun_yuklenir(token):
+            kayit["dogrulama_bekle"] = True
+            raise RuntimeError(DOGRULAMA)
     zaman = zaman_sec(kayit)
     dil = "en" if kayit["kanal"] in INGILIZCE_KANALLAR else "tr"
     aciklama = kayit["aciklama"] if dil == "en" else urunlu_aciklama(kayit["aciklama"])

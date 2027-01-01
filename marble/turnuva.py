@@ -34,6 +34,9 @@ DUZEN = {
     "uzun": {"ulke": 100, "turlar": [("ROUND 1", 10, 10, 5, 88), ("ROUND 2", 5, 10, 4, 100),
                                      ("QUARTER-FINALS", 4, 5, 2, 70), ("SEMI-FINALS", 2, 4, 2, 80),
                                      ("GRAND FINAL", 1, 4, 1, 200)]},
+    # 1 Oca 2027: kanal telefonla doğrulanana kadar Pazar turnuvası (YouTube 15 dk'dan uzununu kabul etmiyor): 48 ülke ≈ 13 dk
+    "uzun15": {"ulke": 48, "turlar": [("GROUP STAGE", 6, 8, 4, 58), ("QUARTER-FINALS", 4, 6, 2, 52),
+                                      ("SEMI-FINALS", 2, 4, 2, 52), ("GRAND FINAL", 1, 4, 1, 90)]},
 }
 
 

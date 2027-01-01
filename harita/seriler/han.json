@@ -1,0 +1,77 @@
+{
+ "baslik_tr": "Han İmparatorluğu",
+ "baslik_en": "Han Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Han Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Han Empire",
+  "Han"
+ ],
+ "vasallar": true,
+ "renk": [
+  200,
+  60,
+  50
+ ],
+ "vasal_renk": [
+  225,
+  130,
+  120
+ ],
+ "bolge": [
+  74,
+  130,
+  15,
+  50
+ ],
+ "yil_bas": -202,
+ "yil_son": 220,
+ "sure_sn": 28,
+ "yillar": [
+  -200,
+  -100,
+  -1,
+  100,
+  200,
+  300
+ ],
+ "olaylar": [
+  {
+   "yil": -202,
+   "tr": "Liu Bang imparator oldu",
+   "en": "Liu Bang becomes emperor",
+   "lon": 108.9,
+   "lat": 34.3
+  },
+  {
+   "yil": -138,
+   "tr": "Zhang Qian batıya gidiyor",
+   "en": "Zhang Qian heads west",
+   "lon": 94.7,
+   "lat": 40.1
+  },
+  {
+   "yil": -111,
+   "tr": "Nanyue fethedildi",
+   "en": "Conquest of Nanyue",
+   "lon": 113.3,
+   "lat": 23.1
+  },
+  {
+   "yil": 25,
+   "tr": "Doğu Han kuruldu",
+   "en": "Eastern Han restored",
+   "lon": 112.45,
+   "lat": 34.6
+  },
+  {
+   "yil": 220,
+   "tr": "Han Hanedanı sona erdi",
+   "en": "End of the Han dynasty",
+   "lon": 112.45,
+   "lat": 34.6
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "_not": "1 Oca 2027: tarihler Wikipedia zaman çizelgesi + World History Encyclopedia ile doğrulandı."
+}

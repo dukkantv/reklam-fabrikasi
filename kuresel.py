@@ -133,6 +133,15 @@ def history_maps(tur, deneme):
 
 
 # ─────────────────────────── RING OUT RACE ───────────────────────────
+def dogrulanmis(kanal):
+    """Kanal telefonla doğrulanmış mı (rapor/dagitim.json, "Kanal Ayar → dagitim" yazar). Bilinmiyorsa hayır: kısa turnuva her kanala yüklenir."""
+    try:
+        d = json.load(open(os.path.join(KOK, "rapor", "dagitim.json"), encoding="utf-8"))
+        return d["kanallar"][kanal]["kanal_durumu"]["longUploadsStatus"] == "allowed"
+    except Exception:
+        return False
+
+
 def ring_out(tur, deneme):
     import turnuva
     import yaris
@@ -171,7 +180,7 @@ def ring_out(tur, deneme):
                     f"#marblerace #countries #satisfying #shorts")
         etiket = YARIS_ETIKET + [f"{ad.lower()} countries", "flags race"]
     else:
-        sonuc = turnuva.turnuva(tur, video, tohum)
+        sonuc = turnuva.turnuva("uzun15" if tur == "uzun" and not dogrulanmis("ringout") else tur, video, tohum)
         n = len(sonuc["ulkeler"])
         dk = round(sonuc["sure"] / 60)
         baslik = (f"{n} Countries Marble Tournament – Only 1 Champion 🏆 ({dk} min)" if tur == "orta" else
