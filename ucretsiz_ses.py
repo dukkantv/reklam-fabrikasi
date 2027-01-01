@@ -95,6 +95,7 @@ def cumleler(metin, sinir=220):
 
 # 25 Ara 2026: klon bazen cümleyi tekrarlıyor ya da uyduruyordu (uyku belgeselinde üç sahne). KULAK_KONTROL=1 iken her parça
 # Whisper'a dinletilir; metne uymuyorsa yeniden okunur, olmazsa cümle cümle okunur, en iyi okuma kalır. Yine de uymayanlar SORUN'da.
+_son_soz = [None]       # _dinle'nin son okumada duyduğu son sözün bitiş saniyesi
 KULAK_ESIK, SORUN, _kulak = 0.90, [], None      # ölçüm: temiz sahneler 0,93–1,00, bozuk üç sahne 0,49 / 0,72 / 0,79
 
 
@@ -115,7 +116,10 @@ def _dinle(dalga, sr):
             from faster_whisper import WhisperModel
             _kulak = WhisperModel(os.environ.get("KULAK_MODEL", "medium"), device="cpu", compute_type="int8")
         x = ta.functional.resample(dalga.cpu().float(), sr, 16000).squeeze(0).numpy()
-        return " ".join(s.text.strip() for s in _kulak.transcribe(x, language="tr", condition_on_previous_text=False)[0])
+        L = list(_kulak.transcribe(x, language="tr", condition_on_previous_text=False, word_timestamps=True)[0])
+        soz = [k for b in L for k in (b.words or []) if re.search(r"\w", k.word)]
+        _son_soz[0] = soz[-1].end if soz else None
+        return " ".join(b.text.strip() for b in L)
     except Exception as e:
         print("Kulak kontrolü çalışmadı, okumalar denetimsiz sürüyor:", str(e)[:200], flush=True)
         _kulak = False
@@ -141,6 +145,31 @@ def _puan(metin, duyulan, sure):
     return p * 0.85 if sure > 0.13 * len(a) + 1.5 else p
 
 
+def kuyruk_kes(w, sr, son_soz):
+    """1 Oca 2027: klon bazen son sözden sonra kısa bir mırıltı/çıtırtı ekliyor (Çırağan denemesinde 14 satırın çoğunda).
+    Son sözün bitişinden sonra, arada en az 0,12 sn sessizlik bırakıp başlayan ses atılır. Son sözün kendisine dokunmaz."""
+    if not son_soz:
+        return w
+    x = w.squeeze(0).cpu().numpy(); n = int(sr * 0.01)
+    if len(x) < n * 20:
+        return w
+    import numpy as np
+    k = len(x) // n; e = np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1) + 1e-12)
+    dolu = e > max(np.percentile(e, 95) * 0.03, 1e-4)          # konuşma düzeyinin ~30 dB altı sessizlik sayılır
+    i = min(int(son_soz * 100), k - 1)
+    bas = max(0, i - 25)                                        # Whisper sınırı 0,2 sn kadar kayabilir: biraz geriden bak
+    bitis = None
+    for j in range(bas, k):
+        if not dolu[j:j + 12].any():                            # ilk 0,12 sn'lik sessizlik
+            if j >= i - 12:
+                bitis = j; break
+    if bitis is None or not dolu[bitis:].any():
+        return w                                                # arkada fazladan ses yok
+    u = min(len(x), (bitis + 8) * n); y = x[:u].copy(); f = min(len(y), int(sr * 0.05)); y[-f:] *= np.linspace(1, 0, f)
+    print(f"kulak: son sözden sonraki {(len(x) - u) / sr:.2f} sn fazlalık atıldı", flush=True)
+    return torch.from_numpy(y).unsqueeze(0)
+
+
 def _denetimli(uret, sr, c, ic=False):
     en_iyi, onceki, kisa = (-1.0, None, ""), None, len(_sade(c)) < 12      # çok kısa sözü Whisper şaşırıyor: yalnız süresine bakılır
     for dn in range(3):
@@ -148,6 +177,8 @@ def _denetimli(uret, sr, c, ic=False):
         if duyulan is None:
             return 1.0, w, ""
         p = _puan(c, duyulan, w.shape[-1] / sr)
+        if p >= KULAK_ESIK and not kisa:
+            w = kuyruk_kes(w, sr, _son_soz[0])
         if p > en_iyi[0]:
             en_iyi = (p, w, duyulan)
         if p >= KULAK_ESIK:

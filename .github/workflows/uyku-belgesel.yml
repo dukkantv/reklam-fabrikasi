@@ -1,7 +1,7 @@
 name: Gizli Tarih - Uyku Modu Belgeseli (haftalık)
 
 # 1 Ara 2026 (Levent): her hafta 30–60 dk "uyku modu" tarih belgeseli → Gizli Tarih Dosyası, Cumartesi 22:13.
-# Kanalın yayınlanmış belgesel senaryolarından (senaryolar/) sakin tek parça derleme: uyku_derle.py.
+# 1 Oca 2027: sıfırdan yazılmış TEK konulu senaryodan üretilir (senaryolar/uyku-<konu>.json); yeni senaryo yoksa o hafta atlar. uyku_derle.py.
 # Bölümler paralel işlerde üretilir (her biri ~8 dk, Levent'in ücretsiz klon sesiyle), sonra birleştirilir.
 # Ara dosyalar (bölüm videoları) şifreli taşınır (kasa); depo herkese açık.
 on:
@@ -206,7 +206,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          KAYIT_EK: '{"inceleme_bekle": true, "tt_atla": "içindeki hikâyeler TikTok paketleri olarak ayrı ayrı gitti"}'   # Claude bakana kadar yüklenmez; bakılmazsa yayına 4 saat kala yüklenir (yt_kuyruk.py)
+          KAYIT_EK: '{"inceleme_bekle": true, "tt_atla": "uzun uyku belgeseli: yalnız YouTube"}'   # Claude bakana kadar yüklenmez; bakılmazsa yayına 4 saat kala yüklenir (yt_kuyruk.py)
           KAPAK_SEO: "0"   # uyku başlığı/etiketleri bilinçli seçildi; SEO aracı değiştirmesin
         run: |
           export SABIT_YAYIN="${{ inputs.yayin }}"

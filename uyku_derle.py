@@ -2,6 +2,9 @@
 # Kanalın yayınlanmış belgesel senaryolarını (senaryolar/*.json) sakin bir "tek parça" gece belgeseline dönüştürür:
 # kanca/abone çağrıları çıkarılır, yumuşak açılış + bölüm geçişleri + kapanış eklenir, bölümler belgesel.py ile
 # BELGESEL_UYKU=1 modunda ayrı işlerde (paralel) üretilir, sonra birleştirilir.
+# 1 Oca 2027: artık her belgesel SIFIRDAN yazılmış TEK konu: senaryolar/uyku-<konu>.json ("uyku_tek": true, "bolumler": [{sahne, ad}], sahneler).
+# Haftalık iş yalnız yeni böyle bir senaryo varsa çalışır; eski belgeselleri birleştirme yalnız elle "senaryolar" yazılırsa yapılır
+# (izleyici aynı hikâyeyi yeniden görüyordu; YouTube da tekrar kullanılan içeriği para kazanmada eler).
 #   python uyku_derle.py plan          → cikti/uyku/plan.json + GitHub matris çıktısı (bolumler=[1,2,..])
 #   python uyku_derle.py bolum N       → senaryolar/_uyku_bolum.json (N. bölümün temizlenmiş senaryosu)
 #   python uyku_derle.py birlestir     → bölüm videolarını birleştirir, kapak/açıklama/yayin.json hazırlar
@@ -75,6 +78,28 @@ def adaylar(elle=()):
     return out
 
 
+def tek_konular():
+    """Henüz yayına hazırlanmamış, sıfırdan yazılmış tek konulu uyku senaryoları (dosya adları, eskiden yeniye)."""
+    kul, out = set(kullanilanlar()), []
+    for f in sorted(glob.glob(os.path.join(SEN, "uyku-*.json"))):
+        s = json.load(open(f, encoding="utf-8"))
+        if s.get("uyku_tek") and os.path.basename(f) not in kul:
+            out.append((s.get("yazildi", ""), os.path.basename(f)))
+    return [x for _, x in sorted(out)]
+
+
+def tek_plan(dosya):
+    """Tek senaryoyu kendi bölümlerine ayırır; her bölüm ayrı işte üretilir."""
+    s = json.load(open(os.path.join(SEN, dosya), encoding="utf-8"))
+    b = s["bolumler"]; L = []
+    for i, x in enumerate(b):
+        bas, son = x["sahne"] - 1, (b[i + 1]["sahne"] - 1 if i + 1 < len(b) else len(s["sahneler"]))
+        L.append({"dosya": dosya, "ad": x["ad"], "bas": bas, "son": son,
+                  "kelime": sum(len(y["metin"].split()) for y in s["sahneler"][bas:son])})
+    return {"no": len(kullanilanlar()) + 1, "ana": os.environ.get("UYKU_BASLIK", "").strip() or s["baslik"], "tek": True,
+            "osmanli": bool(s.get("osmanli", True)), "bolumler": L, "kelime": sum(x["kelime"] for x in L), "tarih": dt.date.today().isoformat()}
+
+
 def _bu_hafta_var():
     """Yayın kuyruğunda henüz yayınlanmamış bir uyku belgeseli varsa True (çift video olmasın)."""
     import glob
@@ -120,6 +145,18 @@ def plan():
         open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\nzaten=1\n")
         return
     elle = [x.strip() for x in os.environ.get("UYKU_SENARYO", "").split(",") if x.strip()]      # aynı seçimi yeniden üretmek için
+    tek = [x for x in elle if x.startswith("uyku-")] or ([] if elle else tek_konular())
+    if tek or not elle:
+        if not tek:
+            print("Yeni tek konulu uyku senaryosu yok (senaryolar/uyku-*.json) — bu hafta atlandı; eski belgeseller birleştirilmez")
+            open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\n")
+            return
+        p = tek_plan(tek[0])
+        json.dump(p, open(os.path.join(CIKTI, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"Uyku belgeseli (tek konu): {p['ana']} · {len(p['bolumler'])} bölüm · {p['kelime']} kelime (~{p['kelime'] / 100:.0f} dk)")
+        open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write(
+            f"bolumler={json.dumps(list(range(1, len(p['bolumler']) + 1)))}\nsenaryolar=senaryolar/{tek[0]}\n")
+        return
     hepsi = adaylar(elle)
     gruplar = {}
     for a in hepsi:
@@ -166,6 +203,13 @@ def bolum(n):
     p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
     b = p["bolumler"][n - 1]
     s = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8"))
+    if p.get("tek"):      # açılış, geçiş ve kapanış senaryonun kendisinde yazılı
+        sahneler = s["sahneler"][b["bas"]:b["son"]]
+        json.dump({"baslik": f"{p['ana']} · Bölüm {n}: {b['ad']}", "kapak_yazi": "UYKU İÇİN TARİH", "aciklama": "",
+                   "etiketler": s.get("etiketler", []), "bolumler": [], "sahneler": sahneler},
+                  open(os.path.join(SEN, "_uyku_bolum.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"Bölüm {n}: {b['ad']} → {len(sahneler)} sahne, {b['kelime']} kelime")
+        return
     sahneler = temizle(s["sahneler"])
     ilk = sahneler[0]
     gorsel = {k: ilk[k] for k in ("nesne", "arama", "gorsel", "resim") if ilk.get(k)}
@@ -213,7 +257,18 @@ def kapak_yap(p, parcalar, dk, kapak):
         sys.path.insert(0, KOK)
         import kapak_resimli as kr
         A = []
-        for n, (b, v) in enumerate(zip(p["bolumler"], parcalar)):
+        if p.get("tek"):      # konuyu gösteren açılış sahneleri (ilk 70 sn); en canlı ve net kare seçilir
+            import numpy as np
+            from PIL import Image
+            s = json.load(open(os.path.join(SEN, p["bolumler"][0]["dosya"]), encoding="utf-8"))
+            satir = s.get("kapak_satirlar") or kr.satir_bol(s.get("kapak_yazi") or p["ana"])
+            for k in range(3, 70, 6):
+                y = os.path.join(CIKTI, f"aday_tek_{k:02d}.jpg")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(k), "-i", parcalar[0], "-frames:v", "1",
+                                "-vf", "eq=brightness=0.06:saturation=1.3", "-q:v", "2", y], check=True)
+                h = np.asarray(Image.open(y).convert("HSV").resize((160, 90)), dtype=float)
+                A.append((h[..., 2].std() / 64 + h[..., 1].mean() / 255 + h[..., 2].mean() / 400, y, kr.yer_bul(y)[0], satir))
+        for n, (b, v) in enumerate([] if p.get("tek") else zip(p["bolumler"], parcalar)):
             s = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8"))
             satir = s.get("kapak_satirlar") or kr.satir_bol(s.get("kapak_yazi") or b["ad"])
             T, adet = sure(v), 24
@@ -262,10 +317,18 @@ def birlestir():
                 "\n\nAnlatılan bilgiler genel kabul görmüş tarih kaynaklarına dayanır; rivayetler ayrıca belirtilir. "
                 "Görseller temsilidir. Anlatım yapay zekâ destekli seslendirmedir; senaryo ve kurgu kanalımıza aittir.\n\n"
                 "#uykuiçintarih #tarihbelgeseli #gizlitarihdosyasi")
+    if p.get("tek"):
+        s = json.load(open(os.path.join(SEN, p["bolumler"][0]["dosya"]), encoding="utf-8"))
+        aciklama = (s["aciklama"].strip() + "\n\nUyumadan önce, çalışırken ya da yolda dinlemek için sakin anlatımlı, tek konulu uzun belgesel. "
+                    "Ani ses yok; yavaş anlatım, kısık fon müziği.\n\n📌 Bölümler\n" + "\n".join(bolum_satir) +
+                    "\n\n" + s.get("kaynaklar", "") + "\n\nGörseller temsilidir. Anlatım yapay zekâ destekli seslendirmedir; senaryo ve kurgu kanalımıza aittir."
+                    "\n\n#uykuiçintarih #tarihbelgeseli #gizlitarihdosyasi").strip()
     etiket = ["uyku için tarih", "uyku belgeseli", "tarih belgeseli", "sakin anlatım", "uyurken dinle",
               "sesli tarih", "osmanlı tarihi" if p["osmanli"] else "tarihin gizemleri", "gizli tarih dosyası",
               "uzun belgesel", "tarih dinle"]
-    for b in p["bolumler"][:5]:      # her hikâyenin kendi senaryosundaki ilk etiketi (aranan ad); yoksa kısaltılmış başlığı
+    if p.get("tek"):
+        etiket = (s.get("etiketler") or []) + etiket[:-2]
+    for b in ([] if p.get("tek") else p["bolumler"][:5]):      # her hikâyenin kendi senaryosundaki ilk etiketi (aranan ad); yoksa kısaltılmış başlığı
         e = json.load(open(os.path.join(SEN, b["dosya"]), encoding="utf-8")).get("etiketler") or [_kisa(b["ad"])]
         etiket.append(e[0])
     kapak = os.path.join(CIKTI, "kapak.jpg")
@@ -273,7 +336,7 @@ def birlestir():
     json.dump({"video": son, "kapak": kapak if os.path.exists(kapak) else "", "baslik": baslik[:100],
                "aciklama": aciklama, "etiketler": etiket, "sure_dk": round(dk, 1)},
               open(os.path.join(CIKTI, "yayin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    yeni = [b["dosya"] for b in p["bolumler"]]; kul = kullanilanlar(yeni)
+    yeni = list(dict.fromkeys(b["dosya"] for b in p["bolumler"])); kul = kullanilanlar(yeni)
     json.dump(kul + yeni, open(KULLANILAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
