@@ -9,6 +9,7 @@ env:
   KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
 jobs:
   ses:
+    if: contains(github.event.head_commit.message, '[ses]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,6 +31,7 @@ jobs:
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           git add pano/ses.tgz.enc && git commit -qm "Pano denemesi: ses" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1
   arsiv:
+    if: contains(github.event.head_commit.message, '[arsiv]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,4 +39,4 @@ jobs:
       - run: python3 pano/arsiv.py
       - run: |
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
-          git add pano/aday && git commit -qm "Pano denemesi: arşiv adayları" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1
+          git add pano/aday2 && git commit -qm "Pano denemesi: arşiv adayları" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1
