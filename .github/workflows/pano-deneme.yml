@@ -1,0 +1,40 @@
+name: Pano film denemesi (ses + arşiv)
+permissions:
+  contents: write
+on:
+  push:
+    branches: [pano-deneme]
+    paths: ["pano/senaryo.json", "pano/arsiv.py", "pano/ses.py"]
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kasa.py ac
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper "av<19" requests numpy
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: chatterbox-mtl-v1}
+      - run: python pano/ses.py
+        env: {KULAK_KONTROL: "1"}
+      - run: |
+          tar -C /tmp -czf /tmp/ses.tgz pano
+          python3 -c "import kasa; kasa.dosya_sifrele('/tmp/ses.tgz','pano/ses.tgz.enc')"
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add pano/ses.tgz.enc && git commit -qm "Pano denemesi: ses" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1
+  arsiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pano/arsiv.py
+      - run: |
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          git add pano/aday && git commit -qm "Pano denemesi: arşiv adayları" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1

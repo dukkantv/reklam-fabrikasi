@@ -1,0 +1,22 @@
+{"title":"Çırağan Baskını",
+ "takes":[
+ {"take":"T01","lines":[
+  {"id":1,"spoken":"Yirmi Mayıs bin sekiz yüz yetmiş sekiz. İstanbul'da bir saray basılıyor.","gap_after":0.35},
+  {"id":2,"spoken":"Hedefleri hazine değil, tek bir adam: tahttan indirilmiş padişah, Beşinci Murad.","gap_after":1.5}]},
+ {"take":"T02","lines":[
+  {"id":3,"spoken":"Murad tahtta sadece doksan üç gün kalmıştı.","gap_after":0.35},
+  {"id":4,"spoken":"Hasta olduğu söylendi, yerine kardeşi Abdülhamid geçti.","gap_after":0.35},
+  {"id":5,"spoken":"O günden beri Murad, Çırağan Sarayı'nda göz hapsindeydi.","gap_after":0.8}]},
+ {"take":"T03","lines":[
+  {"id":6,"spoken":"Onu kurtarmaya kalkan kişi bir asker değil, bir gazeteciydi: Ali Suavi.","gap_after":0.35},
+  {"id":7,"spoken":"Baskından bir gün önce gazetede şöyle yazdı: Sorunlar pek büyük, ama çaresi pek kolay.","gap_after":0.6},
+  {"id":8,"spoken":"Ertesi sabah, yüzlerce göçmenle sarayın kapısına dayandı.","gap_after":0.7}]},
+ {"take":"T04","lines":[
+  {"id":9,"spoken":"Muhafızları aştılar, Murad'ın dairesine çıktılar.","gap_after":0.35},
+  {"id":10,"spoken":"Ali Suavi eski padişahın koluna girdi, onu dışarı çıkarmaya çalıştı.","gap_after":0.4},
+  {"id":11,"spoken":"Tam o anda Beşiktaş muhafızı Hasan Ağa yetişti. Elindeki sopa, Ali Suavi'nin sonu oldu.","gap_after":0.5},
+  {"id":12,"spoken":"Yirmiden fazla kişi öldü. Baskın bastırıldı.","gap_after":1.0}]},
+ {"take":"T05","lines":[
+  {"id":13,"spoken":"Murad bir daha tahta çıkamadı. Yirmi altı yıl sonra, yine Çırağan'da öldü.","gap_after":0.7},
+  {"id":14,"spoken":"Peki sence bu bir kurtarma mıydı, yoksa bir darbe mi?","gap_after":0}]}
+ ]}
