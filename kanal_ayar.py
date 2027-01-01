@@ -509,6 +509,32 @@ def baslik_yaz():
         print("BAŞLIK DÜZELTİLDİ →", yeni)
 
 
+KARDES = {"tr": ["gizlitarih", "dukkantv", "dramabite", "ilturnuva", "kasakurgu"], "en": ["historymaps", "ringout"]}
+
+
+def kardes_kanallar():
+    """1 Oca 2027: her kanalın ana sayfasına aynı dildeki diğer kanallarımızın rafı ("Diğer kanallarımız"). Yeni açılan kanallar (Dedektif Gölge) görünsün."""
+    kimlik = {}
+    for L in KARDES.values():
+        for k in L:
+            try:
+                kimlik[k] = yt_get(k, "channels?part=id&mine=true")["items"][0]["id"]
+            except Exception as e:
+                print(k, "kimlik okunamadı:", str(e)[:120])
+    for dil, L in KARDES.items():
+        for k in L:
+            try:
+                istenen = [kimlik[x] for x in L if x != k and x in kimlik]
+                var = [x for x in yt_get(k, "channelSections?part=snippet,contentDetails&mine=true").get("items", []) if x["snippet"]["type"] == "multipleChannels"]
+                if var:
+                    print(k, "raf zaten var:", len(var[0].get("contentDetails", {}).get("channels", [])), "kanal"); continue
+                r = yt_post(k, "channelSections?part=snippet,contentDetails", {"snippet": {"type": "multipleChannels", "title": "Diğer kanallarımız" if dil == "tr" else "Our other channel"},
+                                                                          "contentDetails": {"channels": istenen}})
+                print(k, "raf eklendi:", len(istenen), "kanal", str(r)[:80])
+            except Exception as e:
+                print(k, "raf eklenemedi:", str(e)[:200])
+
+
 def tanitim():
     """Her kanalın en çok izlenen herkese açık videosunu kanal sayfasının tanıtım videosu (abone olmayanlara
     gösterilen) yapar. Daha iyi bir video öne geçerse tekrar çalıştırmak yeterli."""
@@ -656,4 +682,4 @@ if __name__ == "__main__":
     {"dil_duzelt": dil_duzelt, "yt_gizle": yt_gizle, "denetle": denetle, "guncelle": guncelle, "listeler": listeler, "banner": banner,
      "facebook": facebook, "profil": profil, "esnaf_gizle": esnaf_gizle, "videolar": videolar, "turnuva_profil": turnuva_profil, "kasa_profil": kasa_profil, "kasa_foto_link": kasa_foto_link, "fikstur_paylas": fikstur_paylas, "yorum_dene": yorum_dene,
      "tanitim": tanitim, "eksikleri_tamamla": eksikleri_tamamla, "bakim": bakim, "fb_bakim": fb_bakim, "bozuk_baslik": bozuk_baslik, "canli_durum": canli_durum,
-     "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web, "baslik_yaz": baslik_yaz}[sys.argv[1]]()
+     "kasakurgu_gecis": kasakurgu_gecis, "kasakurgu_fb_web": kasakurgu_fb_web, "baslik_yaz": baslik_yaz, "kardes_kanallar": kardes_kanallar}[sys.argv[1]]()

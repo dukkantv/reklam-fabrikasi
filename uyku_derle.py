@@ -100,14 +100,15 @@ def tek_plan(dosya):
             "osmanli": bool(s.get("osmanli", True)), "bolumler": L, "kelime": sum(x["kelime"] for x in L), "tarih": dt.date.today().isoformat()}
 
 
-def _bu_hafta_var():
-    """Yayın kuyruğunda henüz yayınlanmamış bir uyku belgeseli varsa True (çift video olmasın)."""
+def _bu_hafta_var(ana=None):
+    """Yayın kuyruğunda henüz yayınlanmamış bir uyku belgeseli varsa adı (çift video olmasın). Tek konulu belgeselde yalnız AYNI ad sayılır:
+    haftalık görev gelecek haftanınkini bu haftanınki yayınlanmadan hazırlayabilir (1 Oca 2027)."""
     import glob
     simdi = dt.datetime.now(dt.timezone.utc)
     for f in glob.glob(os.path.join(KOK, "kuyruk", "*.json")):
         try:
             k = json.load(open(f, encoding="utf-8"))
-            if "Uyku İçin" in k.get("baslik", "") and k.get("durum") != "iptal" and \
+            if "Uyku İçin" in k.get("baslik", "") and k.get("durum") != "iptal" and (not ana or k["baslik"].startswith(ana + " |")) and \
                     dt.datetime.fromisoformat(k.get("yayin") or k.get("sabit_yayin") or "2000-01-01T00:00:00+00:00") > simdi:
                 return k["baslik"]
         except Exception:
@@ -139,7 +140,9 @@ def bos_baslik(osmanli, sayi):
 
 def plan():
     os.makedirs(CIKTI, exist_ok=True)
-    var = _bu_hafta_var()
+    secili = [x.strip() for x in os.environ.get("UYKU_SENARYO", "").split(",") if x.strip().startswith("uyku-")] or \
+        ([] if os.environ.get("UYKU_SENARYO", "").strip() else tek_konular())
+    var = _bu_hafta_var(json.load(open(os.path.join(SEN, secili[0]), encoding="utf-8"))["baslik"] if secili else None)
     if var and os.environ.get("ZORLA") != "1":
         print("Bu hafta için uyku belgeseli zaten kuyrukta:", var, "— atlandı")
         open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a").write("bolumler=[]\nzaten=1\n")
@@ -286,10 +289,10 @@ def kapak_yap(p, parcalar, dk, kapak):
 
 
 def birlestir():
-    var = _bu_hafta_var()
+    p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
+    var = _bu_hafta_var(p["ana"] if p.get("tek") else None)
     if var and os.environ.get("ZORLA") != "1":
         sys.exit(f"Bu haftanın uyku belgeseli zaten kuyrukta: {var} — ikinci kopya eklenmedi")
-    p = json.load(open(os.path.join(CIKTI, "plan.json"), encoding="utf-8"))
     parcalar, zaman, bolum_satir = [], 0.0, []
     for n, b in enumerate(p["bolumler"], 1):
         v = os.path.join(CIKTI, f"bolum_{n}.mp4")
@@ -348,7 +351,10 @@ def eskiyi_kapat():
         if isinstance(k, dict) and "Uyku İçin" in k.get("baslik", "") and k.get("durum") == "onaylandi" and not k.get("video_id"):
             L.append((k["id"], f, k))
     L.sort(key=lambda x: x[0])
+    ana = lambda k: k["baslik"].split(" |")[0]
     for i, f, k in L[:-1]:
+        if ana(k) != ana(L[-1][2]):      # 1 Oca 2027: başka konu = kopya değil, kendi haftasında yayınlanır
+            continue
         k.update(durum="iptal", yerine_gecen=L[-1][0])
         json.dump(k, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("eski kopya kapandı:", i, "→", L[-1][0])
