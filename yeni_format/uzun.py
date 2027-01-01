@@ -435,7 +435,18 @@ class Uzun:
             sure = max(tt + SAHNE_SON, 2.4 if sc["tip"] == "bolum" else 3.0)
             n_oge = len(sc.get(OGE.get(sc["tip"], ""), [])) if sc["tip"] in OGE else (2 if sc["tip"] == "karsilastir" else 0)
             if n_oge:
-                if len(seg) >= n_oge:
+                if sc["tip"] == "karsilastir" and seg:
+                    # 1 Oca 2027: rakamlar seste yazıyla okunduğu için kelime eşleşmesi kartı geç getiriyordu;
+                    # her sütun, başlığının ("Uzun video", "Shorts"...) ilk geçtiği cümleyle gelir.
+                    metinler = [c[2] for c in seg]
+                    yedek = eslestir(oge_metinleri(sc), metinler) if len(seg) >= 2 else [0, 0]
+                    olay, bas = [], 0
+                    for k, yan in enumerate(("sol", "sag")):
+                        bk = _kokler(sc[yan]["baslik"])
+                        j = next((j for j in range(bas, len(seg)) if bk & _kokler(metinler[j])), max(bas, yedek[k]))
+                        j = min(j, len(seg) - 1)
+                        olay.append(seg[j][0]); bas = j
+                elif len(seg) >= n_oge:
                     olay = [seg[k][0] for k in eslestir(oge_metinleri(sc), [c[2] for c in seg])]
                 else:
                     olay = [0.5 + k * (sure - 1.2) / n_oge for k in range(n_oge)]
