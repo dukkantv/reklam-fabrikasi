@@ -67,9 +67,9 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       HAFIZA_DOSYA: /tmp/uzman/canli-hafiza.json
       BOZ: ${{ inputs.gizlilik == 'private' && inputs.boz || '' }}
-      SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.deneme && '1' || '' }}
+      SOHBET_DENE: ${{ inputs.gizlilik == 'private' && inputs.mod != 'planli' && inputs.deneme && '1' || '' }}
       SAHIP_OKU: ${{ inputs.gizlilik == 'private' && '1' || '' }}
-      KARE: ${{ inputs.gizlilik == 'private' && 'canli/kare' || '' }}
+      KARE: ${{ inputs.gizlilik == 'private' && inputs.mod != 'planli' && 'canli/kare' || '' }}
     steps:
       - run: echo "IS_BAS=$(date +%s)" >> "$GITHUB_ENV"      # iş en çok 350 dk sürebilir: rövanş buna göre oynatılır
       - uses: actions/checkout@v4
@@ -103,12 +103,12 @@ jobs:
           rm -f canli/uzman/dersler.json canli/uzman/lig.json
           mkdir -p /tmp/pv && cp canli/kare/prova.mp4 /tmp/pv/canli-prova.mp4 && cp canli/kare/prova.txt /tmp/pv/canli-prova.txt && python3 kasa.py gh release upload deneme /tmp/pv/canli-prova.mp4 /tmp/pv/canli-prova.txt --clobber -R ${{ github.repository }}
       - name: Hafızayı ve dersleri sakla (yalnız gerçek yayın)
-        if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
+        if: ${{ always() && (inputs.gizlilik != 'private' || inputs.mod == 'planli') && inputs.mod != 'planla' && inputs.mod != 'tazele' }}
         run: |
           mkdir -p /tmp/uzman; for a in dersler lig; do [ -s canli/uzman/$a.json ] && cp canli/uzman/$a.json /tmp/uzman/canli-$a.json; done
           cd /tmp/uzman && L=$(ls canli-*.json 2>/dev/null) && [ -n "$L" ] && python3 $GITHUB_WORKSPACE/kasa.py gh release upload kuyruk $L --clobber -R ${{ github.repository }} || true
       - name: Bu yayının derslerini ortak deftere yaz
-        if: ${{ always() && inputs.gizlilik != 'private' && inputs.mod != 'planla' && inputs.mod != 'tazele' && inputs.mod != 'prova' }}
+        if: ${{ always() && (inputs.gizlilik != 'private' || inputs.mod == 'planli') && inputs.mod != 'planla' && inputs.mod != 'tazele' && inputs.mod != 'prova' }}
         continue-on-error: true
         env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"}
         run: python3 canli/uzman/ortak_ders.py ver
@@ -132,7 +132,7 @@ jobs:
           git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
           git add canli/plan.json; git diff --cached --quiet && exit 0; git commit -qm "Canlı yayın planlandı" && (for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q origin main; sleep $((i * 5)); done; exit 1)
       - name: Hata bildirimi
-        if: failure() && inputs.gizlilik != 'private'
+        if: failure() && (inputs.gizlilik != 'private' || inputs.mod == 'planli')
         run: |
           curl -s "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode text="⚠️ Canlı yayın sorunsuz tamamlanmadı, Claude'a söyle baksın." >/dev/null
   # Sunucunun o an uydurduğu cümleleri Levent'in klon sesiyle söyleyen makineler (28 Ara 2026). Çalışmazsa yayın hazır sözlerle sürer.
