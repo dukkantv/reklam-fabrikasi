@@ -97,9 +97,11 @@ def video_parcasi(video, bas, uzunluk, cikti, baslik="", etiket="", sinir=None, 
         if os.path.getsize(cikti) > (sinir or SINIR) * 1.08:
             raise RuntimeError("video boyut sınırını aştı")
         return cikti
+    # 1 Oca 2027: belgeselde her sahnenin sonundaki ses paketi kısaltılmış; atempo zaman damgasına bakmadığı için hızlandırılan
+    # videoda (10:00'ı biraz aşanlar) ses sona doğru 1,9 sn geç kalıyordu. aresample sesi önce damgalara uydurur.
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{uzunluk:.2f}", "-i", video,
                     "-vf", _filtre(video, baslik, etiket, cikti) + (f",setpts=PTS/{hizlandir:.5f}" if hizlandir != 1.0 else ""),
-                    *(["-af", f"atempo={hizlandir:.5f}"] if hizlandir != 1.0 else []), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+                    *(["-af", f"aresample=async=1000:first_pts=0,atempo={hizlandir:.5f}"] if hizlandir != 1.0 else []), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
                     "-pix_fmt", "yuv420p", "-b:v", str(hiz), "-maxrate", str(int(hiz * 1.4)), "-bufsize", str(hiz * 2),
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", cikti], check=True)
     if not sinir and os.path.getsize(cikti) > 49 * 1024 * 1024:
