@@ -1,6 +1,7 @@
 """1855 haritasının İstanbul bölümünü büyük çözünürlükte keser."""
 import io, os, subprocess, sys, time, urllib.request, urllib.error
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow"], check=True)
+import importlib, site; importlib.invalidate_caches(); site.main(); sys.path.append(site.getusersitepackages())
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 UA = "GizliTarihPano/1.0 (https://github.com/dukkantv/reklam-fabrikasi; dukkan.tvstudio@gmail.com)"
