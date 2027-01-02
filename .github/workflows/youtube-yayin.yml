@@ -127,10 +127,8 @@ jobs:
         run: |
           git config user.name "Dükkan TV Bot"
           git config user.email "dukkan.tvstudio@gmail.com"
-          python3 kasa.py kapat && git add -A kuyruk tokens
-          git diff --cached --quiet && exit 0
-          git commit -m "Yayın kuyruğu güncellendi"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i * 4)); done
+          python3 kasa.py kapat
+          python3 kuyruk_kaydet.py "Yayın kuyruğu güncellendi" kuyruk tokens   # 2 Oca 2027: çakışmada alan alan birleştirir, kayıt kaybolmaz
 
   # GitHub planlı tetiklemeleri sık atlıyor: bu iş sıradaki paylaşım saatine kadar bekler ve
   # "YouTube Yayın"ı yeniden başlatır. Böylece kesintisiz bir zincir oluşur; cron sadece yedek.
