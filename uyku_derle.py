@@ -260,12 +260,12 @@ def kapak_yap(p, parcalar, dk, kapak):
         sys.path.insert(0, KOK)
         import kapak_resimli as kr
         A = []
-        if p.get("tek"):      # konuyu gösteren açılış sahneleri (ilk 70 sn); en canlı ve net kare seçilir
+        if p.get("tek"):      # konuyu gösteren açılış sahnesi (ilk 10 sn); en canlı ve net kare seçilir
             import numpy as np
             from PIL import Image
             s = json.load(open(os.path.join(SEN, p["bolumler"][0]["dosya"]), encoding="utf-8"))
             satir = s.get("kapak_satirlar") or kr.satir_bol(s.get("kapak_yazi") or p["ana"])
-            for k in range(3, 70, 6):
+            for k in range(3, 10, 2):      # yalnız ilk sahne: konunun mekânı (2 Oca 2027: en renkli kare mumlu yazma çıkmıştı, sarayı anlatmıyordu)
                 y = os.path.join(CIKTI, f"aday_tek_{k:02d}.jpg")
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(k), "-i", parcalar[0], "-frames:v", "1",
                                 "-vf", "eq=brightness=0.06:saturation=1.3", "-q:v", "2", y], check=True)
