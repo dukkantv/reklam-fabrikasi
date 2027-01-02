@@ -273,6 +273,20 @@ def fb_bekliyor_mu(kanal):
     return bool(h and h.get("fb_izin") and h.get("sayfa_id"))
 
 
+def fb_uzun_yukle(kanal, video_yolu, aciklama):
+    """90 saniyeden uzun dikey videoyu (ör. Kale Savaşı) Facebook sayfasına normal video olarak yükler: Reels ucu uzun videoyu almıyor (2 Oca 2027)."""
+    h = ig_hesap(kanal)
+    with open(video_yolu + ".txt", "w", encoding="utf-8") as f:
+        f.write(aciklama[:2200])
+    r = subprocess.run(["curl", "-s", "-m", "1500", "-K", "-"], capture_output=True, text=True, input="\n".join([
+        f'url = "https://graph-video.facebook.com/v25.0/{h["sayfa_id"]}/videos"', f'form-string = "access_token={h["token"]}"',
+        f'form = "source=@{video_yolu}"', f'form = "description=<{video_yolu}.txt"']))
+    try:
+        return json.loads(r.stdout)["id"]
+    except Exception:
+        raise RuntimeError("Facebook uzun video yüklenemedi: " + r.stdout[:300])
+
+
 def fb_reels_yukle(kanal, video_yolu, aciklama):
     """Videoyu kanalın Facebook SAYFASINA Reels olarak paylaşır. Döndürür: video_id."""
     h = ig_hesap(kanal)

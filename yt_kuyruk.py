@@ -1370,7 +1370,7 @@ def kontrol():
                         kaydet(kayit)
                         raise _ZatenVar()
                     gh("release", "download", "kuyruk", "-p", kayit["dosya"], "-D", "/tmp", "--clobber")
-                    fid = fb_reels_yukle(kayit["kanal"], meta_video(kayit, os.path.join("/tmp", kayit["dosya"])), ig_aciklama(kayit))
+                    fid = (ig_ortak.fb_uzun_yukle if kayit.get("dikey_uzun") else fb_reels_yukle)(kayit["kanal"], meta_video(kayit, os.path.join("/tmp", kayit["dosya"])), ig_aciklama(kayit))
                     kayit.update(fb="paylasildi", fb_id=fid)
                     kaydet(kayit)
                     print(f"📘 {ad}: \"{kayit['baslik']}\" Facebook'ta paylaşıldı.")
