@@ -1,0 +1,77 @@
+{
+ "baslik_tr": "Safevi İmparatorluğu",
+ "baslik_en": "Safavid Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Safavid Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Safavid Empire"
+ ],
+ "vasallar": true,
+ "renk": [
+  40,
+  150,
+  130
+ ],
+ "vasal_renk": [
+  90,
+  150,
+  140
+ ],
+ "bolge": [
+  36,
+  72,
+  20,
+  46
+ ],
+ "yil_bas": 1501,
+ "yil_son": 1736,
+ "sure_sn": 28,
+ "yillar": [
+  1492,
+  1530,
+  1600,
+  1650,
+  1700,
+  1715,
+  1783
+ ],
+ "olaylar": [
+  {
+   "yil": 1501,
+   "tr": "I. İsmail Tebriz'de şah oldu",
+   "en": "Ismail I crowned shah in Tabriz",
+   "lon": 46.29,
+   "lat": 38.08
+  },
+  {
+   "yil": 1555,
+   "tr": "Osmanlılarla Amasya Barışı",
+   "en": "Peace of Amasya with the Ottomans",
+   "lon": 35.83,
+   "lat": 40.65
+  },
+  {
+   "yil": 1598,
+   "tr": "Başkent İsfahan'a taşındı",
+   "en": "Capital moves to Isfahan",
+   "lon": 51.67,
+   "lat": 32.65
+  },
+  {
+   "yil": 1639,
+   "tr": "Kasr-ı Şirin (Zuhab) Antlaşması",
+   "en": "Treaty of Zuhab",
+   "lon": 45.58,
+   "lat": 34.52
+  },
+  {
+   "yil": 1736,
+   "tr": "Nadir Şah Safevi dönemini bitirdi",
+   "en": "Nader Shah ends Safavid rule",
+   "lon": 48.0,
+   "lat": 39.6
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "kaynak_not": "1501: Encyclopaedia Iranica 'Safavid dynasty' + Britannica 'Ismail I'; 1555 Amasya ve 1639 Zuhab: Wikipedia + Iranica/EBSCO; 1598 İsfahan: Met Museum 'Shah Abbas and the Arts of Isfahan' + Iranica 'Isfahan vii'; 1736 Nadir Şah: Britannica + Iranica."
+}

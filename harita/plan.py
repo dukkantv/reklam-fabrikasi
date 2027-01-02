@@ -52,11 +52,12 @@ BOLGE = {
 #   Emevi/Abbasi (veri setinin 700 haritası İran'ı hâlâ Sasani gösteriyor), Hollanda (sömürgeler dikey ekranda çok küçük kalıyor).
 # 26 Ara 2026 haftalık görev: bekleyen imparatorluk kalmadı → portekiz + habsburg sıradaki yere (15, 16) eklendi.
 # 1 Oca 2027: bölge videoları 300'ün altında, imparatorluklar 1.000–2.700 izleniyor → han + kartaca + lehistan sıradaki yere (21, 22, 23); ortadogu çıkarıldı.
+# 2 Oca 2027 haftalık görev: kartaca + lehistan'dan sonra bekleyen imparatorluk kalmıyordu → kutsalroma + safevi (24, 25), bölgelerden önce.
 SIRA = {
     "kisa": ["imp:mogol", "imp:bizans", "imp:rusya", "imp:ispanya", "imp:ingiliz", "imp:osmanli", "imp:roma",
              "bolge:balkanlar", "imp:fransa", "imp:pers", "bolge:anadolu", "bolge:kafkasya",
              "imp:babur", "imp:isvec", "imp:qing", "imp:portekiz", "imp:habsburg", "bolge:ortaasya", "bolge:iber", "bolge:italya",
-             "bolge:kuzeyafrika", "imp:han", "imp:kartaca", "imp:lehistan", "bolge:cin", "bolge:hindistan"],
+             "bolge:kuzeyafrika", "imp:han", "imp:kartaca", "imp:lehistan", "imp:kutsalroma", "imp:safevi", "bolge:cin", "bolge:hindistan"],
     "orta": ["imp:osmanli_uzun", "bolge:avrupa", "bolge:ortadogu", "imp:roma_uzun", "bolge:asya",
              "bolge:akdeniz", "bolge:afrika", "bolge:amerika"],
     "uzun": ["imp:dunya", "bolge:avrasya", "bolge:akdeniz", "bolge:avrupa"],

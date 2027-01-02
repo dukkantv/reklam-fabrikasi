@@ -1,0 +1,80 @@
+{
+ "baslik_tr": "Kutsal Roma İmparatorluğu",
+ "baslik_en": "Holy Roman Empire · Every Year",
+ "kisa_en": "Rise and Fall of the Holy Roman Empire",
+ "alt_en": "Rise and Fall",
+ "adlar": [
+  "Holy Roman Empire"
+ ],
+ "vasallar": true,
+ "renk": [
+  190,
+  150,
+  40
+ ],
+ "vasal_renk": [
+  150,
+  120,
+  60
+ ],
+ "bolge": [
+  -2,
+  24,
+  38,
+  57
+ ],
+ "yil_bas": 962,
+ "yil_son": 1806,
+ "sure_sn": 28,
+ "yillar": [
+  1000,
+  1100,
+  1200,
+  1300,
+  1400,
+  1492,
+  1530,
+  1600,
+  1650,
+  1815
+ ],
+ "olaylar": [
+  {
+   "yil": 962,
+   "tr": "I. Otto Roma'da imparator taç giydi",
+   "en": "Otto I crowned emperor in Rome",
+   "lon": 12.45,
+   "lat": 41.9
+  },
+  {
+   "yil": 1356,
+   "tr": "Altın Boğa fermanı: yedi seçici prens",
+   "en": "Golden Bull: seven prince-electors",
+   "lon": 11.08,
+   "lat": 49.45
+  },
+  {
+   "yil": 1438,
+   "tr": "Habsburglar tahta çıkıyor",
+   "en": "The Habsburgs take the throne",
+   "lon": 8.68,
+   "lat": 50.11
+  },
+  {
+   "yil": 1648,
+   "tr": "Vestfalya Barışı",
+   "en": "Peace of Westphalia",
+   "lon": 7.63,
+   "lat": 51.96
+  },
+  {
+   "yil": 1806,
+   "tr": "II. Franz imparatorluğu dağıttı",
+   "en": "Francis II dissolves the empire",
+   "lon": 16.37,
+   "lat": 48.21
+  }
+ ],
+ "kunye": "Borders approximate · Data: historical-basemaps (aourednik)",
+ "kaynak_not": "962 taç: Britannica 'Otto I' + Wikipedia 'Holy Roman Empire'; 1356 Altın Boğa: Yale Avalon + Historisches Lexikon Bayerns; 1438 seçim: Wikipedia '1438 imperial election' + Britannica 'Albert II'; 1648 Vestfalya: Britannica + Wikipedia; 1806 dağılma: Britannica + Wikipedia. Veri setinde 1783/1800 haritaları HRE'yi parçalı gösteriyor, bu yüzden 1700/1715/1783/1800 haritaları HRE'yi Avusturya'sız ya da parçalı gösteriyor; yillar 1650'den 1815'e atlar."
+}

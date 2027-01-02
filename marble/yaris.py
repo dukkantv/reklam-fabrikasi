@@ -71,7 +71,18 @@ def bayrak(kod, cap):
     os.makedirs(klasor, exist_ok=True)
     svg = os.path.join(klasor, f"{kod}.svg")
     if not os.path.exists(svg):
-        urllib.request.urlretrieve(BAYRAK_URL.format(kod), svg)
+        # 27 Ara 2026: bayrak sunucusu bir kez 503 verdi ve Pazar turnuvası hiç üretilmedi → birkaç kez dene.
+        import time
+        for deneme in range(6):
+            try:
+                tmp = svg + ".part"
+                urllib.request.urlretrieve(BAYRAK_URL.format(kod), tmp)
+                os.replace(tmp, svg)
+                break
+            except Exception:
+                if deneme == 5:
+                    raise
+                time.sleep(5 * (deneme + 1))
     png = os.path.join("/tmp", f"bayrak_{kod}_{cap}.png")
     cairosvg.svg2png(url=svg, write_to=png, output_width=cap * 2, output_height=cap * 2)
     im = Image.open(png).convert("RGBA").resize((cap * 2, cap * 2), Image.LANCZOS)
