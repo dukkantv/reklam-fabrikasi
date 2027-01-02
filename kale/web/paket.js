@@ -21382,7 +21382,7 @@ function hudKur(cv, AY2, PRT, SAYI2) {
 
 // kale.js
 var SAYI = [100, 500, 1e3, 5e3, 1e4, 5e4, 1e5];
-var _s = 20270102;
+var _s = 173192619;
 var R = () => {
   _s = _s + 1831565813 | 0;
   let t = Math.imul(_s ^ _s >>> 15, 1 | _s);
@@ -21399,7 +21399,7 @@ var GEN = 46;
 var LN = 18;
 var EN = 1080;
 var BOY = 1920;
-var AY = window.AYAR = { sehir: ["\u0130STANBUL", "ANKARA"], renk: [[1619029, 682800], [15016495, 9375514]], cark: [30, 105, 185], sonuc: [[4, 2], [3, 5], [6, 5]], don: [[6.6, 8.3], [6.6, 8.3], [8.5, 6.6]] };
+var AY = window.AYAR = { sehir: ["ADANA", "URFA"], renk: [[1619029, 682800], [15016495, 9375514]], cark: [30, 105, 185], sonuc: [[5, 5], [4, 4], [3, 4]], don: [[6.6, 8.3], [6.6, 8.3], [6.6, 8.5]] };
 var rd;
 var sc;
 var cam;
@@ -22159,6 +22159,8 @@ window.adim = (dt = 1 / 30) => {
   const g = G;
   g.t += dt;
   const t = g.t;
+  if (!g.mp) g.mp = [R() * 6.283, R() * 6.283];
+  g.mo = Math.sin(t * 0.19 + g.mp[0]) + 0.55 * Math.sin(t * 0.118 + g.mp[1]);
   g.sars *= Math.exp(-dt * 4.2);
   const SV = (g.faz - 1) / 2 | 0, son = g.faz == 7;
   if (g.faz == 0 && t >= 3.4) {
@@ -22173,11 +22175,11 @@ window.adim = (dt = 1 / 30) => {
   const N = [kacN(0), kacN(1)], top = N[0] + N[1], fk = top ? (N[0] - N[1]) / top : 0, cark = g.faz > 0 && g.faz % 2 == 0, temas = g.t > 8.2;
   const gec = g.ts0 ? t - g.ts0 : 99;
   if (temas && !cark && !g.bit) {
-    const r = [0.024, 0.029, 0.035, 0.052][SV] * yum(cl2((gec - 3) / 7, 0.25, 1)) * (son && Math.abs(fk) > 0.55 ? 1.7 : 1) * (1 + 0.55 * Math.sin(t * 1.7) * Math.sin(t * 0.63 + 1)), S = Math.min(N[0], N[1]);
+    const r = [0.024, 0.029, 0.033, 0.03][SV] * yum(cl2((gec - 3) / 7, 0.25, 1)) * (son && Math.abs(fk) > 0.55 ? 1.7 : 1) * (1 + 0.55 * Math.sin(t * 1.7) * Math.sin(t * 0.63 + 1)), S = Math.min(N[0], N[1]);
     for (let k = 0; k < 2; k++) {
-      let ka = r * S * (k ? 1 + 0.3 * fk : 1 - 0.3 * fk) * dt * (1 + (k ? -1 : 1) * (0.34 * Math.sin(t * 0.47 + 0.6) + 0.2 * Math.sin(t * 1.31)));
+      let ka = r * S * (k ? 1 + 0.3 * fk : 1 - 0.3 * fk) * dt * (1 + (k ? 1 : -1) * 0.1 * cl2(g.mo, -1.4, 1.4) + (k ? -1 : 1) * (0.24 * Math.sin(t * 0.47 + g.mp[0]) + 0.15 * Math.sin(t * 1.31 + g.mp[1])));
       const o = N[k];
-      if (son && N[k] < N[1 - k] && N[k] < 2500) ka = N[k] * dt * 1.1 + 40 * dt;
+      if (son && N[k] < N[1 - k] && N[k] < Math.min(2500, N[1 - k] * 0.06)) ka = N[k] * dt * 1.1 + 40 * dt;
       if (o > 0) for (const q of g.g[k]) {
         const pay = ka * q.n / o;
         q.n = Math.max(0, q.n - pay);
@@ -22201,7 +22203,7 @@ window.adim = (dt = 1 / 30) => {
     if (q.n < 0.5) for (const a of q.L) a.ol || oldur(a);
   }
   if (!g.bit) {
-    const hd = !temas ? 0 : Math.sign(fk) * Math.pow(Math.abs(fk), 0.62) * 1.42, hz = 0.11 * yum(cl2((gec - 4) / 6, 0, 1)) * (son && Math.abs(fk) > 0.4 ? 1.8 : 1);
+    const mk = g.faz == 1 ? 0.35 : son ? 1.1 * (1 - yum(cl2((gec - 16) / 22, 0, 1))) : 1.75, hd = !temas ? 0 : Math.sign(fk) * Math.pow(Math.abs(fk), 0.62) * 1.42 + g.mo * mk, hz = 0.2 * yum(cl2((gec - 4) / 6, 0, 1)) * (son && Math.abs(fk) > 0.4 ? 1.8 : 1);
     g.F += (cl2(hd, -1.3, 1.3) - g.F) * hz * dt * (cark ? 0 : 1);
     if (cark && Math.abs(g.F) > 0.35) g.F += (Math.sign(g.F) * 0.34 - g.F) * 0.3 * dt;
   }
@@ -22214,10 +22216,10 @@ window.adim = (dt = 1 / 30) => {
   }
   if (!cark && !g.bit) for (let k = 0; k < 2; k++) {
     const s = k ? g.F : -g.F;
-    if (s > 0.72 && N[1 - k] > N[k]) {
+    if (s > 0.72 && (!son || N[1 - k] > N[k])) {
       const gz = cl2((s - 0.72) / 0.3, 0, 1);
       g.ks = (g.ks || 0) + dt;
-      const vur = [0, 9300, 12500, 31e3][SV];
+      const vur = [0, 17e3, 17e3, 15500][SV];
       g.bk = (g.bk || 0) + vur * gz * dt;
       if (g.ks > 0.42) {
         g.ks = 0;
@@ -22646,8 +22648,8 @@ window.ciz = () => {
 };
 window.kare = () => new Promise((r) => document.getElementById("son").toBlob(r, "image/jpeg", 0.94));
 window.V3 = Vector3;
-window.SURE = 279;
-window.KONUS = [[0.4, 5.13, "\u0130stanbul mu, Ankara m\u0131? \u0130ki kale kar\u015F\u0131 kar\u015F\u0131ya, tek kazanan olacak!", "v01"], [5.75, 4.3, "Kalelerin g\xFCc\xFC bir milyon. \u0130ki tarafta da tam bin asker var.", "v02"], [10.6, 4.05, "Ve sava\u015F ba\u015Flad\u0131! Ordular meydan\u0131n ortas\u0131nda \xE7arp\u0131\u015F\u0131yor!", "v03"], [16.9, 3.07, "Manc\u0131n\u0131klar hi\xE7 susmuyor, surlara ta\u015F ya\u011F\u0131yor!", "v04"], [20.7, 3.13, "K\u0131l\u0131\xE7 k\u0131l\u0131ca, g\xF6\u011F\xFCs g\xF6\u011F\xFCse bir sava\u015F bu!", "v25"], [25.3, 2.71, "Sen hangi taraftas\u0131n? \u015Eehrini yorumlara yaz!", "v05"], [30.3, 3.58, "Ve \xE7ark d\xF6n\xFCyor! Bakal\u0131m hangi \u015Fehre ka\xE7 asker \xE7\u0131kacak?", "w01"], [36.75, 1.84, "\u0130stanbul'a on bin asker!", "w02"], [38.85, 2, "Ankara'ya sadece bin asker!", "w03"], [42, 5.12, "\u0130stanbul'un takviye birlikleri kap\u0131dan \xE7\u0131k\u0131yor, meydan ye\u015File b\xFCr\xFCnd\xFC!", "w04"], [51.5, 2.76, "Ankara direniyor, ama say\u0131lar\u0131 \xE7ok az!", "w05"], [57, 3.23, "\u0130ki tarafta da kay\u0131plar art\u0131yor, meydan toz duman!", "v23"], [64, 3.8, "Ankara geri \xE7ekiliyor! \u0130stanbul, d\xFC\u015Fman surlar\u0131na dayand\u0131!", "v11"], [72.6, 3.69, "Kule y\u0131k\u0131ld\u0131! Ankara'n\u0131n kalesi a\u011F\u0131r yara ald\u0131!", "v12"], [80.5, 3.18, "Her k\u0131l\u0131\xE7 darbesi, \u015Fehrin kaderini belirliyor!", "w19"], [90, 3.5, "Ankaral\u0131lar, sak\u0131n pes etmeyin! Daha son \xE7ark d\xF6nmedi!", "v13"], [105.3, 3.42, "\u0130kinci \xE7ark d\xF6n\xFCyor! Ankara'n\u0131n bir mucizeye ihtiyac\u0131 var!", "w06"], [111.8, 1.84, "\u0130stanbul'a be\u015F bin asker!", "w07"], [113.8, 4.6, "Ankara'ya elli bin asker! \u0130\u015Fte bu, dengeleri alt\xFCst eder!", "w08"], [122.3, 3.01, "\u015Eu kalabal\u0131\u011Fa bak\u0131n, ucu buca\u011F\u0131 g\xF6r\xFCnm\xFCyor!", "w20"], [129, 3.68, "Ankara'n\u0131n ordusu sel gibi ak\u0131yor, \u0130stanbul geri \xE7ekiliyor!", "w09"], [140.5, 3.79, "Ankara geri d\xF6nd\xFC! Bu sefer \u0130stanbul'un surlar\u0131 sallan\u0131yor!", "v19"], [157, 3.94, "\u0130stanbul'un da kulesi y\u0131k\u0131ld\u0131! Kaleyi koruyan bir avu\xE7 asker kald\u0131!", "w10"], [171.5, 3.62, "\u0130stanbullular, nefesinizi tutun! Son \xE7ark her \u015Feyi de\u011Fi\u015Ftirebilir!", "w11"], [185.3, 3.68, "Son \xE7ark d\xF6n\xFCyor! Sava\u015F\u0131n kaderi \u015Fimdi belli olacak!", "v14"], [191.75, 2.12, "Ankara'ya elli bin asker daha!", "w12"], [193.95, 3.63, "Ve \u0130stanbul'a, y\xFCz bin asker! \u0130nan\u0131lmaz!", "w13"], [200.8, 4.53, "Meydanda neredeyse iki y\xFCz bin asker var! B\xF6yle bir sava\u015F g\xF6r\xFClmedi!", "w14"], [212, 4.05, "Omuz omuza \xE7arp\u0131\u015F\u0131yorlar, iki taraf da bir ad\u0131m geri atm\u0131yor!", "w15"], [227.3, 4.52, "\u0130stanbul a\u011F\u0131r basmaya ba\u015Flad\u0131! Ankara ad\u0131m ad\u0131m geri \xE7ekiliyor!", "w16"], [243.2, 4.15, "\u0130stanbul yeniden Ankara surlar\u0131nda! Bu sefer geri d\xF6n\xFC\u015F yok!", "w17"], [254.6, 2.21, "Kale d\xFC\u015F\xFCyor, kale d\xFC\u015F\xFCyor!", "v20"], [264, 3.97, "Sava\u015F\u0131 \u0130stanbul kazand\u0131! Son \xE7arkla gelen b\xFCy\xFCk zafer!", "w18"], [271.2, 3.31, "S\u0131radaki sava\u015Fta hangi iki \u015Fehir kap\u0131\u015Fs\u0131n? Yorumlara yaz!", "v22"]];
+window.SURE = 274;
+window.KONUS = [[0.4, 4.47, "Adana m\u0131, Urfa m\u0131? \u0130ki kale kar\u015F\u0131 kar\u015F\u0131ya, tek kazanan olacak!", "a01"], [5.3, 4.3, "Kalelerin g\xFCc\xFC bir milyon. \u0130ki tarafta da tam bin asker var.", "v02"], [10.6, 4.05, "Ve sava\u015F ba\u015Flad\u0131! Ordular meydan\u0131n ortas\u0131nda \xE7arp\u0131\u015F\u0131yor!", "v03"], [16.9, 3.07, "Manc\u0131n\u0131klar hi\xE7 susmuyor, surlara ta\u015F ya\u011F\u0131yor!", "v04"], [20.7, 3.13, "K\u0131l\u0131\xE7 k\u0131l\u0131ca, g\xF6\u011F\xFCs g\xF6\u011F\xFCse bir sava\u015F bu!", "v25"], [25.3, 2.71, "Sen hangi taraftas\u0131n? \u015Eehrini yorumlara yaz!", "v05"], [30.3, 3.58, "Ve \xE7ark d\xF6n\xFCyor! Bakal\u0131m hangi \u015Fehre ka\xE7 asker \xE7\u0131kacak?", "w01"], [36.75, 1.67, "Adana'ya elli bin asker!", "a02"], [38.6, 3.07, "Urfa'ya da elli bin asker! \u0130ki \u015Fehir e\u015Fit!", "a03"], [42, 3.22, "\u0130ki kap\u0131 birden a\xE7\u0131ld\u0131, y\xFCz bin asker meydana ak\u0131yor!", "a04"], [51.5, 3.23, "\u0130ki tarafta da kay\u0131plar art\u0131yor, meydan toz duman!", "v23"], [60.5, 3.18, "Her k\u0131l\u0131\xE7 darbesi, \u015Fehrin kaderini belirliyor!", "w19"], [68, 4.05, "Omuz omuza \xE7arp\u0131\u015F\u0131yorlar, iki taraf da bir ad\u0131m geri atm\u0131yor!", "w15"], [80.3, 3.76, "Urfa bast\u0131r\u0131yor! Adana'n\u0131n surlar\u0131na dayand\u0131lar!", "a05"], [87.8, 3.59, "Adana'n\u0131n kulesi y\u0131k\u0131ld\u0131! Ama sava\u015F daha bitmedi!", "a06"], [99.6, 3.47, "Adana toparland\u0131, \u015Fimdi Urfa'n\u0131n kap\u0131s\u0131nda!", "a07"], [105.3, 3.22, "\u0130kinci \xE7ark d\xF6n\xFCyor! Bakal\u0131m e\u015Fitlik bozulacak m\u0131?", "a08"], [111.75, 1.79, "Adana'ya on bin asker!", "a09"], [113.6, 3.98, "Urfa'ya da on bin! \u0130nan\u0131l\u0131r gibi de\u011Fil, yine ayn\u0131 say\u0131!", "a10"], [121.5, 3.01, "\u015Eu kalabal\u0131\u011Fa bak\u0131n, ucu buca\u011F\u0131 g\xF6r\xFCnm\xFCyor!", "w20"], [136.3, 3.35, "Adana y\xFCkleniyor! Urfa kalesinden bir kule d\xFC\u015Ft\xFC!", "a11"], [148.8, 4.24, "Urfa cevap veriyor, cephe bir o yana bir bu yana gidiyor!", "a12"], [173.5, 3.44, "Kimse kimseye \xFCst\xFCnl\xFCk kuram\u0131yor, her \u015Fey son \xE7arka kald\u0131!", "a13"], [185.3, 3.68, "Son \xE7ark d\xF6n\xFCyor! Sava\u015F\u0131n kaderi \u015Fimdi belli olacak!", "v14"], [191.75, 1.75, "Adana'ya be\u015F bin asker!", "a14"], [193.65, 2.81, "Ve Urfa'ya on bin asker! \u0130\u015Fte fark bu!", "a15"], [212.5, 4.34, "Urfa b\xFCt\xFCn g\xFCc\xFCyle sald\u0131r\u0131yor, Adana surlara \xE7ekildi!", "a16"], [226.3, 2.96, "Adana direniyor, ama askerleri t\xFCkeniyor!", "a17"], [246.5, 2.21, "Kale d\xFC\u015F\xFCyor, kale d\xFC\u015F\xFCyor!", "v20"], [258.6, 4.42, "Sava\u015F\u0131 Urfa kazand\u0131! Adana da sonuna kadar direndi, helal olsun!", "a18"], [266, 3.27, "Adanal\u0131lar, r\xF6van\u015F ister misiniz? Yorumlara yaz\u0131n!", "a19"]];
 window.CEKIM = [
   [0, "genis", { r: 178, r2: 160, y: 80, y2: 66 }],
   [3.4, "omuz", { k: 0, x: 30, x2: 24, h: 4.6, z: 6 }],
@@ -22659,43 +22661,44 @@ window.CEKIM = [
   [25.2, "vinc", { k: 1, x: 14, x2: 38, h: 4, h2: 30 }],
   [30, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
   [41.2, "kapi", { k: 0 }],
-  [46.2, "akin", { k: 0, v: 20 }],
-  [51, "omuz", { k: 0, x: 24, x2: 18, h: 5 }],
-  [56, "duello", { x: -4, v: 4 }],
-  [61, "genis", { a: 2.62 }],
-  [67, "omuz", { k: 0, x: 36, x2: 28, h: 5, hy: 4, ix: 16 }],
-  [73, "kale", { k: 1 }],
-  [80, "dip", { k: 1 }],
-  [86, "kale", { k: 1, a: -0.7, d: 0.14, h: 14, hy: 8, r: 60 }],
-  [93, "dip", { k: 1, z: -16, z2: -10, hz: 4, r: 26 }],
-  [97.5, "genis", { a: 2.5 }],
+  [45, "kapi", { k: 1 }],
+  [49, "vinc", { k: 1, x: 20, x2: 30, h: 6, h2: 34 }],
+  [55, "omuz", { k: 1, x: 28, x2: 21, h: 5 }],
+  [61, "genis", { a: 2.6 }],
+  [66.5, "cephe", { v: 8, h: 5.4 }],
+  [72.5, "omuz", { k: 0, x: 28, x2: 21, h: 5 }],
+  [78, "genis", { a: 0.5 }],
+  [83, "kale", { k: 0 }],
+  [90.5, "dip", { k: 0 }],
+  [94.5, "genis", { a: 2.6 }],
+  [99.5, "kale", { k: 1 }],
   [105, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
   [116.2, "kapi", { k: 1 }],
-  [121, "akin", { k: 1, v: 30 }],
-  [126.5, "vinc", { k: 1, x: 20, x2: 30, h: 7, h2: 36 }],
-  [132.5, "cephe", { x: 9, v: -12, h: 6 }],
-  [138, "genis", { a: 0.48 }],
-  [145, "omuz", { k: 1, x: 30, x2: 22, h: 5 }],
-  [150, "kale", { k: 0 }],
-  [157.5, "dip", { k: 0 }],
-  [163.5, "kale", { k: 0, a: -0.65, d: 0.14, h: 15, hy: 8, r: 62 }],
-  [171, "genis", { a: 0.6 }],
-  [178, "kale", { k: 0, a: 0.2, d: 0.2, h: 30, h2: 24, r: 80 }],
+  [120, "akin", { k: 0, v: 18 }],
+  [125, "cephe", { x: 9, v: -10, h: 6 }],
+  [131, "genis", { a: 2.6 }],
+  [136, "omuz", { k: 0, x: 28, x2: 21, h: 5 }],
+  [142, "cephe", { z: GEN / 2 + 26, x: 12, v: -16, h: 10, h2: 6, fov: 26 }],
+  [148, "omuz", { k: 1, x: 28, x2: 20, h: 5 }],
+  [153.5, "genis", { a: 0.5 }],
+  [158.5, "duello", { x: -3, v: 4 }],
+  [163, "omuz", { k: 0, x: 30, x2: 23, h: 6 }],
+  [168, "kale", { k: 1, a: -0.7, d: 0.14, h: 15, hy: 8, r: 60 }],
+  [174, "genis", { a: 2.5 }],
+  [179, "kale", { k: 0 }],
   [185, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
   [196.2, "kapi", { k: 0 }],
-  [200.6, "kapi", { k: 1 }],
-  [204.5, "vinc", { k: 0, x: 20, x2: 32, h: 7, h2: 40 }],
-  [210.5, "cephe", { v: 9, h: 5.4 }],
-  [216, "omuz", { k: 0, x: 30, x2: 23, h: 4.6, z: -4 }],
-  [221, "genis", { a: 2.6 }],
-  [227, "omuz", { k: 1, x: 24, x2: 18, h: 5 }],
-  [232, "cephe", { z: GEN / 2 + 26, x: 12, v: -18, h: 10, h2: 6, fov: 26 }],
-  [238, "genis", { a: 0.5 }],
-  [243, "omuz", { k: 0, x: 26, x2: 19, h: 6 }],
-  [248.5, "kale", { k: 1 }],
-  [254.5, "dip", { k: 1 }],
-  [258.5, "kale", { k: 1, a: 0.4, d: 0.16, h: 34, h2: 30, hy: 14, r: 90 }],
-  [268.5, "zafer", { k: 1 }]
+  [200, "kapi", { k: 1 }],
+  [204, "vinc", { k: 1, x: 20, x2: 32, h: 7, h2: 38 }],
+  [209.5, "cephe", { v: 8, h: 5.4 }],
+  [214.5, "omuz", { k: 1, x: 28, x2: 21, h: 5 }],
+  [219.5, "kale", { k: 0 }],
+  [226, "dip", { k: 0 }],
+  [231, "kale", { k: 0, a: -0.65, d: 0.14, h: 16, r: 64 }],
+  [238, "dip", { k: 0, z: -16, z2: -10, hz: 4, r: 26 }],
+  [242.5, "genis", { a: 0.5 }],
+  [247.5, "kale", { k: 0, a: 0.4, d: 0.16, h: 34, h2: 30, hy: 14, r: 90 }],
+  [259.5, "zafer", { k: 0 }]
 ];
 export {
   SAYI

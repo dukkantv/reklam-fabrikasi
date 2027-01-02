@@ -21,7 +21,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           cd kale && npm init -y >/dev/null && npm i playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null
-          node ciz.js ${{ matrix.p }} 20 279
+          node ciz.js ${{ matrix.p }} 20 274
       - run: |
           mkdir -p kale/parca
           python3 - <<'PY'
