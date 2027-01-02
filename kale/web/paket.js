@@ -1,4 +1,4 @@
-// node_modules/three/build/three.module.js
+// ../kale/node_modules/three/build/three.module.js
 var REVISION = "170";
 var CullFaceNone = 0;
 var CullFaceBack = 1;
@@ -660,17 +660,17 @@ var Matrix3 = class _Matrix3 {
     return this;
   }
   transpose() {
-    let tmp2;
+    let tmp;
     const m = this.elements;
-    tmp2 = m[1];
+    tmp = m[1];
     m[1] = m[3];
-    m[3] = tmp2;
-    tmp2 = m[2];
+    m[3] = tmp;
+    tmp = m[2];
     m[2] = m[6];
-    m[6] = tmp2;
-    tmp2 = m[5];
+    m[6] = tmp;
+    tmp = m[5];
     m[5] = m[7];
-    m[7] = tmp2;
+    m[7] = tmp;
     return this;
   }
   getNormalMatrix(matrix4) {
@@ -3630,25 +3630,25 @@ var Matrix4 = class _Matrix4 {
   }
   transpose() {
     const te = this.elements;
-    let tmp2;
-    tmp2 = te[1];
+    let tmp;
+    tmp = te[1];
     te[1] = te[4];
-    te[4] = tmp2;
-    tmp2 = te[2];
+    te[4] = tmp;
+    tmp = te[2];
     te[2] = te[8];
-    te[8] = tmp2;
-    tmp2 = te[6];
+    te[8] = tmp;
+    tmp = te[6];
     te[6] = te[9];
-    te[9] = tmp2;
-    tmp2 = te[3];
+    te[9] = tmp;
+    tmp = te[3];
     te[3] = te[12];
-    te[12] = tmp2;
-    tmp2 = te[7];
+    te[12] = tmp;
+    tmp = te[7];
     te[7] = te[13];
-    te[13] = tmp2;
-    tmp2 = te[11];
+    te[13] = tmp;
+    tmp = te[11];
     te[11] = te[14];
-    te[14] = tmp2;
+    te[14] = tmp;
     return this;
   }
   setPosition(x, y, z) {
@@ -6415,18 +6415,18 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
         );
       }
     }
-    const tmp2 = new Vector3(), tmp22 = new Vector3();
+    const tmp = new Vector3(), tmp2 = new Vector3();
     const n = new Vector3(), n2 = new Vector3();
     function handleVertex(v) {
       n.fromBufferAttribute(normalAttribute, v);
       n2.copy(n);
       const t = tan1[v];
-      tmp2.copy(t);
-      tmp2.sub(n.multiplyScalar(n.dot(t))).normalize();
-      tmp22.crossVectors(n2, t);
-      const test = tmp22.dot(tan2[v]);
+      tmp.copy(t);
+      tmp.sub(n.multiplyScalar(n.dot(t))).normalize();
+      tmp2.crossVectors(n2, t);
+      const test = tmp2.dot(tan2[v]);
       const w = test < 0 ? -1 : 1;
-      tangentAttribute.setXYZW(v, tmp2.x, tmp2.y, tmp2.z, w);
+      tangentAttribute.setXYZW(v, tmp.x, tmp.y, tmp.z, w);
     }
     for (let i = 0, il = groups.length; i < il; ++i) {
       const group = groups[i];
@@ -7001,9 +7001,9 @@ function cloneUniforms(src) {
 function mergeUniforms(uniforms) {
   const merged = {};
   for (let u = 0; u < uniforms.length; u++) {
-    const tmp2 = cloneUniforms(uniforms[u]);
-    for (const p in tmp2) {
-      merged[p] = tmp2[p];
+    const tmp = cloneUniforms(uniforms[u]);
+    for (const p in tmp) {
+      merged[p] = tmp[p];
     }
   }
   return merged;
@@ -18933,1142 +18933,6 @@ var CanvasTexture = class extends Texture {
     this.needsUpdate = true;
   }
 };
-var Curve = class {
-  constructor() {
-    this.type = "Curve";
-    this.arcLengthDivisions = 200;
-  }
-  // Virtual base class method to overwrite and implement in subclasses
-  //	- t [0 .. 1]
-  getPoint() {
-    console.warn("THREE.Curve: .getPoint() not implemented.");
-    return null;
-  }
-  // Get point at relative position in curve according to arc length
-  // - u [0 .. 1]
-  getPointAt(u, optionalTarget) {
-    const t = this.getUtoTmapping(u);
-    return this.getPoint(t, optionalTarget);
-  }
-  // Get sequence of points using getPoint( t )
-  getPoints(divisions = 5) {
-    const points = [];
-    for (let d = 0; d <= divisions; d++) {
-      points.push(this.getPoint(d / divisions));
-    }
-    return points;
-  }
-  // Get sequence of points using getPointAt( u )
-  getSpacedPoints(divisions = 5) {
-    const points = [];
-    for (let d = 0; d <= divisions; d++) {
-      points.push(this.getPointAt(d / divisions));
-    }
-    return points;
-  }
-  // Get total curve arc length
-  getLength() {
-    const lengths = this.getLengths();
-    return lengths[lengths.length - 1];
-  }
-  // Get list of cumulative segment lengths
-  getLengths(divisions = this.arcLengthDivisions) {
-    if (this.cacheArcLengths && this.cacheArcLengths.length === divisions + 1 && !this.needsUpdate) {
-      return this.cacheArcLengths;
-    }
-    this.needsUpdate = false;
-    const cache = [];
-    let current, last = this.getPoint(0);
-    let sum = 0;
-    cache.push(0);
-    for (let p = 1; p <= divisions; p++) {
-      current = this.getPoint(p / divisions);
-      sum += current.distanceTo(last);
-      cache.push(sum);
-      last = current;
-    }
-    this.cacheArcLengths = cache;
-    return cache;
-  }
-  updateArcLengths() {
-    this.needsUpdate = true;
-    this.getLengths();
-  }
-  // Given u ( 0 .. 1 ), get a t to find p. This gives you points which are equidistant
-  getUtoTmapping(u, distance) {
-    const arcLengths = this.getLengths();
-    let i = 0;
-    const il = arcLengths.length;
-    let targetArcLength;
-    if (distance) {
-      targetArcLength = distance;
-    } else {
-      targetArcLength = u * arcLengths[il - 1];
-    }
-    let low = 0, high = il - 1, comparison;
-    while (low <= high) {
-      i = Math.floor(low + (high - low) / 2);
-      comparison = arcLengths[i] - targetArcLength;
-      if (comparison < 0) {
-        low = i + 1;
-      } else if (comparison > 0) {
-        high = i - 1;
-      } else {
-        high = i;
-        break;
-      }
-    }
-    i = high;
-    if (arcLengths[i] === targetArcLength) {
-      return i / (il - 1);
-    }
-    const lengthBefore = arcLengths[i];
-    const lengthAfter = arcLengths[i + 1];
-    const segmentLength = lengthAfter - lengthBefore;
-    const segmentFraction = (targetArcLength - lengthBefore) / segmentLength;
-    const t = (i + segmentFraction) / (il - 1);
-    return t;
-  }
-  // Returns a unit vector tangent at t
-  // In case any sub curve does not implement its tangent derivation,
-  // 2 points a small delta apart will be used to find its gradient
-  // which seems to give a reasonable approximation
-  getTangent(t, optionalTarget) {
-    const delta = 1e-4;
-    let t1 = t - delta;
-    let t2 = t + delta;
-    if (t1 < 0) t1 = 0;
-    if (t2 > 1) t2 = 1;
-    const pt1 = this.getPoint(t1);
-    const pt2 = this.getPoint(t2);
-    const tangent = optionalTarget || (pt1.isVector2 ? new Vector2() : new Vector3());
-    tangent.copy(pt2).sub(pt1).normalize();
-    return tangent;
-  }
-  getTangentAt(u, optionalTarget) {
-    const t = this.getUtoTmapping(u);
-    return this.getTangent(t, optionalTarget);
-  }
-  computeFrenetFrames(segments, closed) {
-    const normal = new Vector3();
-    const tangents = [];
-    const normals = [];
-    const binormals = [];
-    const vec = new Vector3();
-    const mat = new Matrix4();
-    for (let i = 0; i <= segments; i++) {
-      const u = i / segments;
-      tangents[i] = this.getTangentAt(u, new Vector3());
-    }
-    normals[0] = new Vector3();
-    binormals[0] = new Vector3();
-    let min = Number.MAX_VALUE;
-    const tx = Math.abs(tangents[0].x);
-    const ty = Math.abs(tangents[0].y);
-    const tz = Math.abs(tangents[0].z);
-    if (tx <= min) {
-      min = tx;
-      normal.set(1, 0, 0);
-    }
-    if (ty <= min) {
-      min = ty;
-      normal.set(0, 1, 0);
-    }
-    if (tz <= min) {
-      normal.set(0, 0, 1);
-    }
-    vec.crossVectors(tangents[0], normal).normalize();
-    normals[0].crossVectors(tangents[0], vec);
-    binormals[0].crossVectors(tangents[0], normals[0]);
-    for (let i = 1; i <= segments; i++) {
-      normals[i] = normals[i - 1].clone();
-      binormals[i] = binormals[i - 1].clone();
-      vec.crossVectors(tangents[i - 1], tangents[i]);
-      if (vec.length() > Number.EPSILON) {
-        vec.normalize();
-        const theta = Math.acos(clamp(tangents[i - 1].dot(tangents[i]), -1, 1));
-        normals[i].applyMatrix4(mat.makeRotationAxis(vec, theta));
-      }
-      binormals[i].crossVectors(tangents[i], normals[i]);
-    }
-    if (closed === true) {
-      let theta = Math.acos(clamp(normals[0].dot(normals[segments]), -1, 1));
-      theta /= segments;
-      if (tangents[0].dot(vec.crossVectors(normals[0], normals[segments])) > 0) {
-        theta = -theta;
-      }
-      for (let i = 1; i <= segments; i++) {
-        normals[i].applyMatrix4(mat.makeRotationAxis(tangents[i], theta * i));
-        binormals[i].crossVectors(tangents[i], normals[i]);
-      }
-    }
-    return {
-      tangents,
-      normals,
-      binormals
-    };
-  }
-  clone() {
-    return new this.constructor().copy(this);
-  }
-  copy(source) {
-    this.arcLengthDivisions = source.arcLengthDivisions;
-    return this;
-  }
-  toJSON() {
-    const data = {
-      metadata: {
-        version: 4.6,
-        type: "Curve",
-        generator: "Curve.toJSON"
-      }
-    };
-    data.arcLengthDivisions = this.arcLengthDivisions;
-    data.type = this.type;
-    return data;
-  }
-  fromJSON(json) {
-    this.arcLengthDivisions = json.arcLengthDivisions;
-    return this;
-  }
-};
-var EllipseCurve = class extends Curve {
-  constructor(aX = 0, aY = 0, xRadius = 1, yRadius = 1, aStartAngle = 0, aEndAngle = Math.PI * 2, aClockwise = false, aRotation = 0) {
-    super();
-    this.isEllipseCurve = true;
-    this.type = "EllipseCurve";
-    this.aX = aX;
-    this.aY = aY;
-    this.xRadius = xRadius;
-    this.yRadius = yRadius;
-    this.aStartAngle = aStartAngle;
-    this.aEndAngle = aEndAngle;
-    this.aClockwise = aClockwise;
-    this.aRotation = aRotation;
-  }
-  getPoint(t, optionalTarget = new Vector2()) {
-    const point = optionalTarget;
-    const twoPi = Math.PI * 2;
-    let deltaAngle = this.aEndAngle - this.aStartAngle;
-    const samePoints = Math.abs(deltaAngle) < Number.EPSILON;
-    while (deltaAngle < 0) deltaAngle += twoPi;
-    while (deltaAngle > twoPi) deltaAngle -= twoPi;
-    if (deltaAngle < Number.EPSILON) {
-      if (samePoints) {
-        deltaAngle = 0;
-      } else {
-        deltaAngle = twoPi;
-      }
-    }
-    if (this.aClockwise === true && !samePoints) {
-      if (deltaAngle === twoPi) {
-        deltaAngle = -twoPi;
-      } else {
-        deltaAngle = deltaAngle - twoPi;
-      }
-    }
-    const angle = this.aStartAngle + t * deltaAngle;
-    let x = this.aX + this.xRadius * Math.cos(angle);
-    let y = this.aY + this.yRadius * Math.sin(angle);
-    if (this.aRotation !== 0) {
-      const cos = Math.cos(this.aRotation);
-      const sin = Math.sin(this.aRotation);
-      const tx = x - this.aX;
-      const ty = y - this.aY;
-      x = tx * cos - ty * sin + this.aX;
-      y = tx * sin + ty * cos + this.aY;
-    }
-    return point.set(x, y);
-  }
-  copy(source) {
-    super.copy(source);
-    this.aX = source.aX;
-    this.aY = source.aY;
-    this.xRadius = source.xRadius;
-    this.yRadius = source.yRadius;
-    this.aStartAngle = source.aStartAngle;
-    this.aEndAngle = source.aEndAngle;
-    this.aClockwise = source.aClockwise;
-    this.aRotation = source.aRotation;
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.aX = this.aX;
-    data.aY = this.aY;
-    data.xRadius = this.xRadius;
-    data.yRadius = this.yRadius;
-    data.aStartAngle = this.aStartAngle;
-    data.aEndAngle = this.aEndAngle;
-    data.aClockwise = this.aClockwise;
-    data.aRotation = this.aRotation;
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.aX = json.aX;
-    this.aY = json.aY;
-    this.xRadius = json.xRadius;
-    this.yRadius = json.yRadius;
-    this.aStartAngle = json.aStartAngle;
-    this.aEndAngle = json.aEndAngle;
-    this.aClockwise = json.aClockwise;
-    this.aRotation = json.aRotation;
-    return this;
-  }
-};
-var ArcCurve = class extends EllipseCurve {
-  constructor(aX, aY, aRadius, aStartAngle, aEndAngle, aClockwise) {
-    super(aX, aY, aRadius, aRadius, aStartAngle, aEndAngle, aClockwise);
-    this.isArcCurve = true;
-    this.type = "ArcCurve";
-  }
-};
-function CubicPoly() {
-  let c0 = 0, c1 = 0, c2 = 0, c3 = 0;
-  function init(x0, x1, t0, t1) {
-    c0 = x0;
-    c1 = t0;
-    c2 = -3 * x0 + 3 * x1 - 2 * t0 - t1;
-    c3 = 2 * x0 - 2 * x1 + t0 + t1;
-  }
-  return {
-    initCatmullRom: function(x0, x1, x2, x3, tension) {
-      init(x1, x2, tension * (x2 - x0), tension * (x3 - x1));
-    },
-    initNonuniformCatmullRom: function(x0, x1, x2, x3, dt0, dt1, dt2) {
-      let t1 = (x1 - x0) / dt0 - (x2 - x0) / (dt0 + dt1) + (x2 - x1) / dt1;
-      let t2 = (x2 - x1) / dt1 - (x3 - x1) / (dt1 + dt2) + (x3 - x2) / dt2;
-      t1 *= dt1;
-      t2 *= dt1;
-      init(x1, x2, t1, t2);
-    },
-    calc: function(t) {
-      const t2 = t * t;
-      const t3 = t2 * t;
-      return c0 + c1 * t + c2 * t2 + c3 * t3;
-    }
-  };
-}
-var tmp = /* @__PURE__ */ new Vector3();
-var px = /* @__PURE__ */ new CubicPoly();
-var py = /* @__PURE__ */ new CubicPoly();
-var pz = /* @__PURE__ */ new CubicPoly();
-var CatmullRomCurve3 = class extends Curve {
-  constructor(points = [], closed = false, curveType = "centripetal", tension = 0.5) {
-    super();
-    this.isCatmullRomCurve3 = true;
-    this.type = "CatmullRomCurve3";
-    this.points = points;
-    this.closed = closed;
-    this.curveType = curveType;
-    this.tension = tension;
-  }
-  getPoint(t, optionalTarget = new Vector3()) {
-    const point = optionalTarget;
-    const points = this.points;
-    const l = points.length;
-    const p = (l - (this.closed ? 0 : 1)) * t;
-    let intPoint = Math.floor(p);
-    let weight = p - intPoint;
-    if (this.closed) {
-      intPoint += intPoint > 0 ? 0 : (Math.floor(Math.abs(intPoint) / l) + 1) * l;
-    } else if (weight === 0 && intPoint === l - 1) {
-      intPoint = l - 2;
-      weight = 1;
-    }
-    let p0, p3;
-    if (this.closed || intPoint > 0) {
-      p0 = points[(intPoint - 1) % l];
-    } else {
-      tmp.subVectors(points[0], points[1]).add(points[0]);
-      p0 = tmp;
-    }
-    const p1 = points[intPoint % l];
-    const p2 = points[(intPoint + 1) % l];
-    if (this.closed || intPoint + 2 < l) {
-      p3 = points[(intPoint + 2) % l];
-    } else {
-      tmp.subVectors(points[l - 1], points[l - 2]).add(points[l - 1]);
-      p3 = tmp;
-    }
-    if (this.curveType === "centripetal" || this.curveType === "chordal") {
-      const pow = this.curveType === "chordal" ? 0.5 : 0.25;
-      let dt0 = Math.pow(p0.distanceToSquared(p1), pow);
-      let dt1 = Math.pow(p1.distanceToSquared(p2), pow);
-      let dt2 = Math.pow(p2.distanceToSquared(p3), pow);
-      if (dt1 < 1e-4) dt1 = 1;
-      if (dt0 < 1e-4) dt0 = dt1;
-      if (dt2 < 1e-4) dt2 = dt1;
-      px.initNonuniformCatmullRom(p0.x, p1.x, p2.x, p3.x, dt0, dt1, dt2);
-      py.initNonuniformCatmullRom(p0.y, p1.y, p2.y, p3.y, dt0, dt1, dt2);
-      pz.initNonuniformCatmullRom(p0.z, p1.z, p2.z, p3.z, dt0, dt1, dt2);
-    } else if (this.curveType === "catmullrom") {
-      px.initCatmullRom(p0.x, p1.x, p2.x, p3.x, this.tension);
-      py.initCatmullRom(p0.y, p1.y, p2.y, p3.y, this.tension);
-      pz.initCatmullRom(p0.z, p1.z, p2.z, p3.z, this.tension);
-    }
-    point.set(
-      px.calc(weight),
-      py.calc(weight),
-      pz.calc(weight)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.points = [];
-    for (let i = 0, l = source.points.length; i < l; i++) {
-      const point = source.points[i];
-      this.points.push(point.clone());
-    }
-    this.closed = source.closed;
-    this.curveType = source.curveType;
-    this.tension = source.tension;
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.points = [];
-    for (let i = 0, l = this.points.length; i < l; i++) {
-      const point = this.points[i];
-      data.points.push(point.toArray());
-    }
-    data.closed = this.closed;
-    data.curveType = this.curveType;
-    data.tension = this.tension;
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.points = [];
-    for (let i = 0, l = json.points.length; i < l; i++) {
-      const point = json.points[i];
-      this.points.push(new Vector3().fromArray(point));
-    }
-    this.closed = json.closed;
-    this.curveType = json.curveType;
-    this.tension = json.tension;
-    return this;
-  }
-};
-function CatmullRom(t, p0, p1, p2, p3) {
-  const v0 = (p2 - p0) * 0.5;
-  const v1 = (p3 - p1) * 0.5;
-  const t2 = t * t;
-  const t3 = t * t2;
-  return (2 * p1 - 2 * p2 + v0 + v1) * t3 + (-3 * p1 + 3 * p2 - 2 * v0 - v1) * t2 + v0 * t + p1;
-}
-function QuadraticBezierP0(t, p) {
-  const k = 1 - t;
-  return k * k * p;
-}
-function QuadraticBezierP1(t, p) {
-  return 2 * (1 - t) * t * p;
-}
-function QuadraticBezierP2(t, p) {
-  return t * t * p;
-}
-function QuadraticBezier(t, p0, p1, p2) {
-  return QuadraticBezierP0(t, p0) + QuadraticBezierP1(t, p1) + QuadraticBezierP2(t, p2);
-}
-function CubicBezierP0(t, p) {
-  const k = 1 - t;
-  return k * k * k * p;
-}
-function CubicBezierP1(t, p) {
-  const k = 1 - t;
-  return 3 * k * k * t * p;
-}
-function CubicBezierP2(t, p) {
-  return 3 * (1 - t) * t * t * p;
-}
-function CubicBezierP3(t, p) {
-  return t * t * t * p;
-}
-function CubicBezier(t, p0, p1, p2, p3) {
-  return CubicBezierP0(t, p0) + CubicBezierP1(t, p1) + CubicBezierP2(t, p2) + CubicBezierP3(t, p3);
-}
-var CubicBezierCurve = class extends Curve {
-  constructor(v0 = new Vector2(), v1 = new Vector2(), v2 = new Vector2(), v3 = new Vector2()) {
-    super();
-    this.isCubicBezierCurve = true;
-    this.type = "CubicBezierCurve";
-    this.v0 = v0;
-    this.v1 = v1;
-    this.v2 = v2;
-    this.v3 = v3;
-  }
-  getPoint(t, optionalTarget = new Vector2()) {
-    const point = optionalTarget;
-    const v0 = this.v0, v1 = this.v1, v2 = this.v2, v3 = this.v3;
-    point.set(
-      CubicBezier(t, v0.x, v1.x, v2.x, v3.x),
-      CubicBezier(t, v0.y, v1.y, v2.y, v3.y)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.v0.copy(source.v0);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    this.v3.copy(source.v3);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v0 = this.v0.toArray();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    data.v3 = this.v3.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v0.fromArray(json.v0);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    this.v3.fromArray(json.v3);
-    return this;
-  }
-};
-var CubicBezierCurve3 = class extends Curve {
-  constructor(v0 = new Vector3(), v1 = new Vector3(), v2 = new Vector3(), v3 = new Vector3()) {
-    super();
-    this.isCubicBezierCurve3 = true;
-    this.type = "CubicBezierCurve3";
-    this.v0 = v0;
-    this.v1 = v1;
-    this.v2 = v2;
-    this.v3 = v3;
-  }
-  getPoint(t, optionalTarget = new Vector3()) {
-    const point = optionalTarget;
-    const v0 = this.v0, v1 = this.v1, v2 = this.v2, v3 = this.v3;
-    point.set(
-      CubicBezier(t, v0.x, v1.x, v2.x, v3.x),
-      CubicBezier(t, v0.y, v1.y, v2.y, v3.y),
-      CubicBezier(t, v0.z, v1.z, v2.z, v3.z)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.v0.copy(source.v0);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    this.v3.copy(source.v3);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v0 = this.v0.toArray();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    data.v3 = this.v3.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v0.fromArray(json.v0);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    this.v3.fromArray(json.v3);
-    return this;
-  }
-};
-var LineCurve = class extends Curve {
-  constructor(v1 = new Vector2(), v2 = new Vector2()) {
-    super();
-    this.isLineCurve = true;
-    this.type = "LineCurve";
-    this.v1 = v1;
-    this.v2 = v2;
-  }
-  getPoint(t, optionalTarget = new Vector2()) {
-    const point = optionalTarget;
-    if (t === 1) {
-      point.copy(this.v2);
-    } else {
-      point.copy(this.v2).sub(this.v1);
-      point.multiplyScalar(t).add(this.v1);
-    }
-    return point;
-  }
-  // Line curve is linear, so we can overwrite default getPointAt
-  getPointAt(u, optionalTarget) {
-    return this.getPoint(u, optionalTarget);
-  }
-  getTangent(t, optionalTarget = new Vector2()) {
-    return optionalTarget.subVectors(this.v2, this.v1).normalize();
-  }
-  getTangentAt(u, optionalTarget) {
-    return this.getTangent(u, optionalTarget);
-  }
-  copy(source) {
-    super.copy(source);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    return this;
-  }
-};
-var LineCurve3 = class extends Curve {
-  constructor(v1 = new Vector3(), v2 = new Vector3()) {
-    super();
-    this.isLineCurve3 = true;
-    this.type = "LineCurve3";
-    this.v1 = v1;
-    this.v2 = v2;
-  }
-  getPoint(t, optionalTarget = new Vector3()) {
-    const point = optionalTarget;
-    if (t === 1) {
-      point.copy(this.v2);
-    } else {
-      point.copy(this.v2).sub(this.v1);
-      point.multiplyScalar(t).add(this.v1);
-    }
-    return point;
-  }
-  // Line curve is linear, so we can overwrite default getPointAt
-  getPointAt(u, optionalTarget) {
-    return this.getPoint(u, optionalTarget);
-  }
-  getTangent(t, optionalTarget = new Vector3()) {
-    return optionalTarget.subVectors(this.v2, this.v1).normalize();
-  }
-  getTangentAt(u, optionalTarget) {
-    return this.getTangent(u, optionalTarget);
-  }
-  copy(source) {
-    super.copy(source);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    return this;
-  }
-};
-var QuadraticBezierCurve = class extends Curve {
-  constructor(v0 = new Vector2(), v1 = new Vector2(), v2 = new Vector2()) {
-    super();
-    this.isQuadraticBezierCurve = true;
-    this.type = "QuadraticBezierCurve";
-    this.v0 = v0;
-    this.v1 = v1;
-    this.v2 = v2;
-  }
-  getPoint(t, optionalTarget = new Vector2()) {
-    const point = optionalTarget;
-    const v0 = this.v0, v1 = this.v1, v2 = this.v2;
-    point.set(
-      QuadraticBezier(t, v0.x, v1.x, v2.x),
-      QuadraticBezier(t, v0.y, v1.y, v2.y)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.v0.copy(source.v0);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v0 = this.v0.toArray();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v0.fromArray(json.v0);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    return this;
-  }
-};
-var QuadraticBezierCurve3 = class extends Curve {
-  constructor(v0 = new Vector3(), v1 = new Vector3(), v2 = new Vector3()) {
-    super();
-    this.isQuadraticBezierCurve3 = true;
-    this.type = "QuadraticBezierCurve3";
-    this.v0 = v0;
-    this.v1 = v1;
-    this.v2 = v2;
-  }
-  getPoint(t, optionalTarget = new Vector3()) {
-    const point = optionalTarget;
-    const v0 = this.v0, v1 = this.v1, v2 = this.v2;
-    point.set(
-      QuadraticBezier(t, v0.x, v1.x, v2.x),
-      QuadraticBezier(t, v0.y, v1.y, v2.y),
-      QuadraticBezier(t, v0.z, v1.z, v2.z)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.v0.copy(source.v0);
-    this.v1.copy(source.v1);
-    this.v2.copy(source.v2);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.v0 = this.v0.toArray();
-    data.v1 = this.v1.toArray();
-    data.v2 = this.v2.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.v0.fromArray(json.v0);
-    this.v1.fromArray(json.v1);
-    this.v2.fromArray(json.v2);
-    return this;
-  }
-};
-var SplineCurve = class extends Curve {
-  constructor(points = []) {
-    super();
-    this.isSplineCurve = true;
-    this.type = "SplineCurve";
-    this.points = points;
-  }
-  getPoint(t, optionalTarget = new Vector2()) {
-    const point = optionalTarget;
-    const points = this.points;
-    const p = (points.length - 1) * t;
-    const intPoint = Math.floor(p);
-    const weight = p - intPoint;
-    const p0 = points[intPoint === 0 ? intPoint : intPoint - 1];
-    const p1 = points[intPoint];
-    const p2 = points[intPoint > points.length - 2 ? points.length - 1 : intPoint + 1];
-    const p3 = points[intPoint > points.length - 3 ? points.length - 1 : intPoint + 2];
-    point.set(
-      CatmullRom(weight, p0.x, p1.x, p2.x, p3.x),
-      CatmullRom(weight, p0.y, p1.y, p2.y, p3.y)
-    );
-    return point;
-  }
-  copy(source) {
-    super.copy(source);
-    this.points = [];
-    for (let i = 0, l = source.points.length; i < l; i++) {
-      const point = source.points[i];
-      this.points.push(point.clone());
-    }
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.points = [];
-    for (let i = 0, l = this.points.length; i < l; i++) {
-      const point = this.points[i];
-      data.points.push(point.toArray());
-    }
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.points = [];
-    for (let i = 0, l = json.points.length; i < l; i++) {
-      const point = json.points[i];
-      this.points.push(new Vector2().fromArray(point));
-    }
-    return this;
-  }
-};
-var Curves = /* @__PURE__ */ Object.freeze({
-  __proto__: null,
-  ArcCurve,
-  CatmullRomCurve3,
-  CubicBezierCurve,
-  CubicBezierCurve3,
-  EllipseCurve,
-  LineCurve,
-  LineCurve3,
-  QuadraticBezierCurve,
-  QuadraticBezierCurve3,
-  SplineCurve
-});
-var CurvePath = class extends Curve {
-  constructor() {
-    super();
-    this.type = "CurvePath";
-    this.curves = [];
-    this.autoClose = false;
-  }
-  add(curve) {
-    this.curves.push(curve);
-  }
-  closePath() {
-    const startPoint = this.curves[0].getPoint(0);
-    const endPoint = this.curves[this.curves.length - 1].getPoint(1);
-    if (!startPoint.equals(endPoint)) {
-      const lineType = startPoint.isVector2 === true ? "LineCurve" : "LineCurve3";
-      this.curves.push(new Curves[lineType](endPoint, startPoint));
-    }
-    return this;
-  }
-  // To get accurate point with reference to
-  // entire path distance at time t,
-  // following has to be done:
-  // 1. Length of each sub path have to be known
-  // 2. Locate and identify type of curve
-  // 3. Get t for the curve
-  // 4. Return curve.getPointAt(t')
-  getPoint(t, optionalTarget) {
-    const d = t * this.getLength();
-    const curveLengths = this.getCurveLengths();
-    let i = 0;
-    while (i < curveLengths.length) {
-      if (curveLengths[i] >= d) {
-        const diff = curveLengths[i] - d;
-        const curve = this.curves[i];
-        const segmentLength = curve.getLength();
-        const u = segmentLength === 0 ? 0 : 1 - diff / segmentLength;
-        return curve.getPointAt(u, optionalTarget);
-      }
-      i++;
-    }
-    return null;
-  }
-  // We cannot use the default THREE.Curve getPoint() with getLength() because in
-  // THREE.Curve, getLength() depends on getPoint() but in THREE.CurvePath
-  // getPoint() depends on getLength
-  getLength() {
-    const lens = this.getCurveLengths();
-    return lens[lens.length - 1];
-  }
-  // cacheLengths must be recalculated.
-  updateArcLengths() {
-    this.needsUpdate = true;
-    this.cacheLengths = null;
-    this.getCurveLengths();
-  }
-  // Compute lengths and cache them
-  // We cannot overwrite getLengths() because UtoT mapping uses it.
-  getCurveLengths() {
-    if (this.cacheLengths && this.cacheLengths.length === this.curves.length) {
-      return this.cacheLengths;
-    }
-    const lengths = [];
-    let sums = 0;
-    for (let i = 0, l = this.curves.length; i < l; i++) {
-      sums += this.curves[i].getLength();
-      lengths.push(sums);
-    }
-    this.cacheLengths = lengths;
-    return lengths;
-  }
-  getSpacedPoints(divisions = 40) {
-    const points = [];
-    for (let i = 0; i <= divisions; i++) {
-      points.push(this.getPoint(i / divisions));
-    }
-    if (this.autoClose) {
-      points.push(points[0]);
-    }
-    return points;
-  }
-  getPoints(divisions = 12) {
-    const points = [];
-    let last;
-    for (let i = 0, curves = this.curves; i < curves.length; i++) {
-      const curve = curves[i];
-      const resolution = curve.isEllipseCurve ? divisions * 2 : curve.isLineCurve || curve.isLineCurve3 ? 1 : curve.isSplineCurve ? divisions * curve.points.length : divisions;
-      const pts = curve.getPoints(resolution);
-      for (let j = 0; j < pts.length; j++) {
-        const point = pts[j];
-        if (last && last.equals(point)) continue;
-        points.push(point);
-        last = point;
-      }
-    }
-    if (this.autoClose && points.length > 1 && !points[points.length - 1].equals(points[0])) {
-      points.push(points[0]);
-    }
-    return points;
-  }
-  copy(source) {
-    super.copy(source);
-    this.curves = [];
-    for (let i = 0, l = source.curves.length; i < l; i++) {
-      const curve = source.curves[i];
-      this.curves.push(curve.clone());
-    }
-    this.autoClose = source.autoClose;
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.autoClose = this.autoClose;
-    data.curves = [];
-    for (let i = 0, l = this.curves.length; i < l; i++) {
-      const curve = this.curves[i];
-      data.curves.push(curve.toJSON());
-    }
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.autoClose = json.autoClose;
-    this.curves = [];
-    for (let i = 0, l = json.curves.length; i < l; i++) {
-      const curve = json.curves[i];
-      this.curves.push(new Curves[curve.type]().fromJSON(curve));
-    }
-    return this;
-  }
-};
-var Path = class extends CurvePath {
-  constructor(points) {
-    super();
-    this.type = "Path";
-    this.currentPoint = new Vector2();
-    if (points) {
-      this.setFromPoints(points);
-    }
-  }
-  setFromPoints(points) {
-    this.moveTo(points[0].x, points[0].y);
-    for (let i = 1, l = points.length; i < l; i++) {
-      this.lineTo(points[i].x, points[i].y);
-    }
-    return this;
-  }
-  moveTo(x, y) {
-    this.currentPoint.set(x, y);
-    return this;
-  }
-  lineTo(x, y) {
-    const curve = new LineCurve(this.currentPoint.clone(), new Vector2(x, y));
-    this.curves.push(curve);
-    this.currentPoint.set(x, y);
-    return this;
-  }
-  quadraticCurveTo(aCPx, aCPy, aX, aY) {
-    const curve = new QuadraticBezierCurve(
-      this.currentPoint.clone(),
-      new Vector2(aCPx, aCPy),
-      new Vector2(aX, aY)
-    );
-    this.curves.push(curve);
-    this.currentPoint.set(aX, aY);
-    return this;
-  }
-  bezierCurveTo(aCP1x, aCP1y, aCP2x, aCP2y, aX, aY) {
-    const curve = new CubicBezierCurve(
-      this.currentPoint.clone(),
-      new Vector2(aCP1x, aCP1y),
-      new Vector2(aCP2x, aCP2y),
-      new Vector2(aX, aY)
-    );
-    this.curves.push(curve);
-    this.currentPoint.set(aX, aY);
-    return this;
-  }
-  splineThru(pts) {
-    const npts = [this.currentPoint.clone()].concat(pts);
-    const curve = new SplineCurve(npts);
-    this.curves.push(curve);
-    this.currentPoint.copy(pts[pts.length - 1]);
-    return this;
-  }
-  arc(aX, aY, aRadius, aStartAngle, aEndAngle, aClockwise) {
-    const x0 = this.currentPoint.x;
-    const y0 = this.currentPoint.y;
-    this.absarc(
-      aX + x0,
-      aY + y0,
-      aRadius,
-      aStartAngle,
-      aEndAngle,
-      aClockwise
-    );
-    return this;
-  }
-  absarc(aX, aY, aRadius, aStartAngle, aEndAngle, aClockwise) {
-    this.absellipse(aX, aY, aRadius, aRadius, aStartAngle, aEndAngle, aClockwise);
-    return this;
-  }
-  ellipse(aX, aY, xRadius, yRadius, aStartAngle, aEndAngle, aClockwise, aRotation) {
-    const x0 = this.currentPoint.x;
-    const y0 = this.currentPoint.y;
-    this.absellipse(aX + x0, aY + y0, xRadius, yRadius, aStartAngle, aEndAngle, aClockwise, aRotation);
-    return this;
-  }
-  absellipse(aX, aY, xRadius, yRadius, aStartAngle, aEndAngle, aClockwise, aRotation) {
-    const curve = new EllipseCurve(aX, aY, xRadius, yRadius, aStartAngle, aEndAngle, aClockwise, aRotation);
-    if (this.curves.length > 0) {
-      const firstPoint = curve.getPoint(0);
-      if (!firstPoint.equals(this.currentPoint)) {
-        this.lineTo(firstPoint.x, firstPoint.y);
-      }
-    }
-    this.curves.push(curve);
-    const lastPoint = curve.getPoint(1);
-    this.currentPoint.copy(lastPoint);
-    return this;
-  }
-  copy(source) {
-    super.copy(source);
-    this.currentPoint.copy(source.currentPoint);
-    return this;
-  }
-  toJSON() {
-    const data = super.toJSON();
-    data.currentPoint = this.currentPoint.toArray();
-    return data;
-  }
-  fromJSON(json) {
-    super.fromJSON(json);
-    this.currentPoint.fromArray(json.currentPoint);
-    return this;
-  }
-};
-var LatheGeometry = class _LatheGeometry extends BufferGeometry {
-  constructor(points = [new Vector2(0, -0.5), new Vector2(0.5, 0), new Vector2(0, 0.5)], segments = 12, phiStart = 0, phiLength = Math.PI * 2) {
-    super();
-    this.type = "LatheGeometry";
-    this.parameters = {
-      points,
-      segments,
-      phiStart,
-      phiLength
-    };
-    segments = Math.floor(segments);
-    phiLength = clamp(phiLength, 0, Math.PI * 2);
-    const indices = [];
-    const vertices = [];
-    const uvs = [];
-    const initNormals = [];
-    const normals = [];
-    const inverseSegments = 1 / segments;
-    const vertex2 = new Vector3();
-    const uv = new Vector2();
-    const normal = new Vector3();
-    const curNormal = new Vector3();
-    const prevNormal = new Vector3();
-    let dx = 0;
-    let dy = 0;
-    for (let j = 0; j <= points.length - 1; j++) {
-      switch (j) {
-        case 0:
-          dx = points[j + 1].x - points[j].x;
-          dy = points[j + 1].y - points[j].y;
-          normal.x = dy * 1;
-          normal.y = -dx;
-          normal.z = dy * 0;
-          prevNormal.copy(normal);
-          normal.normalize();
-          initNormals.push(normal.x, normal.y, normal.z);
-          break;
-        case points.length - 1:
-          initNormals.push(prevNormal.x, prevNormal.y, prevNormal.z);
-          break;
-        default:
-          dx = points[j + 1].x - points[j].x;
-          dy = points[j + 1].y - points[j].y;
-          normal.x = dy * 1;
-          normal.y = -dx;
-          normal.z = dy * 0;
-          curNormal.copy(normal);
-          normal.x += prevNormal.x;
-          normal.y += prevNormal.y;
-          normal.z += prevNormal.z;
-          normal.normalize();
-          initNormals.push(normal.x, normal.y, normal.z);
-          prevNormal.copy(curNormal);
-      }
-    }
-    for (let i = 0; i <= segments; i++) {
-      const phi = phiStart + i * inverseSegments * phiLength;
-      const sin = Math.sin(phi);
-      const cos = Math.cos(phi);
-      for (let j = 0; j <= points.length - 1; j++) {
-        vertex2.x = points[j].x * sin;
-        vertex2.y = points[j].y;
-        vertex2.z = points[j].x * cos;
-        vertices.push(vertex2.x, vertex2.y, vertex2.z);
-        uv.x = i / segments;
-        uv.y = j / (points.length - 1);
-        uvs.push(uv.x, uv.y);
-        const x = initNormals[3 * j + 0] * sin;
-        const y = initNormals[3 * j + 1];
-        const z = initNormals[3 * j + 0] * cos;
-        normals.push(x, y, z);
-      }
-    }
-    for (let i = 0; i < segments; i++) {
-      for (let j = 0; j < points.length - 1; j++) {
-        const base = j + i * points.length;
-        const a = base;
-        const b = base + points.length;
-        const c = base + points.length + 1;
-        const d = base + 1;
-        indices.push(a, b, d);
-        indices.push(c, d, b);
-      }
-    }
-    this.setIndex(indices);
-    this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
-    this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-    this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
-  }
-  copy(source) {
-    super.copy(source);
-    this.parameters = Object.assign({}, source.parameters);
-    return this;
-  }
-  static fromJSON(data) {
-    return new _LatheGeometry(data.points, data.segments, data.phiStart, data.phiLength);
-  }
-};
-var CapsuleGeometry = class _CapsuleGeometry extends LatheGeometry {
-  constructor(radius = 1, length = 1, capSegments = 4, radialSegments = 8) {
-    const path = new Path();
-    path.absarc(0, -length / 2, radius, Math.PI * 1.5, 0);
-    path.absarc(0, length / 2, radius, 0, Math.PI * 0.5);
-    super(path.getPoints(capSegments), radialSegments);
-    this.type = "CapsuleGeometry";
-    this.parameters = {
-      radius,
-      length,
-      capSegments,
-      radialSegments
-    };
-  }
-  static fromJSON(data) {
-    return new _CapsuleGeometry(data.radius, data.length, data.capSegments, data.radialSegments);
-  }
-};
 var CylinderGeometry = class _CylinderGeometry extends BufferGeometry {
   constructor(radiusTop = 1, radiusBottom = 1, height = 1, radialSegments = 32, heightSegments = 1, openEnded = false, thetaStart = 0, thetaLength = Math.PI * 2) {
     super();
@@ -20558,66 +19422,6 @@ var SphereGeometry = class _SphereGeometry extends BufferGeometry {
   }
   static fromJSON(data) {
     return new _SphereGeometry(data.radius, data.widthSegments, data.heightSegments, data.phiStart, data.phiLength, data.thetaStart, data.thetaLength);
-  }
-};
-var TorusGeometry = class _TorusGeometry extends BufferGeometry {
-  constructor(radius = 1, tube = 0.4, radialSegments = 12, tubularSegments = 48, arc = Math.PI * 2) {
-    super();
-    this.type = "TorusGeometry";
-    this.parameters = {
-      radius,
-      tube,
-      radialSegments,
-      tubularSegments,
-      arc
-    };
-    radialSegments = Math.floor(radialSegments);
-    tubularSegments = Math.floor(tubularSegments);
-    const indices = [];
-    const vertices = [];
-    const normals = [];
-    const uvs = [];
-    const center = new Vector3();
-    const vertex2 = new Vector3();
-    const normal = new Vector3();
-    for (let j = 0; j <= radialSegments; j++) {
-      for (let i = 0; i <= tubularSegments; i++) {
-        const u = i / tubularSegments * arc;
-        const v = j / radialSegments * Math.PI * 2;
-        vertex2.x = (radius + tube * Math.cos(v)) * Math.cos(u);
-        vertex2.y = (radius + tube * Math.cos(v)) * Math.sin(u);
-        vertex2.z = tube * Math.sin(v);
-        vertices.push(vertex2.x, vertex2.y, vertex2.z);
-        center.x = radius * Math.cos(u);
-        center.y = radius * Math.sin(u);
-        normal.subVectors(vertex2, center).normalize();
-        normals.push(normal.x, normal.y, normal.z);
-        uvs.push(i / tubularSegments);
-        uvs.push(j / radialSegments);
-      }
-    }
-    for (let j = 1; j <= radialSegments; j++) {
-      for (let i = 1; i <= tubularSegments; i++) {
-        const a = (tubularSegments + 1) * j + i - 1;
-        const b = (tubularSegments + 1) * (j - 1) + i - 1;
-        const c = (tubularSegments + 1) * (j - 1) + i;
-        const d = (tubularSegments + 1) * j + i;
-        indices.push(a, b, d);
-        indices.push(b, c, d);
-      }
-    }
-    this.setIndex(indices);
-    this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
-    this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
-    this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-  }
-  copy(source) {
-    super.copy(source);
-    this.parameters = Object.assign({}, source.parameters);
-    return this;
-  }
-  static fromJSON(data) {
-    return new _TorusGeometry(data.radius, data.tube, data.radialSegments, data.tubularSegments, data.arc);
   }
 };
 var MeshStandardMaterial = class extends Material {
@@ -21863,7 +20667,7 @@ if (typeof window !== "undefined") {
   }
 }
 
-// node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+// ../kale/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
 function mergeGeometries(geometries, useGroups = false) {
   const isIndexed = geometries[0].index !== null;
   const attributesUsed = new Set(Object.keys(geometries[0].attributes));
@@ -22013,258 +20817,75 @@ function mergeAttributes(attributes) {
   return result;
 }
 
-// birlik.js
-var DERI = [0.8, 0.55, 0.4, 0];
-var METAL = [0.72, 0.76, 0.84, 2];
-var KOYUM = [0.34, 0.36, 0.42, 2];
-var TAHTA = [0.42, 0.26, 0.13, 0];
-var DERIK = [0.26, 0.15, 0.09, 0];
-var ALTIN = [1, 0.74, 0.22, 2];
-var KEMIK = [0.93, 0.88, 0.76, 0];
-var A = [1, 1, 1, 1];
-var B = [1, 1, 1, 3];
-var BEYAZ = [0.95, 0.95, 0.97, 0];
-var SIYAH = [0.06, 0.06, 0.08, 0];
-function kur() {
-  const L = [];
-  const ek = (g, rk, an = 0, py2 = 0, pz2 = 0, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = null) => {
-    g = g.index ? g.toNonIndexed() : g;
-    if (s) g.scale(s[0], s[1], s[2]);
-    if (rx) g.rotateX(rx);
-    if (ry) g.rotateY(ry);
-    if (rz) g.rotateZ(rz);
-    g.translate(x, y, z);
-    const n = g.attributes.position.count, a = new Float32Array(n * 4), h = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      a.set(rk, i * 4);
-      h[i * 3] = an;
-      h[i * 3 + 1] = py2;
-      h[i * 3 + 2] = pz2;
-    }
-    g.setAttribute("rk", new BufferAttribute(a, 4));
-    g.setAttribute("hr", new BufferAttribute(h, 3));
-    g.deleteAttribute("uv");
-    L.push(g);
+// asker.js
+var KLIP;
+async function askerYukle() {
+  const [j, b] = await Promise.all([fetch("asker.json").then((r) => r.json()), fetch("asker.bin").then((r) => r.arrayBuffer())]);
+  KLIP = j.klip;
+  return { j, b };
+}
+var ORTAK = `attribute vec4 kem,agr,rk,yer,hal,han;uniform sampler2D mx;
+mat4 kmat(float b,float f){int x=int(b+.5)*3,y=int(f+.5);vec4 a=texelFetch(mx,ivec2(x,y),0),c=texelFetch(mx,ivec2(x+1,y),0),d=texelFetch(mx,ivec2(x+2,y),0);return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.);}
+mat4 der(float f){mat4 m=kmat(kem.x,f)*agr.x;if(agr.y>.02)m+=kmat(kem.y,f)*agr.y;
+#if SEV<2
+if(agr.z>.02)m+=kmat(kem.z,f)*agr.z;if(agr.w>.02)m+=kmat(kem.w,f)*agr.w;
+#endif
+return m;}
+void boz(inout vec3 p,inout vec3 q){mat4 m=der(hal.x);if(hal.z>.01){mat4 m2=der(hal.y);m=m*(1.-hal.z)+m2*hal.z;}m/=m[3][3];vec3 r=p;p=(m*vec4(p,1.)).xyz;q=mat3(m)*q;
+ if(rk.a>6.5&&rk.a<7.5){float a=max(0.,.62-r.y);p.z-=han.y*a*a*1.5;p.xz+=vec2(sin(han.z+r.y*7.)*.05,cos(han.z*1.3+r.y*6.+r.x*5.)*.07)*a*(1.+han.y);}
+ p*=abs(hal.w);float c=cos(yer.w),s=sin(yer.w);p.xz=vec2(c*p.x+s*p.z,-s*p.x+c*p.z);q.xz=vec2(c*q.x+s*q.z,-s*q.x+c*q.z);p+=yer.xyz;}`;
+function askerKur(sc2, veri, renk, gun, sis, UC2) {
+  const { j, b } = veri, al = (ad) => {
+    const [o, n, t] = j.par[ad];
+    return t == "f4" ? new Float32Array(b, o, n) : new Uint16Array(b, o, n);
   };
-  return { L, ek };
-}
-var K = (w, h, d) => new BoxGeometry(w, h, d);
-var S = (r, a = 9, b = 7) => new SphereGeometry(r, a, b);
-var C = (r, l, q = 7) => new CapsuleGeometry(r, l, 2, q);
-var Si = (a, b, h, q = 8) => new CylinderGeometry(a, b, h, q);
-function insan(ek, o = {}) {
-  const g = o.govde || A, ba = o.bacak || DERIK, ko = o.kol || B, W2 = o.w || 1;
-  ek(C(0.3 * W2, 0.34, 9), g, 0, 0, 0, 0, 1.18, 0, 0, 0, 0, [1, 1, 0.72]);
-  ek(Si(0.29 * W2, 0.36 * W2, 0.36, 9), o.etek || B, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, [1, 1, 0.78]);
-  ek(Si(0.31 * W2, 0.31 * W2, 0.08, 9), DERIK, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, [1, 1, 0.78]);
-  for (const s of [-1, 1]) {
-    ek(C(0.115 * W2, 0.34), ba, s < 0 ? 1 : 2, 0.64, 0, s * 0.15 * W2, 0.36, 0);
-    ek(K(0.19 * W2, 0.13, 0.32), SIYAH, s < 0 ? 1 : 2, 0.64, 0, s * 0.15 * W2, 0.065, 0.05);
-  }
-  ek(C(0.095 * W2, 0.36), ko, 4, 1.42, 0, -0.41 * W2, 1.17, 0);
-  ek(S(0.1 * W2, 6, 5), DERI, 4, 1.42, 0, -0.41 * W2, 0.9, 0);
-  ek(C(0.095 * W2, 0.36), ko, 3, 1.42, 0, 0.41 * W2, 1.17, 0);
-  ek(S(0.1 * W2, 6, 5), DERI, 3, 1.42, 0, 0.41 * W2, 0.9, 0);
-  ek(S(0.205), DERI, 0, 0, 0, 0, 1.72, 0);
-}
-var migfer = (ek, rk = METAL, tuy = A) => {
-  ek(new SphereGeometry(0.245, 10, 6, 0, 6.2832, 0, 1.65), rk, 0, 0, 0, 0, 1.75, -0.01);
-  ek(Si(0.27, 0.27, 0.05, 10), rk, 0, 0, 0, 0, 1.74, 0);
-  ek(K(0.05, 0.17, 0.05), rk, 0, 0, 0, 0, 1.68, 0.235);
-  if (tuy) {
-    ek(S(0.1, 7, 5), tuy, 0, 0, 0, 0, 2.06, -0.02, 0, 0, 0, [0.7, 1.5, 1.9]);
-  }
-};
-var kilic = (ek, b = 1) => {
-  ek(K(0.07, 1.05 * b, 0.02), METAL, 3, 1.42, 0, 0.41, 1 + 0.1, 0.62 * b, 1.5, 0, 0);
-  ek(K(0.3, 0.06, 0.06), ALTIN, 3, 1.42, 0, 0.41, 0.93, 0.12);
-};
-var yuvarlak = (ek) => {
-  ek(Si(0.42, 0.42, 0.07, 14), A, 4, 1.42, 0, -0.5, 1.08, 0.26, 1.5708);
-  ek(Si(0.45, 0.45, 0.05, 14), METAL, 4, 1.42, 0, -0.5, 1.08, 0.245, 1.5708);
-  ek(S(0.12, 7, 5), METAL, 4, 1.42, 0, -0.5, 1.08, 0.31);
-};
-var TIP = [
-  { ad: "OK\xC7U", sayi: 100, hiz: 7.5, ol: 1.62 },
-  { ad: "MIZRAKLI", sayi: 500, hiz: 7, ol: 1.66 },
-  { ad: "P\u0130YADE", sayi: 1e3, hiz: 7.6, ol: 1.64 },
-  { ad: "S\xDCVAR\u0130", sayi: 5e3, hiz: 15, ol: 1.62 },
-  { ad: "ZIRHLI", sayi: 1e4, hiz: 6.2, ol: 1.95 },
-  { ad: "TOP\xC7U", sayi: 5e4, hiz: 6, ol: 1.75 },
-  { ad: "DEV", sayi: 1e5, hiz: 7.2, ol: 6.2 }
-];
-var YAP = [
-  (ek) => {
-    insan(ek, { govde: B, kol: A });
-    ek(new ConeGeometry(0.27, 0.42, 9), A, 0, 0, 0, 0, 1.9, -0.05, -0.18);
-    ek(S(0.25, 9, 6), A, 0, 0, 0, 0, 1.74, -0.07);
-    ek(new TorusGeometry(0.62, 0.035, 5, 12, 2.3), TAHTA, 8, 1.42, 0, -0.42, 0.86, 0.1, 0, Math.PI / 2, 0);
-    ek(K(0.012, 1.12, 0.012), BEYAZ, 8, 1.42, 0, -0.42, 0.9, 0.05);
-    ek(Si(0.1, 0.08, 0.62), DERIK, 0, 0, 0, 0.12, 1.3, -0.28, 0.25, 0, 0.3);
-    ek(K(0.14, 0.12, 0.14), KEMIK, 0, 0, 0, 0.02, 1.62, -0.35);
-  },
-  (ek) => {
-    insan(ek, {});
-    migfer(ek, KOYUM, null);
-    ek(new ConeGeometry(0.12, 0.26, 7), METAL, 0, 0, 0, 0, 2.06, 0);
-    ek(Si(0.03, 0.03, 3.3, 6), TAHTA, 7, 1.2, 0, 0.44, 1.22, 0.75, 1.42);
-    ek(new ConeGeometry(0.085, 0.36, 6), METAL, 7, 1.2, 0, 0.44, 1.48, 2.48, 1.42);
-    ek(K(0.66, 1.12, 0.07), A, 4, 1.42, 0, -0.44, 1, 0.3);
-    ek(K(0.14, 1.12, 0.09), BEYAZ, 4, 1.42, 0, -0.44, 1, 0.3);
-    ek(K(0.72, 0.07, 0.09), METAL, 4, 1.42, 0, -0.44, 1.56, 0.3);
-  },
-  (ek) => {
-    insan(ek, {});
-    migfer(ek);
-    kilic(ek);
-    yuvarlak(ek);
-  },
-  (ek) => {
-    const at = [0.36, 0.21, 0.12, 0], yele = [0.1, 0.06, 0.04, 0];
-    ek(C(0.4, 1.05, 9), at, 0, 0, 0, 0, 1.28, 0, 1.5708);
-    ek(Si(0.43, 0.6, 0.62, 10), A, 0, 0, 0, 0, 1.18, -0.05, 0, 0, 0, [0.98, 1, 1.72]);
-    ek(Si(0.61, 0.63, 0.09, 10), ALTIN, 0, 0, 0, 0, 0.87, -0.05, 0, 0, 0, [0.98, 1, 1.72]);
-    ek(C(0.2, 0.62, 8), at, 0, 0, 0, 0, 1.8, 0.86, 0.62);
-    ek(C(0.16, 0.34, 8), at, 0, 0, 0, 0, 2.1, 1.28, 1.95);
-    ek(K(0.09, 0.62, 0.2), yele, 0, 0, 0, 0, 1.98, 0.72, 0.62);
-    for (const s of [-1, 1]) ek(new ConeGeometry(0.06, 0.2, 5), at, 0, 0, 0, s * 0.09, 2.34, 1.12);
-    ek(C(0.08, 0.62, 6), yele, 0, 0, 0, 0, 1.1, -1.02, -0.35);
-    ek(K(0.36, 0.34, 0.3), A, 0, 0, 0, 0, 2.06, 1.22, 0.35);
-    for (const [x, z, a] of [[-0.22, 0.58, 5], [0.22, 0.58, 6], [-0.22, -0.58, 6], [0.22, -0.58, 5]]) {
-      ek(C(0.1, 0.66), at, a, 1.05, z, x, 0.55, z);
-      ek(K(0.18, 0.14, 0.22), SIYAH, a, 1.05, z, x, 0.08, z + 0.03);
-    }
-    const M = (g, rk, an, x, y, z, ...r) => ek(g, rk, an, 2.5, 0, x, y + 0.92, z - 0.12, ...r);
-    M(C(0.27, 0.32, 9), A, 0, 0, 1.18, 0, 0, 0, 0, [1, 1, 0.74]);
-    for (const s of [-1, 1]) {
-      M(C(0.11, 0.44), KOYUM, 0, s * 0.4, 0.62, 0.14, -0.5);
-      M(C(0.09, 0.34), B, 0, s * 0.36, 1.18, 0.1, -0.7);
-    }
-    M(S(0.2), DERI, 0, 0, 1.72, 0);
-    M(new SphereGeometry(0.245, 10, 6, 0, 6.2832, 0, 1.7), METAL, 0, 0, 1.75, 0);
-    M(S(0.1, 7, 5), A, 0, 0, 2.08, -0.04, 0, 0, 0, [0.7, 1.7, 2.2]);
-    ek(Si(0.035, 0.05, 3.9, 6), TAHTA, 0, 0, 0, 0.46, 1.98, 1.05, 1.47);
-    ek(new ConeGeometry(0.1, 0.4, 6), METAL, 0, 0, 0, 0.46, 2.18, 3.1, 1.47);
-    ek(K(0.02, 0.34, 0.62), A, 0, 0, 0, 0.46, 2.36, 2.35);
-    ek(Si(0.34, 0.34, 0.06, 12), A, 0, 0, 0, -0.46, 2.02, 0.16, 1.5708);
-  },
-  (ek) => {
-    insan(ek, { govde: METAL, bacak: METAL, kol: METAL, etek: A, w: 1.18 });
-    ek(K(0.34, 0.95, 0.05), A, 0, 0, 0, 0, 1.06, 0.275);
-    for (const s of [-1, 1]) {
-      ek(S(0.2, 8, 6), METAL, 0, 0, 0, s * 0.47, 1.47, 0);
-      ek(S(0.13, 7, 5), METAL, s < 0 ? 1 : 2, 0.64, 0, s * 0.18, 0.42, 0.07);
-    }
-    ek(Si(0.24, 0.26, 0.42, 10), METAL, 0, 0, 0, 0, 1.74, 0);
-    ek(new ConeGeometry(0.24, 0.2, 10), METAL, 0, 0, 0, 0, 2.04, 0);
-    ek(K(0.34, 0.05, 0.06), SIYAH, 0, 0, 0, 0, 1.78, 0.235);
-    ek(K(0.05, 0.34, 0.06), ALTIN, 0, 0, 0, 0, 1.74, 0.24);
-    ek(C(0.07, 0.5, 6), A, 0, 0, 0, 0, 2.18, -0.2, -0.95);
-    ek(K(0.86, 1.42, 0.08), A, 4, 1.42, 0, -0.5, 0.98, 0.34);
-    ek(K(0.94, 0.09, 0.11), ALTIN, 4, 1.42, 0, -0.5, 1.68, 0.34);
-    ek(K(0.94, 0.09, 0.11), ALTIN, 4, 1.42, 0, -0.5, 0.29, 0.34);
-    ek(K(0.16, 1.42, 0.1), BEYAZ, 4, 1.42, 0, -0.5, 0.98, 0.345);
-    ek(K(0.11, 1.45, 0.03), METAL, 3, 1.42, 0, 0.48, 1.06, 0.82, 1.5);
-    ek(K(0.42, 0.08, 0.08), ALTIN, 3, 1.42, 0, 0.48, 0.93, 0.12);
-  },
-  (ek) => {
-    ek(Si(0.24, 0.34, 2, 12), KOYUM, 0, 0, 0, 0, 1.02, 0.45, 1.38);
-    ek(Si(0.31, 0.31, 0.16, 12), ALTIN, 0, 0, 0, 0, 1.19, 1.38, 1.38);
-    ek(Si(0.36, 0.36, 0.14, 12), ALTIN, 0, 0, 0, 0, 0.9, -0.35, 1.38);
-    ek(S(0.2, 8, 6), KOYUM, 0, 0, 0, 0, 0.84, -0.6);
-    for (const s of [-1, 1]) {
-      ek(new TorusGeometry(0.56, 0.085, 6, 16), TAHTA, 0, 0, 0, s * 0.56, 0.62, 0.28, 0, 1.5708);
-      ek(Si(0.13, 0.13, 0.2, 8), METAL, 0, 0, 0, s * 0.56, 0.62, 0.28, 0, 0, 1.5708);
-      for (let i = 0; i < 4; i++) ek(K(0.05, 1.06, 0.07), TAHTA, 0, 0, 0, s * 0.56, 0.62, 0.28, i * 0.785);
-    }
-    ek(K(0.55, 0.22, 1.9), TAHTA, 0, 0, 0, 0, 0.66, -0.55, 0.14);
-    ek(K(0.9, 0.16, 0.16), A, 0, 0, 0, 0, 0.62, 0.28);
-    const M = (g, rk, an, x, y, z, ...r) => ek(g, rk, an, 1.42, -1.55, x + 0.75, y, z - 1.55, ...r);
-    M(C(0.28, 0.34, 9), A, 0, 0, 1.18, 0, 0, 0, 0, [1, 1, 0.74]);
-    M(Si(0.28, 0.34, 0.34, 9), B, 0, 0, 0.8, 0);
-    for (const s of [-1, 1]) {
-      M(C(0.11, 0.34), DERIK, 0, s * 0.15, 0.34, 0);
-      M(C(0.09, 0.36), B, 0, s * 0.38, 1.2, 0.16, -0.8);
-    }
-    M(S(0.2), DERI, 0, 0, 1.72, 0);
-    M(new SphereGeometry(0.25, 10, 6, 0, 6.2832, 0, 1.5), A, 0, 0, 1.77, 0);
-    M(Si(0.33, 0.33, 0.05, 10), A, 0, 0, 1.76, 0);
-    M(Si(0.03, 0.03, 1.5, 5), TAHTA, 0, -0.35, 1.25, 0.62, 1.2);
-    M(S(0.09, 6, 5), [1, 0.5, 0.1, 4], 0, -0.35, 1.52, 1.3);
-  },
-  (ek) => {
-    const D = [0.33, 0.21, 0.135, 0], W2 = 1.5;
-    ek(C(0.4, 0.42, 10), D, 0, 0, 0, 0, 1.26, 0, 0, 0, 0, [1.15, 1, 0.9]);
-    ek(S(0.4, 10, 8), D, 0, 0, 0, 0, 1, 0.1, 0, 0, 0, [1.1, 1, 1]);
-    ek(Si(0.44, 0.52, 0.34, 10), A, 0, 0, 0, 0, 0.72, 0.02);
-    ek(Si(0.47, 0.47, 0.1, 10), ALTIN, 0, 0, 0, 0, 0.9, 0.03);
-    ek(K(0.34, 0.5, 0.06), B, 0, 0, 0, 0, 0.52, 0.44, -0.1);
-    for (const s of [-1, 1]) {
-      ek(C(0.19, 0.28, 8), D, s < 0 ? 1 : 2, 0.62, 0, s * 0.24, 0.36, 0);
-      ek(K(0.32, 0.17, 0.48), DERIK, s < 0 ? 1 : 2, 0.62, 0, s * 0.24, 0.09, 0.07);
-      ek(S(0.24, 9, 7), METAL, 0, 0, 0, s * 0.56, 1.6, 0);
-      for (const q of [0, 1]) ek(new ConeGeometry(0.06, 0.26, 6), KEMIK, 0, 0, 0, s * (0.58 + q * 0.12), 1.84 - q * 0.14, 0, 0, 0, -s * (0.3 + q * 0.6));
-    }
-    ek(C(0.15, 0.42, 8), D, 4, 1.5, 0, -0.62, 1.12, 0);
-    ek(S(0.17, 8, 6), D, 4, 1.5, 0, -0.62, 0.8, 0.02);
-    ek(Si(0.18, 0.18, 0.16, 8), A, 4, 1.5, 0, -0.62, 0.97, 0);
-    ek(C(0.15, 0.42, 8), D, 3, 1.5, 0, 0.62, 1.12, 0);
-    ek(S(0.17, 8, 6), D, 3, 1.5, 0, 0.62, 0.8, 0.02);
-    ek(Si(0.18, 0.18, 0.16, 8), A, 3, 1.5, 0, 0.62, 0.97, 0);
-    ek(S(0.25, 10, 8), D, 0, 0, 0, 0, 1.86, 0.1);
-    ek(K(0.3, 0.11, 0.2), D, 0, 0, 0, 0, 1.74, 0.22);
-    for (const s of [-1, 1]) {
-      ek(S(0.045, 6, 5), [1, 0.85, 0.2, 4], 0, 0, 0, s * 0.1, 1.9, 0.325);
-      ek(new ConeGeometry(0.035, 0.12, 5), KEMIK, 0, 0, 0, s * 0.09, 1.83 - 0.02, 0.34);
-      ek(new ConeGeometry(0.08, 0.46, 7), KEMIK, 0, 0, 0, s * 0.3, 2.1, 0.06, 0, 0, -s * 0.7);
-    }
-    ek(new SphereGeometry(0.275, 10, 6, 0, 6.2832, 0, 1.45), KOYUM, 0, 0, 0, 0, 1.91, 0.07);
-    ek(Si(0.2, 0.09, 1.5, 8), TAHTA, 3, 1.5, 0, 0.62, 0.9, 0.8, 1.45);
-    for (let i = 0; i < 7; i++) {
-      const a = i * 2.4;
-      ek(new ConeGeometry(0.05, 0.22, 5), METAL, 3, 1.5, 0, 0.62 + Math.cos(a) * 0.2, 0.97 + Math.sin(a) * 0.2, 1 + i * 0.07, 0, 0, a - 1.57);
-    }
-    ek(Si(0.22, 0.22, 0.1, 8), METAL, 3, 1.5, 0, 0.62, 0.98, 1.15, 1.45);
-  }
-];
-var ORTAK = `attribute vec4 rk;attribute vec3 hr;attribute vec4 yer,hal;
-mat2 r2(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
-void boz(inout vec3 p,inout vec3 q){float f=hal.x,v=hal.y,olu=hal.z,k=hr.x+.5,a=0.;float vs=pow(max(0.,sin(f*.8)),2.);
- if(k>1.&&k<2.)a=sin(f)*mix(.95,.30,v);else if(k>2.&&k<3.)a=-sin(f)*mix(.95,.30,v);else if(k>3.&&k<4.)a=mix(-sin(f)*.8,-2.5+2.2*vs,v);else if(k>4.&&k<5.)a=mix(sin(f)*.6,-.75,v);else if(k>5.&&k<6.)a=sin(f)*mix(.85,.25,v);else if(k>6.&&k<7.)a=-sin(f)*mix(.85,.25,v);else if(k>7.&&k<8.)a=mix(-.35,-.05-.10*vs,v);else if(k>8.&&k<9.)a=-1.35;
- if(k>1.){p.yz-=hr.yz;p.yz=r2(a)*p.yz;q.yz=r2(a)*q.yz;p.yz+=hr.yz;}
- float le=mix(.14,.05+.10*vs,v);if(DUZ>0.)le=0.;p.yz=r2(le)*p.yz;q.yz=r2(le)*q.yz;p.y+=abs(sin(f))*.10*(1.-v)*(1.-DUZ);
- if(olu>0.){p.yz=r2(-1.55*min(1.,olu*2.6))*p.yz;q.yz=r2(-1.55*min(1.,olu*2.6))*q.yz;p.y+=.12-max(0.,olu-1.5)*.9;}
- p*=abs(hal.w);float w=yer.w;p.xz=r2(-w)*p.xz;q.xz=r2(-w)*q.xz;p+=yer.xyz;}`;
-function birlikKur(sc2, renk, gun, sis, UC2) {
-  const u = { a1: { value: renk[0][0] }, a2: { value: renk[0][1] }, b1: { value: renk[1][0] }, b2: { value: renk[1][1] }, gun: { value: gun }, sis: { value: sis } };
-  const M = [];
-  YAP.forEach((yap, i) => {
-    const { L, ek } = kur();
-    yap(ek);
-    const b = mergeGeometries(L), g = new InstancedBufferGeometry();
-    for (const k2 in b.attributes) g.setAttribute(k2, b.attributes[k2]);
-    const n = UC2[i];
-    for (const k2 of ["yer", "hal"]) g.setAttribute(k2, new InstancedBufferAttribute(new Float32Array(n * 4), 4).setUsage(DynamicDrawUsage));
+  const M = al("mx"), kare = j.kare, tx = new Float32Array(60 * kare * 4);
+  for (let f = 0; f < kare; f++) for (let k = 0; k < 20; k++) for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) tx[(f * 60 + k * 3 + r) * 4 + c] = M[f * 240 + k * 12 + r * 4 + c];
+  const mx = new DataTexture(tx, 60, kare, RGBAFormat, FloatType);
+  mx.needsUpdate = true;
+  const u = { mx: { value: mx }, a1: { value: renk[0][0] }, a2: { value: renk[0][1] }, b1: { value: renk[1][0] }, b2: { value: renk[1][1] }, gun: { value: gun }, sis: { value: sis }, goz: { value: new Vector3(...j.goz) }, agz: { value: new Vector3(...j.agiz) } };
+  return ["Y", "U", "Z"].map((d, i) => {
+    const g = new InstancedBufferGeometry();
+    for (const [k2, a, n] of [["position", "pos", 3], ["normal", "nor", 3], ["kem", "kem", 4], ["agr", "agr", 4], ["rk", "rk", 4]]) g.setAttribute(k2, new BufferAttribute(al(d + a), n));
+    g.setIndex(new BufferAttribute(al(d + "ix"), 1));
+    for (const k2 of ["yer", "hal", "han"]) g.setAttribute(k2, new InstancedBufferAttribute(new Float32Array(UC2[i] * 4), 4).setUsage(DynamicDrawUsage));
     g.instanceCount = 0;
-    const D = `#define DUZ ${i == 5 ? 1 : 0}.
+    const D = `#define SEV ${i}
 `;
     const m = new ShaderMaterial({
+      side: DoubleSide,
       uniforms: u,
-      vertexShader: D + ORTAK + `uniform vec3 a1,a2,b1,b2;varying vec3 c,n,bk;varying float dz,me,yk;void main(){vec3 p=position,q=normal;boz(p,q);float tk=step(0.,hal.w);vec3 c1=mix(b1,a1,tk),c2=mix(b2,a2,tk);c=rk.a>.5&&rk.a<1.5?c1*rk.rgb:rk.a>2.5&&rk.a<3.5?c2*rk.rgb:rk.rgb;me=rk.a;yk=position.y;n=q;bk=cameraPosition-p;vec4 e=viewMatrix*vec4(p,1.);dz=-e.z;gl_Position=projectionMatrix*e;}`,
-      fragmentShader: `uniform vec3 gun,sis;varying vec3 c,n,bk;varying float dz,me,yk;void main(){vec3 N=normalize(n),B=normalize(bk);float l=max(0.,dot(N,gun)),m=step(1.5,me)*step(me,2.5),y=step(3.5,me);float ao=.55+.45*smoothstep(0.,1.1,yk);vec3 o=c*(vec3(.27,.32,.44)*(.62+.38*N.y)*ao+vec3(1.12,.92,.68)*l);float h=pow(max(0.,dot(N,normalize(gun+B))),28.);o*=1.-.38*m;o+=m*(vec3(1.,.92,.75)*h*1.1+vec3(.05,.07,.10)*(.5+.5*N.y));o+=c*pow(1.-max(0.,dot(N,B)),3.)*.18;o=mix(o,c*2.4,y);o=mix(o,sis,1.-exp(-dz*dz*.0000045));gl_FragColor=vec4(o,1.);
-   #include <tonemapping_fragment>
-   #include <colorspace_fragment>
-   }`
+      vertexShader: D + ORTAK + `uniform vec3 a1,a2,b1,b2;varying vec3 c,n,bk,rp,rn;varying float dz,me;varying vec4 hn;void main(){vec3 p=position,q=normal;boz(p,q);float tk=step(0.,hal.w);vec3 c1=mix(b1,a1,tk),c2=mix(b2,a2,tk);me=rk.a;c=me>.5&&me<1.5?c1*.72:me>6.5?c1*.70:rk.rgb;rp=position;rn=normal;hn=vec4(han.x,tk,0.,0.);n=q;bk=cameraPosition-p;vec4 e=viewMatrix*vec4(p,1.);dz=-e.z;gl_Position=projectionMatrix*e;}`,
+      fragmentShader: D + `uniform vec3 gun,sis,goz,agz,a2,b2;varying vec3 c,n,bk,rp,rn;varying float dz,me;varying vec4 hn;
+ float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+ void main(){vec3 N=normalize(n),B=normalize(bk);if(!gl_FrontFacing)N=-N;vec3 k=me>.5&&me<1.5||me>6.5?c:pow(c,vec3(1.75));float met=step(1.5,me)*step(me,2.5),zin=step(3.5,me)*step(me,4.5),te=step(4.5,me)*step(me,5.5),par=14.;vec3 kd=mix(b2,a2,hn.y);
+ if(me>.5&&me<1.5){float y=rp.y;if(y<-.1){float e=step(.72,fract(y*2.4+.1))*0.;k=mix(k,kd,smoothstep(.02,-.3,y)*.25);}
+  float ser=step(abs(rp.x),.055)*step(0.,rp.z);k=mix(k,vec3(.66,.62,.52),ser*step(-9.,y));k*=.90+.10*sin(rp.x*95.)*smoothstep(25.,6.,dz)+.05*sin(rp.x*23.+rp.y*5.);k*=.93+.10*h1(floor(rp.xy*190.))*smoothstep(18.,5.,dz);}
+ if(zin>.5){vec2 q=vec2(atan(rp.x,rp.z)*13.+rp.x*55.,rp.y*85.);if(abs(rp.x)>.2)q=vec2(rp.z*85.,(rp.x+rp.y)*60.);q.x+=.5*floor(q.y);vec2 f=fract(q)-.5;float r=length(f);float z=smoothstep(.16,.30,r)*smoothstep(.52,.36,r);float y=smoothstep(26.,9.,dz);k*=mix(.72,.35+1.05*z,y);}
+ if(me>6.5&&me<7.5){k=mix(c*.80,kd,.35);k*=.90+.12*sin(rp.x*40.+rp.y*4.);if(rp.y<-.13)k=vec3(.80,.62,.25);}
+ if(me>7.5){float r=length(rp-vec3(.0))*0.;k=c;}
+ if(te>.5){vec3 g=vec3(abs(rp.x),rp.yz)-goz;float ton=mix(.78,1.16,hn.x);k*=ton*1.75;k=mix(k,k*vec3(1.16,.80,.74),smoothstep(.05,.0,length((rp-agz-vec3(0.,.075,.01))*vec3(.6,1.2,1.)))*.45);
+  float yz=step(0.05,rp.z);float ka=smoothstep(.0085,.004,abs(g.y-.0235+g.x*g.x*6.))*smoothstep(.030,.022,abs(g.x))*yz;
+  float a=rp.y-agz.y;float ic=smoothstep(.016,.006,length(vec2(rp.x*.42,a-.003)))*yz;float sa=smoothstep(.018,.004,a)*smoothstep(-.02,.045,rp.z)*smoothstep(-.085,-.06,a);float by=smoothstep(.013,.007,abs(a-.017))*smoothstep(.040,.028,abs(rp.x))*yz;float yanak=smoothstep(.045,.075,abs(rp.x))*smoothstep(.10,.03,a)*smoothstep(-.02,.03,rp.z);float s=max(max(sa,by),yanak)*(1.-ic*.9);vec3 sc=mix(vec3(.045,.028,.018),vec3(.15,.085,.04),step(.66,fract(hn.x*7.3)));s*=step(.18,fract(hn.x*3.7))*.72+.28;s*=.80+.20*h1(floor(rp.xy*700.));
+  k=mix(k,sc,clamp(max(s*.92,ka*.9),0.,1.));k=mix(k,k*vec3(1.05,.62,.58),ic*.6);k=mix(k,k*.45,smoothstep(.020,.010,length(g.xy*vec2(1.,1.5)))*.55*yz);}
+ if(me>5.5&&me<6.5){vec3 g=vec3(abs(rp.x),rp.yz)-goz;float r=length(g.xy-vec2(0.,-.0005));k=mix(vec3(.55,.53,.50),vec3(.13,.075,.035),smoothstep(.0070,.0060,r));k=mix(k,vec3(.01),smoothstep(.0032,.0026,r));}
+ float l=max(0.,dot(N,gun));if(te>.5)l=max(0.,(dot(N,gun)+.25)/1.25);float ao=.60+.40*smoothstep(-.85,.2,rp.y);vec3 Fx=vec3(.90,.44,.05);float l2=max(0.,dot(N,normalize(vec3(.8,.45,.35))))*.28;
+ vec3 o=k*(vec3(.24,.30,.42)*(.60+.40*N.y)*ao+vec3(1.32,1.10,.82)*l*mix(1.,.72,met)+vec3(.8,.9,1.)*l2);vec3 H=normalize(gun+B);float nh=max(0.,dot(N,H)),fr=pow(1.-max(0.,dot(N,B)),4.);
+ float yn=reflect(-B,N).y;if(met>.5){vec3 cev=mix(vec3(.16,.14,.10),vec3(.62,.74,.92),smoothstep(-.35,.45,yn));o=k*(cev*.85+vec3(1.3,1.1,.85)*l*.55)+k*vec3(1.,.9,.74)*pow(nh,42.)*1.6+fr*.18*vec3(.8,.9,1.);}
+ else if(zin>.5)o+=vec3(1.,.92,.8)*pow(nh,18.)*.30*k*2.;else o+=vec3(1.,.9,.75)*pow(nh,te>.5?22.:12.)*(te>.5?.10:.03)+k*fr*.30;
+ o=mix(o,sis,1.-exp(-dz*dz*.0000009));gl_FragColor=vec4(o,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`
     });
     const k = new Mesh(g, m);
     k.frustumCulled = false;
     k.castShadow = true;
-    k.customDepthMaterial = new ShaderMaterial({ vertexShader: D + ORTAK + `varying vec2 z;void main(){vec3 p=position,q=normal;boz(p,q);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);z=gl_Position.zw;}`, fragmentShader: `#include <packing>
-   varying vec2 z;void main(){gl_FragColor=packDepthToRGBA(.5*z.x/z.y+.5);}` });
+    k.customDepthMaterial = new ShaderMaterial({ side: DoubleSide, uniforms: u, vertexShader: D + ORTAK + `varying vec2 z;void main(){vec3 p=position,q=normal;boz(p,q);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);z=gl_Position.zw;}`, fragmentShader: `#include <packing>
+ varying vec2 z;void main(){gl_FragColor=packDepthToRGBA(.5*z.x/z.y+.5);}` });
     sc2.add(k);
-    M.push(k);
+    return k;
   });
-  return M;
 }
 
 // hud.js
@@ -22284,7 +20905,7 @@ var ton = (c, f) => {
   return `rgb(${q.map((v) => v | 0)})`;
 };
 var KR = 6.2832 / 7;
-function hudKur(cv, AY2, PRT, TIP2) {
+function hudKur(cv, AY2, PRT, SAYI2) {
   const X = cv.getContext("2d");
   const yazi = (s, x, y, p, f = "Kara", r = "#fff", hz = "center", k = 0, kr = "rgba(8,8,16,.9)") => {
     X.font = `${p}px ${f}`;
@@ -22324,16 +20945,21 @@ function hudKur(cv, AY2, PRT, TIP2) {
       x.stroke();
       x.save();
       x.rotate(a + Math.PI / 2);
-      const s = TIP2[t].sayi.toString().replace(/\B(?=(\d{3})+$)/g, ".");
-      x.font = `${s.length > 6 ? 38 : s.length > 5 ? 43 : 48}px Kara`;
+      const s = SAYI2[t].toString().replace(/\B(?=(\d{3})+$)/g, ".");
+      x.font = `${s.length > 6 ? 37 : s.length > 5 ? 43 : 50}px Kara`;
       x.textAlign = "center";
       x.lineWidth = 8;
       x.lineJoin = "round";
       x.strokeStyle = t == 6 ? "rgba(255,255,255,.6)" : "rgba(8,10,18,.65)";
-      x.strokeText(s, 0, -CAP + 56);
+      x.strokeText(s, 0, -CAP + 58);
       x.fillStyle = t == 6 ? "#3a1700" : "#fff";
-      x.fillText(s, 0, -CAP + 56);
-      x.drawImage(PRT[k][t], -58, -CAP + 58, 116, 116);
+      x.fillText(s, 0, -CAP + 58);
+      {
+        const b = [30, 34, 38, 44, 48, 54, 60][t];
+        x.fillStyle = t == 6 ? "#7a1f00" : "rgba(255,255,255,.9)";
+        x.font = "30px Kara";
+        x.fillText("ASKER", 0, -CAP + 98);
+      }
       x.restore();
     });
     x.lineWidth = 14;
@@ -22351,7 +20977,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
   const don = [[], []];
   [0, 1].forEach((k) => AY2.sonuc.forEach((s, i) => {
     const d = SIRA.indexOf(s[k]);
-    don[k][i] = (6 + k) * 6.2832 - d * KR + [0.21, -0.17, -0.13, 0.24][i * 2 + k];
+    don[k][i] = (6 + k) * 6.2832 - d * KR + [0.21, -0.17, -0.13, 0.24, 0.18, -0.2][i * 2 + k];
   }));
   const aci = (k, i, q) => {
     const s = window.CARKSURE.don[k] - 0.5, u = cl((q - 0.5) / s, 0, 1), e = 1 - Math.pow(1 - u, 3.1);
@@ -22380,7 +21006,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
     x.fillStyle = g;
     x.fillRect(0, 0, W, H);
   }
-  const kilic2 = (x, y, s) => {
+  const kilic = (x, y, s) => {
     for (const a of [-1, 1]) {
       X.save();
       X.translate(x, y);
@@ -22453,7 +21079,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
     yazi(TR(q.n), k ? x + w - 142 : x + 142, y + 203, 64 * (1 + 0.16 * (q.p || 0)), "Kara", "#fff", hz, 9, "rgba(0,0,0,.4)");
     X.restore();
   };
-  const C2 = {
+  const C = {
     adim(dt, g, N) {
       for (let k = 0; k < 2; k++) {
         const q = gost[k];
@@ -22578,7 +21204,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
         X.lineWidth = 5;
         X.strokeStyle = "#ffc93a";
         X.stroke();
-        kilic2(540, 266, 0.52);
+        kilic(540, 266, 0.52);
       }
       if (t < 3.5) {
         const a = cl((3.5 - t) * 3, 0, 1), e = geri((t + 0.25) * 3.2);
@@ -22600,12 +21226,12 @@ function hudKur(cv, AY2, PRT, TIP2) {
           yazi(s2, 0, y + p * 0.11 + (-36 + p * 0.25), p, "Kara", "#fff", "center", 14, "rgba(0,0,0,.45)");
           X.restore();
         }
-        kilic2(0, 12, 1.25);
+        kilic(0, 12, 1.25);
         X.restore();
         X.globalAlpha = 1;
       }
       if (cr) {
-        const u = t - cr.t0, K2 = window.CARKSURE, gi = cik(u / 0.5) * cl((K2.kapan - u) * 3.5, 0, 1);
+        const u = t - cr.t0, K = window.CARKSURE, gi = cik(u / 0.5) * cl((K.kapan - u) * 3.5, 0, 1);
         X.fillStyle = `rgba(6,7,18,${0.5 * gi})`;
         X.fillRect(0, 430, W, H - 430);
         const CY = 1010;
@@ -22616,7 +21242,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
           X.save();
           X.translate(540, 640);
           X.scale(p, p);
-          yazi(cr.i ? "SON \xC7ARK!" : "\xC7ARK D\xD6N\xDCYOR!", 0, 0, cr.i ? 112 : 92, "Kara", "#ffd34d", "center", 18);
+          yazi(["1. \xC7ARK", "2. \xC7ARK", "SON \xC7ARK!"][cr.i], 0, 0, 112, "Kara", "#ffd34d", "center", 18);
           X.restore();
         }
         for (let k = 0; k < 2; k++) {
@@ -22652,10 +21278,10 @@ function hudKur(cv, AY2, PRT, TIP2) {
           X.lineWidth = 8;
           X.strokeStyle = "#ffc02e";
           X.stroke();
-          kilic2(cx, CY + 3, 0.42);
+          kilic(cx, CY + 3, 0.42);
           X.save();
           X.translate(cx, CY - 284);
-          if (!v && u > 0.6) X.rotate(Math.sin(t * 34) * 0.13 * cl((K2.don[k] - u) / 3, 0, 1));
+          if (!v && u > 0.6) X.rotate(Math.sin(t * 34) * 0.13 * cl((K.don[k] - u) / 3, 0, 1));
           X.beginPath();
           X.moveTo(-28, -26);
           X.lineTo(28, -26);
@@ -22676,7 +21302,7 @@ function hudKur(cv, AY2, PRT, TIP2) {
           X.stroke();
           yazi(AY2.sehir[k], cx, CY + 304, sig(AY2.sehir[k], 40, "Kara", 270));
           if (v) {
-            const w = t - v, e = geri(w * 3), T = TIP2[cr.s[k]];
+            const w = t - v, e = geri(w * 3);
             X.save();
             X.translate(cx, CY + 452);
             X.scale(e, e);
@@ -22689,10 +21315,10 @@ function hudKur(cv, AY2, PRT, TIP2) {
             X.lineWidth = 7;
             X.strokeStyle = "#ffd34d";
             X.stroke();
-            X.drawImage(PRT[k][cr.s[k]], -246, -106, 210, 210);
-            const s2 = "+" + TR(T.sayi);
-            yazi(s2, 96, 18, sig(s2, 74, "Kara", 272), "Kara", "#fff", "center", 11, "rgba(0,0,0,.45)");
-            yazi(T.ad, 96, 80, sig(T.ad, 50, "Kara", 262), "Kara", "#ffe27a", "center", 8, "rgba(0,0,0,.45)");
+            X.drawImage(PRT[k], -250, -112, 230, 230);
+            const s2 = "+" + TR(SAYI2[cr.s[k]]);
+            yazi(s2, 104, 18, sig(s2, 70, "Kara", 272), "Kara", "#fff", "center", 11, "rgba(0,0,0,.45)");
+            yazi("ASKER", 96, 80, sig("ASKER", 50, "Kara", 262), "Kara", "#ffe27a", "center", 8, "rgba(0,0,0,.45)");
             X.restore();
           }
         }
@@ -22709,8 +21335,8 @@ function hudKur(cv, AY2, PRT, TIP2) {
           X.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66);
           X.restore();
         }
-        if (u > 1.5) {
-          const e = geri((u - 1.5) * 2.4), R2 = AY2.renk[g.kz];
+        if (u > 3.3) {
+          const e = geri((u - 3.3) * 2.4), R2 = AY2.renk[g.kz];
           X.save();
           X.translate(540, 700);
           X.scale(e, e);
@@ -22751,10 +21377,11 @@ function hudKur(cv, AY2, PRT, TIP2) {
       }
     }
   };
-  return C2;
+  return C;
 }
 
 // kale.js
+var SAYI = [100, 500, 1e3, 5e3, 1e4, 5e4, 1e5];
 var _s = 20270102;
 var R = () => {
   _s = _s + 1831565813 | 0;
@@ -22767,12 +21394,12 @@ var cl2 = (x, a, b) => x < a ? a : x > b ? b : x;
 var V = (x, y, z) => new Vector3(x, y, z);
 var hx2 = (c) => "#" + c.toString(16).padStart(6, "0");
 var yum = (x) => x * x * (3 - 2 * x);
-var SX = 35;
+var SX = 52;
 var GEN = 46;
 var LN = 18;
 var EN = 1080;
 var BOY = 1920;
-var AY = window.AYAR = { sehir: ["\u0130STANBUL", "ANKARA"], renk: [[1619029, 682800], [15016495, 9375514]], cark: [30, 99], sonuc: [[4, 3], [5, 6]], sure: 153 };
+var AY = window.AYAR = { sehir: ["\u0130STANBUL", "ANKARA"], renk: [[1619029, 682800], [15016495, 9375514]], cark: [30, 105, 185], sonuc: [[4, 2], [3, 5], [6, 5]], don: [[6.6, 8.3], [6.6, 8.3], [8.5, 6.6]] };
 var rd;
 var sc;
 var cam;
@@ -22798,7 +21425,7 @@ var doku = (c, r, renkli = 1) => {
   return t;
 };
 function tas() {
-  const B2 = [];
+  const B = [];
   const a = tuval(1024, 1024, (x, w, h) => {
     x.fillStyle = "#6d675e";
     x.fillRect(0, 0, w, h);
@@ -22808,7 +21435,7 @@ function tas() {
       while (X0 < w) {
         const bw = 76 + R() * 58, l = 0.8 + R() * 0.34, t = R();
         const q = [176 * l + t * 10, 164 * l + t * 4, 146 * l - t * 6];
-        B2.push([X0, j * bh, bw, bh, l]);
+        B.push([X0, j * bh, bw, bh, l]);
         for (const o of [0, w]) {
           x.fillStyle = `rgb(${q.map((v) => v | 0)})`;
           x.beginPath();
@@ -22837,7 +21464,7 @@ function tas() {
   const b = tuval(1024, 1024, (x, w, h) => {
     x.fillStyle = "#202020";
     x.fillRect(0, 0, w, h);
-    for (const [X, Y, W2, H2, l] of B2) {
+    for (const [X, Y, W2, H2, l] of B) {
       const v = l * 150 | 0;
       x.fillStyle = `rgb(${v},${v},${v})`;
       x.beginPath();
@@ -23029,12 +21656,12 @@ function kale(k) {
   let d = duvar(13, 7.6, 13, 16);
   parca(0.66, d[0], d[1], 10, 9, d[2], [pen(1.45, 5, 0, Math.PI / 2, 1, 1.9)]);
   {
-    const A2 = [], E2 = [];
+    const A = [], E2 = [];
     for (const s of [-1, 1]) {
       const [l, e] = kule(2.7, 14, 1, 1);
       for (const g of l) {
         g.translate(0.6, 0, s * 6);
-        A2.push(g);
+        A.push(g);
       }
       for (const q of e) {
         q.position.z += s * 6;
@@ -23042,9 +21669,9 @@ function kale(k) {
         E2.push(q);
       }
     }
-    A2.push(kutu(4, 4.6, 7.6, 0, 7.2, 0));
-    disler(A2, 1.7, -3.4, 1.7, 3.4, 11.8);
-    for (const s of [-1, 1]) A2.push(kutu(4, 7.3, 1.2, 0, 0, s * 3.3));
+    A.push(kutu(4, 4.6, 7.6, 0, 7.2, 0));
+    disler(A, 1.7, -3.4, 1.7, 3.4, 11.8);
+    for (const s of [-1, 1]) A.push(kutu(4, 7.3, 1.2, 0, 0, s * 3.3));
     const ka = mes(new BoxGeometry(0.5, 7.2, 5.5), TAH);
     ka.position.set(-0.2, 3.6, 0);
     E2.push(ka);
@@ -23062,7 +21689,7 @@ function kale(k) {
     const t = mes(new BoxGeometry(0.5, 3.1, 13.6), [yz, yz, TAH, TAH, TAH, TAH]);
     t.position.set(4.25, 10.6, 0);
     E2.push(t);
-    parca(0.5, 13, 0, 20, 14, A2, E2, { kapi: 1 });
+    parca(0.5, 13, 0, 20, 14, A, E2, { kapi: 1 });
   }
   [L, E] = kule(3.9, 15.5);
   parca(0.35, 13, -19.5, 24, 8, L, E);
@@ -23086,19 +21713,19 @@ function kale(k) {
     parca(0.18, x, z, 7, 6, [], [a, c, pen(2.72 * s, 2.5, 0, Math.PI / 2, 1, 1.3)]);
   }
   {
-    const A2 = [kutu(12.5, 21, 12.5, 0, 0, 0), kutu(13.6, 0.9, 13.6, 0, 20.3, 0), kutu(13.6, 1.2, 13.6, 0, 0, 0)];
+    const A = [kutu(12.5, 21, 12.5, 0, 0, 0), kutu(13.6, 0.9, 13.6, 0, 20.3, 0), kutu(13.6, 1.2, 13.6, 0, 0, 0)];
     for (const s2 of [-1, 1]) {
-      disler(A2, s2 * 6.3, -6.3, s2 * 6.3, 6.3, 21.2);
-      disler(A2, -6.3, s2 * 6.3, 6.3, s2 * 6.3, 21.2);
+      disler(A, s2 * 6.3, -6.3, s2 * 6.3, 6.3, 21.2);
+      disler(A, -6.3, s2 * 6.3, 6.3, s2 * 6.3, 21.2);
     }
     const E3 = [];
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
-      A2.push(sil(1.5, 1.1, 9, a * 6.3, 15.5, b * 6.3, 12), sil(1.7, 1.7, 0.6, a * 6.3, 24.4, b * 6.3, 12));
+      A.push(sil(1.5, 1.1, 9, a * 6.3, 15.5, b * 6.3, 12), sil(1.7, 1.7, 0.6, a * 6.3, 24.4, b * 6.3, 12));
       const c2 = mes(new ConeGeometry(1.95, 4.4, 12), KR2);
       c2.position.set(a * 6.3, 27.2, b * 6.3);
       E3.push(c2);
     }
-    A2.push(sil(3.5, 3.8, 11, 0, 21, 0), sil(4.3, 3.6, 1.3, 0, 30.8, 0));
+    A.push(sil(3.5, 3.8, 11, 0, 21, 0), sil(4.3, 3.6, 1.3, 0, 30.8, 0));
     const c = mes(new ConeGeometry(4.6, 8.4, 20), KR2);
     c.position.y = 36.3;
     E3.push(c);
@@ -23116,13 +21743,13 @@ function kale(k) {
       const a = i * Math.PI / 2;
       E3.push(pen(Math.cos(a) * 3.62, 27, Math.sin(a) * 3.62, Math.PI / 2 - a, 0.8, 1.9));
     }
-    parca(0, -3.5, 0, 46, 13, A2, E3, { ana: 1 });
+    parca(0, -3.5, 0, 46, 13, A, E3, { ana: 1 });
   }
   kaleler.push({ P, kok });
 }
 function cevre() {
   const c = tuval(4096, 2048, (x, w, h) => {
-    const k = w / 320;
+    const k = w / 360;
     x.fillStyle = "#6f8a3c";
     x.fillRect(0, 0, w, h);
     for (let i = 0; i < 15e3; i++) {
@@ -23134,7 +21761,7 @@ function cevre() {
     x.save();
     x.translate(w / 2, h / 2);
     x.scale(1, 0.62);
-    const g = x.createRadialGradient(0, 0, 10, 0, 0, 50 * k);
+    const g = x.createRadialGradient(0, 0, 10, 0, 0, 64 * k);
     g.addColorStop(0, "rgba(158,122,78,.96)");
     g.addColorStop(0.62, "rgba(150,120,76,.72)");
     g.addColorStop(1, "rgba(140,120,72,0)");
@@ -23143,11 +21770,11 @@ function cevre() {
     x.restore();
     x.fillStyle = "rgba(166,132,88,.85)";
     x.beginPath();
-    for (let i = 0; i <= 60; i++) x.lineTo(w / 2 + (i - 30) * 2.6 * k, h / 2 + (-3.4 + Math.sin(i * 0.6) * 0.6) * k);
-    for (let i = 60; i >= 0; i--) x.lineTo(w / 2 + (i - 30) * 2.6 * k, h / 2 + (3.4 + Math.sin(i * 0.5 + 2) * 0.6) * k);
+    for (let i = 0; i <= 60; i++) x.lineTo(w / 2 + (i - 30) * 3.5 * k, h / 2 + (-3.4 + Math.sin(i * 0.6) * 0.6) * k);
+    for (let i = 60; i >= 0; i--) x.lineTo(w / 2 + (i - 30) * 3.5 * k, h / 2 + (3.4 + Math.sin(i * 0.5 + 2) * 0.6) * k);
     x.fill();
     for (let i = 0; i < 5200; i++) {
-      const a = R() * 6.28, r = Math.sqrt(R()) * 44 * k;
+      const a = R() * 6.28, r = Math.sqrt(R()) * 58 * k;
       x.fillStyle = R() < 0.5 ? "rgba(92,66,42,.20)" : "rgba(206,172,122,.20)";
       x.beginPath();
       x.ellipse(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r * 0.58, 3 + R() * 20, 2 + R() * 8, R() * 3, 0, 7);
@@ -23185,7 +21812,7 @@ function cevre() {
     s.uniforms.dt = { value: dt };
     s.fragmentShader = s.fragmentShader.replace("#include <map_pars_fragment>", "#include <map_pars_fragment>\nuniform sampler2D dt;").replace("#include <map_fragment>", "#include <map_fragment>\nfloat dd=texture2D(dt,vMapUv*vec2(40.,20.)).g*.6+texture2D(dt,vMapUv*vec2(11.,5.5)+.3).g*.4;diffuseColor.rgb*=.40+1.2*dd;");
   };
-  const m = new Mesh(new PlaneGeometry(320, 160), mt);
+  const m = new Mesh(new PlaneGeometry(360, 180), mt);
   m.rotation.x = -Math.PI / 2;
   m.receiveShadow = true;
   sc.add(m);
@@ -23209,7 +21836,7 @@ function cevre() {
     m2.rotation.y = R() * 6;
     sc.add(m2);
   }
-  const M = new Matrix4(), Q = new Quaternion(), C2 = new Color(), E = new Euler(), yap = new InstancedMesh(tg, new MeshStandardMaterial({ color: 16777215, roughness: 1, flatShading: true }), 520), gv = new InstancedMesh(new CylinderGeometry(0.25, 0.4, 3, 6), TAH, 260);
+  const M = new Matrix4(), Q = new Quaternion(), C = new Color(), E = new Euler(), yap = new InstancedMesh(tg, new MeshStandardMaterial({ color: 16777215, roughness: 1, flatShading: true }), 520), gv = new InstancedMesh(new CylinderGeometry(0.25, 0.4, 3, 6), TAH, 260);
   let n = 0;
   for (let i = 0; i < 260; i++) {
     let x, z;
@@ -23223,7 +21850,7 @@ function cevre() {
     for (const [o, f] of [[0, 1], [s * 0.62, 0.68]]) {
       M.compose(V(x + (o ? R() * 0.5 : 0), 2.3 + s * 0.75 + o * 1.2, z), Q.setFromEuler(E.set(0, R() * 6, 0)), V(s * f, s * 1.05 * f, s * f));
       yap.setMatrixAt(n, M);
-      yap.setColorAt(n, C2.setHSL(0.235 + R() * 0.07, 0.46, 0.2 + R() * 0.13));
+      yap.setColorAt(n, C.setHSL(0.235 + R() * 0.07, 0.46, 0.2 + R() * 0.13));
       n++;
     }
   }
@@ -23239,19 +21866,19 @@ function cevre() {
   for (let i = 0; i < 2600; i++) {
     let x, z;
     do {
-      x = (R() - 0.5) * 170;
-      z = (R() - 0.5) * 96;
-    } while (Math.abs(Math.abs(x) - SX - 15) < 19 && Math.abs(z) < 25 || Math.hypot(x / 38, z / 21) < 0.8 + R() * 0.25);
-    const s = 0.6 + R() * 0.9;
+      x = (R() - 0.5) * 190;
+      z = (R() - 0.5) * 104;
+    } while (Math.abs(Math.abs(x) - SX - 15) < 19 && Math.abs(z) < 25 || Math.hypot(x / 52, z / 24) < 0.8 + R() * 0.25);
+    const s = 0.34 + R() * 0.5;
     M.compose(V(x, 0, z), Q.setFromEuler(E.set(0, R() * 6, 0)), V(s, s, s));
     ot.setMatrixAt(i, M);
-    ot.setColorAt(i, C2.setHSL(0.22 + R() * 0.06, 0.5, 0.24 + R() * 0.16));
+    ot.setColorAt(i, C.setHSL(0.22 + R() * 0.06, 0.5, 0.24 + R() * 0.16));
   }
   sc.add(ot);
   const ky = new InstancedMesh(new IcosahedronGeometry(1, 0), new MeshStandardMaterial({ color: 9143674, roughness: 1, flatShading: true }), 110);
   for (let i = 0; i < 110; i++) {
     const a = R() * 6.28, r = 1 + R() * 0.25, s = 0.3 + R() * 1;
-    M.compose(V(Math.cos(a) * 44 * r, s * 0.2, Math.sin(a) * 27 * r), Q.setFromEuler(E.set(R() * 3, R() * 3, 0)), V(s * 1.3, s * 0.8, s));
+    M.compose(V(Math.cos(a) * 52 * r, s * 0.2, Math.sin(a) * 30 * r), Q.setFromEuler(E.set(R() * 3, R() * 3, 0)), V(s * 1.3, s * 0.8, s));
     ky.setMatrixAt(i, M);
   }
   ky.castShadow = ky.receiveShadow = true;
@@ -23356,43 +21983,56 @@ var molozAt = (x, y, z, n, w, h, s = 1) => {
     G.mz.push({ x: x + (R() - 0.5) * w, y: y + R() * h, z: z + (R() - 0.5) * w, vx: Math.cos(a) * v * 0.7, vy: 3 + R() * 9, vz: Math.sin(a) * v * 0.7, s: (0.45 + R() * 1.15) * s, rx: R() * 6, ry: R() * 6, dx: (R() - 0.5) * 9, dy: (R() - 0.5) * 9, dur: 0 });
   }
 };
-var AGR = [38, 62, 150, 125, 235, 14, 22];
-var UC = [200, 140, 320, 140, 250, 24, 40];
-function grup(k, tip, n, say, nasil) {
-  const y = k ? 1 : -1, g = { k, tip, n, ag: n / say, borc: 0, L: [] }, t = TIP[tip];
+var UC = [46, 420, 1700];
+var GOR = { 100: 60, 500: 100, 1e3: 150, 5e3: 190, 1e4: 270, 5e4: 430, 1e5: 640 };
+var yeniA = (g, k, i) => {
+  const c = ["d1", "d2", "d3"][R() * 3 | 0];
+  return { g, k, ol: 0, f: 0, d: R(), hz: 7.4 * (0.88 + R() * 0.26), b: 1.5 * (0.95 + R() * 0.1), uy: 0, y: 0, bek: 0, w: k ? -Math.PI / 2 : Math.PI / 2, dk: c, A: ["dur", R() * 118], B: null, m: 0, n: [R(), 0, R() * 9], hr: 0.85 + R() * 0.35 };
+};
+var oyna = (a, c, f) => {
+  const s = a.B || a.A;
+  if (s[0] == c) return;
+  if (a.B && a.m < 0.5) {
+    a.B = [c, f ?? R() * KLIP[c][1]];
+    return;
+  }
+  a.A = a.B || a.A;
+  a.B = [c, f ?? R() * KLIP[c][1]];
+  a.m = 0;
+};
+var kareIl = (a, dt, hk) => {
+  for (const s of [a.A, a.B]) if (s) {
+    const n = KLIP[s[0]][1];
+    s[1] += dt * 60 * (s[0] == "kos" ? hk : a.hr);
+    if (s[0] == "dus") s[1] = Math.min(n - 1, s[1]);
+    else s[1] %= n;
+  }
+  if (a.B) {
+    a.m += dt * (a.B[0] == "dus" ? 7 : 4.5);
+    if (a.m >= 1) {
+      a.A = a.B;
+      a.B = null;
+      a.m = 0;
+    }
+  }
+};
+function grup(k, n, say, nasil) {
+  const y = k ? 1 : -1, g = { k, n, ag: n / say, borc: 0, L: [] };
   G.g[k].push(g);
   for (let i = 0; i < say; i++) {
-    const a = { g, k, tip, ol: 0, v: 0, f: R() * 9, d: R(), hz: t.hiz * (0.88 + R() * 0.26), b: t.ol * (0.95 + R() * 0.1), uy: 0, y: 0, bek: 0, w: k ? -Math.PI / 2 : Math.PI / 2 };
+    const a = yeniA(g, k, i);
     a.z2 = (i * 0.618034 % 1 - 0.5) * (GEN - 3);
     if (nasil == "dizili") {
-      const sat = tip == 0 ? 0 : tip == 2 ? 1 + (i / 50 | 0) : 4 + (i / 31 | 0);
-      const sut = tip == 2 ? 50 : tip == 1 ? 31 : 38;
-      a.z = a.z2 = ((i % sut + 0.5) / sut - 0.5) * (GEN - 4);
-      a.x = y * ((tip == 0 ? 25 : tip == 1 ? 20.6 : 13) + (tip == 2 ? (i / 50 | 0) * 2.3 : tip == 1 ? (i / 31 | 0) * 2.3 : 0)) + (R() - 0.5) * 0.4;
-      a.d = cl2((Math.abs(a.x) - 12) / 16, 0, 1);
-    } else if (tip == 6) {
-      const s = i % 2 ? 1 : -1;
-      a.x = y * (SX + 22 + (i >> 1) * 5.5 + R() * 2);
-      a.z = s * (31 + R() * 6);
-      a.z2 = ((i + 0.5) / say - 0.5) * (GEN - 4);
-      a.bek = 0.5 + (i >> 1) * 0.34;
-      a.kose = 1;
-      a.d = R() * 0.5;
-    } else if (tip == 5) {
-      const s = i % 2 ? 1 : -1;
-      a.x = y * (SX + 18 + (i >> 1) * 4);
-      a.z = s * (31 + R() * 2);
-      a.z2 = s * (5 + (i >> 1) * 3.1);
-      a.bek = 0.3 + (i >> 1) * 0.35;
-      a.kose = 1;
-      a.hz *= 1.7;
-      a.tx = y * (SX - 9 - i % 3 * 2.2);
-      a.at = 0.5 + R() * 1.6;
+      const s = 32;
+      a.z = a.z2 = ((i % s + 0.5) / s - 0.5) * (GEN - 4) + (R() - 0.5) * 0.25;
+      a.x = y * (16 + (i / s | 0) * 1.85) + (R() - 0.5) * 0.25;
+      a.d = (i / s | 0) / 10;
     } else {
       a.x = y * (SX + 1 + R() * 2);
       a.z = (R() - 0.5) * 4.4;
-      a.bek = i / say * (tip == 3 ? 3.4 : 4.4);
+      a.bek = i / say * (say > 300 ? 7.5 : 5.5);
       a.d = R();
+      a.A = ["kos", R() * 47];
     }
     a.l = cl2((a.z2 / GEN + 0.5) * LN | 0, 0, LN - 1);
     g.L.push(a);
@@ -23402,19 +22042,21 @@ function grup(k, tip, n, say, nasil) {
 var kacN = (k) => G.g[k].reduce((a, g) => a + g.n, 0);
 function oldur(a, it) {
   a.ol = 0.01;
+  a.w += (R() - 0.5) * 1.2;
+  oyna(a, "dus", 0);
   if (it) {
     a.y = 0.1;
-    a.uy = 7 + R() * 8;
-    a.ux = it.x * (5 + R() * 9);
-    a.uz = (R() - 0.5) * 12;
-  } else if (R() < 0.35) toz(a.x, 0.4, a.z, 1, 2.2, 1.5);
+    a.uy = 5 + R() * 6;
+    a.ux = it.x * (4 + R() * 7);
+    a.uz = (R() - 0.5) * 9;
+  } else if (R() < 0.3) toz(a.x, 0.4, a.z, 1, 2.2, 1.5);
 }
 function canDus(k, m, p, goster = 1) {
-  const K2 = G.kale[k];
+  const K = G.kale[k];
   if (G.bit) return;
-  K2.can = Math.max(K2.alt, K2.can - m);
+  K.can = Math.max(K.alt, K.can - m);
   if (goster && p) G.say.push({ k, m, p: p.clone(), t: 0, x: (R() - 0.5) * 60 });
-  for (const q of kaleler[k].P) if (!q.ol && q.esik >= 0 && !q.ana && K2.can / 1e6 <= q.esik) yik(q);
+  for (const q of kaleler[k].P) if (!q.ol && q.esik >= 0 && !q.ana && K.can / 1e6 <= q.esik) yik(q);
 }
 function yik(p) {
   p.ol = 1e-3;
@@ -23441,7 +22083,7 @@ window.kur = async () => {
   rd.shadowMap.autoUpdate = true;
   sc = new Scene();
   const sis = new Color(13623530), gun = V(-0.26, 0.68, 0.62).normalize();
-  sc.fog = new FogExp2(sis, 21e-4);
+  sc.fog = new FogExp2(sis, 11e-4);
   cam = new PerspectiveCamera(44, EN / BOY, 0.5, 2200);
   MT = tas();
   TAH = new MeshStandardMaterial({ color: 7030054, roughness: 0.9 });
@@ -23452,7 +22094,7 @@ window.kur = async () => {
   gunes.position.copy(gun).multiplyScalar(190);
   gunes.castShadow = true;
   gunes.shadow.mapSize.set(4096, 4096);
-  Object.assign(gunes.shadow.camera, { left: -92, right: 92, top: 62, bottom: -62, near: 20, far: 380 });
+  Object.assign(gunes.shadow.camera, { left: -104, right: 104, top: 66, bottom: -66, near: 20, far: 380 });
   gunes.shadow.bias = -5e-4;
   gunes.shadow.normalBias = 0.35;
   gunes.shadow.radius = 1.6;
@@ -23462,21 +22104,21 @@ window.kur = async () => {
     d.position.set(90, 50, 30);
     sc.add(d);
   }
-  const C2 = (i) => new Color(i), renk = AY.renk.map((q) => q.map(C2));
-  const S2 = new Scene(), B2 = birlikKur(S2, renk, V(0.35, 0.55, 0.8).normalize(), sis, UC), c2 = new PerspectiveCamera(24, 1, 0.1, 60), PRT = [[], []];
-  rd.setSize(360, 360);
+  const C = (i) => new Color(i), renk = AY.renk.map((q) => q.map(C));
+  const VR = await askerYukle(), S2 = new Scene(), B2 = askerKur(S2, VR, renk, V(-0.35, 0.6, 0.75).normalize(), sis, [1, 1, 1]), c2 = new PerspectiveCamera(24, 1, 0.1, 60), PRT = [];
+  rd.setSize(420, 420);
   rd.setClearColor(0, 0);
-  for (let k = 0; k < 2; k++) for (let i = 0; i < 7; i++) {
-    B2.forEach((m2, j) => m2.geometry.instanceCount = j == i ? 1 : 0);
-    const m = B2[i].geometry;
-    m.attributes.yer.setXYZW(0, 0, 0, 0, [-0.62, -0.55, -0.5, -0.95, -0.45, -0.95, -0.42][i]);
-    m.attributes.hal.setXYZW(0, [2.2, 1.2, 2.4, 0.8, 0.5, 0, 2.5][i], [0.5, 0.4, 0.75, 0, 0.8, 0, 0.6][i], 0, k ? -1 : 1);
-    m.attributes.yer.needsUpdate = m.attributes.hal.needsUpdate = true;
-    const [yy, uz] = [[1.05, 6.1], [1.15, 7.2], [1.08, 6], [1.5, 9.6], [1.12, 6.1], [0.95, 7], [1.18, 6.3]][i];
-    c2.position.set(0, yy + 0.5, uz);
-    c2.lookAt(0, yy, 0);
+  for (let k = 0; k < 2; k++) {
+    const m = B2[0].geometry;
+    m.attributes.yer.setXYZW(0, 0, 0, 0, 0.45);
+    m.attributes.hal.setXYZW(0, KLIP.sevin[0], 0, 0, k ? -1 : 1);
+    m.attributes.han.setXYZW(0, [0.45, 0.9][k], 0.2, 2, 0);
+    for (const q of ["yer", "hal", "han"]) m.attributes[q].needsUpdate = true;
+    m.instanceCount = 1;
+    c2.position.set(0, 1.75, 3.7);
+    c2.lookAt(-0.05, 1.62, 0);
     rd.render(S2, c2);
-    PRT[k].push(tuval(360, 360, (x) => x.drawImage(rd.domElement, 0, 0)));
+    PRT.push(tuval(420, 420, (x) => x.drawImage(rd.domElement, 0, 0)));
   }
   rd.setSize(EN, BOY);
   window.PRT = PRT;
@@ -23488,23 +22130,22 @@ window.kur = async () => {
     mancinik(k, (k ? 1 : -1) * (SX - 6), z);
     mancinik(k, (k ? 1 : -1) * (SX + 4), z * 1.12);
   }
-  BR = birlikKur(sc, renk, gun, sis, UC);
+  BR = askerKur(sc, VR, renk, gun, sis, UC);
   pc.material.uniforms.ol.value = BOY / (2 * Math.tan(cam.fov * 873e-5));
-  G = { t: 0, g: [[], []], f: new Float32Array(LN), F: 0, pr: [], mz: [], ok: [], ts: [], say: [], sars: 0, kale: [{ can: 1e6, alt: 6e3 }, { can: 1e6, alt: 6e3 }], duvar: [], faz: 0, cr: null, bit: 0, kz: -1, sonY: { t: -99 }, mer: null };
+  G = { t: 0, g: [[], []], f: new Float32Array(LN), F: 0, pr: [], mz: [], ok: [], ts: [], say: [], sars: 0, kale: [{ can: 1e6, alt: 26e4 }, { can: 1e6, alt: 26e4 }], duvar: [], faz: 0, cr: null, bit: 0, kz: -1, sonY: { t: -99 }, mer: null };
   window.G = G;
   for (const k of [0, 1]) {
-    grup(k, 2, 600, 150, "dizili");
-    grup(k, 1, 250, 62, "dizili");
-    grup(k, 0, 150, 38, "dizili");
+    grup(k, 1e3, 320, "dizili");
     const y = k ? 1 : -1;
-    for (let i = 0; i < 30; i++) {
-      const z = -16 + i * 32 / 29;
+    for (let i = 0; i < 16; i++) {
+      const z = -16 + i * 32 / 15;
       if (Math.abs(z) < 3.2) continue;
-      const u = Math.abs(z) > 7.5;
-      G.duvar.push({ k, tip: 0, x: y * (SX + 2 + (u ? 0.1 : 0)), y: u ? 9.2 : 14, z, v: 0.5, f: R() * 9, b: 1.6, ol: 0, w: k ? -Math.PI / 2 : Math.PI / 2, uy: 0, at: 2 + R() * 5 });
+      const u = Math.abs(z) > 7.5, a = yeniA(null, k, i);
+      Object.assign(a, { x: y * (SX + 2), y: u ? 9.2 : 14, z });
+      G.duvar.push(a);
     }
   }
-  HUD = hudKur(document.getElementById("son"), AY, PRT, TIP);
+  HUD = hudKur(document.getElementById("son"), AY, PRT, SAYI);
   SAH.p.set(-96, 58, 64);
   SAH.h.set(4, 6, 0);
   return true;
@@ -23519,28 +22160,24 @@ window.adim = (dt = 1 / 30) => {
   g.t += dt;
   const t = g.t;
   g.sars *= Math.exp(-dt * 4.2);
-  const [c1, c2] = AY.cark;
+  const SV = (g.faz - 1) / 2 | 0, son = g.faz == 7;
   if (g.faz == 0 && t >= 3.4) {
     g.faz = 1;
     olay("hucum");
   }
-  if (g.faz == 1 && t >= c1) {
-    g.faz = 2;
-    carkBas(0);
-  }
-  if (g.faz == 3 && t >= c2) {
-    g.faz = 4;
-    carkBas(1);
+  if (g.faz % 2 && !son && t >= AY.cark[SV]) {
+    g.faz++;
+    carkBas(SV);
   }
   if (g.cr) carkAdim();
-  const N = [kacN(0), kacN(1)], top = N[0] + N[1], fk = top ? (N[0] - N[1]) / top : 0, cark = g.faz == 2 || g.faz == 4, temas = g.t > 7.2;
-  const gec = g.faz == 5 ? t - g.t2 : 0;
+  const N = [kacN(0), kacN(1)], top = N[0] + N[1], fk = top ? (N[0] - N[1]) / top : 0, cark = g.faz > 0 && g.faz % 2 == 0, temas = g.t > 8.2;
+  const gec = g.ts0 ? t - g.ts0 : 99;
   if (temas && !cark && !g.bit) {
-    const r = (g.faz == 1 ? 0.024 : g.faz == 3 ? 0.04 * (t - g.t1 > 6 ? 1 : 0.35) : 0.155 * yum(cl2((gec - 5) / 9, 0, 1))) * (1 + 0.55 * Math.sin(t * 1.7) * Math.sin(t * 0.63 + 1)), S2 = Math.min(N[0], N[1]);
+    const r = [0.024, 0.029, 0.035, 0.052][SV] * yum(cl2((gec - 3) / 7, 0.25, 1)) * (son && Math.abs(fk) > 0.55 ? 1.7 : 1) * (1 + 0.55 * Math.sin(t * 1.7) * Math.sin(t * 0.63 + 1)), S = Math.min(N[0], N[1]);
     for (let k = 0; k < 2; k++) {
-      let ka = r * S2 * (k ? 1 + 0.3 * fk : 1 - 0.3 * fk) * dt * (1 + (k ? -1 : 1) * (0.34 * Math.sin(t * 0.47 + 0.6) + 0.2 * Math.sin(t * 1.31)));
+      let ka = r * S * (k ? 1 + 0.3 * fk : 1 - 0.3 * fk) * dt * (1 + (k ? -1 : 1) * (0.34 * Math.sin(t * 0.47 + 0.6) + 0.2 * Math.sin(t * 1.31)));
       const o = N[k];
-      if (g.faz == 5 && N[k] < N[1 - k] && N[k] < 1600) ka = N[k] * dt * 1.1 + 40 * dt;
+      if (son && N[k] < N[1 - k] && N[k] < 2500) ka = N[k] * dt * 1.1 + 40 * dt;
       if (o > 0) for (const q of g.g[k]) {
         const pay = ka * q.n / o;
         q.n = Math.max(0, q.n - pay);
@@ -23551,22 +22188,22 @@ window.adim = (dt = 1 / 30) => {
   for (let k = 0; k < 2; k++) for (const q of g.g[k]) {
     let s = 0;
     while (q.borc >= q.ag && q.L.length && s++ < 14) {
-      const C2 = [];
+      const C = [];
       for (let i = 0; i < 5; i++) {
         const a = q.L[R() * q.L.length | 0];
-        if (a && !a.ol && !(a.bek > 0)) C2.push(a);
+        if (a && !a.ol && !(a.bek > 0)) C.push(a);
       }
-      if (!C2.length) break;
-      C2.sort((a, b) => Math.abs(a.x - g.f[a.l]) - Math.abs(b.x - g.f[b.l]));
+      if (!C.length) break;
+      C.sort((a, b) => Math.abs(a.x - g.f[a.l]) - Math.abs(b.x - g.f[b.l]));
       q.borc -= q.ag;
-      const dev = g.g[1 - k].some((u) => u.tip == 6);
-      oldur(C2[0], dev && R() < 0.6 || R() < 0.08 ? { x: k ? 1 : -1 } : null);
+      oldur(C[0], null);
     }
     if (q.n < 0.5) for (const a of q.L) a.ol || oldur(a);
   }
   if (!g.bit) {
-    const hd = !temas ? 0 : Math.sign(fk) * Math.pow(Math.abs(fk), 0.62) * 1.42, hz = g.faz == 5 ? 0.34 * yum(cl2((gec - 5) / 5, 0, 1)) : g.faz == 3 ? t - g.t1 > 7 ? 0.115 : 0 : 0.08;
+    const hd = !temas ? 0 : Math.sign(fk) * Math.pow(Math.abs(fk), 0.62) * 1.42, hz = 0.11 * yum(cl2((gec - 4) / 6, 0, 1)) * (son && Math.abs(fk) > 0.4 ? 1.8 : 1);
     g.F += (cl2(hd, -1.3, 1.3) - g.F) * hz * dt * (cark ? 0 : 1);
+    if (cark && Math.abs(g.F) > 0.35) g.F += (Math.sign(g.F) * 0.34 - g.F) * 0.3 * dt;
   }
   for (let l = 0; l < LN; l++) {
     const u = g.F * (SX - 3) + Math.sin(l * 0.9 + t * 0.33) * 3.1 * (temas ? 1 : 0) + Math.sin(l * 2.1 - t * 0.5) * 1.5;
@@ -23580,7 +22217,7 @@ window.adim = (dt = 1 / 30) => {
     if (s > 0.72 && N[1 - k] > N[k]) {
       const gz = cl2((s - 0.72) / 0.3, 0, 1);
       g.ks = (g.ks || 0) + dt;
-      const vur = g.faz == 5 ? 62e3 : 18500;
+      const vur = [0, 9300, 12500, 31e3][SV];
       g.bk = (g.bk || 0) + vur * gz * dt;
       if (g.ks > 0.42) {
         g.ks = 0;
@@ -23593,11 +22230,11 @@ window.adim = (dt = 1 / 30) => {
         olay("vurus", { k });
       }
     }
-    if (g.faz == 5 && N[k] <= 0 && !g.bit && g.kale[k].can < 1e6 * 0.02 + 6e3) {
+    if (son && N[k] <= 0 && !g.bit && g.kale[k].can < 1e6 * 0.02 + 6e3) {
       g.kale[k].alt = 0;
       g.kale[k].can = 0;
       bitir(1 - k);
-    } else if (g.faz == 5 && N[k] <= 0 && !g.bit) {
+    } else if (son && N[k] <= 0 && !g.bit) {
       const q = (k ? 1 : -1) * (SX + 1);
       canDus(k, g.kale[k].can * dt * 0.9 + 26e3 * dt, V(q, 9, 0), 0);
       if (R() < dt * 9) {
@@ -23633,19 +22270,6 @@ window.adim = (dt = 1 / 30) => {
       }
     }
   }
-  for (let k = 0; k < 2; k++) for (const q of g.g[k]) if (q.tip == 5) {
-    for (const a of q.L) if (!a.ol && a.hazir && !cark && !g.bit && (a.at -= dt) < 0) {
-      a.at = 2.6 + R() * 2.2;
-      a.gt = 0.35;
-      const y = k ? 1 : -1;
-      ates(a.x - y * 2.6, 2.2, a.z, 9, 3.4, 5, 0.35);
-      toz(a.x - y * 3.4, 2, a.z, 5, 4.4, 4, [0.82, 0.8, 0.78], 0.5);
-      const D = g.g[1 - k].flatMap((u) => u.L).filter((u) => !u.ol && !(u.bek > 0)), h = D[R() * D.length | 0];
-      if (h) g.ts.push({ k, x0: a.x - y * 2.5, z0: a.z, y0: 2.1, x1: h.x, z1: h.z, y1: h.tip == 6 ? 4.5 : 0.6, t: 0, u: 0.62, yk: 3.4, tip: 1, s: 0.62, h });
-      olay("top", { k });
-      g.sars += 1.1;
-    }
-  }
   g.ts = g.ts.filter((s) => {
     s.t += dt / s.u;
     if (s.t < 0) {
@@ -23677,22 +22301,13 @@ window.adim = (dt = 1 / 30) => {
     }
     return 0;
   });
-  for (const a of g.duvar.concat(g.g[0].flatMap((q) => q.tip == 0 ? q.L : []), g.g[1].flatMap((q) => q.tip == 0 ? q.L : []))) if (!a.ol && !g.bit && !cark && t > 5.5 && (a.at = (a.at ?? 2 + R() * 3) - dt) < 0) {
-    a.at = 2.2 + R() * 3.6;
-    const y = a.k ? 1 : -1, l = R() * LN | 0;
-    let hx22 = g.f[l] - y * (1 + R() * 9);
-    if (Math.abs(hx22 - a.x) > 58) continue;
-    g.ok.push({ x0: a.x, y0: (a.y || 0) + 2.2, z0: a.z, x1: hx22, z1: cl2(a.z + (R() - 0.5) * 14, -22, 22), t: 0, u: 1.15 + R() * 0.3, yk: 6 + R() * 4 });
-    if (R() < 0.25) olay("ok");
-  }
-  g.ok = g.ok.filter((s) => (s.t += dt / s.u) < 1.25);
-  if (g.ok.length > ON) g.ok.splice(0, g.ok.length - ON);
   for (let k = 0; k < 2; k++) {
-    const y = k ? 1 : -1, AL = g.g[k].reduce((a, q) => a + q.L.length, 0), der = cl2(AL * 0.05, 4, 24);
+    const y = k ? 1 : -1, AL = g.g[k].reduce((a, q) => a + q.L.length, 0), der = cl2(AL * 0.05, 4, 30);
     for (const q of g.g[k]) {
       for (const a of q.L) {
         if (a.ol) {
           a.ol += dt;
+          kareIl(a, dt * 0.8, 1);
           if (a.uy || a.y > 0) {
             a.x += (a.ux || 0) * dt;
             a.z += (a.uz || 0) * dt;
@@ -23704,65 +22319,60 @@ window.adim = (dt = 1 / 30) => {
               a.ux = a.uz = 0;
             }
           }
+          if (a.ol > 2.6) a.y = -(a.ol - 2.6) * 0.8;
           continue;
         }
         if (a.bek > 0) {
           a.bek -= dt;
           continue;
         }
-        const dev = a.tip == 6;
-        let hx3, hz3 = a.z2;
         if (g.faz == 0) {
-          a.v += (0.25 - a.v) * dt * 2;
-          a.f += dt * 2;
+          kareIl(a, dt, 1);
           continue;
         }
-        if (a.tip == 5) hx3 = a.tx;
-        else if (a.tip == 0) hx3 = g.f[a.l] + y * (11 + a.d * 5);
-        else hx3 = g.f[a.l] + y * (dev ? 1.6 + a.d * 7 : 0.85 + a.d * der);
-        if (a.tip != 5) hx3 = k ? Math.min(hx3, Math.max(SX - 0.4, Math.abs(g.f[a.l]))) : Math.max(hx3, -Math.max(SX - 0.4, Math.abs(g.f[a.l])));
-        if (a.kose) {
-          hz3 = Math.sign(a.z) * 28.5;
-          if (Math.abs(a.x) > SX - 3) hx3 = y * (SX - 5);
-          else a.kose = 0;
-        } else if (Math.abs(a.x) > SX - 0.5 && Math.abs(a.z) < 5) hz3 = a.z;
         if (g.bit && g.kz == k) {
-          a.f += dt * (dev ? 5 : 9 + a.d * 3);
-          a.v += (0.75 - a.v) * dt * 3;
-          a.y = Math.abs(Math.sin(a.f * 0.55)) * (dev ? 0.9 : 1.3);
-          a.w += ((k ? -1 : 1) * Math.PI / 2 + Math.sin(a.d * 40) * 0.9 - a.w) * dt * 2;
+          if (!a.sv) a.sv = 0.1 + R() * 1.6;
+          if (t - g.bit > a.sv) oyna(a, "sevin");
+          else oyna(a, "dur");
+          kareIl(a, dt, 1);
+          a.n[1] *= 1 - dt * 3;
+          if (t - g.bit > 2.2) {
+            const hw = (k ? 1 : -1) * Math.PI / 2 + (a.d - 0.5) * 0.8;
+            a.w += (hw - a.w) * dt * 2.4;
+          }
           continue;
         }
-        const dx = hx3 - a.x, dz = hz3 - a.z, s = Math.hypot(dx, dz), uz = Math.min(a.hz * (a.kose ? 1.5 : 1), s * 3.2);
+        let hx3 = g.f[a.l] + y * (0.95 + a.d * der), hz3 = a.z2;
+        const em = Math.max(SX - 0.4, Math.abs(g.f[a.l]));
+        hx3 = k ? Math.min(hx3, em) : Math.max(hx3, -em);
+        if (Math.abs(a.x) > SX - 0.5 && Math.abs(a.z) < 5) hz3 = a.z;
+        const dx = hx3 - a.x, dz = hz3 - a.z, s = Math.hypot(dx, dz), on = Math.abs(hx3 - g.f[a.l]) < 4.6;
+        if (a.du) a.du = s > 2.3 ? 0 : 1;
+        else a.du = s < 0.8 ? 1 : 0;
+        const uz = a.du ? Math.min(1.1, s * 1.5) : Math.min(a.hz, 1.6 + s * 2.4);
         if (s > 0.05) {
           a.x += dx / s * uz * dt;
           a.z += dz / s * uz * dt;
         }
-        a.f += dt * (a.v > 0.5 ? dev ? 5.5 : 7 + a.d * 4 : dev ? 5.4 : a.tip == 3 ? 15 : 11 + a.d * 2);
-        a.v += ((s < 1.7 && !a.kose ? 1 : 0) - a.v) * Math.min(1, dt * 6);
-        const yon = s > 2.4 && uz > 1.5 ? Math.atan2(dx, dz) : k ? -Math.PI / 2 : Math.PI / 2;
+        if (!a.du) oyna(a, "kos");
+        else if (on) oyna(a, cark ? "dur" : a.dk);
+        else oyna(a, a.n[0] > 0.72 ? "sevin" : "dur");
+        kareIl(a, dt, cl2(uz / 5, 0.55, 1.7));
+        a.n[1] += ((a.du ? 0.12 : 0.9) - a.n[1]) * dt * 3;
+        const yon = !a.du && uz > 1.5 ? Math.atan2(dx, dz) : (k ? -Math.PI / 2 : Math.PI / 2) + (a.n[0] - 0.5) * 0.7;
         let dw = yon - a.w;
         while (dw > Math.PI) dw -= 6.2832;
         while (dw < -Math.PI) dw += 6.2832;
-        a.w += dw * Math.min(1, dt * 6);
-        if (a.tip == 5) a.hazir = s < 1.5;
-        if (a.gt > 0) a.gt -= dt;
-        if (dev) {
-          const ad = Math.floor(a.f / Math.PI);
-          if (a.ad !== void 0 && ad != a.ad && !cark) {
-            toz(a.x, 0.2, a.z, 3, 4.5, 4);
-            g.sars += 0.42;
-            if (R() < 0.35) olay("adim");
-          }
-          a.ad = ad;
-        } else if (a.v < 0.3 && R() < dt * (a.tip == 3 ? 2.6 : 0.55)) toz(a.x, 0.2, a.z, 1, a.tip == 3 ? 3.2 : 2, 1.2, void 0, 0.3);
+        a.w += dw * Math.min(1, dt * 5);
+        if (!a.du && R() < dt * 0.5) toz(a.x, 0.2, a.z, 1, 2, 1.2, void 0, 0.28);
       }
-      q.L = q.L.filter((a) => a.ol < 2.3);
+      q.L = q.L.filter((a) => a.ol < 4.2);
     }
     g.g[k] = g.g[k].filter((q) => q.n >= 0.5 || q.L.length);
   }
   for (const a of g.duvar) {
-    a.f += dt * 3;
+    kareIl(a, dt, 1);
+    if (!a.ol) oyna(a, g.bit ? g.kz == a.k ? "sevin" : "dur" : a.n[0] > 0.5 ? "sevin" : "dur");
     if (a.ol) {
       a.ol += dt;
       a.x += (a.ux || 0) * dt;
@@ -23771,7 +22381,7 @@ window.adim = (dt = 1 / 30) => {
       a.uy -= 26 * dt;
     }
   }
-  g.duvar = g.duvar.filter((a) => a.ol < 2.3);
+  g.duvar = g.duvar.filter((a) => a.ol < 3);
   if (temas && !g.bit && R() < dt * 16) {
     const l = R() * LN | 0;
     pr(g.f[l], 1.9 + R(), ((l + R()) / LN - 0.5) * GEN, 0, 1, 0, 2.2, 0.16, [1, 0.8, 0.4], 3);
@@ -23832,8 +22442,9 @@ function bitir(k) {
   for (const p of P) if (!p.ol && p.ana) yik(p);
   olay("zafer", { k });
 }
-var CS = window.CARKSURE = { don: [6.6, 8.3], kapan: 11.2 };
+var CS = window.CARKSURE = { don: AY.don[0], kapan: 11.2 };
 function carkBas(i) {
+  CS.don = AY.don[i];
   G.cr = { i, t0: G.t, s: AY.sonuc[i], ver: [0, 0] };
   olay("cark", { i });
 }
@@ -23841,108 +22452,113 @@ function carkAdim() {
   const c = G.cr, q = G.t - c.t0;
   for (let k = 0; k < 2; k++) if (!c.ver[k] && q >= CS.don[k]) {
     c.ver[k] = G.t;
-    olay("carkdur", { k, tip: c.s[k] });
+    olay("carkdur", { k, n: SAYI[c.s[k]] });
   }
   if (q >= CS.kapan) {
     G.cr = null;
     for (let k = 0; k < 2; k++) {
-      const t = c.s[k];
-      grup(k, t, TIP[t].sayi, AGR[t]);
-      olay("takviye", { k, tip: t });
+      const n = SAYI[c.s[k]];
+      grup(k, n, GOR[n]);
+      olay("takviye", { k, n });
     }
-    if (c.i) {
-      G.faz = 5;
-      G.t2 = G.t;
-    } else {
-      G.faz = 3;
-      G.t1 = G.t;
-    }
+    G.faz++;
+    G.ts0 = G.t;
+    if (G.faz == 7) for (const q2 of G.kale) q2.alt = 6e3;
   }
 }
 var SAH = window.SAH = {
   p: V(0, 0, 0),
   h: V(0, 0, 0),
   son: "",
-  t0: 0,
+  f: 0,
   cek(dt) {
-    const g = G, t = g.t, f = g.f.reduce((a, b) => a + b, 0) / LN;
-    let s = window.CEKIM[0];
-    for (const q2 of window.CEKIM) if (t >= q2[0]) s = q2;
-    let [t0, ad, hz = 1.5, o = {}] = s;
-    const u = t - t0;
-    let P, H2;
-    const c = Math.cos, n = Math.sin;
-    if (ad == "saha") {
-      const a = (o.a ?? 2.64) + n(t * 0.16) * 0.1 + (o.d || 0) * u, r = (o.r ?? 134) - (o.z || 0) * u;
-      P = V(f * 0.15 + c(a) * r, (o.y ?? 70) + n(t * 0.21) * 3, n(a) * r);
-      H2 = V(f * 0.2 + (o.hx ?? -4), o.hy ?? 6, 0);
-    } else if (ad == "ucus") {
-      const y = o.k ? 1 : -1;
-      P = V(y * ((o.x ?? 40) - u * (o.v ?? 7)), (o.y ?? 9) + u * (o.dy ?? -0.5), (o.z ?? 9) - u * 1.2);
-      H2 = V(P.x - y * 26, 2.5, 0);
-    } else if (ad == "yan") {
-      const y = o.y ?? 1;
-      P = V(f - y * 14 + y * u * (o.v ?? 3.4), (o.h ?? 8) + u * 0.35, (o.z ?? GEN / 2 + 13) - u * (o.dz ?? 0.9));
-      H2 = V(f + y * u * 1.6, 2.4, 2);
-    } else if (ad == "kapi") {
-      const y = o.k ? 1 : -1;
-      P = V(y * (SX - (o.r ?? 19) - u * 1.5), (o.h ?? 6) + u * 0.5, 11 - u * 0.8);
-      H2 = V(y * (SX + 2), 5.5, 0);
-    } else if (ad == "takip") {
-      const L = (g.g[o.k].find((q2) => q2.tip == o.tip) || { L: [] }).L.filter((a) => !a.ol && !(a.bek > 0)), y = o.k ? 1 : -1;
-      let X = y * (SX - 6), Z = 0;
-      if (L.length) {
-        X = Z = 0;
-        for (const a of L) {
-          X += a.x;
-          Z += a.z;
-        }
-        X /= L.length;
-        Z /= L.length;
-        Z *= 0.5;
+    const g = G, t = g.t, f0 = g.f.reduce((a, b) => a + b, 0) / LN;
+    this.f += (f0 - this.f) * (1 - Math.exp(-dt * 1.2));
+    let s = window.CEKIM[0], bit = 999;
+    window.CEKIM.forEach((q2, i) => {
+      if (t >= q2[0]) {
+        s = q2;
+        bit = window.CEKIM[i + 1]?.[0] ?? window.SURE;
       }
-      P = V(X - y * (o.r ?? 15), (o.h ?? 7) + u * 0.2, Z + (o.z ?? 16) - u * (o.v ?? 0.8));
-      H2 = V(X + y * 2, o.hy ?? 3, Z);
+    });
+    const [t0, ad, o = {}] = s, u = t - t0, w = u / (bit - t0), f = this.f, y = o.k ? 1 : -1, c = Math.cos, n = Math.sin, ara = (a, b) => a + (b - a) * (0.5 - 0.5 * c(Math.PI * cl2(w, 0, 1)) * 0.9 - 0.05 * 0);
+    let P, H2, fov2 = o.fov ?? 34;
+    if (this.son != s) {
+      this.f = f0;
+    }
+    const F = this.f;
+    if (ad == "genis") {
+      const a = (o.a ?? 2.66) + (o.d ?? 0.1) * (w - 0.5), r = ara(o.r ?? 176, o.r2 ?? o.r ?? 168);
+      P = V(c(a) * r, ara(o.y ?? 84, o.y2 ?? o.y ?? 78), n(a) * r);
+      H2 = V(o.hx ?? -3, o.hy ?? 5, 0);
+    } else if (ad == "cephe") {
+      P = V(F + (o.x ?? -9) + ara(0, o.v ?? 8), ara(o.h ?? 6, o.h2 ?? o.h ?? 6.6), o.z ?? GEN / 2 + 17);
+      H2 = V(F + (o.hx ?? 0) + ara(0, (o.v ?? 8) * 0.5), o.hy ?? 2.2, 0);
+      fov2 = o.fov ?? 30;
+    } else if (ad == "duello") {
+      P = V(F + (o.x ?? -3) + ara(0, o.v ?? 3), ara(o.h ?? 2.6, o.h2 ?? 2.9), GEN / 2 + (o.z ?? 7));
+      H2 = V(F + (o.hx ?? 0.6), o.hy ?? 1.75, GEN / 2 - 6);
+      fov2 = o.fov ?? 34;
+    } else if (ad == "omuz") {
+      P = V(F + y * ara(o.x ?? 26, o.x2 ?? o.x ?? 21), ara(o.h ?? 6, o.h2 ?? o.h ?? 6.5), o.z ?? 5);
+      H2 = V(F - y * (o.ix ?? 16), o.hy ?? 2.2, o.hz ?? 0);
+      fov2 = o.fov ?? 36;
+    } else if (ad == "vinc") {
+      P = V(F + y * ara(o.x ?? 20, o.x2 ?? 34), ara(o.h ?? 4, o.h2 ?? 34), ara(o.z ?? 14, o.z2 ?? 30));
+      H2 = V(F - y * 8, ara(o.hy ?? 2.5, 1), 0);
+      fov2 = o.fov ?? 40;
+    } else if (ad == "kapi") {
+      P = V(y * (SX - ara(o.r ?? 22, o.r2 ?? 27)), ara(o.h ?? 3.4, o.h2 ?? 5.4), ara(o.z ?? 9, o.z2 ?? 7));
+      H2 = V(y * (SX + 1), o.hy ?? 5.2, 0);
+      fov2 = o.fov ?? 38;
+    } else if (ad == "akin") {
+      const x = y * (SX - 8 - ara(0, o.v ?? 24));
+      P = V(x - y * 20, ara(o.h ?? 4, o.h2 ?? 5), o.z ?? 15);
+      H2 = V(x, 2, 0);
+      fov2 = o.fov ?? 32;
     } else if (ad == "kale") {
-      const y = o.k ? 1 : -1, a = (o.a ?? 0.5) + u * (o.v ?? 0.07);
-      P = V(y * (SX + 8) - y * c(a) * (o.r ?? 48), (o.h ?? 23) - u * 0.3, n(a) * (o.r ?? 48));
-      H2 = V(y * (SX + 6), o.hy ?? 9, 0);
-    } else if (ad == "kose") {
-      const y = o.k ? 1 : -1;
-      P = V(y * (SX - 15 - u * 1.5), 5 + u * 0.5, 42 - u);
-      H2 = V(y * (SX + 7 - u * 2), 8, 29);
+      const a = (o.a ?? 0.55) + ara(0, o.d ?? 0.16);
+      P = V(y * (SX + 10) - y * c(a) * (o.r ?? 66), ara(o.h ?? 25, o.h2 ?? o.h ?? 21), n(a) * (o.r ?? 66));
+      H2 = V(y * (SX + 8), o.hy ?? 9, 0);
+      fov2 = o.fov ?? 34;
+    } else if (ad == "dip") {
+      P = V(y * (SX - ara(o.r ?? 24, o.r2 ?? 19)), ara(o.h ?? 3.4, o.h2 ?? 4), ara(o.z ?? 13, o.z2 ?? 9));
+      H2 = V(y * (SX - 3), o.hy ?? 4, o.hz ?? -3);
+      fov2 = o.fov ?? 36;
     } else if (ad == "zafer") {
-      const y = o.k ? 1 : -1, a = -0.35 + u * 0.05;
-      P = V(y * (SX - 4) + y * Math.cos(a) * 62, 29 - u * 0.3, Math.sin(a) * 62);
-      H2 = V(y * (SX - 6), 9, 0);
+      P = V(y * (SX - ara(25, 19)), ara(4, 6.5), ara(13, 8));
+      H2 = V(y * (SX + 4), 3.6, -1);
+      fov2 = 40;
+    } else if (ad == "mancinik") {
+      P = V(y * (SX - 16), ara(3.2, 4.4), o.z ?? -15);
+      H2 = V(y * (SX - 3), ara(5.5, 8), -29);
+      fov2 = 42;
     } else if (ad == "mermi") {
-      const m = g.mer, y = o.k ? 1 : -1;
+      const m = g.mer;
       if (m && m.t >= 0 && m.t < 1) {
         const vx = Math.sign(m.x1 - m.x0);
-        P = V(m.x - vx * 15, Math.max(6, m.y + 4.5), m.z * 1 + 7);
-        H2 = V(m.x + vx * 16, m.y - 3, m.z * 0.9);
-        this.sonm = [P.clone(), H2.clone()];
-      } else if (this.sonm) [P, H2] = this.sonm;
+        P = V(m.x - vx * 17, Math.max(6, m.y + 4), m.z + 6);
+        H2 = V(m.x + vx * 14, m.y - 3, m.z * 0.85);
+        this.sm = [P, H2];
+      } else if (this.sm) [P, H2] = this.sm;
       else {
-        P = V(y * (SX - 16), 9, -15);
-        H2 = V(y * (SX - 4), 5, -28);
+        P = V(y * (SX - 16), 4.4, -15);
+        H2 = V(y * (SX - 3), 8, -29);
       }
+      fov2 = 46;
     }
-    P.y = Math.max(3, P.y);
-    if (this.son != s) {
-      this.son = s;
-      if (hz <= 0) {
-        this.p.copy(P);
-        this.h.copy(H2);
-      }
-    }
-    const hh = Math.abs(hz) || 1.5, e = 1 - Math.exp(-dt * hh), e2 = 1 - Math.exp(-dt * (hh + 0.9));
+    P.y = Math.max(1.5, P.y);
+    const ilk = this.son != s;
+    this.son = s;
+    const e = ilk ? 1 : 1 - Math.exp(-dt * 5);
     this.p.lerp(P, e);
-    this.h.lerp(H2, e2);
-    const q = Math.min(g.sars, 26) * 0.022, S2 = (i) => Math.sin(t * (41 + i * 7.3) + i * 2) * q;
-    cam.position.set(this.p.x + n(t * 0.9) * 0.3 + S2(0), Math.max(2.4, this.p.y + n(t * 1.3) * 0.22 + S2(1)), this.p.z + c(t * 0.7) * 0.3);
-    cam.lookAt(this.h.x + S2(2), this.h.y + S2(3), this.h.z);
-    cam.rotateZ(n(t * 0.5) * 0.012);
+    this.h.lerp(H2, e);
+    const q = Math.min(g.sars, 16) * 0.012 * (fov2 / 40), S = (i) => n(t * (31 + i * 6.3) + i * 2) * q, el = 0.05 * (fov2 / 36);
+    cam.fov = fov2;
+    cam.updateProjectionMatrix();
+    pc.material.uniforms.ol.value = BOY / (2 * Math.tan(fov2 * 8727e-6));
+    cam.position.set(this.p.x + n(t * 0.9) * el * 2 + S(0), this.p.y + n(t * 1.3) * el * 1.5 + S(1), this.p.z + c(t * 0.7) * el * 2);
+    cam.lookAt(this.h.x + S(2), this.h.y + S(3), this.h.z);
   }
 };
 var _M = new Matrix4();
@@ -23951,46 +22567,52 @@ var _E = new Euler();
 var _V = V(0, 0, 0);
 var _S = V(1, 1, 1);
 window.ciz = () => {
-  const g = G, t = g.t, n = BR.map(() => 0);
-  const yaz = (a, i2) => {
-    const m = BR[a.tip].geometry, q = n[a.tip];
-    if (q >= UC[a.tip]) return;
-    n[a.tip]++;
-    m.attributes.yer.setXYZW(q, a.x, a.y || 0, a.z, a.w);
-    m.attributes.hal.setXYZW(q, a.tip == 5 ? a.gt > 0 ? 0.2 : 0 : a.f, a.v, a.ol, a.k ? -a.b : a.b);
-  };
-  for (let k = 0; k < 2; k++) for (const q of g.g[k]) for (const a of q.L) if (!(a.bek > 0)) yaz(a);
-  for (const a of g.duvar) yaz(a);
+  const g = G, t = g.t, n = [0, 0, 0], cp = cam.position, cd = cam.getWorldDirection(V(0, 0, 0)), YK = [];
+  for (const L of [...g.g[0].map((q) => q.L), ...g.g[1].map((q) => q.L), g.duvar]) for (const a of L) {
+    if (a.bek > 0) continue;
+    const dx = a.x - cp.x, dy = (a.y || 0) + 1.4 - cp.y, dz = a.z - cp.z, u = Math.hypot(dx, dy, dz);
+    YK.push([dx * cd.x + dy * cd.y + dz * cd.z < -3 ? u + 60 : u, a]);
+  }
+  YK.sort((p, q) => p[0] - q[0]);
+  for (const [u, a] of YK) {
+    let i2 = u < 17 && n[0] < UC[0] ? 0 : u < 58 && n[1] < UC[1] ? 1 : 2;
+    if (n[i2] >= UC[i2]) continue;
+    const m = BR[i2].geometry.attributes, q = n[i2]++, K = (s) => KLIP[s[0]][0] + Math.min(KLIP[s[0]][1] - 1, Math.floor(s[1]));
+    m.yer.setXYZW(q, a.x, a.y || 0, a.z, a.w);
+    m.hal.setXYZW(q, K(a.A), a.B ? K(a.B) : 0, a.B ? yum(cl2(a.m, 0, 1)) : 0, a.k ? -a.b : a.b);
+    m.han.setXYZW(q, a.n[0], a.n[1], a.n[2] + t * 5, 0);
+  }
   BR.forEach((m, i2) => {
     m.geometry.instanceCount = n[i2];
     m.visible = n[i2] > 0;
-    m.geometry.attributes.yer.needsUpdate = m.geometry.attributes.hal.needsUpdate = true;
+    for (const q of ["yer", "hal", "han"]) m.geometry.attributes[q].needsUpdate = true;
   });
+  window.SAYAC = n;
   for (const b of bay) {
-    const u = b.userData, A2 = b.geometry.attributes.position.array;
-    for (let i2 = 0; i2 < A2.length; i2 += 3) {
+    const u = b.userData, A = b.geometry.attributes.position.array;
+    for (let i2 = 0; i2 < A.length; i2 += 3) {
       if (u.dik) {
         const q = 0.5 - u.b[i2 + 1] / u.h;
-        A2[i2 + 2] = Math.sin(t * 2.2 + u.f + q * 3) * 0.16 * q;
+        A[i2 + 2] = Math.sin(t * 2.2 + u.f + q * 3) * 0.16 * q;
       } else {
         const q = u.b[i2] / u.w + 0.5;
-        A2[i2 + 2] = Math.sin(t * 5.5 + u.f - q * 6) * 0.55 * q * (u.h / 3);
-        A2[i2 + 1] = u.b[i2 + 1] + Math.sin(t * 4 + u.f - q * 4) * 0.14 * q;
+        A[i2 + 2] = Math.sin(t * 5.5 + u.f - q * 6) * 0.55 * q * (u.h / 3);
+        A[i2 + 1] = u.b[i2 + 1] + Math.sin(t * 4 + u.f - q * 4) * 0.14 * q;
       }
     }
     b.geometry.attributes.position.needsUpdate = true;
   }
-  const C2 = pc.geometry.attributes;
+  const C = pc.geometry.attributes;
   let i = 0;
   for (const p of g.pr) {
     const q = p.t / p.o, s = p.a >= 2;
-    C2.position.setXYZ(i, p.x, p.y, p.z);
-    C2.rk.setXYZW(i, p.r[0], p.r[1], p.r[2], s ? 2 + Math.min(0.99, (1 - q) * (p.a - 2)) : p.a * (1 - q) * Math.min(1, p.t * 7));
-    C2.by.setX(i, p.b * (s ? 1 - 0.4 * q : 0.55 + q * 1.1));
+    C.position.setXYZ(i, p.x, p.y, p.z);
+    C.rk.setXYZW(i, p.r[0], p.r[1], p.r[2], s ? 2 + Math.min(0.99, (1 - q) * (p.a - 2)) : p.a * (1 - q) * Math.min(1, p.t * 7));
+    C.by.setX(i, p.b * (s ? 1 - 0.4 * q : 0.55 + q * 1.1));
     i++;
   }
   pc.geometry.setDrawRange(0, i);
-  C2.position.needsUpdate = C2.rk.needsUpdate = C2.by.needsUpdate = true;
+  C.position.needsUpdate = C.rk.needsUpdate = C.by.needsUpdate = true;
   i = 0;
   for (const m of g.mz) {
     _M.compose(_V.set(m.x, m.y, m.z), _Q.setFromEuler(_E.set(m.rx, m.ry, 0)), _S.set(m.s * 1.15, m.s * 0.85, m.s));
@@ -24024,36 +22646,60 @@ window.ciz = () => {
 };
 window.kare = () => new Promise((r) => document.getElementById("son").toBlob(r, "image/jpeg", 0.94));
 window.V3 = Vector3;
+window.SURE = 279;
+window.KONUS = [[0.4, 5.13, "\u0130stanbul mu, Ankara m\u0131? \u0130ki kale kar\u015F\u0131 kar\u015F\u0131ya, tek kazanan olacak!", "v01"], [5.75, 4.3, "Kalelerin g\xFCc\xFC bir milyon. \u0130ki tarafta da tam bin asker var.", "v02"], [10.6, 4.05, "Ve sava\u015F ba\u015Flad\u0131! Ordular meydan\u0131n ortas\u0131nda \xE7arp\u0131\u015F\u0131yor!", "v03"], [16.9, 3.07, "Manc\u0131n\u0131klar hi\xE7 susmuyor, surlara ta\u015F ya\u011F\u0131yor!", "v04"], [20.7, 3.13, "K\u0131l\u0131\xE7 k\u0131l\u0131ca, g\xF6\u011F\xFCs g\xF6\u011F\xFCse bir sava\u015F bu!", "v25"], [25.3, 2.71, "Sen hangi taraftas\u0131n? \u015Eehrini yorumlara yaz!", "v05"], [30.3, 3.58, "Ve \xE7ark d\xF6n\xFCyor! Bakal\u0131m hangi \u015Fehre ka\xE7 asker \xE7\u0131kacak?", "w01"], [36.75, 1.84, "\u0130stanbul'a on bin asker!", "w02"], [38.85, 2, "Ankara'ya sadece bin asker!", "w03"], [42, 5.12, "\u0130stanbul'un takviye birlikleri kap\u0131dan \xE7\u0131k\u0131yor, meydan ye\u015File b\xFCr\xFCnd\xFC!", "w04"], [51.5, 2.76, "Ankara direniyor, ama say\u0131lar\u0131 \xE7ok az!", "w05"], [57, 3.23, "\u0130ki tarafta da kay\u0131plar art\u0131yor, meydan toz duman!", "v23"], [64, 3.8, "Ankara geri \xE7ekiliyor! \u0130stanbul, d\xFC\u015Fman surlar\u0131na dayand\u0131!", "v11"], [72.6, 3.69, "Kule y\u0131k\u0131ld\u0131! Ankara'n\u0131n kalesi a\u011F\u0131r yara ald\u0131!", "v12"], [80.5, 3.18, "Her k\u0131l\u0131\xE7 darbesi, \u015Fehrin kaderini belirliyor!", "w19"], [90, 3.5, "Ankaral\u0131lar, sak\u0131n pes etmeyin! Daha son \xE7ark d\xF6nmedi!", "v13"], [105.3, 3.42, "\u0130kinci \xE7ark d\xF6n\xFCyor! Ankara'n\u0131n bir mucizeye ihtiyac\u0131 var!", "w06"], [111.8, 1.84, "\u0130stanbul'a be\u015F bin asker!", "w07"], [113.8, 4.6, "Ankara'ya elli bin asker! \u0130\u015Fte bu, dengeleri alt\xFCst eder!", "w08"], [122.3, 3.01, "\u015Eu kalabal\u0131\u011Fa bak\u0131n, ucu buca\u011F\u0131 g\xF6r\xFCnm\xFCyor!", "w20"], [129, 3.68, "Ankara'n\u0131n ordusu sel gibi ak\u0131yor, \u0130stanbul geri \xE7ekiliyor!", "w09"], [140.5, 3.79, "Ankara geri d\xF6nd\xFC! Bu sefer \u0130stanbul'un surlar\u0131 sallan\u0131yor!", "v19"], [157, 3.94, "\u0130stanbul'un da kulesi y\u0131k\u0131ld\u0131! Kaleyi koruyan bir avu\xE7 asker kald\u0131!", "w10"], [171.5, 3.62, "\u0130stanbullular, nefesinizi tutun! Son \xE7ark her \u015Feyi de\u011Fi\u015Ftirebilir!", "w11"], [185.3, 3.68, "Son \xE7ark d\xF6n\xFCyor! Sava\u015F\u0131n kaderi \u015Fimdi belli olacak!", "v14"], [191.75, 2.12, "Ankara'ya elli bin asker daha!", "w12"], [193.95, 3.63, "Ve \u0130stanbul'a, y\xFCz bin asker! \u0130nan\u0131lmaz!", "w13"], [200.8, 4.53, "Meydanda neredeyse iki y\xFCz bin asker var! B\xF6yle bir sava\u015F g\xF6r\xFClmedi!", "w14"], [212, 4.05, "Omuz omuza \xE7arp\u0131\u015F\u0131yorlar, iki taraf da bir ad\u0131m geri atm\u0131yor!", "w15"], [227.3, 4.52, "\u0130stanbul a\u011F\u0131r basmaya ba\u015Flad\u0131! Ankara ad\u0131m ad\u0131m geri \xE7ekiliyor!", "w16"], [243.2, 4.15, "\u0130stanbul yeniden Ankara surlar\u0131nda! Bu sefer geri d\xF6n\xFC\u015F yok!", "w17"], [254.6, 2.21, "Kale d\xFC\u015F\xFCyor, kale d\xFC\u015F\xFCyor!", "v20"], [264, 3.97, "Sava\u015F\u0131 \u0130stanbul kazand\u0131! Son \xE7arkla gelen b\xFCy\xFCk zafer!", "w18"], [271.2, 3.31, "S\u0131radaki sava\u015Fta hangi iki \u015Fehir kap\u0131\u015Fs\u0131n? Yorumlara yaz!", "v22"]];
 window.CEKIM = [
-  [0, "saha", 0, { r: 136, y: 68, z: 4 }],
-  [3.2, "ucus", 1.7, { k: 0, x: 38, y: 10, z: 10, v: 6 }],
-  [7.6, "yan", 1.7, { y: 1 }],
-  [12.5, "saha", 1.1, {}],
-  [15.4, "mermi", 2.6, { k: 0 }],
-  [20, "yan", 1.5, { y: -1, h: 6, z: 31 }],
-  [25, "saha", 1.1, { a: 2.5 }],
-  [29.6, "saha", 1, { a: 1.2, r: 120, y: 80, hy: 0, hx: 0, d: 0.03 }],
-  [41, "kapi", -3, { k: 1 }],
-  [44.6, "takip", 1.9, { k: 1, tip: 3, r: 19, h: 11 }],
-  [48.6, "takip", -2.2, { k: 0, tip: 4, r: 20, h: 10 }],
-  [52.5, "yan", 1.5, { y: 1, h: 7 }],
-  [58, "saha", 1, {}],
-  [63.5, "ucus", 1.5, { k: 0, x: 0, y: 10, z: 12, v: 1.5 }],
-  [68, "kale", 1.3, { k: 1 }],
-  [78, "saha", 1, { a: 0.5, hx: 4 }],
-  [83, "kale", 1.3, { k: 1, a: -0.7, v: -0.05, h: 18 }],
-  [91, "saha", 1, {}],
-  [98.6, "saha", 1, { a: 1.2, r: 120, y: 80, hy: 0, hx: 0, d: 0.03 }],
-  [110.1, "kose", -3, { k: 1 }],
-  [114.6, "takip", -2, { k: 0, tip: 5, r: 19, h: 8, z: 15 }],
-  [118, "takip", 1.7, { k: 1, tip: 6, r: 27, h: 12, hy: 5, z: 30 }],
-  [122.5, "saha", 1.1, { a: 0.5, hx: 4 }],
-  [127.5, "kale", 1.4, { k: 0, r: 64, h: 34, hy: 8 }],
-  [133.6, "kale", 1.1, { k: 0, a: -0.45, v: 0.05, r: 74, h: 40, hy: 9 }],
-  [137.6, "kale", 1.3, { k: 0, a: 0.75, v: 0.05, r: 80, hy: 15, h: 46 }],
-  [144.6, "zafer", 0.9, { k: 0 }]
+  [0, "genis", { r: 178, r2: 160, y: 80, y2: 66 }],
+  [3.4, "omuz", { k: 0, x: 30, x2: 24, h: 4.6, z: 6 }],
+  [6.6, "cephe", { v: 5, h: 5 }],
+  [10.8, "duello", {}],
+  [14.6, "genis", { a: 2.5, y: 60, y2: 66, r: 150, r2: 160 }],
+  [17, "mermi", { k: 0 }],
+  [20.6, "cephe", { z: GEN / 2 + 24, x: 10, v: -16, h: 9, h2: 6, fov: 26 }],
+  [25.2, "vinc", { k: 1, x: 14, x2: 38, h: 4, h2: 30 }],
+  [30, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
+  [41.2, "kapi", { k: 0 }],
+  [46.2, "akin", { k: 0, v: 20 }],
+  [51, "omuz", { k: 0, x: 24, x2: 18, h: 5 }],
+  [56, "duello", { x: -4, v: 4 }],
+  [61, "genis", { a: 2.62 }],
+  [67, "omuz", { k: 0, x: 36, x2: 28, h: 5, hy: 4, ix: 16 }],
+  [73, "kale", { k: 1 }],
+  [80, "dip", { k: 1 }],
+  [86, "kale", { k: 1, a: -0.7, d: 0.14, h: 14, hy: 8, r: 60 }],
+  [93, "dip", { k: 1, z: -16, z2: -10, hz: 4, r: 26 }],
+  [97.5, "genis", { a: 2.5 }],
+  [105, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
+  [116.2, "kapi", { k: 1 }],
+  [121, "akin", { k: 1, v: 30 }],
+  [126.5, "vinc", { k: 1, x: 20, x2: 30, h: 7, h2: 36 }],
+  [132.5, "cephe", { x: 9, v: -12, h: 6 }],
+  [138, "genis", { a: 0.48 }],
+  [145, "omuz", { k: 1, x: 30, x2: 22, h: 5 }],
+  [150, "kale", { k: 0 }],
+  [157.5, "dip", { k: 0 }],
+  [163.5, "kale", { k: 0, a: -0.65, d: 0.14, h: 15, hy: 8, r: 62 }],
+  [171, "genis", { a: 0.6 }],
+  [178, "kale", { k: 0, a: 0.2, d: 0.2, h: 30, h2: 24, r: 80 }],
+  [185, "genis", { a: 1.57, r: 150, y: 110, hx: 0, hy: 0, d: 0.14, fov: 44 }],
+  [196.2, "kapi", { k: 0 }],
+  [200.6, "kapi", { k: 1 }],
+  [204.5, "vinc", { k: 0, x: 20, x2: 32, h: 7, h2: 40 }],
+  [210.5, "cephe", { v: 9, h: 5.4 }],
+  [216, "omuz", { k: 0, x: 30, x2: 23, h: 4.6, z: -4 }],
+  [221, "genis", { a: 2.6 }],
+  [227, "omuz", { k: 1, x: 24, x2: 18, h: 5 }],
+  [232, "cephe", { z: GEN / 2 + 26, x: 12, v: -18, h: 10, h2: 6, fov: 26 }],
+  [238, "genis", { a: 0.5 }],
+  [243, "omuz", { k: 0, x: 26, x2: 19, h: 6 }],
+  [248.5, "kale", { k: 1 }],
+  [254.5, "dip", { k: 1 }],
+  [258.5, "kale", { k: 1, a: 0.4, d: 0.16, h: 34, h2: 30, hy: 14, r: 90 }],
+  [268.5, "zafer", { k: 1 }]
 ];
-window.KONUS = [[0.4, 5.13, "\u0130stanbul mu, Ankara m\u0131? \u0130ki kale kar\u015F\u0131 kar\u015F\u0131ya, tek kazanan olacak!", "v01"], [5.75, 4.3, "Kalelerin g\xFCc\xFC bir milyon. \u0130ki tarafta da tam bin asker var.", "v02"], [10.6, 4.05, "Ve sava\u015F ba\u015Flad\u0131! Ordular meydan\u0131n ortas\u0131nda \xE7arp\u0131\u015F\u0131yor!", "v03"], [16.6, 3.07, "Manc\u0131n\u0131klar hi\xE7 susmuyor, surlara ta\u015F ya\u011F\u0131yor!", "v04"], [20.6, 3.13, "K\u0131l\u0131\xE7 k\u0131l\u0131ca, g\xF6\u011F\xFCs g\xF6\u011F\xFCse bir sava\u015F bu!", "v25"], [25.2, 2.71, "Sen hangi taraftas\u0131n? \u015Eehrini yorumlara yaz!", "v05"], [30.3, 4.34, "Ve \xE7ark d\xF6n\xFCyor! Yedi \xE7e\u015Fit asker var, bakal\u0131m kime ne \xE7\u0131kacak?", "v06"], [36.75, 2.08, "\u0130stanbul'a on bin z\u0131rhl\u0131!", "v07"], [38.95, 2.11, "Ankara'ya be\u015F bin s\xFCvari!", "v08"], [42.3, 4.49, "Yeni birlikler geliyor! Ankara'n\u0131n atl\u0131lar\u0131 doludizgin sahaya dald\u0131!", "v09"], [50.2, 3.83, "Ama \u0130stanbul'un z\u0131rhl\u0131lar\u0131 duvar gibi, ge\xE7it vermiyor!", "v10"], [57.5, 3.23, "\u0130ki tarafta da kay\u0131plar art\u0131yor, meydan toz duman!", "v23"], [66, 3.8, "Ankara geri \xE7ekiliyor! \u0130stanbul, d\xFC\u015Fman surlar\u0131na dayand\u0131!", "v11"], [76.7, 3.69, "Kule y\u0131k\u0131ld\u0131! Ankara'n\u0131n kalesi a\u011F\u0131r yara ald\u0131!", "v12"], [88, 3.5, "Ankaral\u0131lar, sak\u0131n pes etmeyin! Daha son \xE7ark d\xF6nmedi!", "v13"], [99.3, 3.68, "Son \xE7ark d\xF6n\xFCyor! Sava\u015F\u0131n kaderi \u015Fimdi belli olacak!", "v14"], [105.7, 1.85, "\u0130stanbul'a elli bin top\xE7u!", "v15"], [107.6, 2.75, "Ankara'ya y\xFCz bin dev! \u0130nan\u0131lmaz!", "v16"], [110.3, 2.22, "Bu \xE7ark b\xFCt\xFCn dengeleri de\u011Fi\u015Ftirdi!", "v24"], [112.8, 2.45, "Devler y\xFCr\xFCyor, yer yerinden oynuyor!", "v17"], [116.7, 2.96, "Toplar ate\u015Fliyor ama devleri durduram\u0131yor!", "v18"], [125.3, 3.79, "Ankara geri d\xF6nd\xFC! Bu sefer \u0130stanbul'un surlar\u0131 sallan\u0131yor!", "v19"], [133.4, 2.21, "Kale d\xFC\u015F\xFCyor, kale d\xFC\u015F\xFCyor!", "v20"], [142, 3.13, "Sava\u015F\u0131 Ankara kazand\u0131! Muhte\u015Fem bir geri d\xF6n\xFC\u015F!", "v21"], [147, 3.31, "S\u0131radaki sava\u015Fta hangi iki \u015Fehir kap\u0131\u015Fs\u0131n? Yorumlara yaz!", "v22"]];
+export {
+  SAYI
+};
 /*! Bundled license information:
 
 three/build/three.module.js:
