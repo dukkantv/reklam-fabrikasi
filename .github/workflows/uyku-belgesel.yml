@@ -51,7 +51,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 kasa.py ac
       # 25 Ara 2026: günlük çizim hakkı önce o günün belgeseline kalsın (Kafes Usulü bu yüzden iki kez zayıf çizimle çıktı)
+      # 2 Oca 2027: tek konulu belgeselin çizimleri GitHub makinelerinde yapılıyor, günlük hakkı harcamıyor → beklemeden başlar
       - name: Günlük belgesel bitsin
+        if: ${{ !startsWith(inputs.senaryolar, 'uyku-') && github.event_name != 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
