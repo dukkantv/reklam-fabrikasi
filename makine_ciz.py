@@ -9,7 +9,9 @@ import ast, hashlib, json, os, re, sys, time
 KOK = os.path.dirname(os.path.abspath(__file__)); D = "/tmp/makine"; C = D + "/cikti"; KARE = os.path.join(KOK, "cikti", "kare"); ONBELLEK = os.path.join(KOK, "cikti", "onbellek"); LISTE = D + "/liste.enc"
 os.makedirs(C, exist_ok=True); oku = lambda y: json.load(open(os.path.join(KOK, y), encoding="utf-8")); md = lambda s: hashlib.md5(s.encode()).hexdigest()[:12]
 YOK = "text, letters, watermark, signature, deformed hands, extra fingers, floating head, blurry, low quality"
-YOK_TARIH = "modern clothes, crown, military cap, european uniform, " + YOK
+# 2 Oca 2027: senaryodaki "NO electric lights" gibi yasaklar tarif kısalsın diye atılıyordu ama buraya eklenmemişti (Topkapı belgeselinde ampul, elektrik direği, fabrika bacası çıktı)
+YOK_TARIH = ("light bulb, electric lamp, street lamp, power lines, pylon, factory, kerosene lantern, modern furniture, suit, hat, guitar, "
+             "crucifix, monk, knight armor, modern clothes, crown, european uniform, " + YOK)
 YOK_CIZGI = "photograph, realistic photo, " + YOK
 # senaryolardaki bu kalıplar kısa tarif sınırını (77 birim) boşa harcar
 BOS = re.compile(r",?\s*\b(historically accurate|main figures? centered|head fully visible|blank pages without readable text|oil painting still life)\b|,\s*(absolutely )?no\s+[^,.]*", re.I)
