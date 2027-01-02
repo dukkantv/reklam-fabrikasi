@@ -47,7 +47,8 @@ def main():
                 g = [x for x in g if zaman(x) >= SINIR]
                 if len(g) < 2:
                     continue
-                kalan = sorted(g, key=lambda x: (-(x.get("izlenme") or 0), x["id"] not in kayitli, zaman(x)))[0]
+                # 2 Oca 2027: izlenme eşitse herkese açık (public) kopya kalır; özel kopya yüzünden yayındaki video silinmesin
+                kalan = sorted(g, key=lambda x: (-(x.get("izlenme") or 0), x.get("durum") not in ("public", "", None), x["id"] not in kayitli, zaman(x)))[0]
                 silinecek = [x for x in g if x["id"] != kalan["id"]]
                 print(f"[{platform}] {kanal}: '{kalan['baslik'][:50]}' kalan {kalan['id']} "
                       f"(izl {kalan.get('izlenme', '-')}), silinecek {len(silinecek)}")
