@@ -124,6 +124,11 @@ KONULAR = [
     "babasının telefonunda yıllardır her sabah altıda çalan bir alarm var; oğlu alarmın adını görünce sebebini anlıyor",
     "bahçesinden elma toplayan çocuğa kızmayan adam, 15 yıl sonra o çocuktan beklenmedik bir mesaj alıyor",
     "dedesi her yıl doğum gününde ona bir taş verip saklatıyor; son taşın altındaki yazıyı yıllar sonra okuyor",
+    # 2 Oca 2027: 28 günün en çok izlenenleri yine kıssa tarzı ders (çite çivi 4,6 bin; padişahın kayası 1,8 bin), yanlış mesaj, eski borç defteri.
+    "yaşlı usta çırağına her sabah bir kova kumu dükkânın arkasına taşıtıyor; usta ölünce çırak kumun altında ne biriktiğini görüyor",
+    "mahallenin fırınında her gece kapıya bir ekmek asılıyor; yıllar sonra fırıncının oğlu ekmeği kimin, kimin için astığını öğreniyor",
+    "babası ilk işe başladığı gün ona kilitli bir kumbara verip anahtarı saklıyor; kumbara otuz yıl sonra açılınca içinden para değil bir not çıkıyor",
+    "köyün çeşmesinin başında her gün bir bardak bırakan yaşlı adam; bardak bir gün kırılınca köylüler onu kimin ve neden bıraktığını araştırıyor",
 ]
 
 BICIMLER = {
