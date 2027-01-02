@@ -1,0 +1,42 @@
+name: Kale savaşı - yayın kuyruğuna ekle
+on:
+  push:
+    branches: [deneme-kale]
+    paths: ["kale/yayin.tetik"]
+permissions:
+  contents: write
+env:
+  KASA_SIFRE: ${{ secrets.KASA_SIFRE }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: dal}
+      - uses: actions/checkout@v4
+        with: {path: ana, ref: main, fetch-depth: 20}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - working-directory: ana
+        run: |
+          python3 kasa.py ac
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os, shutil, subprocess, kasa
+          D = "../dal/kale/"; P = []
+          for f in sorted(glob.glob(D + "parca/parca-*.mp4.enc")):
+              y = "/tmp/" + os.path.basename(f)[:-4]; shutil.copy(f, y); kasa.dosya_coz(y); P.append(y)
+          assert len(P) == 20, len(P)
+          shutil.copy(D + "ses.m4a.enc", "/tmp/ses.m4a"); kasa.dosya_coz("/tmp/ses.m4a")
+          open("/tmp/l.txt", "w").writelines(f"file '{p}'\n" for p in P)
+          k = json.load(open(D + "yayin.json")); kid = f"{dt.datetime.now(dt.timezone(dt.timedelta(hours=3))):%Y%m%d-%H%M%S}-{k['kanal']}"
+          v, kp = f"/tmp/{kid}.mp4", f"/tmp/{kid}-kapak.jpg"
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/l.txt", "-i", "/tmp/ses.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", v], check=True)
+          n = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", v], capture_output=True, text=True).stdout
+          assert n.startswith("8220"), n
+          shutil.copy(D + "kapak.jpg", kp); kasa.gh("release", "upload", "kuyruk", v, kp, "--clobber")
+          k.update(id=kid, dosya=kid + ".mp4", kapak=kid + "-kapak.jpg", eklendi=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).isoformat())
+          json.dump(k, open(f"kuyruk/{kid}.json", "w"), ensure_ascii=False, indent=1); print("eklendi", kid)
+          PY
+          git config user.name "dukkan-tv-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 kasa.py kapat && python3 kuyruk_kaydet.py "Kale Savaşı kuyruğa" kuyruk
