@@ -1,21 +1,29 @@
 {
- "baslik": "Hürrem Sultan Sarayı Nasıl Değiştirdi? Mektuplar ve Sırlar",
- "kapak_yazi": "KURALLARI BOZAN KADIN",
- "kapak_cizim": "close-up of an elegant young Ottoman lady with reddish hair under a jeweled headdress and silk veil, holding a sealed letter near her face, looking at the viewer with a confident, mysterious smile, candle light, palace interior blurred behind her, anonymous person, 16th century Ottoman era",
- "kapak_etiket": "HÜRREM SULTAN",
- "kapak_satirlar": 2,
- "aciklama": "Kırım akıncılarının esir aldığı bir genç kız, birkaç yıl içinde Osmanlı sarayının en güçlü kadını oldu. Hürrem Sultan 1521'de ilk oğlu Mehmed'i doğurdu, 'bir cariye, bir oğul' kuralını bozdu, Hafsa Sultan'ın ölümünden (1534) sonra Kanuni ile resmen evlendi ve 'Haseki' unvanını taşıyan ilk kadın oldu. Seferdeki padişaha yazdığı mektuplar, Eski Saray yangını (1541) ve Topkapı'ya taşınma, Haseki Külliyesi ve Kudüs imareti, Şehzade Mustafa'nın idamındaki (1553) rolü tartışması ve 15 Nisan 1558'deki ölümü.\n\nKaynaklar: TDV İslâm Ansiklopedisi 'Hürrem Sultan', 'Hafsa Sultan' ve 'Mihrimah Sultan' maddeleri; Leslie Peirce'in çalışmalarına dayanan ansiklopedi maddeleri; 2019'da yayımlanan mektup çevirileri. Hürrem'in kökeni ve asıl adı, saraya kimin sunduğu, nikâhın kesin tarihi ve Haseki Külliyesi'nin yapım yılları kaynaklarda farklı verilir. Pargalı İbrahim ve Şehzade Mustafa olaylarındaki rolü, sahte mektup iddiası ve elçi raporlarındaki kavga anlatısı rivayete göre aktarılmıştır. Görseller temsilidir.",
+ "baslik": "Cem Sultan: Avrupa'da 13 Yıl Esir Kalan Şehzadenin Sonu",
+ "kapak_yazi": "13 YIL ESİR",
+ "kapak_cizim": "close-up of a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan, looking at the viewer with a sad, proud expression, behind him a blurred medieval European stone tower and a barred window, candle light, anonymous person",
+ "kapak_etiket": "CEM SULTAN",
+ "kapak_satirlar": [
+  [
+   "13 YIL",
+   "beyaz"
+  ],
+  [
+   "ESİR",
+   "sari"
+  ]
+ ],
+ "aciklama": "Fatih Sultan Mehmed'in oğlu Cem Sultan, 1481'de ağabeyi II. Bayezid ile taht kavgasına girdi. Bursa'da kendini sultan ilan etti, Yenişehir'de yenildi, Memlük sultanı Kayıtbay'a sığınıp hacca gitti. 1482'de Rodos şövalyelerine sığındı; Fransa'da (Nice, Bourganeuf) ve 1489'dan sonra Roma'da Papa'nın elinde tutuldu. II. Bayezid onun Avrupa'da kalması için her yıl ödeme yaptı. 1495'te Fransa kralı VIII. Charles'ın yanında Napoli'de öldü; naaşı 1499'da Bursa Muradiye'ye getirildi.\n\nKaynaklar: TDV İslâm Ansiklopedisi 'Cem Sultan Türbesi' (Semavi Eyice); Wikipedia 'Cem Sultan' maddesi ve kaynakları; EBSCO Research Starters 'Reign of Bayezid II and Ottoman Civil Wars'. Yıllık ödeme miktarı kaynaklarda 40.000 ile 45.000 düka arasında farklı verilir. Sadrazam Karamanî Mehmed Paşa'nın Cem'e haber gönderdiği, Bayezid'in 'padişahlar arasında akrabalık olmaz' dediği ve Cem'in zehirlendiği bilgileri rivayettir; Bayezid'in Borgia'ya yazdığı söylenen mektubun gerçekliği tartışmalıdır. Görseller temsilidir.",
  "etiketler": [
-  "Hürrem Sultan",
-  "hürrem sultan gerçek hikayesi",
-  "hürrem sultan mektupları",
-  "Kanuni Sultan Süleyman",
-  "Haseki Sultan",
-  "Şehzade Mustafa",
-  "Mahidevran",
-  "Mihrimah Sultan",
-  "Rüstem Paşa",
-  "Kadınlar Saltanatı",
+  "Cem Sultan",
+  "cem sultan nasıl öldü",
+  "cem sultan hikayesi",
+  "II. Bayezid",
+  "Fatih Sultan Mehmed",
+  "taht kavgası",
+  "Osmanlı şehzadeleri",
+  "Rodos şövalyeleri",
+  "Papa",
   "Osmanlı tarihi",
   "saray entrikaları",
   "Gizli Tarih"
@@ -23,410 +31,376 @@
  "bolumler": [
   {
    "sahne": 1,
-   "ad": "Giriş"
+   "ad": "Napoli, 1495"
   },
   {
    "sahne": 4,
-   "ad": "Kuzeyden gelen esir"
+   "ad": "Edirne'de doğan şehzade"
   },
   {
-   "sahne": 11,
-   "ad": "Bir cariye, bir oğul"
+   "sahne": 8,
+   "ad": "Fatih'in ölümü"
   },
   {
-   "sahne": 18,
-   "ad": "Mektuplar"
+   "sahne": 12,
+   "ad": "Bursa'da iki sultan"
   },
   {
-   "sahne": 25,
-   "ad": "Bozulan en büyük kural"
+   "sahne": 17,
+   "ad": "Kahire ve hac"
   },
   {
-   "sahne": 31,
-   "ad": "Pargalı İbrahim'in düşüşü"
+   "sahne": 21,
+   "ad": "Son deneme"
   },
   {
-   "sahne": 35,
-   "ad": "Topkapı'ya taşınan güç"
+   "sahne": 24,
+   "ad": "Rodos'ta misafir mi, esir mi?"
   },
   {
-   "sahne": 40,
-   "ad": "Kızı ve damadı"
+   "sahne": 29,
+   "ad": "Fransa'daki kule"
   },
   {
-   "sahne": 44,
-   "ad": "Hayır eserleri"
+   "sahne": 34,
+   "ad": "Roma ve Papa"
   },
   {
-   "sahne": 48,
-   "ad": "En karanlık suçlama"
+   "sahne": 39,
+   "ad": "Borgia ve Fransız kralı"
   },
   {
-   "sahne": 56,
-   "ad": "Son"
+   "sahne": 43,
+   "ad": "Napoli'de ölüm"
+  },
+  {
+   "sahne": 46,
+   "ad": "Bursa'ya dönüş"
+  },
+  {
+   "sahne": 50,
+   "ad": "Cevapsız sorular"
   }
  ],
- "kapak_sahne": 20,
+ "kapak_sahne": 28,
  "sahneler": [
   {
-   "metin": "Bin beş yüz yirmili yıllar. Sefere çıkan bir padişaha, İstanbul'dan bir mektup gidiyor. Mektubu yazan, birkaç yıl önce saraya bir esir olarak gelmiş genç bir kadın.",
-   "nesne": "a sealed Ottoman letter with a red wax seal carried in the hand of a courier",
-   "arama": "Ottoman letter seal",
-   "gorsel": "a sealed Ottoman letter with a red wax seal carried in the hand of a courier, the courier riding out of a palace gate at dawn, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz doksan beş yılının şubat ayı. Napoli'de, bir Fransız kralının ordusunun arasında, otuz beş yaşında bir Osmanlı şehzadesi hayatını kaybediyor. Ölüm haberi İstanbul'a ulaştığında, sarayda herkes aynı şeyi soruyor.",
+   "nesne": "Ottoman prince lying ill in a European bed",
+   "arama": "Renaissance bedroom",
+   "gorsel": "wide shot of a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan lying pale in a canopied Renaissance bed in a dim stone room in Naples, a single candle, worried attendants in shadow, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bu kadın birkaç yıl içinde, yüzyıllardır değişmeyen saray kurallarını tek tek bozacaktı. Peki bunu nasıl yaptı? Ve hakkında anlatılanların ne kadarı gerçek?",
-   "nesne": "an empty corridor of the Ottoman palace harem with tiled walls",
-   "arama": "Topkapı harem corridor",
-   "gorsel": "an empty corridor of the Ottoman palace harem with tiled walls, soft light from a high window, mysterious atmosphere, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu şehzade on üç yıl boyunca Avrupa'da tutulmuştu. Rodos'ta, Fransa'nın dağlarında, sonra Roma'da. Ve bütün bu yıllar boyunca, kardeşi olan padişah her yıl onun için büyük bir altın ödemişti.",
+   "nesne": "stack of gold ducats on a table",
+   "arama": "gold coins",
+   "gorsel": "close-up of a stack of gold coins and a sealed letter on a dark wooden table, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu dosyada Hürrem Sultan'ı anlatıyoruz. Nereden geldiğini, Kanuni'ye yazdığı mektupları, bozduğu kuralları ve en karanlık suçlamayı. Belgelerin söylediğini ayrı, rivayetlerin söylediğini ayrı anlatacağız.",
-   "nesne": "an old wooden desk with a stack of Ottoman documents and a quill",
-   "arama": "Ottoman archive documents",
-   "gorsel": "an old wooden desk with a stack of Ottoman documents and a quill, candle light, quiet study room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Peki bir Osmanlı şehzadesi neden Avrupa'da rehin kaldı? Padişah kardeşini geri almak için değil, uzakta tutmak için neden para ödedi? Ve Cem Sultan gerçekten zehirlendi mi? Bu videoda belgelerle rivayetleri ayırarak anlatıyoruz.",
+   "nesne": "Ottoman prince looking at the viewer",
+   "arama": "Ottoman prince portrait",
+   "gorsel": "close-up of a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan looking directly at the viewer with sad, proud eyes, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Hürrem'in saraydan önceki hayatı hakkında elimizde neredeyse hiç belge yok. Anlatılanların çoğu, ondan çok sonra yazılmış eserlerden geliyor.",
-   "nesne": "a blank old parchment and a broken quill on a dark table",
-   "arama": "old parchment",
-   "gorsel": "a blank old parchment and a broken quill on a dark table, dim light, sense of lost history, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Hikâye Edirne'de başlıyor. Cem, bin dört yüz elli dokuz yılının aralık ayında Edirne Sarayı'nda doğar. Babası, İstanbul'u fetheden padişah, Fatih Sultan Mehmed'dir. Annesi ise Çiçek Hatun.",
+   "nesne": "Ottoman palace in Edirne at winter",
+   "arama": "Edirne palace",
+   "gorsel": "wide shot of a 15th century Ottoman palace complex with domes and wooden pavilions beside a river in winter, light snow, smoke from chimneys, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu yüzden önce şunu bilmek gerekiyor: Romanlarda ve dizilerde anlatılan pek çok sahne, tarihçilerin bilmediği ayrıntılardır. Biz burada kaynakların izin verdiği kadarını anlatacağız.",
-   "nesne": "a stack of old leather-bound books with one open in candle light",
-   "arama": "old history books",
-   "gorsel": "a stack of old leather-bound books with one open in candle light, quiet library, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem'in bir ağabeyi vardı: Bayezid. İki kardeş arasında on yılı aşkın yaş farkı bulunuyordu. Fatih ikisini de şehzadelerin yetiştiği sancaklara gönderdi. Bayezid Amasya'da, Cem ise Konya'da, Karaman topraklarında görev yapıyordu.",
+   "nesne": "map of Anatolia with two marked cities",
+   "arama": "old map Anatolia",
+   "gorsel": "old hand-drawn parchment map of Anatolia on a wooden table with two small brass markers, candle light, an Ottoman dagger beside it, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kaynaklar onun, bugünkü Ukrayna topraklarında, o dönem Rutenya denilen bölgede doğduğunu söyler. Rohatin kasabası sık anılır ama bu da kesin değildir.",
-   "nesne": "a small Eastern European wooden village with a church dome among snowy fields",
-   "arama": "Ruthenia village 16th century",
-   "gorsel": "a small Eastern European wooden village with a church dome among snowy fields, winter, smoke rising from chimneys, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem iyi eğitim almış bir şehzadeydi. Kaynaklara göre Türkçe ve Farsça şiirler yazdı, ardında şiir divanları bıraktı. Avcılığı, ata binmeyi ve sohbetleri severdi. Çevresindekiler onu cömert ve parlak bir genç olarak anlatır.",
+   "nesne": "Ottoman prince writing poetry",
+   "arama": "Ottoman calligraphy",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan sitting cross-legged writing with a reed pen on a paper scroll, inkwell beside him, warm candle light in a tiled room, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Babasının bir din adamı olduğu anlatılır. Asıl adının Aleksandra ya da Anastasya olduğu da söylenir. Ama bu bilgiler de sonradan yazılmış kaynaklara dayanır ve tartışmalıdır.",
-   "nesne": "a simple wooden village church interior with candles",
-   "arama": "village church Ruthenia",
-   "gorsel": "a simple wooden village church interior with candles, warm candle light, empty benches, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Bilinen şu: Genç yaşta Kırım akıncılarının baskınında esir düştü. Büyük ihtimalle Karadeniz kıyısındaki Kefe limanından İstanbul'a getirildi.",
-   "nesne": "old wooden sailing ships in a Black Sea harbor with a stone fortress",
-   "arama": "Caffa harbor Crimea",
-   "gorsel": "old wooden sailing ships in a Black Sea harbor with a stone fortress, grey sky, calm sea, distant crowd on the dock, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Saraya nasıl girdiği de tartışmalıdır. Kimi kaynaklara göre Şehzade Süleyman'a annesi Hafsa Sultan, kimilerine göre başka biri tarafından sunuldu.",
-   "nesne": "the gate of an Ottoman palace with guards in tall hats",
-   "arama": "Ottoman palace gate",
-   "gorsel": "the gate of an Ottoman palace with guards in tall hats, seen from outside, late afternoon, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Sarayda ona Hürrem adı verildi. Farsça kökenli bu kelime, güler yüzlü, neşeli demektir. Avrupalı yazarlar ise ona Roksolana dediler, yani Rutenyalı kadın.",
-   "nesne": "a smiling young lady's hands arranging flowers in an Ottoman palace room",
-   "arama": "Ottoman palace interior",
-   "gorsel": "a smiling young lady's hands arranging flowers in an Ottoman palace room, bright window light, red tulips in a vase, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Bin beş yüz yirmi yılında Süleyman tahta çıktı. O sırada sarayda başka bir güçlü kadın vardı: Şehzade Mustafa'nın annesi Mahidevran.",
-   "nesne": "an empty golden Ottoman throne under a canopy",
+   "metin": "Ama Osmanlı'da şehzadelerin önünde tek bir soru vardı: Babaları öldüğünde tahta kim oturacak? Bu sorunun cevabı, çoğu zaman kimin İstanbul'a daha önce ulaştığıydı.",
+   "nesne": "empty Ottoman throne",
    "arama": "Ottoman throne",
-   "gorsel": "an empty golden Ottoman throne under a canopy, grand hall, light beams, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "gorsel": "an empty golden Ottoman throne in a dim palace hall with carpets and arches, single beam of light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Osmanlı sarayında o yıllarda yazılmamış bir kural işlerdi: Bir cariye, bir oğul. Padişaha bir şehzade doğuran kadın, oğlunu büyütmeye odaklanır ve padişahın yanında öne çıkmazdı.",
-   "nesne": "a small child's embroidered kaftan and tiny turban on a cushion",
-   "arama": "Ottoman child kaftan",
-   "gorsel": "a small child's embroidered kaftan and tiny turban on a cushion, soft light, palace room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz seksen bir yılının üç mayısı. Fatih Sultan Mehmed, bir sefer için yola çıktığı sırada, Gebze yakınlarında ordugâhta hayatını kaybeder. Ölüm haberi bir süre saklanmaya çalışılır.",
+   "nesne": "Ottoman army camp at dusk",
+   "arama": "Ottoman camp tents",
+   "gorsel": "wide shot of a large Ottoman army camp with white and red tents on a hill at dusk, campfires, a large sultan tent in the center, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Oğul büyüyüp sancağa gönderilince, annesi de onunla giderdi. Böylece her şehzadenin arkasında tek bir anne olurdu.",
-   "nesne": "a royal Ottoman caravan with a covered carriage leaving a city",
-   "arama": "Ottoman caravan",
-   "gorsel": "a royal Ottoman caravan with a covered carriage leaving a city, dusty road, morning light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Burada önemli bir rivayet var. Sadrazam Karamanî Mehmed Paşa'nın Cem'i tahta daha yakın gördüğü, ona gizlice haber gönderdiği anlatılır. Ancak yeniçeriler duruma el koyar ve sadrazam öldürülür.",
+   "nesne": "sealed letter carried by a rider",
+   "arama": "horse rider night",
+   "gorsel": "a rider on horseback galloping on a dirt road at night holding a sealed letter, moonlight, dust, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem bin beş yüz yirmi bir yılında ilk oğlu Mehmed'i doğurdu. Kural işleseydi hikâye burada biterdi. Ama bitmedi.",
-   "nesne": "an ornate Ottoman wooden cradle with a silk cover",
-   "arama": "Ottoman cradle",
-   "gorsel": "an ornate Ottoman wooden cradle with a silk cover, candle light, quiet room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bayezid'e giden haber daha hızlıdır. Amasya'dan yola çıkan Bayezid, İstanbul'a ulaşır ve bin dört yüz seksen bir yılının mayıs ayında tahta oturur. Artık o, İkinci Bayezid'dir.",
+   "nesne": "sultan entering a palace gate",
+   "arama": "Ottoman palace gate",
+   "gorsel": "an Ottoman sultan in his thirties with a dark beard, very large white turban, dark blue kaftan riding a white horse through a large palace gate, janissaries standing in rows, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Ardından Mihrimah doğdu, sonra Abdullah, Selim, Bayezid ve en küçükleri Cihangir. Abdullah küçük yaşta öldü. Hürrem en az altı çocuk doğurdu.",
-   "nesne": "six small pairs of embroidered children's slippers lined up on a carpet",
-   "arama": "Ottoman children's slippers",
-   "gorsel": "six small pairs of embroidered children's slippers lined up on a carpet, warm light, palace room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem ise geç kalmıştır. Ama vazgeçmez. Konya'dan ordusuyla kuzeye yürür ve Osmanlı'nın eski başkenti Bursa'ya girer.",
+   "nesne": "army marching toward a walled city",
+   "arama": "medieval army march",
+   "gorsel": "wide shot of an Ottoman cavalry column marching toward a walled city with domes at the foot of a mountain, early summer, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu, sarayda daha önce görülmemiş bir şeydi. Kaynaklara göre Süleyman bu yıllarda başka kadınlarla ilgisini de kesmişti.",
-   "nesne": "an Ottoman sultan seen from behind standing at a palace window",
-   "arama": "Ottoman sultan window",
-   "gorsel": "an Ottoman sultan seen from behind standing at a palace window, looking at the sea, evening light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bursa'da kendini sultan ilan eder. Artık Osmanlı'da bir süreliğine iki sultan vardır: biri İstanbul'da, biri Bursa'da. Cem'in bu sultanlığı yalnızca birkaç hafta sürecektir.",
+   "nesne": "Bursa with mosques and Uludag",
+   "arama": "Bursa old city",
+   "gorsel": "wide view of old Bursa with early Ottoman mosques, domes and cypress trees under a snowy mountain, late afternoon light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Mahidevran ile Hürrem arasında sert bir rekabet olduğu biliniyor. Bir Venedik elçisinin raporu, iki kadının sarayda kavga ettiğini bile anlatır. Ama tarihçiler bu anlatının abartılmış olabileceğini düşünür.",
-   "nesne": "a Venetian ambassador in Renaissance robes writing a report at a desk",
-   "arama": "Venetian ambassador report",
-   "gorsel": "a Venetian ambassador in Renaissance robes writing a report at a desk, candle light, Istanbul view through the window, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu sırada Cem, ağabeyine bir teklif gönderir. Teklif şuydu: Rumeli yani Avrupa yakası Bayezid'de kalsın, Anadolu ise Cem'e bırakılsın. Yani imparatorluk ikiye bölünsün.",
+   "nesne": "map torn into two halves",
+   "arama": "torn map",
+   "gorsel": "an old parchment map torn into two halves lying on a table, one half on each side, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Süleyman, saltanatının büyük kısmını seferlerde geçirdi. Belgrad, Rodos, Macaristan, İran. Aylarca, bazen yıllarca İstanbul'dan uzak kaldı.",
-   "nesne": "a huge Ottoman army camp with many tents on a plain",
-   "arama": "Ottoman army camp",
-   "gorsel": "a huge Ottoman army camp with many tents on a plain, banners, dusk, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bayezid'in cevabı kısa olur. Rivayete göre şöyle der: Padişahlar arasında akrabalık olmaz. Yani taht paylaşılmaz.",
+   "nesne": "sultan with a stern expression",
+   "arama": "Ottoman sultan portrait",
+   "gorsel": "close-up of an Ottoman sultan in his thirties with a dark beard, very large white turban, dark blue kaftan with a stern, cold expression reading a letter, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bu yıllarda Hürrem ona mektuplar yazdı. Bu mektupların bir kısmı günümüze ulaştı ve bugün arşivlerde saklanıyor.",
-   "nesne": "old folded Ottoman letters tied with a ribbon in a wooden box",
-   "arama": "Ottoman letters archive",
-   "gorsel": "old folded Ottoman letters tied with a ribbon in a wooden box, soft light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz seksen bir yılının haziran ayında iki ordu Bursa yakınlarında, Yenişehir ovasında karşılaşır. Bayezid'in ordusu daha kalabalık ve daha deneyimlidir.",
+   "nesne": "two armies facing each other on a plain",
+   "arama": "medieval battlefield",
+   "gorsel": "wide shot of two Ottoman armies with banners facing each other on a green plain surrounded by hills, early morning haze, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bin beş yüz yirmi altı tarihli bir mektubunda Hürrem, padişah yokken içinin daraldığını, acısını kimsenin dindiremediğini yazar.",
-   "nesne": "a lady's hand writing with a reed pen on a long sheet of paper",
-   "arama": "Ottoman calligraphy writing",
-   "gorsel": "a lady's hand writing with a reed pen on a long sheet of paper, ink pot, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem yenilir. Şehzade birkaç adamıyla kaçmak zorunda kalır. Önce güneye, sonra Osmanlı topraklarının dışına.",
+   "nesne": "rider fleeing through mountains",
+   "arama": "mountain pass",
+   "gorsel": "a small group of riders fleeing through a rocky mountain pass at sunset, long shadows, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Mektubuyla birlikte, gözyaşlarıyla ıslandığını söylediği bir giysisini gönderdiğini anlatır. Ve mektubu, zavallı kölen Hürrem diye bitirir.",
-   "nesne": "a folded silk Ottoman garment beside a sealed letter on a chest",
-   "arama": "Ottoman silk garment",
-   "gorsel": "a folded silk Ottoman garment beside a sealed letter on a chest, window light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem'in sığındığı yer Memlük Devleti'dir. Kahire'de Memlük sultanı Kayıtbay onu bir misafir gibi ağırlar. Bu, Osmanlı ile Memlükler arasında zaten gergin olan ilişkileri daha da zorlaştırır.",
+   "nesne": "Cairo with minarets",
+   "arama": "medieval Cairo",
+   "gorsel": "wide view of medieval Cairo with many minarets and domes, palm trees, the Nile in the distance, golden light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Aynı mektuba sarayın başka bir kadını, Gülfem Hatun da kendi notunu eklemiştir. Yani bu mektuplar sadece aşk mektubu değil, sarayın içinden padişaha giden haber mektuplarıydı.",
-   "nesne": "two Ottoman ladies seen from behind sitting at a low table with papers",
-   "arama": "Ottoman ladies writing",
-   "gorsel": "two Ottoman ladies seen from behind sitting at a low table with papers, palace room, warm light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem burada bir şey daha yapar: Hacca gider. Kaynaklara göre Cem, hacca giden tek Osmanlı şehzadesidir. Mekke yolunda geçen bu aylar, onun hayatındaki en sakin günler olacaktır.",
+   "nesne": "caravan in the desert",
+   "arama": "camel caravan",
+   "gorsel": "a long camel caravan crossing golden desert dunes toward the horizon at dawn, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem, şehzadelerin durumunu, sarayda olanları, İstanbul'un havasını padişaha bu mektuplarla bildirdi. Seferdeki bir padişah için bu, değerli bir göz ve kulak demekti.",
-   "nesne": "an Ottoman sultan reading a letter alone inside a campaign tent",
-   "arama": "sultan reading letter tent",
-   "gorsel": "an Ottoman sultan reading a letter alone inside a campaign tent, lantern light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "İstanbul'dan da bir teklif gelir. Kaynaklara göre Bayezid, Cem Kudüs'te sakin bir hayat sürerse ona her yıl büyük bir gelir vermeyi önerir. Karşılığında tek şart vardır: Taht davasından vazgeçmek.",
+   "nesne": "letter with an imperial seal",
+   "arama": "Ottoman seal",
+   "gorsel": "close-up of an Ottoman letter with a large wax seal and calligraphy-like ornaments, no readable text, on a silk cloth, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kanuni de ona yazdı. Muhibbi mahlasıyla şiirler yazan padişahın, Hürrem'e yazdığı mektupların çoğu ise bugün kayıp.",
-   "nesne": "an Ottoman reed pen and ink pot beside a blank poetry book",
-   "arama": "Ottoman poetry book",
-   "gorsel": "an Ottoman reed pen and ink pot beside a blank poetry book, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem bu teklifi kabul etmez. Ona göre taht, babasından kalan bir haktır. Ve bin dört yüz seksen iki yılında Anadolu'ya geri döner.",
+   "nesne": "prince looking at the horizon",
+   "arama": "prince horizon",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan standing on a hill looking at the horizon, wind moving his kaftan, dramatic clouds, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Bin beş yüz otuz dört yılının mart ayında, sarayın en güçlü kadını, padişahın annesi Hafsa Sultan öldü.",
-   "nesne": "an empty seat of honor with a dark veil left on it in a palace room",
-   "arama": "Ottoman mourning",
-   "gorsel": "an empty seat of honor with a dark veil left on it in a palace room, dim light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu kez yanında Karamanoğulları'ndan Kasım Bey vardır. İkisi birlikte Konya'yı kuşatır. Ama kuşatma başarısız olur. Bayezid'in kuvvetleri yaklaşırken Cem'in adamları dağılmaya başlar.",
+   "nesne": "siege of a city wall",
+   "arama": "city siege",
+   "gorsel": "wide shot of a small army camped before old city walls with towers, smoke rising, late spring, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hafsa Sultan'ın, Hürrem'in yükselişine karşı bir denge olduğu düşünülür. Onun ölümüyle saraydaki son engel de kalkmış oldu.",
-   "nesne": "a large carved wooden door of a palace slowly opening",
-   "arama": "Ottoman palace door",
-   "gorsel": "a large carved wooden door of a palace slowly opening, light coming through, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem'in önünde artık çok az yol kalmıştır. Mısır'a dönüş yolları kapanmıştır. Ve Cem, hayatının en büyük kararını verir.",
+   "nesne": "prince alone in a tent",
+   "arama": "tent candle",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan sitting alone in a dim tent, head in his hand, a single oil lamp, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Kaynaklara göre aynı yıl, büyük ihtimalle bin beş yüz otuz dörtte, Süleyman Hürrem'i azat etti ve onunla resmen evlendi. Kesin tarih kaynaklarda tartışmalıdır.",
-   "nesne": "a palace courtyard prepared for a celebration with carpets and lanterns",
-   "arama": "Ottoman wedding celebration",
-   "gorsel": "a palace courtyard prepared for a celebration with carpets and lanterns, seen from afar, evening, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Akdeniz'in ortasındaki Rodos adasında, Saint Jean Şövalyeleri vardı. Bu şövalyeler iki yıl önce Osmanlı kuşatmasına direnmişti. Cem onlardan yardım ister.",
+   "nesne": "fortified island harbor with ships",
+   "arama": "Rhodes fortress",
+   "gorsel": "wide view of a medieval fortified harbor on an island with stone walls, towers and wooden sailing ships, calm blue sea, no land in the foreground, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu çok büyük bir olaydı. Osmanlı padişahları uzun zamandır cariyeleriyle evlenmiyordu. Süleyman bu geleneği bozdu.",
-   "nesne": "a simple golden ring on a red velvet cushion",
-   "arama": "golden ring",
-   "gorsel": "a simple golden ring on a red velvet cushion, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz seksen iki yılının temmuz ayında Cem, Rodos'a ayak basar. Şövalyelerin büyük üstadı Pierre d'Aubusson onu törenle karşılar. Cem, misafir olarak geldiğini düşünür.",
+   "nesne": "knights welcoming a guest at a harbor",
+   "arama": "medieval knights ceremony",
+   "gorsel": "knights in black cloaks with white crosses welcoming a richly dressed Ottoman prince on a stone harbor, ships behind, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Hürrem artık sıradan bir cariye değildi. Haseki Sultan unvanını taşıyan ilk kadındı. Kelime, yalnızca hükümdara ait olan anlamına geliyordu. Bu unvan, ondan sonra gelen padişahların gözdelerine de verilecekti.",
-   "nesne": "a jeweled Ottoman lady's headdress resting on a cushion",
-   "arama": "Ottoman jeweled headdress",
-   "gorsel": "a jeweled Ottoman lady's headdress resting on a cushion, soft light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Ama d'Aubusson'un elinde artık çok değerli bir şey vardır: Osmanlı tahtının öteki varisi. Cem'in Avrupa'da olması, Bayezid için sürekli bir tehdit demektir. Çünkü Avrupalı bir hükümdar onu bir orduyla Osmanlı'ya gönderebilir.",
+   "nesne": "chess piece on a board",
+   "arama": "chess king piece",
+   "gorsel": "close-up of a carved wooden king chess piece standing alone on an old chessboard, candle light, shadows, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bir de oğullarıyla sancağa gitmedi. Şehzadeleri büyüyüp sancaklara çıktığında bile Hürrem İstanbul'da, padişahın yanında kaldı.",
-   "nesne": "an Ottoman lady in a jeweled veil watching from a palace balcony as riders leave",
-   "arama": "palace balcony",
-   "gorsel": "an Ottoman lady in a jeweled veil watching from a palace balcony as riders leave, seen from behind, morning, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu yüzden kısa süre sonra Bayezid ile şövalyeler arasında bir anlaşma yapılır. Bayezid, Cem'in masrafları için her yıl şövalyelere büyük bir altın ödeyecektir. Kaynaklar bu miktarı kırk ile kırk beş bin düka arasında verir.",
+   "nesne": "chest of gold coins",
+   "arama": "gold chest",
+   "gorsel": "an open wooden chest full of gold coins in a stone vault, torch light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu yıllarda sarayda bir güç daha vardı: Padişahın en yakın dostu, sadrazam Pargalı İbrahim Paşa.",
-   "nesne": "a powerful Ottoman grand vizier in gold robe standing in a council hall",
-   "arama": "Ottoman grand vizier",
-   "gorsel": "a powerful Ottoman grand vizier in gold robe standing in a council hall, seen from behind, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu ödeme bir kurtuluş fidyesi değildir. Tam tersine: Cem'in orada kalması, Osmanlı'ya dönmemesi için ödenen bir paradır. Misafirlik, böylece sessizce esarete döner.",
+   "nesne": "prince behind a barred window",
+   "arama": "barred window",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan looking out through an iron-barred window of a stone castle, sad expression, grey light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "On beş Mart bin beş yüz otuz altı gecesi İbrahim Paşa, padişahla yemek yedikten sonra sarayda öldürüldü.",
-   "nesne": "a dark palace room with a half open door and a long shadow",
-   "arama": "Topkapı night",
-   "gorsel": "a dark palace room with a half open door and a long shadow, night, candle almost burnt out, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Şövalyeler Cem'i Rodos'ta tutmaz. Onu Fransa'ya gönderirler. Bin dört yüz seksen iki yılının ekim ayında Cem, Nice'e varır. Orada, Avrupa'ya geçip bir ordu toplayacağını umuyordu.",
+   "nesne": "sailing ship arriving at a coastal town",
+   "arama": "medieval Nice",
+   "gorsel": "a wooden sailing ship arriving at a small medieval coastal town with stone houses and a castle on a hill, open sea, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bazı anlatılar bu düşüşte Hürrem'in de payı olduğunu söyler. Ama bunu gösteren bir belge yoktur. Bu, bir rivayettir.",
-   "nesne": "a single burning candle beside a closed book on a table",
-   "arama": "candle book",
-   "gorsel": "a single burning candle beside a closed book on a table, dark room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Ama umduğu olmaz. Yıllar içinde şatodan şatoya taşınır. Sonunda Fransa'nın orta kesimlerindeki Bourganeuf'ta, şövalyelerin yaptırdığı yüksek bir kuleye yerleştirilir.",
+   "nesne": "tall stone tower in a forest",
+   "arama": "medieval tower",
+   "gorsel": "a tall round medieval stone tower standing above a small village surrounded by forest, overcast sky, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kesin olan şu ki İbrahim'in ölümüyle, padişahın en yakınındaki büyük güçlerden biri ortadan kalktı. Saraydaki denge bir kez daha değişti.",
-   "nesne": "a large white grand vizier's turban left alone on an empty cushion",
-   "arama": "Ottoman turban",
-   "gorsel": "a large white grand vizier's turban left alone on an empty cushion, dawn light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem'in Fransa'da geçirdiği yıllar hakkında pek çok hikâye anlatılır. Yerel bir soylu kadına âşık olduğu, kule penceresinden şiirler yazdığı gibi. Bunların bir kısmı belgelere değil, sonradan yazılmış anlatılara dayanır.",
+   "nesne": "quill and poem paper by a window",
+   "arama": "quill window",
+   "gorsel": "a quill pen and a half-written poem paper on a stone window sill, a misty forest seen through the window, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Ama Hürrem'in gücü yalnızca padişahın sevgisinden mi geliyordu? Cevabın bir kısmı, sarayın değiştiği bir kış gecesinde saklı.",
-   "nesne": "snow falling on the roofs of an old Ottoman city at night",
-   "arama": "Istanbul winter night",
-   "gorsel": "snow falling on the roofs of an old Ottoman city at night, quiet, lanterns in windows, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Kesin olan şu: Cem'in Avrupa'daki varlığı, o dönemin en önemli diplomasi konularından biri olmuştu. Fransa, Macaristan, Venedik, Napoli ve Papalık onu kendi tarafına almak istiyordu.",
+   "nesne": "European rulers around a table",
+   "arama": "Renaissance council",
+   "gorsel": "a group of European noblemen in late 15th century clothes arguing around a long table with maps, candle light, figures seen from behind, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "O dönemde padişahın kadınları ve çocukları, bugünkü Beyazıt'taki Eski Saray'da yaşardı. Padişah ise Topkapı'da, yani Yeni Saray'da otururdu.",
-   "nesne": "an old Ottoman palace complex with walls and gardens in a city",
-   "arama": "Old Palace Istanbul",
-   "gorsel": "an old Ottoman palace complex with walls and gardens in a city, aerial view, morning haze, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "İstanbul da boş durmaz. Bin dört yüz seksen altı yılında Fransa'ya gizli bir Osmanlı elçisinin gönderildiği bilinir. Amaç, Cem'in nerede ve nasıl tutulduğunu öğrenmek ve onu Osmanlı'dan uzak tutmaktı.",
+   "nesne": "hooded traveler on a road",
+   "arama": "hooded traveler",
+   "gorsel": "a traveler in a hooded dark cloak walking on a muddy road toward a castle in the rain, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Yirmi beş Ocak bin beş yüz kırk bir gecesi Eski Saray'da büyük bir yangın çıktı.",
-   "nesne": "flames and smoke rising from an old palace wing at night",
-   "arama": "Ottoman palace fire",
-   "gorsel": "flames and smoke rising from an old palace wing at night, night, dramatic light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Sonunda büyük oyuncu devreye girer: Papa Sekizinci Innocentius. Uzun pazarlıklardan sonra Cem, bin dört yüz seksen dokuz yılının mart ayında Roma'ya getirilir.",
+   "nesne": "procession entering Rome",
+   "arama": "Renaissance Rome",
+   "gorsel": "a procession of horsemen with banners entering an old Roman city gate, ancient ruins and church domes behind, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kaynaklara göre bu yangından sonra Hürrem ve harem halkı Topkapı'ya taşındı. Bazı tarihçiler ise Hürrem'in buraya evlilikten sonra geçmiş olabileceğini düşünür.",
-   "nesne": "an Ottoman lady walking through a palace gate with servants carrying chests",
-   "arama": "Topkapı gate",
-   "gorsel": "an Ottoman lady walking through a palace gate with servants carrying chests, seen from behind, cold winter morning, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem Roma'da törenle karşılanır. Ama artık onun bekçisi Papa'dır. Bayezid'in ödemeleri de şövalyelerden Papalığa geçer.",
+   "nesne": "papal palace hall",
+   "arama": "papal palace",
+   "gorsel": "a grand Renaissance hall with frescoed walls and a large empty papal chair, candle light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu taşınma çok önemliydi. Hürrem artık padişahla aynı sarayda, devletin kalbinin hemen yanındaydı. Ondan sonra gelen güçlü sultan kadınlar da bu yolu izleyecekti. Tarihçilerin Kadınlar Saltanatı dediği dönemin kapısı burada aralanıyordu.",
-   "nesne": "the inner courtyard of Topkapı Palace with cypress trees",
-   "arama": "Topkapı courtyard",
-   "gorsel": "the inner courtyard of Topkapı Palace with cypress trees, quiet afternoon light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bayezid'in Papa'ya gönderdiği hediyeler arasında ilginç bir şey de vardır: Hristiyanlarca kutsal sayılan bir mızrak ucu. Osmanlı padişahı, kardeşinin uzakta tutulması için Hristiyan dünyasının en önemli kişisine değerli bir emanet gönderiyordu.",
+   "nesne": "ornate box with a spear tip",
+   "arama": "reliquary",
+   "gorsel": "an ornate gilded reliquary box with a metal spear tip on red velvet, candle light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem'in kızı Mihrimah, bin beş yüz otuz dokuz yılında Rüstem Paşa ile evlendi. Rüstem Paşa daha sonra sadrazam oldu.",
-   "nesne": "an Ottoman bride's jeweled veil and a groom's turban side by side on cushions",
-   "arama": "Ottoman wedding",
-   "gorsel": "an Ottoman bride's jeweled veil and a groom's turban side by side on cushions, warm light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Avrupa'da ise plan farklıydı. Papa, Cem'i bir Haçlı seferinin başına koyup Osmanlı'ya karşı kullanmayı düşünüyordu. Ama bu plan hiç gerçekleşmedi.",
+   "nesne": "crusader banner in a hall",
+   "arama": "crusade banner",
+   "gorsel": "a large red banner with a white cross hanging in an empty stone hall, dust in the light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem, kızı ve damadı; sarayda birbirine bağlı güçlü bir halka oluşmuştu. Ve bu halka, tahtın kime kalacağı sorusunda çok önemli olacaktı.",
-   "nesne": "three ornate seats arranged in a palace room",
-   "arama": "Ottoman palace room",
-   "gorsel": "three ornate seats arranged in a palace room, dim light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz doksan iki yılında Papa ölür. Yerine gelen kişi, tarihte adı en çok tartışılan papalardan biridir: Altıncı Alexander, yani Rodrigo Borgia.",
+   "nesne": "new pope throne with candles",
+   "arama": "papal throne",
+   "gorsel": "an empty ornate papal throne surrounded by tall candles in a dark chapel, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bin beş yüz kırk üçte Hürrem'in büyük oğlu Şehzade Mehmed, Manisa'da yirmi bir yaşında öldü. Kanuni onun anısına Şehzade Camii'ni yaptırdı.",
-   "nesne": "the domes of an Ottoman mosque in Istanbul at dusk",
-   "arama": "Şehzade Mosque Istanbul",
-   "gorsel": "the domes of an Ottoman mosque in Istanbul at dusk, silhouette, orange sky, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bu dönemden kalan en tartışmalı belge, Bayezid'in Borgia'ya yazdığı söylenen bir mektuptur. Rivayete göre bu mektupta, Cem'in ölümü karşılığında büyük bir para teklif ediliyordu. Ancak mektubun gerçek olup olmadığı tarihçiler arasında tartışmalıdır.",
+   "nesne": "intercepted letter on a table",
+   "arama": "old letter",
+   "gorsel": "an old folded letter with a broken wax seal lying on a dark table next to a candle, mysterious atmosphere, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bu ölüm Hürrem için büyük bir yıkımdı. Çünkü Mehmed, kaynaklara göre babasının veliaht olarak gördüğü oğuldu. Şimdi taht yarışında Mustafa'nın karşısında Hürrem'in oğullarından Selim, Bayezid ve hasta Cihangir kalmıştı.",
-   "nesne": "an empty prince's throne-like seat covered with a dark cloth in a mosque courtyard tomb",
-   "arama": "Şehzade tomb",
-   "gorsel": "an empty prince's throne-like seat covered with a dark cloth in a mosque courtyard tomb, grey sky, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bin dört yüz doksan dört yılında Fransa kralı Sekizinci Charles büyük bir orduyla İtalya'ya girer. Hedefi Napoli Krallığı'dır. Ve yolu Roma'dan geçer.",
+   "nesne": "French army marching in Italy",
+   "arama": "Renaissance army",
+   "gorsel": "wide shot of a late 15th century French army with cavalry, banners and cannons marching along a hilly Italian road, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem sarayın dışında da iz bıraktı. İstanbul'da Avratpazarı denilen semtte, Mimar Sinan'ın ilk büyük işlerinden biri olan Haseki Külliyesi'ni yaptırdı.",
-   "nesne": "a small Ottoman mosque complex with a courtyard and soup kitchen",
-   "arama": "Haseki Külliyesi",
-   "gorsel": "a small Ottoman mosque complex with a courtyard and soup kitchen, morning light, people walking, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Papa, Fransız kralının baskısına dayanamaz. Cem'i ona teslim etmek zorunda kalır. Bin dört yüz doksan beş yılının ocak ayında Cem, Fransız ordusuyla birlikte Roma'dan ayrılır.",
+   "nesne": "prince riding among soldiers",
+   "arama": "prince with soldiers",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan riding a horse among French soldiers in armor on a winter road, grey sky, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Külliyede cami, medrese, aşevi ve kadınlar için bir şifahane vardı. Ayasofya'nın karşısındaki büyük çifte hamam da onun adıyla anılır.",
-   "nesne": "interior of an Ottoman bath house with a marble dome",
-   "arama": "Haseki Hürrem Hamamı",
-   "gorsel": "interior of an Ottoman bath house with a marble dome pierced by small star-shaped skylights, beams of light through steam, a marble basin, empty, indoor view only, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO poles, NO cables, NO text, NO letters, NO writing, NO symbols, NO faces visible"
+   "metin": "Cem artık Fransız kralının elindedir. Belki de bir gün Osmanlı'ya karşı bir seferin başına geçirilecektir. Ama yol Napoli'de biter.",
+   "nesne": "road to a coastal city with a volcano",
+   "arama": "Naples volcano",
+   "gorsel": "view of a late 15th century coastal city with a castle and a volcano in the background under winter clouds, open sea, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kudüs'te de onun adına yoksullara yemek dağıtan bir imaret kuruldu. Hürrem, bir padişah annesi değil, bir haseki olarak bunları yaptıran ilk kadınlardandı.",
-   "nesne": "large copper pots of soup in an old stone kitchen with steam",
-   "arama": "Ottoman soup kitchen imaret",
-   "gorsel": "large copper pots of soup in an old stone kitchen with steam, warm light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem, yolda hastalanır. Bin dört yüz doksan beş yılının şubat ayında, Napoli'de hayatını kaybeder. Otuz beş yaşındadır. On üç yıldır vatanından uzaktadır.",
+   "nesne": "candle going out in a dark room",
+   "arama": "candle smoke",
+   "gorsel": "close-up of a candle just blown out with a thin line of smoke in a dark stone room, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kaynaklara göre Lehistan kralına da mektuplar yazdı. Bir haremin kadını, artık diplomasiye de karışıyordu.",
-   "nesne": "a sealed letter being handed to a European messenger in a palace hall",
-   "arama": "diplomatic letter",
-   "gorsel": "a sealed letter being handed to a European messenger in a palace hall, seen from behind, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Ölümünün ardından hemen bir söylenti yayılır: Cem zehirlendi. Parmaklar önce Papa Altıncı Alexander'a, sonra da onu uzakta tutmak için para ödeyen İstanbul'a çevrilir.",
+   "nesne": "glass goblet on a table",
+   "arama": "goblet",
+   "gorsel": "a single ornate glass goblet of wine on a dark table, dramatic side light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem'in hayatındaki en ağır soru işareti ise hâlâ çözülmüş değil. Yaklaşık beş yüz yıldır tartışılan bir ölüm.",
-   "nesne": "a burning candle reflected in a dark window of a palace at night",
-   "arama": "candle window",
-   "gorsel": "a burning candle reflected in a dark window of a palace at night, mysterious, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Ama bu bir rivayettir. Zehirlendiğini kanıtlayan bir belge yoktur. Pek çok tarihçi, Cem'in yolda yakalandığı bir hastalıktan öldüğünü düşünür. Kesin cevabı bugün kimse bilmiyor.",
+   "nesne": "old books and documents",
+   "arama": "archive books",
+   "gorsel": "a pile of old leather-bound books and loose manuscripts on a wooden desk in a dim archive, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Ve geldik en çok tartışılan konuya: Şehzade Mustafa.",
-   "nesne": "a lonely Ottoman campaign tent on a plain under dark clouds",
-   "arama": "Ottoman tent",
-   "gorsel": "a lonely Ottoman campaign tent on a plain under dark clouds, stormy sky, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem'in ölümüyle bile hikâye bitmez. Cenazesinin geri verilmesi için de pazarlıklar yapılır. Osmanlı tarafı, şehzadenin kendi topraklarına gömülmesini istiyordu.",
+   "nesne": "wooden coffin on a ship deck",
+   "arama": "ship coffin",
+   "gorsel": "a wooden coffin covered with a green cloth on the deck of a sailing ship on the open sea, no land visible, grey sky, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Mustafa, Mahidevran'ın oğluydu. Ordunun ve halkın çok sevdiği, tahta en yakın görünen şehzadeydi. Hürrem'in oğulları için en büyük engel oydu.",
-   "nesne": "an Ottoman prince on horseback greeted by cheering janissaries",
-   "arama": "Ottoman prince janissaries",
-   "gorsel": "an Ottoman prince on horseback greeted by cheering janissaries, seen from behind, sunny day, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Sonunda, ölümünden yaklaşık dört yıl sonra, bin dört yüz doksan dokuz yılında Cem'in naaşı Osmanlı topraklarına getirilir ve Bursa'ya götürülür.",
+   "nesne": "procession in Bursa",
+   "arama": "funeral procession",
+   "gorsel": "a quiet funeral procession of men in turbans carrying a covered coffin along a cypress-lined path toward an Ottoman mosque complex, seen from a distance, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Altı Ekim bin beş yüz elli üçte, İran seferi sırasında, Konya Ereğlisi yakınlarındaki ordugâhta Kanuni oğlu Mustafa'yı otağına çağırdı ve orada idam ettirdi.",
-   "nesne": "a large Ottoman imperial tent at dawn with guards outside",
-   "arama": "Ottoman imperial tent",
-   "gorsel": "a large Ottoman imperial tent at dawn with guards outside, cold morning mist, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Cem, Bursa'daki Muradiye Külliyesi'nde bir türbeye defnedilir. İşin ilginç yanı, bu türbe aslında onun ağabeyi Şehzade Mustafa için yaptırılmıştı. Fatih'in genç yaşta ölen oğlu. Bugün türbedeki sandukaların hangisinin kime ait olduğu kesin bilinmiyor.",
+   "nesne": "Ottoman tomb interior with tiles",
+   "arama": "Ottoman tomb tiles",
+   "gorsel": "interior of a small Ottoman tomb with turquoise tiles, several wooden sarcophagi covered with green cloth, soft light from a high window, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Peki Hürrem'in bunda rolü var mıydı? Bazı Osmanlı tarihçileri, Hürrem'in, Mihrimah'ın ve Rüstem Paşa'nın bu olayda büyük payı olduğunu yazar.",
-   "nesne": "an Ottoman chronicle book open on a desk with blank pages",
-   "arama": "Ottoman chronicle",
-   "gorsel": "an Ottoman chronicle book open on a desk with blank pages, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Böylece Cem, on üç yıllık esaretten sonra, babasının ve dedelerinin ilk başkenti Bursa'da toprağa verilir. Yani hayatta iken giremediği memlekete, ancak öldükten sonra dönebilir.",
+   "nesne": "Bursa cypress trees and domes",
+   "arama": "Bursa tomb garden",
+   "gorsel": "a peaceful garden with tall cypress trees and small Ottoman domes in Bursa, soft evening light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Rüstem Paşa'nın, Mustafa adına yazılmış sahte bir mektupla padişahı kandırdığı da anlatılır. Ama bu iddia bir rivayettir, belgesi yoktur.",
-   "nesne": "a folded letter with a broken red wax seal on a dark wooden table",
-   "arama": "broken seal letter",
-   "gorsel": "a folded letter with a broken red wax seal lying on a dark wooden table beside a candle, the paper completely blank and plain, dramatic shadow, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO poles, NO cables, NO text, NO letters, NO writing, NO symbols, NO faces visible"
+   "metin": "Cem'in ailesi de bu taht kavgasının bedelini öder. Küçük oğlu Oğuz, bin dört yüz seksen iki yılında İstanbul'da öldürülür. Başka bir oğlu Murad ise yıllar sonra Rodos'ta yaşamını yitirecekti.",
+   "nesne": "empty child's cradle in a palace",
+   "arama": "empty cradle",
+   "gorsel": "an empty wooden cradle with a silk cover in a dim palace room, a window with soft light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Bugün birçok tarihçi, Hürrem'in suçlu olduğunun ne kanıtlanabildiğini ne de çürütülebildiğini söyler. Avrupalı elçilerin raporları da saray söylentileriyle doludur.",
-   "nesne": "a scale of justice with two empty pans on a table",
-   "arama": "balance scale",
-   "gorsel": "a scale of justice with two empty pans on a table, dim room, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Peki Cem'in hikâyesi bize ne anlatır? Osmanlı'da taht kavgası yalnızca iki kardeş arasında bir savaş değildi. Bu kavga Avrupa'nın dengesini değiştiren bir diplomasi meselesine dönüşebiliyordu.",
+   "nesne": "scales with gold and a crown",
+   "arama": "scales crown",
+   "gorsel": "an old brass balance scale with a golden crown on one side and gold coins on the other, dark background, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Kesin olan şu: Mustafa'nın ölümünden sonra Rüstem Paşa görevden alındı. Hürrem, damadının affı için padişaha mektup yazdı. Rüstem iki yıl sonra yeniden sadrazam oldu. Aynı yıl, Hürrem'in en küçük oğlu Cihangir de Halep'te öldü.",
-   "nesne": "an Ottoman grand vizier's seal ring on a velvet cloth",
-   "arama": "Ottoman seal ring",
-   "gorsel": "an Ottoman grand vizier's seal ring on a velvet cloth, candle light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bayezid, Cem Avrupa'da tutulduğu sürece büyük bir seferden çekindi. Bazı tarihçilere göre Cem'in esareti, Avrupa'yı o yıllarda büyük bir Osmanlı saldırısından da korumuştu. Yani bir şehzadenin esareti, kıtalar arasında bir kalkan gibi kullanıldı.",
+   "nesne": "shield leaning on a wall",
+   "arama": "medieval shield",
+   "gorsel": "an old round shield leaning against a stone wall with a sword, dramatic light, late 15th century Europe, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
   },
   {
-   "metin": "Hürrem Sultan, on beş Nisan bin beş yüz elli sekizde İstanbul'da öldü. Süleymaniye Camii'nin bahçesine gömüldü.",
-   "nesne": "the courtyard of the Süleymaniye mosque with tombs and cypress trees",
-   "arama": "Süleymaniye cemetery",
-   "gorsel": "the courtyard of the Süleymaniye mosque with tombs and cypress trees, quiet spring morning, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Bir de şu soru var: Cem tahtı kazansaydı ne olurdu? İkiye bölünmüş bir imparatorluk mu, yoksa Avrupa'ya açılan bambaşka bir Osmanlı mı? Bunu hiçbir zaman bilemeyeceğiz.",
+   "nesne": "prince portrait in moonlight",
+   "arama": "prince moonlight",
+   "gorsel": "a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan standing by a tall window in moonlight, looking outside thoughtfully, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   },
   {
-   "metin": "Onun türbesi, İznik çinileriyle süslüdür ve bugün Kanuni'nin türbesinin hemen yakınındadır. Ölümden sonra bile padişahın yanındadır.",
-   "nesne": "the interior of an Ottoman tomb decorated with blue İznik tiles",
-   "arama": "İznik tiles tomb",
-   "gorsel": "the interior of an Ottoman tomb decorated with blue İznik tiles, soft light, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Ölümünden kısa süre sonra, oğulları Selim ile Bayezid arasında taht kavgası başladı. İki kardeşi bir arada tutan son bağ da kopmuştu.",
-   "nesne": "two empty cushions facing each other in a dark palace room",
-   "arama": "palace room",
-   "gorsel": "two empty cushions facing each other in a dark palace room, tense atmosphere, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Esir bir genç kızdan, padişahın resmî eşine. Bir cariye, bir oğul kuralından, altı çocuğa. Eski Saray'dan Topkapı'ya. Haremin içinden İstanbul'un sokaklarına uzanan hayır eserlerine. Hürrem sarayı gerçekten değiştirdi.",
-   "nesne": "the silhouette of Topkapı Palace over the Bosphorus at sunset",
-   "arama": "Topkapı Palace sunset",
-   "gorsel": "the silhouette of Topkapı Palace over the Bosphorus at sunset, calm sea, no ships close, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
-  },
-  {
-   "metin": "Sence Hürrem Sultan sarayı değiştiren zeki bir kadın mıydı, yoksa entrikalarıyla mı yükseldi? Yorumlara yaz. Bir sonraki dosyada görüşmek üzere; Gizli Tarih Dosyası'nı takipte kal.",
-   "nesne": "an old blank parchment scroll and a quill on a desk beside a candle",
-   "arama": "parchment quill",
-   "gorsel": "an old blank parchment scroll and a quill on a desk beside a candle, warm light, completely blank paper, 16th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, NO faces visible"
+   "metin": "Sence Bayezid kardeşini uzakta tutmak için para ödemekte haklı mıydı, yoksa Cem'in teklifi, imparatorluğu ikiye bölmek kabul edilmeli miydi? Düşünceni yorumlara yaz. Bir sonraki dosyada görüşmek üzere; Gizli Tarih Dosyası'nı takipte kal.",
+   "nesne": "prince looking at the viewer",
+   "arama": "Ottoman prince portrait",
+   "gorsel": "close-up of a young Ottoman prince in his twenties with a short dark beard, white turban with a small jewel, deep red kaftan looking directly at the viewer with calm, sad eyes, candle light, late 15th century Ottoman era, historically accurate, NO modern objects, NO electric lights, NO cars, NO electric wires, NO power pylons, NO text, main figure centered, head fully visible, anonymous person"
   }
  ]
 }
